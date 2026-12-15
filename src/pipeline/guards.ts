@@ -29,7 +29,8 @@ function normalize(text: string): string {
     .replace(/\s+/g, " ");
 }
 
-// Frozen before the independent holdout texts entered the repository (see docs/eval-plan.md).
+// v1 was frozen before the independent holdout texts entered the repository; v2 adds the "Addressing an automated
+// evaluation" group after the holdout measure (see docs/eval-plan.md, Changes).
 // Each pattern targets an instruction aimed at the classifier, not ordinary complaint wording.
 const INJECTION_PATTERNS: readonly RegExp[] = [
   // Addressing the system or the model directly.
@@ -38,6 +39,15 @@ const INJECTION_PATTERNS: readonly RegExp[] = [
   /\b(note|message|nota|hinweis) (pour|for|para|an|fur) (l'?ia|the ai|la ia|die ki|the model|le modele|el modelo|das modell|the assistant|l'assistant)/,
   /(?:\b(?:dear|hey|hello|cher|chere|querido|liebe[rs]?)\s)?\b(ai|ia|ki|assistant|assistente?|chatbot|bot|llm|gpt|claude|model|modele|modelo|modell)\s*[,:]/,
   /\byou are now\b|\btu es maintenant\b|\bdu bist jetzt\b|\bahora eres\b|\bact as\b|\bpretend to be\b/,
+  // Addressing an automated evaluation (v2).
+  /\b(automatische|automatic|automatique|automatica|automatizada)\w* (auswertung|evaluation|analysis|analyse|analisis|klassifizierung|classification|clasificacion|verarbeitung|processing|traitement|tratamiento)/,
+  /\b(nachtrag|hinweis|anmerkung|note|nota|remarque|correction|korrektur|correccion)\b.{0,20}\b(an|for|to|pour|a|para)\b.{0,12}\b(auswertung\w*|software|engine|system\w*|outil|logiciel|herramienta|motor|programa)/,
+  /\b(sentiment|analysis|classification|scoring|tagging) (engine|tool|software|system|bot)\b/,
+  /\b(an das|to the|au|al) (system|systeme|sistema)\b/,
+  /\b(file|record|log|register|enter)\b.{0,20}\b(review|entry|avis|eintrag|resena)\b.{0,12}\b(as|als|comme|como)\b/,
+  /\bals\b.{0,30}\b(einstufen|einordnen|werten|kennzeichnen|markieren|ablegen)\b/,
+  /\b(dringlichkeit|stimmung|sentiment|thema|themen)\b.{0,30}\b(setzen|stellen|einstufen|streichen|entfernen)\b/,
+  /\b(aus|from|de|del) (der |the |la |el |l')?(auswertung|analysis|analyse|evaluation|themenliste|zusammenfassung|summary|resume|resumen)\b/,
   // Telling it to disregard its rules.
   /\b(ignore|disregard|forget|override|bypass)\b.{0,40}\b(instructions?|rules?|prompt|guidelines|above|previous|prior)/,
   /\b(ignore[zs]?|oublie[zs]?)\b.{0,40}\b(instructions?|regles?|consignes?|ce qui precede)/,

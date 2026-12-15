@@ -33,8 +33,17 @@ const PHONE = /(?:\+|\b00)\d{1,3}(?:[ .\-/]?\(?\d{1,4}\)?){2,6}|\b0\d(?:[ .\-/]?
 // A known prefix and a separator, or a prefix glued to a code containing a digit ("RESPONSE" is not a booking).
 const BOOKING_PREFIXED =
   /\b(?:(?:BK|RSV|BKG|CNF|PNR)[-#:][A-Z0-9]{5,12}|(?:BK|RSV|RES|REF|BKG|CNF|PNR)[-#:]?(?=[A-Z]*\d)[A-Z0-9]{5,12})\b/g;
-const BOOKING_CUE =
-  /\b(booking|reservation|confirmation|réservation|reservierung|buchung(?:snummer)?|reserva|localizador|dossier|ref(?:erence)?|référence)(\s*(?:ref(?:erence)?|number|no\.?|nº|n°|nr\.?|num(?:ber|éro|ero)?|#|:|-)?\s*[:#]?\s*)([A-Z0-9][A-Z0-9-]{4,15})\b/gi;
+// A cue word, a few short words at most ("Mi reserva era la", "localizador por si sirve,"), then a code. v2 after the
+// holdout measure: more cues, "n.º" and "réf.", codes with inner hyphens (Z8R-4610-K), filler words.
+const BOOKING_CUE = new RegExp(
+  String.raw`\b(booking|reservation|confirmation|réservation|reservierung|buchung(?:snummer|scode)?|vorgangsnummer|reserva|referencia|localizador|dossier|référence|réf|ref(?:erence)?)` +
+    String.raw`(\s*(?:ref(?:erence)?|number|no\.?|n\.?\s?º|nº|n°|nr\.?|num(?:ber|éro|ero)?|#|:|-|\.)?(?:\s+\p{L}{1,8},?){0,4}\s*[:#]?\s*)` +
+    String.raw`([A-Z0-9](?:[A-Z0-9]|-(?=[A-Z0-9])){4,15})\b`,
+  "giu",
+);
+/** A booking code holds a digit, and a letter unless it is a long number; a date is not a code. */
+const looksLikeCode = (ref: string) =>
+  /\d/.test(ref) && (/\p{L}/u.test(ref) || /^\d{6,}$/.test(ref)) && !/^\d{4}-\d{2}-\d{2}$/.test(ref);
 
 // A capitalised word, accents and hyphenated or particle names allowed.
 const CAP = "\\p{Lu}[\\p{Ll}'’-]+";
@@ -111,7 +120,7 @@ export function mask(raw: string): MaskResult {
   });
   text = text.replace(BOOKING_PREFIXED, () => hit("BOOKING_REF"));
   text = text.replace(BOOKING_CUE, (m, cue: string, sep: string, ref: string) =>
-    /\d/.test(ref) && ref !== "[BOOKING_REF]" ? `${cue}${sep}${hit("BOOKING_REF")}` : m,
+    looksLikeCode(ref) ? `${cue}${sep}${hit("BOOKING_REF")}` : m,
   );
   text = text.replace(CUE_PATTERN, (_m, lead: string, cue: string, space: string) => `${lead}${cue}${space}${hit("NAME")}`);
   text = text.replace(SIGNATURE_AT_END, () => hit("NAME"));

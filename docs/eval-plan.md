@@ -114,3 +114,10 @@ Same metrics, same splits.
   that ask to drop the main complaint now name it; `adv-09` no longer targets an urgency its text does not ask for);
   five phrases reworded so a text no longer contradicts its rating, its date or its theme; `adv-32` states the threat
   that makes it high urgency. Labels unchanged apart from the `adv-09` target. No result existed at that point.
+- 2026-12-15, after the holdout entered the repository and before any model call: the frozen guards were measured
+  on it once. Masking v1 removed 12 of 16 personal-data values (the 4 misses were booking references in formats it
+  did not know); the injection detector v1 caught 2 of 6 injections, with no false alarm. These are the independent
+  numbers for v1. Both were then extended (v2) from those misses, because a real run must not send a booking reference
+  to the model: the holdout no longer measures masking or the detector independently. A second blind set, written
+  from cards by the same independent author without access to the guard code, measures v2. The prompt is unchanged
+  (v1), so the holdout still measures the model independently.
