@@ -5,9 +5,9 @@
 Hotel guests write reviews in many languages. This pipeline turns them into figures a hotel team can act on: reviews
 are masked for personal data, classified by Claude into themes with quotes, checked by code, and either counted or
 sent to a person. A static console and a weekly e-mail show the result; an evaluation report says how far to trust
-it. A manager can then ask the reviews a question: an agent answers through read-only tools, and code checks that
-every citation, figure and quote comes from what the tools returned before the answer is shown. The same tools are an
-MCP server for Claude.
+it. A manager can then ask the reviews a question: an agent answers through read-only tools, and deterministic
+evidence checks run on its citations, figures and quotes before the answer is shown; they are not claim verification
+([what they check](#ask-the-reviews)). The same tools are an MCP server for Claude.
 
 **Try it:** [the Wi-Fi investigation in the console](https://stephane-boulanger.github.io/guest-feedback-insights/#ask)
 (a recorded run, replayed offline) · [the 60-second explainer](https://stephane-boulanger.github.io/guest-feedback-insights/media/explainer.mp4)
@@ -36,10 +36,10 @@ code. No real data is used.
 - **Shows it**: a console with trends per theme and hotel, high-urgency alerts, the queue, a step-by-step trace of any
   review and a sandbox that masks and routes your own text in the browser; a weekly e-mail digest; Ask and Evals views.
 - **Answers questions about the reviews**: an agent with seven read-only tools investigates a question ("Which hotel
-  had a Wi-Fi problem, which weeks, what did guests say?") and answers with figures and cited reviews; code checks
-  that each came from a tool. 11 of 12 eval questions answered correctly, an injected review read and reported without
-  obeying it, $0.0074 for the twelve with Claude Haiku 5.5. The tools are also an MCP server for Claude Code or Claude
-  Desktop, where the client's model answers without this check.
+  had a Wi-Fi problem, which weeks, what did guests say?") and answers with figures and cited reviews, after
+  deterministic evidence checks (not claim verification). 11 of 12 eval questions answered correctly, an injected
+  review read and reported without obeying it, $0.0074 for the twelve with Claude Haiku 5.5. The tools are also an MCP
+  server for Claude Code or Claude Desktop, where the client's model answers without this check.
 - **Measures it** against a keyword baseline and written thresholds, on recorded responses replayed offline: no API
   key and no model call to run the tests, the evals, the console or the CI.
 
@@ -56,10 +56,11 @@ code. No real data is used.
 
 ## Two decisions, and what they cost
 
-- **Value for money over the top score.** My criterion for the model, written before the runs as "the cheapest model
-  that passes every threshold". Opus 5.5 had the best hold-out theme F1 (1.000) but missed the calibration threshold;
-  Sonnet 5.5 and Haiku 5.5 passed all 22, at $2.40 and $0.16 of model calls per 1,000 reviews sent. Haiku was kept
-  ([model comparison](docs/model-choice.md)); the price is a lower sentiment accuracy, 0.961 against Sonnet's 0.979.
+- **Value for money over the top score.** My criterion for the model, set before the runs as "the cheapest model that
+  passes every threshold" and documented with the results. Opus 5.5 had the best hold-out theme F1 (1.000) but missed
+  the calibration threshold; Sonnet 5.5 and Haiku 5.5 passed all 22, at $2.40 and $0.16 of model calls per 1,000
+  reviews sent. Haiku was kept ([model comparison](docs/model-choice.md)); the price is a lower sentiment accuracy,
+  0.961 against Sonnet's 0.979.
 - **Invented data only, although the idea comes from a client project.** My rule, so that nothing from a client can
   leak. The price: synthetic reviews are easier than real ones. A second agent therefore wrote a blind hold-out from
   label cards, and [Limits](#limits) says what invented data cannot show.
