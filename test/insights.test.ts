@@ -143,6 +143,9 @@ describe("digest voices and suggestions", () => {
     const first = [review({ id: "b", week: 1, date: "2026-09-22" })];
     expect(suggestedActions(first, ids, 1, String, String)).toEqual([]);
     expect(renderDigest(insights([...one, review({ id: "c", week: 1, date: "2026-09-22" })]), 2)).toContain("vs the previous week");
+    const firstMail = renderDigest(insights(first), 1);
+    expect(firstMail).toContain("no earlier week to compare with");
+    expect(firstMail).not.toContain("average");
   });
 
   it("labels each action as a suggestion in the e-mail", () => {
