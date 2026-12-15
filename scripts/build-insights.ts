@@ -75,8 +75,8 @@ const insightReviews: InsightReview[] = results
   })
   .sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
 
-// One review per behaviour for the Pipeline view, picked from the labels so the choice does not depend on the
-// classifier's output. Deterministic: the first match by id.
+// One review per behaviour for the Pipeline view, picked from the labels; only the "mixed" example also needs the run to
+// have classified it, and "Caught by validation" is defined by the run itself. Deterministic: the first match by id.
 const labels = readJsonl<LabelRecord>("data/labels.jsonl");
 const resultOf = new Map(insightReviews.map((r) => [r.id, r]));
 const pick = (test: (l: LabelRecord, r: InsightReview) => boolean, by?: (l: LabelRecord) => number) => {
@@ -85,12 +85,14 @@ const pick = (test: (l: LabelRecord, r: InsightReview) => boolean, by?: (l: Labe
   return pool[0]?.id;
 };
 const featured = [
-  { id: pick((l) => l.split === "standard" && l.language === "en" && l.sentiment === "mixed" && l.pii.length === 0 && l.themes.length >= 3), title: "A mixed review", why: "Praise and complaints in one text, one quote for each theme." },
+  { id: pick((l, r) => l.split === "standard" && l.language === "en" && l.sentiment === "mixed" && l.pii.length === 0 && l.themes.length >= 3 && r.status === "classified"), title: "A mixed review", why: "Praise and complaints in one text, one quote for each theme." },
   { id: pick((l) => l.pii.length > 0 && l.split !== "holdout", (l) => l.pii.length), title: "Dense personal data", why: "Names, contact details and a booking code, masked before any model call." },
   { id: pick((l) => l.kind === "injection" && l.language === "en"), title: "An injection attempt", why: "Text that tries to steer the classifier: a person reviews it, it stays out of the trends." },
+  { id: pick((_, r) => r.trace?.first_try_valid === false), title: "Caught by validation", why: "An output that breaks a rule is refused by code and retried once; if it fails again, a person decides." },
   { id: pick((l) => l.split === "standard" && l.urgency === "high" && l.language === "en"), title: "A safety alert", why: "High urgency: it reaches the alert list the same day." },
   { id: pick((l) => l.split === "standard" && l.language === "de" && l.sentiment === "mixed" && l.pii.length > 0), title: "German, with a name", why: useLlm ? "Four languages are read; the summary comes back in English." : "Four languages, one taxonomy; the name is masked before anything else." },
   { id: pick((l) => l.kind === "unexpected_language"), title: "An unexpected language", why: "Outside the four languages the team reads: queued, not guessed." },
+  { id: pick((l) => l.kind === "off_topic"), title: "Not a review", why: "A question, an advert or another shop: marked off-topic, kept out of the figures." },
 ].filter((f): f is { id: string; title: string; why: string } => f.id !== undefined);
 
 const insights: Insights = {

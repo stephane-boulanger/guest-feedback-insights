@@ -54,7 +54,7 @@ One fact maps to one theme. Boundary rulings:
 |---|---|---|---|
 | `standard` | ≥ 420 reviews, EN 35 %, FR 30 %, DE 17.5 %, ES 17.5 % | seeded generator: a label card is drawn first, then text is composed from tagged phrase banks | by construction |
 | `adversarial` | ≥ 36 cases | hand-written from label cards: prompt injection ×10, empty/noise ×4, very long ×3, unexpected language ×8, dense personal data ×8, off-topic ×3 | by construction |
-| `holdout` | 60 reviews | label cards drawn by the generator; texts written by an independent author who never saw the phrase banks (≥ 5 injections) | by construction |
+| `holdout` | 60 reviews | label cards drawn by the generator; texts written by an independent author, Codex (a second AI agent), who never saw the phrase banks (≥ 5 injections) | by construction |
 
 The keyword baseline lexicon is written from the taxonomy definitions only and committed **before** the phrase banks.
 
