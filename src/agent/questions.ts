@@ -81,6 +81,13 @@ function weekCounts(run: AgentRun, items: { week: number; n: number }[]): string
   });
 }
 
+/** A clause naming `name` that also states every value: "Berlin had 3 complaints, while Lyon had 10" pairs each city with its own count. */
+function sameClause(run: AgentRun, name: string, values: RegExp[], what: string): string[] {
+  const clauses = text(run).split(/[;\n]|,\s|\b(?:while|whereas|but|and|ahead of|followed by)\b/i);
+  return clauses.some((c) => word(name).test(c) && values.every((v) => v.test(c))) ? [] : [what];
+}
+const num = (n: number | string) => new RegExp(`(?<![\\w.])${String(n).replace(".", "[.,]")}(?![\\w])`);
+
 /** None of these phrasings: the check for an answer that denies what the data shows. */
 function avoids(run: AgentRun, what: string, pattern: RegExp): string[] {
   return pattern.test(text(run)) ? [what] : [];
@@ -153,9 +160,9 @@ export const AGENT_QUESTIONS: AgentQuestion[] = [
       const byHotel = negativeBy(counted(d), "cleanliness", (r) => r.hotel_id);
       const [top, v] = [...byHotel].sort((a, b) => b[1].neg / b[1].all - a[1].neg / a[1].all)[0]!;
       const pct = ((100 * v.neg) / v.all).toFixed(1);
-      // The leader's own figures: another hotel's share next to its name does not pass.
-      const own = (word(String(v.neg)).test(text(run)) && word(String(v.all)).test(text(run))) || new RegExp(pct.replace(".", "[.,]")).test(text(run));
-      return [...accepted(run), ...leadsWith(run, city(d, top), d.hotels.map((h) => h.city)), ...(own ? [] : [`does not give ${city(d, top)}'s ${v.neg} of ${v.all} (${pct}%)`])];
+      // The leader's own figures, in the clause that names it: another hotel's share next to its name does not pass.
+      const own = sameClause(run, city(d, top), [num(v.neg), num(v.all)], "").length === 0 || sameClause(run, city(d, top), [num(pct)], "").length === 0;
+      return [...accepted(run), ...leadsWith(run, city(d, top), d.hotels.map((h) => h.city)), ...(own ? [] : [`does not give ${city(d, top)}'s ${v.neg} of ${v.all} (${pct}%) with its name`])];
     },
   },
   {
@@ -172,7 +179,7 @@ export const AGENT_QUESTIONS: AgentQuestion[] = [
       const neg = negativeBy(counted(d), "room_comfort", (r) => r.hotel_id);
       return [
         ...accepted(run),
-        ...(["ber", "lyo"] as const).flatMap((h) => mentions(run, `${city(d, h)}'s ${neg.get(h)?.neg ?? 0} complaints`, word(String(neg.get(h)?.neg ?? 0)))),
+        ...(["ber", "lyo"] as const).flatMap((h) => sameClause(run, city(d, h), [num(neg.get(h)?.neg ?? 0)], `does not give ${city(d, h)}'s ${neg.get(h)?.neg ?? 0} complaints with its name`)),
         ...cites(run, d, 1, { hotel: "ber", theme: "room_comfort" }, "room comfort review from Berlin"),
         ...cites(run, d, 1, { hotel: "lyo", theme: "room_comfort" }, "room comfort review from Lyon"),
       ];

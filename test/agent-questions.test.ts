@@ -43,9 +43,10 @@ describe("the eval's checks refuse the wrong answers an outside review wrote", (
     expect(check("q-wifi", `Berlin: 5 in week 9, 3 in week 10 [${berlinWifi}].`, [berlinWifi])).not.toEqual([]);
   });
 
-  it("q-cleanliness: the leader's own share", () => {
+  it("q-cleanliness: the leader's own share, next to its name", () => {
     expect(check("q-cleanliness", "Seville has the highest share: 8 of 17, 47.1%.")).toEqual([]);
     expect(check("q-cleanliness", "Seville has the highest share at 37.5% (9 of 24).")).not.toEqual([]);
+    expect(check("q-cleanliness", "Seville leads at 37.5% (9 of 24), ahead of Edinburgh at 47.1% (8 of 17).")).not.toEqual([]);
   });
 
   it("q-breakfast-lyon: an improvement, not its denial", () => {
@@ -62,5 +63,6 @@ describe("the eval's checks refuse the wrong answers an outside review wrote", (
     const cited = [berlinRoom!, lyonRoom!];
     expect(check("q-noise", `Berlin had 3 complaints, Lyon 10 [${berlinRoom}] [${lyonRoom}].`, cited)).toEqual([]);
     expect(check("q-noise", `Lyon has fewer room comfort complaints than Berlin [${lyonRoom}] [${berlinRoom}].`, cited)).not.toEqual([]);
+    expect(check("q-noise", `Berlin had 10 complaints, while Lyon had 3 [${berlinRoom}] [${lyonRoom}].`, cited)).not.toEqual([]);
   });
 });

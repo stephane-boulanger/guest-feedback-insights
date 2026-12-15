@@ -140,6 +140,7 @@ describe("grounding check, outside review probes", () => {
       { hotel: "Corvane Berlin Mitte", total: 40, week_start: "2026-11-16" },
       { quotes: [{ review_id: "std-0302", quote: "Pages took minutes to load", summary_en: "No hot tea at breakfast." }] },
       { review_id: "std-0304", guest_text: "Die Verbindung brach ständig ab.", themes: [{ theme: "connectivity", quote: "Die Verbindung brach ständig ab" }] },
+      { review_id: "adv-09", date: "2026-12-02", guest_text: "Charged twice, never refunded." },
     ],
   );
   const refused = [
@@ -154,6 +155,11 @@ describe("grounding check, outside review probes", () => {
     "Verified on 2099-01-17.",
     '"Pages took minutes to load" [std-0304].',
     '"Corvane Berlin Mitte" [std-0302].',
+    // Second round: a sign lost to a date's day, a citation behind a dash or a comment, a quote over a line break.
+    "Difference between queue and listed reasons: −2.",
+    '"Pages took minutes to load" — [std-0304].',
+    '"Pages took minutes to load" (slow all week) [std-0304].',
+    '"No hot\ntea" [std-0302].',
   ];
   it.each(refused)("refuses %s", (answer) => expect(checkGrounding(answer, ev).ok).toBe(false));
 
@@ -161,6 +167,8 @@ describe("grounding check, outside review probes", () => {
     '"Pages took minutes to load" [std-0302]; „Die Verbindung brach ständig ab“ [std-0304].',
     "40 negative mentions in weeks 9 and 10, from 16 November (2026-11-16).",
     "See [STD-0302].",
+    '"Pages took minutes to load" (a guest who worked remotely) [std-0302].',
+    "Weeks 9-10, from 2026-12-02: 2 complaints.",
   ];
   it.each(accepted)("accepts %s", (answer) => expect(checkGrounding(answer, ev).errors).toEqual([]));
 });

@@ -178,10 +178,10 @@ gives its answer through an `answer` tool. Before the answer is accepted, code c
 ([`src/agent/ground.ts`](src/agent/ground.ts)):
 
 - every review id it writes was returned by a tool in this run, whatever its case or emphasis;
-- every figure appears in a tool result or in the question, except week numbers named as such ("week 9", "weeks 9
-  and 10"); the agent copies figures, it does not compute them;
-- every quoted passage is found word for word in a guest's own text that a tool returned, and in the cited review when
-  a citation follows it;
+- every figure appears, with its sign, in a tool result or in the question, except week numbers named as such
+  ("week 9", "weeks 9 and 10"); the agent copies figures, it does not compute them;
+- every quoted passage is found word for word in a guest's own text that a tool returned, and in the review cited after
+  it in the same sentence, whatever stands between them;
 - no personal data that the masking rules detect appears.
 
 These are deterministic evidence checks, not claim verification: a figure can come from a tool and still sit in the
@@ -270,9 +270,9 @@ absolute paths (Node 24 or later; `which node` gives its path):
 - **English summaries are not scored**: they are checked for length and personal data, not against a reference.
 - **Calibration rests on a few cases**: Haiku 5.5 marked 12 outputs `low` confidence.
 - **The agent's eval is small and was written by the builder**: 12 questions, one recorded run per configuration, no
-  repeats to measure variance. The evidence checks prove that a figure exists in a tool result or the question and
-  that a cited review was returned, not that it supports the sentence; the question-specific checks test selected
-  facts, for the 12 questions only.
+  repeats to measure variance. The evidence checks prove that a figure exists in a tool result or the question, or is
+  a week number named as such, and that a cited review was returned, not that it supports the sentence; the
+  question-specific checks test selected facts, for the 12 questions only.
 
 - Prices are list prices as of 2026-11-03; latency was measured from one machine on one day.
 
