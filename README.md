@@ -13,8 +13,10 @@ MCP server for Claude.
 (a recorded run, replayed offline) · [the 60-second explainer](https://stephane-boulanger.github.io/guest-feedback-insights/media/explainer.mp4)
 
 Every hotel, guest and review here is invented. A seeded generator composes the standard and adversarial reviews from
-label cards; the 60 hold-out reviews were written from generated cards by a second AI agent, Codex, before it opened
-the phrase banks and before the first pipeline commit (see [How it was built](#how-it-was-built)). No real data is used.
+label cards. Two test sets come from a second AI agent (see [How it was built](#how-it-was-built)). Codex wrote the 60
+hold-out reviews from label cards before it opened the phrase banks and before the first pipeline commit. It wrote a
+separate blind set of 32 reviews to category and language quotas, without individual cards, before reading the guard
+code. No real data is used.
 
 ## What it does
 
