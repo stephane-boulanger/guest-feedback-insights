@@ -19,7 +19,7 @@ import {
   type ModelRequest,
   type ModelResponse,
 } from "../src/pipeline/model.ts";
-import { Budget } from "../src/pipeline/pricing.ts";
+import { Budget, BudgetExceededError, maxRequestCost, priceOf, PRICES } from "../src/pipeline/pricing.ts";
 import { reviewMessage } from "../src/pipeline/prompt.ts";
 import { processReview, runPipeline } from "../src/pipeline/run.ts";
 import type { Classification } from "../src/pipeline/schema.ts";
@@ -252,6 +252,31 @@ describe("pipeline", () => {
     }
   });
 
+  it("reserves the refused attempt and the server-side fallback before sending", () => {
+    // Independent review's counterexample: 1,000 input tokens, output capped at 1,000. A refused attempt plus a
+    // fallback on another model can cost about $0.044, more than one attempt alone.
+    const opus = maxRequestCost("claude-opus-5-5", true, 1000, 1000);
+    expect(opus).toBeGreaterThanOrEqual(0.044);
+    expect(() => new Budget(0.025).reserve(opus)).toThrow(BudgetExceededError);
+    // No server-side fallback on Haiku 5.5: one model run only.
+    expect(maxRequestCost("claude-haiku-5-5", false, 1000, 1000)).toBeCloseTo((1000 * 0.125 + 1000 * 0.5) / 1e6, 10);
+  });
+
+  it("bills an unlisted fallback model at the ceiling price, never at zero", () => {
+    const ceiling = priceOf("claude-unlisted-test-model");
+    for (const p of Object.values(PRICES)) expect(ceiling.output).toBeGreaterThanOrEqual(p.output);
+  });
+
+  it("counts a transient failure as spent, so the cap still holds", async () => {
+    const budget = new Budget(10);
+    const client = new FakeClient(() => {
+      throw new Anthropic.APIConnectionTimeoutError();
+    });
+    const r = await processReview(review("Fine."), { client, budget });
+    expect(r.status).toBe("error");
+    expect(budget.spentUsd).toBeGreaterThan(0);
+  });
+
   it("never sends a call that could exceed the budget cap", async () => {
     const client = new FakeClient();
     const budget = new Budget(0.2); // room for two worst-case reservations at most
@@ -270,10 +295,19 @@ describe("record and replay", () => {
     const recorded = await recorder.call({ reviewId: "x", text, attempt: 1 });
     const replayed = await new ReplayClient(dir).call({ reviewId: "x", text, attempt: 1 });
     expect(replayed).toEqual(recorded);
-    const file = readFileSync(join(dir, "claude-opus-5-5", `${replayKey("claude-opus-5-5", "low", text, 1)}.json`), "utf8");
+    const file = readFileSync(join(dir, "claude-opus-5-5", `${replayKey("claude-opus-5-5", "low", "x", text, 1)}.json`), "utf8");
     expect(file).not.toContain("a.b@example.com");
     await expect(new ReplayClient(dir, "claude-opus-5-5", "medium").call({ reviewId: "x", text, attempt: 1 })).rejects.toThrow(ReplayMissingError);
     await expect(new ReplayClient(dir).call({ reviewId: "x", text, attempt: 2 })).rejects.toThrow(ReplayMissingError);
+  });
+
+  it("keeps a separate recording for two reviews with the same text", async () => {
+    const dir = mkdtempSync(join(tmpdir(), "gfi-dup-"));
+    const text = mask("Lovely breakfast.").text;
+    const recorder = new RecordingClient(new FakeClient(() => okResponse(truthfulOutput(text))), dir);
+    await recorder.call({ reviewId: "a", text, attempt: 1 });
+    await expect(new ReplayClient(dir).call({ reviewId: "b", text, attempt: 1 })).rejects.toThrow(ReplayMissingError);
+    expect(replayKey("claude-opus-5-5", "low", "a", text, 1)).not.toBe(replayKey("claude-opus-5-5", "low", "b", text, 1));
   });
 
   it("exits with code 2 and lists the reviews when recordings are missing", () => {

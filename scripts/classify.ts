@@ -17,7 +17,7 @@ import {
   type Effort,
   type ModelClient,
 } from "../src/pipeline/model.ts";
-import { Budget, PRICES_AS_OF } from "../src/pipeline/pricing.ts";
+import { Budget, PRICES, PRICES_AS_OF } from "../src/pipeline/pricing.ts";
 import { PROMPT_VERSION } from "../src/pipeline/prompt.ts";
 import { runPipeline } from "../src/pipeline/run.ts";
 import { openStore, saveRun } from "../src/pipeline/store.ts";
@@ -55,6 +55,10 @@ if (values.mode === "record") {
   const cap = Number(values["max-usd"]);
   if (!Number.isFinite(cap) || cap <= 0) {
     console.error("Record mode calls the API and spends money: pass --max-usd <cap>.");
+    process.exit(1);
+  }
+  if (!PRICES[model]) {
+    console.error(`No price for ${model} in src/pipeline/pricing.ts: add it before spending money.`);
     process.exit(1);
   }
   budget = new Budget(cap);

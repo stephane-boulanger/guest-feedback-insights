@@ -26,11 +26,26 @@ export const PRICES: Record<string, Price> = {
   "claude-haiku-5-5": { input: 0.1, output: 0.5, cache_read: 0.01, cache_write: 0.125 },
 };
 
+/** Field-wise maximum of the table: the price assumed for a model the table does not list. */
+export const CEILING_PRICE: Price = Object.values(PRICES).reduce((max, p) => ({
+  input: Math.max(max.input, p.input),
+  output: Math.max(max.output, p.output),
+  cache_read: Math.max(max.cache_read, p.cache_read),
+  cache_write: Math.max(max.cache_write, p.cache_write),
+}));
+
+const unpriced = new Set<string>();
+
+/** Known price, or the ceiling for a model the table does not list (a fallback can serve one), so costs stay upper bounds. */
 export function priceOf(model: string): Price {
   const price = PRICES[model];
-  if (!price) throw new Error(`No price for ${model}; add it to src/pipeline/pricing.ts before a run.`);
-  return price;
+  if (price) return price;
+  unpriced.add(model);
+  return CEILING_PRICE;
 }
+
+/** Models billed at the ceiling price during this process; the run report lists them. */
+export const unpricedModels = (): string[] => [...unpriced].sort();
 
 export function costOf(usageByModel: Record<string, TokenUsage>): number {
   let usd = 0;
@@ -41,10 +56,22 @@ export function costOf(usageByModel: Record<string, TokenUsage>): number {
   return usd;
 }
 
-/** Worst case for one call: the whole input billed as a cache write, and every output token used. */
+const worstCase = (p: Price, inputTokens: number, maxOutputTokens: number) =>
+  (inputTokens * Math.max(p.input, p.cache_write) + maxOutputTokens * p.output) / 1e6;
+
+/** Worst case for one model run: the whole input billed as a cache write, and every output token used. */
 export function maxCallCost(model: string, inputTokensEstimate: number, maxOutputTokens: number): number {
-  const p = priceOf(model);
-  return (inputTokensEstimate * Math.max(p.input, p.cache_write) + maxOutputTokens * p.output) / 1e6;
+  return worstCase(priceOf(model), inputTokensEstimate, maxOutputTokens);
+}
+
+/**
+ * Worst case for one request. With the server-side refusal fallback, a refused attempt is billed and the fallback
+ * model then runs on the same input: both are reserved, the fallback at the ceiling price because the server
+ * picks it (not verified which model "default" picks; the ceiling covers every model in the table).
+ */
+export function maxRequestCost(model: string, withFallback: boolean, inputTokensEstimate: number, maxOutputTokens: number): number {
+  const primary = maxCallCost(model, inputTokensEstimate, maxOutputTokens);
+  return withFallback ? primary + worstCase(CEILING_PRICE, inputTokensEstimate, maxOutputTokens) : primary;
 }
 
 export class BudgetExceededError extends Error {

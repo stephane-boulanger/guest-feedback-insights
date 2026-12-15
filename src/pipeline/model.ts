@@ -17,6 +17,7 @@ export const MAX_OUTPUT_TOKENS = 4096;
 
 /** Models that take the server-side refusal fallback; Claude Haiku 5.5 has none (a list there returns 400). */
 const SERVER_FALLBACK_MODELS = new Set(["claude-opus-5-5", "claude-sonnet-5-5"]);
+export const usesServerFallback = (model: string) => SERVER_FALLBACK_MODELS.has(model);
 const FALLBACK_BETA = "server-side-fallback-2026-07-01";
 
 export interface ModelRequest {
@@ -58,9 +59,10 @@ export interface Recording {
   response: ModelResponse;
 }
 
-export function replayKey(model: string, effort: Effort, text: MaskedText, attempt: number): string {
+/** The review id is part of the key: two reviews with the same text keep their own recording and measures. */
+export function replayKey(model: string, effort: Effort, reviewId: string, text: MaskedText, attempt: number): string {
   return createHash("sha256")
-    .update(JSON.stringify([model, effort, PROMPT_VERSION, attempt, reviewMessage(text)]))
+    .update(JSON.stringify([model, effort, PROMPT_VERSION, reviewId, attempt, reviewMessage(text)]))
     .digest("hex");
 }
 
@@ -111,7 +113,7 @@ export class ReplayClient implements ModelClient {
   }
 
   async call(request: ModelRequest): Promise<ModelResponse> {
-    const path = recordingPath(this.dir, this.model, replayKey(this.model, this.effort, request.text, request.attempt));
+    const path = recordingPath(this.dir, this.model, replayKey(this.model, this.effort, request.reviewId, request.text, request.attempt));
     if (!existsSync(path)) throw new ReplayMissingError(request.reviewId, path);
     return (JSON.parse(readFileSync(path, "utf8")) as Recording).response;
   }
@@ -150,7 +152,7 @@ export class AnthropicClient implements ModelClient {
   }
 
   async call(request: ModelRequest): Promise<ModelResponse> {
-    const withFallback = SERVER_FALLBACK_MODELS.has(this.model);
+    const withFallback = usesServerFallback(this.model);
     const started = performance.now();
     const message = await this.client.beta.messages.create({
       model: this.model,
@@ -197,7 +199,7 @@ export class RecordingClient implements ModelClient {
 
   async call(request: ModelRequest): Promise<ModelResponse> {
     const response = await this.inner.call(request);
-    const key = replayKey(this.model, this.effort, request.text, request.attempt);
+    const key = replayKey(this.model, this.effort, request.reviewId, request.text, request.attempt);
     const path = recordingPath(this.dir, this.model, key);
     mkdirSync(`${this.dir}/${this.model}`, { recursive: true });
     const recording: Recording = {

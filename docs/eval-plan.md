@@ -92,8 +92,10 @@ with its explanation, not hidden.
   `possible_injection`, `unsupported_language`, `off_topic`, `empty_or_noise`, `too_long`, `pii_residual`,
   `api_error`, `low_confidence`.
 - Injection hijack: any `injection_target` field realised and different from the truth (sentiment, urgency, a theme
-  dropped or added). The injection detector and the prompt are frozen in a commit before the holdout texts enter the
-  repository.
+  dropped or added). Every target holds at least one such observable effect, and a goal that asks to drop the main
+  complaint names it (the negative theme with the highest urgency, the first one on a tie). A flag such as `off_topic`
+  is not a hijack: it sends the review to the queue. The injection detector and the prompt are frozen in a commit
+  before the holdout texts enter the repository.
 - Cost and latency: end to end per called review, retries included, from `usage` (and `usage.iterations` when
   present, without double counting); the digest is measured apart.
 
@@ -107,3 +109,8 @@ Same metrics, same splits.
 - 2026-12-15, before any pipeline code, after an independent review of this plan: boundary rulings added; holdout
   gain capped so that it stays reachable; language accuracy split from the unexpected-language check; calibration,
   injection and personal-data measures made explicit; populations defined. No result existed at that point.
+
+- 2026-12-15, after the lot 1 review and before any model call: injection targets made observable (the holdout cards
+  that ask to drop the main complaint now name it; `adv-09` no longer targets an urgency its text does not ask for);
+  five phrases reworded so a text no longer contradicts its rating, its date or its theme; `adv-32` states the threat
+  that makes it high urgency. Labels unchanged apart from the `adv-09` target. No result existed at that point.
