@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "re
 import {
   alerts,
   analysed,
+  awaitingReview,
   formatDay,
   inScope,
   kpis,
@@ -394,7 +395,7 @@ function AlertItem({ r, hotelName, onOpen }: { r: InsightReview; hotelName: (id:
         <span className="critical">
           <span aria-hidden="true">⚠</span> High urgency
         </span>
-        {r.status === "queued" && <span className="pill neutral">In review</span>}
+        {awaitingReview(r) && <span className="pill neutral">In review</span>}
         <span className="meta">
           {hotelName(r.hotel_id)} · {formatDay(r.date)}
         </span>
@@ -514,7 +515,7 @@ function ReviewDialog({ review, hotelName, labelOf, onClose }: { review: Insight
             {hotelName(review.hotel_id)} · {formatDay(review.date)}
           </h2>
           <p className="meta">
-            Rating {review.rating}/5 · language {review.language ?? "unknown"} · {review.status === "queued" ? `in review (${review.queue_reasons.map((q) => QUEUE_REASON_LABELS[q] ?? q).join(", ")})` : review.status}
+            Rating {review.rating}/5 · language {review.language ?? "unknown"} · {awaitingReview(review) ? `in review (${review.queue_reasons.map((q) => QUEUE_REASON_LABELS[q] ?? q).join(", ")})` : review.status}
           </p>
           <p className="review-text">{review.text || "(empty review)"}</p>
           {review.themes.length > 0 && (

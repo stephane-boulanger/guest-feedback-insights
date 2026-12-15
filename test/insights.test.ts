@@ -2,7 +2,7 @@
 
 import { describe, expect, it } from "vitest";
 import { renderDigest } from "../src/digest/render.ts";
-import { kpis, movers, themeBalance, weeklyNegativeShare, type InsightReview, type Insights } from "../src/insights/aggregate.ts";
+import { kpis, movers, reviewQueue, themeBalance, weeklyNegativeShare, type InsightReview, type Insights } from "../src/insights/aggregate.ts";
 
 const review = (over: Partial<InsightReview>): InsightReview => ({
   id: "r",
@@ -43,6 +43,15 @@ describe("aggregations", () => {
     expect(kpis(rs)).toEqual({ received: 3, analysed: 2, negativeShare: 0.5, alerts: 1, queued: 1 });
     const balance = themeBalance(rs, ["connectivity", "cleanliness"]);
     expect(balance.find((b) => b.theme === "connectivity")).toMatchObject({ negative: 1, positive: 0 });
+  });
+
+  it("put API errors in the queue, out of the figures", () => {
+    const rs = [
+      review({ id: "a" }),
+      review({ id: "e", status: "error", queue_reasons: ["api_error"], sentiment: null, themes: [] }),
+    ];
+    expect(kpis(rs)).toMatchObject({ received: 2, analysed: 1, queued: 1 });
+    expect(reviewQueue(rs).map((r) => r.id)).toEqual(["e"]);
   });
 
   it("report a week without reviews as empty, not as zero", () => {

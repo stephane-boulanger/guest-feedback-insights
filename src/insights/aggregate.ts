@@ -57,6 +57,9 @@ export interface Kpis {
   queued: number;
 }
 
+/** Waiting for a person: queued by a guard or the model, or not classified because the API failed. */
+export const awaitingReview = (r: InsightReview) => r.status === "queued" || r.status === "error";
+
 export function kpis(reviews: InsightReview[]): Kpis {
   const done = reviews.filter(analysed);
   return {
@@ -64,7 +67,7 @@ export function kpis(reviews: InsightReview[]): Kpis {
     analysed: done.length,
     negativeShare: done.length === 0 ? null : done.filter(hasNegative).length / done.length,
     alerts: reviews.filter((r) => r.urgency === "high").length,
-    queued: reviews.filter((r) => r.status === "queued").length,
+    queued: reviews.filter(awaitingReview).length,
   };
 }
 
@@ -114,7 +117,7 @@ export const alerts = (reviews: InsightReview[]) =>
   reviews.filter((r) => r.urgency === "high").sort((a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id));
 
 export const reviewQueue = (reviews: InsightReview[]) =>
-  reviews.filter((r) => r.status === "queued").sort((a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id));
+  reviews.filter(awaitingReview).sort((a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id));
 
 export function queueReasonCounts(reviews: InsightReview[]): [string, number][] {
   const counts = new Map<string, number>();
