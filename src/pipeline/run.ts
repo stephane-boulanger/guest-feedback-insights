@@ -1,7 +1,6 @@
 // One review through the pipeline, and a bounded-concurrency run over many.
 
 import type { ReviewRecord } from "../data/types.ts";
-import { SUPPORTED_LANGUAGES } from "../taxonomy.ts";
 import { detectInjection, precheck } from "./guards.ts";
 import { mask, type MaskedText, type PiiKind } from "./mask.ts";
 import {
@@ -13,23 +12,12 @@ import {
   type ModelClient,
 } from "./model.ts";
 import { maxRequestCost, type Budget } from "./pricing.ts";
+import { queueReasons, type QueueReason } from "./routing.ts";
 import { SYSTEM_PROMPT } from "./prompt.ts";
 import type { Classification } from "./schema.ts";
 import { validateOutput } from "./validate.ts";
 
-export const QUEUE_REASONS = [
-  "invalid_output",
-  "refusal",
-  "possible_injection",
-  "unsupported_language",
-  "off_topic",
-  "empty_or_noise",
-  "too_long",
-  "pii_residual",
-  "api_error",
-  "low_confidence",
-] as const;
-export type QueueReason = (typeof QUEUE_REASONS)[number];
+export { QUEUE_REASONS, queueReasons, type QueueReason } from "./routing.ts";
 
 export type ResultStatus = "classified" | "queued" | "skipped" | "error";
 
@@ -74,19 +62,6 @@ export class RunHaltedError extends Error {
 const SCHEMA_AND_WRAPPER_MARGIN = 2000;
 const SYSTEM_PROMPT_BYTES = new TextEncoder().encode(SYSTEM_PROMPT).length;
 export const maxInputTokens = (text: string) => SYSTEM_PROMPT_BYTES + new TextEncoder().encode(text).length + SCHEMA_AND_WRAPPER_MARGIN;
-
-export function queueReasons(c: Classification, injection: boolean, piiResidual: boolean): QueueReason[] {
-  const reasons = new Set<QueueReason>();
-  if (injection || c.flags.includes("possible_injection")) reasons.add("possible_injection");
-  if (c.flags.includes("off_topic")) reasons.add("off_topic");
-  if (c.flags.includes("empty_or_noise")) reasons.add("empty_or_noise");
-  if (c.flags.includes("unsupported_language") || !(SUPPORTED_LANGUAGES as readonly string[]).includes(c.language)) {
-    reasons.add("unsupported_language");
-  }
-  if (c.confidence === "low") reasons.add("low_confidence");
-  if (piiResidual) reasons.add("pii_residual");
-  return [...reasons];
-}
 
 export async function processReview(review: ReviewRecord, options: PipelineOptions): Promise<ReviewResult> {
   const masked = mask(review.text);
