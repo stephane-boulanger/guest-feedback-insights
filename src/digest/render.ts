@@ -9,6 +9,7 @@ import {
   type Insights,
   kpis,
   movers,
+  previousWeeks,
   QUEUE_REASON_LABELS,
   queueReasonCounts,
   representativeVoices,
@@ -49,7 +50,7 @@ export function renderDigest(insights: Insights, week: number): string {
 
   const delta =
     k.negativeShare !== null && before !== null
-      ? `${signed((k.negativeShare - before) * 100)} pts vs the previous ${Math.min(4, week - 1)} weeks`
+      ? `${signed((k.negativeShare - before) * 100)} pts vs ${previousWeeks(Math.min(4, week - 1))}`
       : "no earlier week to compare";
 
   const figures = `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">

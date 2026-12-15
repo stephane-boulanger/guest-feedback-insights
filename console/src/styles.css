@@ -743,7 +743,15 @@ tbody th {
   display: block;
   height: 14px;
   border-radius: 0 4px 4px 0;
-  max-width: calc(100% - 48px);
+}
+
+.compare-track {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.compare-track .bar {
+  max-width: 100%;
 }
 
 .compare-value {
