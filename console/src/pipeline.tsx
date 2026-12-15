@@ -1,7 +1,7 @@
 // The Pipeline view: the run stage by stage, one review traced through every step, and a sandbox that runs the
 // pipeline's local guards on the visitor's own text, in the browser, with the keyword baseline in place of the model.
 
-import { useDeferredValue, useId, useMemo, useState, type ReactNode } from "react";
+import { useDeferredValue, useEffect, useId, useMemo, useState, type ReactNode } from "react";
 import { formatDay, funnel, QUEUE_REASON_LABELS, type InsightReview, type Insights } from "../../src/insights/aggregate.ts";
 import { evidenceSegments, MAX_REVIEW_CHARS, tokenSegments, traceLive, type Segment } from "../../src/insights/trace.ts";
 import type { PiiKind } from "../../src/pipeline/mask.ts";
@@ -109,6 +109,7 @@ export function Pipeline({
   data,
   scoped,
   traceId,
+  focusTrace,
   onTrace,
   labelOf,
   hotelName,
@@ -117,6 +118,7 @@ export function Pipeline({
   data: Insights;
   scoped: InsightReview[];
   traceId: string | null;
+  focusTrace: number;
   onTrace: (id: string) => void;
   labelOf: (t: ThemeId) => string;
   hotelName: (id: string) => string;
@@ -126,6 +128,16 @@ export function Pipeline({
   const selectedId = traceId ?? featured[0]?.id ?? data.reviews[0]?.id ?? null;
   const review = data.reviews.find((r) => r.id === selectedId) ?? null;
   const extra = review && !featured.some((f) => f.id === review.id) ? review : null;
+  useEffect(() => {
+    if (focusTrace === 0) return;
+    // After the dialog has closed and handed its focus back: move it to the trace and bring the trace into view.
+    const frame = requestAnimationFrame(() => {
+      const el = document.querySelector<HTMLElement>("ol.trace");
+      el?.focus({ preventScroll: true });
+      el?.scrollIntoView({ block: "start" });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [focusTrace]);
   return (
     <>
       <Flow data={data} scoped={scoped} alerts={alerts} />
@@ -153,31 +165,38 @@ export function Pipeline({
   );
 }
 
+const plural = (n: number, one: string, many = `${one}s`) => (n === 1 ? one : many);
+
 function Flow({ data, scoped, alerts }: { data: Insights; scoped: InsightReview[]; alerts: number }) {
   const f = funnel(scoped);
   const llm = data.source.kind === "llm";
   const languages = new Set(scoped.map((r) => r.language).filter(Boolean)).size;
   const share = (n: number) => (f.received === 0 ? 0 : n / f.received);
   const stages: { title: string; value: number; unit: string; detail: string; bar?: number }[] = [
-    { title: "Received", value: f.received, unit: "reviews", detail: `${languages} languages, as guests wrote them` },
-    { title: "Masked", value: f.piiValues, unit: "personal values", detail: `in ${f.withPii} reviews, replaced by tokens before anything else` },
+    { title: "Received", value: f.received, unit: plural(f.received, "review"), detail: `${languages} ${plural(languages, "language")}, as guests wrote them` },
+    {
+      title: "Masked",
+      value: f.piiValues,
+      unit: plural(f.piiValues, "personal value"),
+      detail: `in ${f.withPii} ${plural(f.withPii, "review")}, replaced by tokens before anything else`,
+    },
     {
       title: "Guarded",
       value: f.skipped + f.tooLong + f.injectionHeuristic,
       unit: "caught locally",
-      detail: `${f.skipped} empty, skipped · ${f.tooLong} too long · ${f.injectionHeuristic} injection tripwires`,
+      detail: `${f.skipped} empty, skipped · ${f.tooLong} too long · ${f.injectionHeuristic} injection ${plural(f.injectionHeuristic, "tripwire")}`,
     },
     {
       title: "Classified",
       value: f.classifiedBy,
-      unit: "reviews",
+      unit: plural(f.classifiedBy, "review"),
       detail: llm
-        ? `${data.source.model} · ${f.modelCalls} calls · ${f.firstTryValid} valid at once · ${usd(f.costUsd)}`
+        ? `${data.source.model} · ${f.modelCalls} ${plural(f.modelCalls, "call")} · ${f.firstTryValid} valid at once · ${usd(f.costUsd)}`
         : "by the keyword baseline in this build; the recorded model run replays here",
       bar: share(f.classifiedBy),
     },
     { title: "Validated", value: f.classified, unit: "into the figures", detail: `${f.queued} sent to a person, never counted`, bar: share(f.classified) },
-    { title: "Reported", value: alerts, unit: "high-urgency alerts", detail: "the console, the weekly e-mail and the evals" },
+    { title: "Reported", value: alerts, unit: plural(alerts, "high-urgency alert"), detail: "the console, the weekly e-mail and the evals" },
   ];
   return (
     <section className="flow-card" aria-labelledby="flow-title">
@@ -224,7 +243,7 @@ function Trace({ r, data, labelOf, hotelName }: { r: InsightReview; data: Insigh
     flags: t?.flags ?? [],
   };
   return (
-    <ol className="trace" aria-label="Steps for this review">
+    <ol className="trace" aria-label="Steps for this review" tabIndex={-1}>
       <li>
         <h3>
           <span className="trace-n" aria-hidden="true">
@@ -329,7 +348,9 @@ function Trace({ r, data, labelOf, hotelName }: { r: InsightReview; data: Insigh
         ) : (
           <>
             <ul className="checks">
-              <Check state="pass">Schema and enums: enforced by the API, then parsed again</Check>
+              <Check state="pass">
+                {llm && t?.model ? "Schema and enums: enforced by the API, then parsed again" : "Schema and enums: the baseline output is parsed and checked like a model output"}
+              </Check>
               {llm && t && t.attempts > 0 && (
                 <Check state={t.first_try_valid ? "pass" : "warn"}>
                   {t.first_try_valid ? "Valid on the first attempt" : `Retried once after: ${t.validation_errors.join("; ") || "an invalid output"}`}
@@ -411,7 +432,7 @@ function Sandbox({ labelOf }: { labelOf: (t: ThemeId) => string }) {
       </div>
       <label className="sandbox-input" htmlFor={`${id}-text`}>
         <span>A guest review, in any language</span>
-        <textarea id={`${id}-text`} value={text} rows={4} maxLength={MAX_REVIEW_CHARS + 200} onChange={(e) => setText(e.target.value)} spellCheck={false} />
+        <textarea id={`${id}-text`} value={text} rows={4} onChange={(e) => setText(e.target.value)} spellCheck={false} />
       </label>
       <div className="sandbox-grid">
         <section aria-labelledby={`${id}-raw`}>

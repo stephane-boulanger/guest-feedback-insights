@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import type { LabelRecord, ReviewRecord } from "../src/data/types.ts";
 import { alignMask, evidenceSegments, tokenSegments, traceLive } from "../src/insights/trace.ts";
@@ -57,10 +57,10 @@ describe("segments", () => {
 });
 
 describe("sandbox examples", () => {
-  it("share no value with the dataset", async () => {
-    const source = readFileSync("console/src/pipeline.tsx", "utf8");
-    const presets = source.slice(source.indexOf("const PRESETS"), source.indexOf("function Sandbox"));
-    for (const l of readJsonl<LabelRecord>("data/labels.jsonl")) for (const v of l.pii) expect(presets.includes(v), `${l.id}: ${v}`).toBe(false);
+  it("share no value with the dataset, nor does any other console source", () => {
+    const sources = readdirSync("console/src").map((f) => readFileSync(`console/src/${f}`, "utf8"));
+    for (const l of readJsonl<LabelRecord>("data/labels.jsonl"))
+      for (const v of l.pii) expect(sources.some((s) => s.includes(v)), `${l.id}: ${v}`).toBe(false);
   });
 });
 
