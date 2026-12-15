@@ -1,6 +1,7 @@
 // The Ask view: a manager's question, the agent's tool calls, and the answer with the checks code ran on it.
 
 import { Fragment, useCallback, useEffect, useState } from "react";
+import { describeFigures } from "../../src/agent/ground.ts";
 import type { ToolStep } from "../../src/agent/loop.ts";
 import type { AgentView } from "../../src/agent/report.ts";
 import { TOOL_TITLES } from "../../src/agent/titles.ts";
@@ -70,7 +71,7 @@ function AskView({ v, data, onOpen }: { v: AgentView; data: Insights; onOpen: (r
       <Card
         id="ask-title"
         title="Ask the reviews"
-        subtitle={`An agent answers a manager's question with seven read-only tools over the classified reviews. Before an answer is shown, code checks it: every cited review was returned by a tool, every figure appears in a tool result, every quote is found word for word, and no personal data appears. Recorded runs of ${v.chosen.model}, effort ${v.chosen.effort}, replayed offline. Covers the whole data set: the filters above do not apply.`}
+        subtitle={`An agent answers a manager's question with seven read-only tools over the classified reviews. Before an answer is shown, code runs evidence checks on it: cited reviews were returned by a tool, figures appear in a tool result or the question (weeks by their wording), quotes are found word for word in the cited guest text, and no personal data is detected. Evidence checks, not proof that each sentence is right. Recorded runs of ${v.chosen.model}, effort ${v.chosen.effort}, replayed offline. Covers the whole data set: the filters above do not apply.`}
       >
         <div className="stats">
           <Stat label="Questions answered correctly" value={`${passed} of ${v.questions.length}`} />
@@ -205,9 +206,15 @@ function Run({ q, data, onOpen }: { q: Question; data: Insights; onOpen: (r: Ins
               <Check state="pass">
                 {g.citations.length === 0 ? "No review cited" : `${plural(g.citations.length, "cited review")}, each returned by a tool in this run`}
               </Check>
-              <Check state="pass">{g.figures.length === 0 ? "No figures" : `${plural(g.figures.length, "figure")}, each found in a tool result`}</Check>
-              {g.quotes.length > 0 && <Check state="pass">{`${plural(g.quotes.length, "quoted passage")}, found word for word in the reviews`}</Check>}
-              <Check state="pass">No personal data</Check>
+              <Check state="pass">
+                {describeFigures(
+                  g.figures,
+                  q.question,
+                  tools.map((s) => s.result),
+                )}
+              </Check>
+              {g.quotes.length > 0 && <Check state="pass">{`${plural(g.quotes.length, "quoted passage")}, found word for word in the guest texts`}</Check>}
+              <Check state="pass">No personal data detected</Check>
             </>
           ) : (
             <Check state="stop">{g ? g.errors.join("; ") : "No answer to check"}</Check>
