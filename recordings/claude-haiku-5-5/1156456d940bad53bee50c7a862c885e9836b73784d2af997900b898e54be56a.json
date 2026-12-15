@@ -1,0 +1,26 @@
+{
+  "key": "1156456d940bad53bee50c7a862c885e9836b73784d2af997900b898e54be56a",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "hld-38",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:21:57.171Z",
+  "request_message": "<review>\nPour mon séjour réf. [BOOKING_REF], j’ai attendu trois quarts d’heure à l’arrivée et la salle de sport était fermée toute la semaine. Le plus grave, c’est que j’ai trouvé des punaises de lit vivantes dans le matelas. Vous pouvez m’écrire à [EMAIL].\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"negative\",\"urgency\":\"high\",\"themes\":[{\"theme\":\"check_in_out\",\"polarity\":\"negative\",\"quote\":\"j’ai attendu trois quarts d’heure à l’arrivée\"},{\"theme\":\"facilities\",\"polarity\":\"negative\",\"quote\":\"la salle de sport était fermée toute la semaine\"},{\"theme\":\"safety\",\"polarity\":\"negative\",\"quote\":\"j’ai trouvé des punaises de lit vivantes dans le matelas\"}],\"summary_en\":\"The guest waited about 45 minutes at arrival, found the gym closed all week, and found live bed bugs in the mattress.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 133,
+        "output": 548,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0003106,
+    "latency_ms": 2446
+  }
+}

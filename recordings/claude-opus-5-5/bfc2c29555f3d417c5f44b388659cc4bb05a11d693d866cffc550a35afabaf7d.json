@@ -1,0 +1,26 @@
+{
+  "key": "bfc2c29555f3d417c5f44b388659cc4bb05a11d693d866cffc550a35afabaf7d",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0342",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:30:14.811Z",
+  "request_message": "<review>\nZwei Nächte mitten in der Woche, wegen einer Tagung. Im Zimmer hatte ich gar keinen Netzempfang, nur auf dem Flur ging etwas. Die Fluchtwege waren klar ausgeschildert, und die Feuerlöscher frisch geprüft. Tomás vom Service war ein echter Glücksfall: aufmerksam, humorvoll, professionell.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"connectivity\",\"polarity\":\"negative\",\"quote\":\"Im Zimmer hatte ich gar keinen Netzempfang, nur auf dem Flur ging etwas.\"},{\"theme\":\"safety\",\"polarity\":\"positive\",\"quote\":\"Die Fluchtwege waren klar ausgeschildert, und die Feuerlöscher frisch geprüft.\"},{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"war ein echter Glücksfall: aufmerksam, humorvoll, professionell.\"}],\"summary_en\":\"Guest had no mobile signal in the room, praised clear escape routes and checked fire extinguishers, and found a service staff member attentive and professional.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 156,
+        "output": 276,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00661,
+    "latency_ms": 3392
+  }
+}

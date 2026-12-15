@@ -1,0 +1,26 @@
+{
+  "key": "af9dee2ce15aea4e29579417bf27eb6c89ed98c42520909876036dee1ef2f95e",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0014",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:18:54.282Z",
+  "request_message": "<review>\nThis was a long weekend away with my partner. Everyone we dealt with was friendly, attentive and genuinely helpful. A stay we will remember fondly.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"Everyone we dealt with was friendly, attentive and genuinely helpful.\"}],\"summary_en\":\"The guest and partner enjoyed a long weekend stay and found all staff friendly, attentive and helpful.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 64,
+        "output": 136,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0000977,
+    "latency_ms": 1018
+  }
+}

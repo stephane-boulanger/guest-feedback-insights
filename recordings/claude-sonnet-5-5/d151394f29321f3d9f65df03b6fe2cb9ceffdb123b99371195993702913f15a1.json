@@ -1,0 +1,26 @@
+{
+  "key": "d151394f29321f3d9f65df03b6fe2cb9ceffdb123b99371195993702913f15a1",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0088",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:23:49.512Z",
+  "request_message": "<review>\nI have stayed here twice this year. The service was a masterclass in indifference, as no one ever looked up from their phone. The pillows were soft but supportive, and the mattress was just firm enough. Feel free to contact me at [EMAIL] if you need more details.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"staff_service\",\"polarity\":\"negative\",\"quote\":\"The service was a masterclass in indifference, as no one ever looked up from their phone.\"},{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"The pillows were soft but supportive, and the mattress was just firm enough.\"}],\"summary_en\":\"A repeat guest found the staff indifferent and distracted by their phones, but enjoyed the supportive pillows and the well-balanced mattress.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 97,
+        "output": 198,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002407,
+    "latency_ms": 2155
+  }
+}

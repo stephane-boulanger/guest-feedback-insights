@@ -1,0 +1,26 @@
+{
+  "key": "b241815752d55734cbfcd2f75af7fabf5bac989a5225a42647edc5aa48229729",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0264",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:25:09.952Z",
+  "request_message": "<review>\nQuatre nuits avec mes parents, pour l'anniversaire de mariage de ces derniers. Le salon du rez-de-chaussée est un endroit où l'on a envie de traîner avec un livre. Je recommande vivement.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"facilities\",\"polarity\":\"positive\",\"quote\":\"Le salon du rez-de-chaussée est un endroit où l'on a envie de traîner avec un livre.\"}],\"summary_en\":\"The guest stayed four nights with their parents for an anniversary, enjoyed the ground-floor lounge as a pleasant place to relax, and highly recommends the hotel.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 93,
+        "output": 167,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002089,
+    "latency_ms": 1326
+  }
+}

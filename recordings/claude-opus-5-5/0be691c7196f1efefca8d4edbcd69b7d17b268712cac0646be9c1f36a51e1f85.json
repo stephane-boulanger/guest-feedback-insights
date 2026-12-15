@@ -1,0 +1,26 @@
+{
+  "key": "0be691c7196f1efefca8d4edbcd69b7d17b268712cac0646be9c1f36a51e1f85",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0088",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:27:52.575Z",
+  "request_message": "<review>\nI have stayed here twice this year. The service was a masterclass in indifference, as no one ever looked up from their phone. The pillows were soft but supportive, and the mattress was just firm enough. Feel free to contact me at [EMAIL] if you need more details.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"staff_service\",\"polarity\":\"negative\",\"quote\":\"The service was a masterclass in indifference, as no one ever looked up from their phone.\"},{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"The pillows were soft but supportive, and the mattress was just firm enough.\"}],\"summary_en\":\"A repeat guest found the staff indifferent and distracted by their phones but praised the comfortable pillows and mattress.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 97,
+        "output": 189,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.004634,
+    "latency_ms": 1852
+  }
+}

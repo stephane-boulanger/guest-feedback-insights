@@ -1,0 +1,26 @@
+{
+  "key": "a98ad520beb51dd117cec2e2d52fc9f1089352411df5eb3fa02bed2700044116",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0185",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:28:48.522Z",
+  "request_message": "<review>\nIch war geschäftlich unterwegs und habe eine Nacht gebucht. Sehr aufmerksam, dass man mir die Spuren des Vorgängers im Waschbecken aufgehoben hat. Der Spa-Bereich ist winzig, man musste Schlange stehen, um überhaupt hineinzukommen. Hier buchen wir nicht noch einmal. Ich bin telefonisch unter [PHONE] erreichbar. Buchung [BOOKING_REF], falls das jemand nachschlagen möchte.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"cleanliness\",\"polarity\":\"negative\",\"quote\":\"Sehr aufmerksam, dass man mir die Spuren des Vorgängers im Waschbecken aufgehoben hat.\"},{\"theme\":\"facilities\",\"polarity\":\"negative\",\"quote\":\"Der Spa-Bereich ist winzig, man musste Schlange stehen, um überhaupt hineinzukommen.\"}],\"summary_en\":\"A business guest sarcastically notes the previous guest's traces left in the sink, complains the spa is tiny with queues, and will not book again.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 199,
+        "output": 228,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.005822,
+    "latency_ms": 2176
+  }
+}

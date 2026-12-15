@@ -1,0 +1,26 @@
+{
+  "key": "11f5931d0299cb2cc856810a799fe998a4e611e2eeb1b09c003e2bbef8ba278e",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0120",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:19:34.204Z",
+  "request_message": "<review>\nNot a single hair, stain or crumb to be found anywhere in the room. The network password never worked and I couldn't get online at all. Booked through the direct offer and saved a good chunk of money. Breakfast was cold, greasy and repetitive. I might return, but only if a few things changed.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"cleanliness\",\"polarity\":\"positive\",\"quote\":\"Not a single hair, stain or crumb to be found anywhere in the room.\"},{\"theme\":\"connectivity\",\"polarity\":\"negative\",\"quote\":\"The network password never worked and I couldn't get online at all.\"},{\"theme\":\"value_billing\",\"polarity\":\"positive\",\"quote\":\"Booked through the direct offer and saved a good chunk of money.\"},{\"theme\":\"food_beverage\",\"polarity\":\"negative\",\"quote\":\"Breakfast was cold, greasy and repetitive.\"}],\"summary_en\":\"Guest found the room very clean and saved money booking direct, but the Wi-Fi password failed, breakfast was poor, and they may return only if things change.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 106,
+        "output": 277,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00017240000000000002,
+    "latency_ms": 1384
+  }
+}

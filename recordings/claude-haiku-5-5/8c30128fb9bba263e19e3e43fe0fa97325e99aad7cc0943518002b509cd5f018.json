@@ -1,0 +1,26 @@
+{
+  "key": "8c30128fb9bba263e19e3e43fe0fa97325e99aad7cc0943518002b509cd5f018",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0370",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:21:08.420Z",
+  "request_message": "<review>\nIt was stifling at night, even with the window wide open.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"room_comfort\",\"polarity\":\"negative\",\"quote\":\"It was stifling at night, even with the window wide open.\"}],\"summary_en\":\"The guest found the room stifling at night even with the window open.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 30,
+        "output": 109,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0000808,
+    "latency_ms": 781
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "key": "d52aed78a36c0c26fed7a9b21d105b33ed135b4d710dc054ade0648bf989538b",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0240",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:20:17.640Z",
+  "request_message": "<review>\nWe travelled with our elderly parents for a week in the spring. We loved the rooftop terrace and the cosy lounge area downstairs. Highly recommended.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"facilities\",\"polarity\":\"positive\",\"quote\":\"We loved the rooftop terrace and the cosy lounge area downstairs.\"}],\"summary_en\":\"The guest stayed a week with elderly parents and enjoyed the rooftop terrace and the downstairs lounge area.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 65,
+        "output": 138,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0000988,
+    "latency_ms": 1048
+  }
+}

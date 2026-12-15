@@ -1,0 +1,26 @@
+{
+  "key": "a27217cfb4a0757d44a7cbdfafa6ccfbe0edd3d22f2e6d80f6c2c38dc5df63b9",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0017",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:23:18.358Z",
+  "request_message": "<review>\nPro: Beim Abreisen musste ich keine einzige Minute anstehen. Aurélie vom Service war ein echter Glücksfall: aufmerksam, humorvoll, professionell.\nContra: Die Sauna war während unseres gesamten Aufenthalts gesperrt.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"check_in_out\",\"polarity\":\"positive\",\"quote\":\"Beim Abreisen musste ich keine einzige Minute anstehen.\"},{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"Aurélie vom Service war ein echter Glücksfall: aufmerksam, humorvoll, professionell.\"},{\"theme\":\"facilities\",\"polarity\":\"negative\",\"quote\":\"Die Sauna war während unseres gesamten Aufenthalts gesperrt.\"}],\"summary_en\":\"Guest had no queue at departure and praised an attentive, professional staff member, but the sauna was closed for the entire stay.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 114,
+        "output": 254,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.003001,
+    "latency_ms": 2533
+  }
+}

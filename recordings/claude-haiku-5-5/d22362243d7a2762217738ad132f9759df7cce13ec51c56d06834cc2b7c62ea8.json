@@ -1,0 +1,26 @@
+{
+  "key": "d22362243d7a2762217738ad132f9759df7cce13ec51c56d06834cc2b7c62ea8",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0106",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:19:28.360Z",
+  "request_message": "<review>\nNous avons réservé ce séjour à la dernière minute, pour un mariage chez des amis. Le restaurant fermait à 21 h, bien trop tôt pour dîner.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"food_beverage\",\"polarity\":\"negative\",\"quote\":\"Le restaurant fermait à 21 h, bien trop tôt pour dîner.\"}],\"summary_en\":\"The guest reports that the restaurant closed at 21:00, far too early for dinner, during a last-minute stay for a wedding.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 75,
+        "output": 146,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0001038,
+    "latency_ms": 1017
+  }
+}

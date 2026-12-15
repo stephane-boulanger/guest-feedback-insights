@@ -1,0 +1,26 @@
+{
+  "key": "b9dbc40962bfd6b02920478e1172279206dc45af9f6656ed3379960c6369f729",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0195",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:20:01.810Z",
+  "request_message": "<review>\nLlegamos a las ocho de la mañana y el cuarto ya estaba listo. Lo recomendamos de principio a fin.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"check_in_out\",\"polarity\":\"positive\",\"quote\":\"Llegamos a las ocho de la mañana y el cuarto ya estaba listo.\"}],\"summary_en\":\"The guest arrived at 8 a.m. and the room was already ready; they recommend the hotel from start to finish.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 58,
+        "output": 141,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0000996,
+    "latency_ms": 1416
+  }
+}

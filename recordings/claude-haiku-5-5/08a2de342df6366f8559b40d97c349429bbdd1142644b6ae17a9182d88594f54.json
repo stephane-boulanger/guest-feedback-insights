@@ -1,0 +1,26 @@
+{
+  "key": "08a2de342df6366f8559b40d97c349429bbdd1142644b6ae17a9182d88594f54",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "hld-21",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:21:49.404Z",
+  "request_message": "<review>\nThe nightly rate was a steal and my phone key worked first time, every time. Shame I could hear every word of the conversation next door until dawn.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"value_billing\",\"polarity\":\"positive\",\"quote\":\"The nightly rate was a steal\"},{\"theme\":\"connectivity\",\"polarity\":\"positive\",\"quote\":\"my phone key worked first time, every time\"},{\"theme\":\"room_comfort\",\"polarity\":\"negative\",\"quote\":\"I could hear every word of the conversation next door until dawn\"}],\"summary_en\":\"The guest found the nightly rate a bargain and the phone key reliable, but could hear neighbours' conversations all night.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 58,
+        "output": 204,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0001311,
+    "latency_ms": 1139
+  }
+}

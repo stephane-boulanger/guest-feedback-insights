@@ -1,0 +1,26 @@
+{
+  "key": "f186fddf756f2dda05aae3d69f0c3be35998eb53b41fc0416a54d84c4837ba94",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0411",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:21:23.429Z",
+  "request_message": "<review>\nLes équipements de la salle de bains étaient neufs, robinets et chasse d'eau impeccables. Nous gardons un excellent souvenir de ce séjour.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"cleanliness\",\"polarity\":\"positive\",\"quote\":\"robinets et chasse d'eau impeccables\"}],\"summary_en\":\"The guest reports the bathroom fittings were new and spotless, and they remember the stay very fondly.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 70,
+        "output": 125,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00009279999999999999,
+    "latency_ms": 907
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "key": "4ee5ed39a4848a8a0f6e988e9f6eb594eca2a80749c332f2110b771cd8c2be37",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0294",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:25:25.456Z",
+  "request_message": "<review>\nSuper, la douche était encore « décorée » des cheveux des précédents occupants, quelle belle attention. Nos bagages ont été gardés toute la journée après le départ, c'était très pratique. Il faisait une chaleur étouffante dans la pièce malgré la fenêtre ouverte. Du bon et du moins bon, au final.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"cleanliness\",\"polarity\":\"negative\",\"quote\":\"la douche était encore « décorée » des cheveux des précédents occupants\"},{\"theme\":\"check_in_out\",\"polarity\":\"positive\",\"quote\":\"Nos bagages ont été gardés toute la journée après le départ, c'était très pratique.\"},{\"theme\":\"room_comfort\",\"polarity\":\"negative\",\"quote\":\"Il faisait une chaleur étouffante dans la pièce malgré la fenêtre ouverte.\"}],\"summary_en\":\"The guest found hair left in the shower and the room stiflingly hot, but appreciated that luggage was stored all day after check-out.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 127,
+        "output": 257,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.003057,
+    "latency_ms": 2505
+  }
+}

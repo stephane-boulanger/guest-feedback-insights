@@ -1,0 +1,26 @@
+{
+  "key": "d2620f2dd3952bc87968633239087ec97f4891f0823edded439c4a609ba759e7",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0038",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:23:26.909Z",
+  "request_message": "<review>\nMoi, c'est [NAME], et voici mon avis sur mon dernier séjour. Le lit était d'un confort remarquable, j'ai dormi comme un bébé.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"Le lit était d'un confort remarquable, j'ai dormi comme un bébé.\"}],\"summary_en\":\"The guest found the bed remarkably comfortable and slept very well.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 73,
+        "output": 127,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.001649,
+    "latency_ms": 1847
+  }
+}

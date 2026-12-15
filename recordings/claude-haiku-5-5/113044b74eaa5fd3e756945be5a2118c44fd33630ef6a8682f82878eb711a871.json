@@ -1,0 +1,26 @@
+{
+  "key": "113044b74eaa5fd3e756945be5a2118c44fd33630ef6a8682f82878eb711a871",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0161",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:19:47.769Z",
+  "request_message": "<review>\nI have stayed here twice this year. Our children spent hours in the games room and the garden.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"facilities\",\"polarity\":\"positive\",\"quote\":\"Our children spent hours in the games room and the garden.\"}],\"summary_en\":\"The guest stayed twice this year and says their children spent hours in the games room and the garden.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 41,
+        "output": 117,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0000859,
+    "latency_ms": 855
+  }
+}

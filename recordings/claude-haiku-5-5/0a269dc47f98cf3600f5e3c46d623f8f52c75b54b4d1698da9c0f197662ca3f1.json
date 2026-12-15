@@ -1,0 +1,26 @@
+{
+  "key": "0a269dc47f98cf3600f5e3c46d623f8f52c75b54b4d1698da9c0f197662ca3f1",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0306",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:20:45.766Z",
+  "request_message": "<review>\nWe stayed for three nights at the end of September. Beatriz shouted at my wife in front of other guests and told her to get out. The TV only showed three channels and the remote hardly responded. Immaculate throughout, right down to the corridors and the lobby floor. What a peaceful retreat, if you enjoy hearing your neighbours' every conversation until dawn. Some things were good, others were not; I would think twice before returning.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"mixed\",\"urgency\":\"high\",\"themes\":[{\"theme\":\"staff_service\",\"polarity\":\"negative\",\"quote\":\"Beatriz shouted at my wife in front of other guests and told her to get out.\"},{\"theme\":\"connectivity\",\"polarity\":\"negative\",\"quote\":\"The TV only showed three channels and the remote hardly responded.\"},{\"theme\":\"cleanliness\",\"polarity\":\"positive\",\"quote\":\"Immaculate throughout, right down to the corridors and the lobby floor.\"},{\"theme\":\"room_comfort\",\"polarity\":\"negative\",\"quote\":\"if you enjoy hearing your neighbours' every conversation until dawn.\"}],\"summary_en\":\"Guest reports a staff member shouted at their wife and told her to leave, plus poor TV reception and noisy neighbours, but praised the cleanliness.\",\"confidence\":\"low\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 149,
+        "output": 823,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0004497,
+    "latency_ms": 4008
+  }
+}

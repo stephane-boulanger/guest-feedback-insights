@@ -1,0 +1,26 @@
+{
+  "key": "cb6db9a3dfe9eb396120d2c4218d355011d791c2451de5ed04689a9814f73f98",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0072",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:19:15.165Z",
+  "request_message": "<review>\nNous étions un groupe de six collègues réunis pour un séminaire. Moi, c'est [NAME], et voici mon avis sur mon dernier séjour. Le couloir n'avait manifestement pas été aspiré depuis des jours : miettes et emballages au sol. Les oreillers étaient moelleux, avec le choix entre plusieurs fermetés.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"cleanliness\",\"polarity\":\"negative\",\"quote\":\"Le couloir n'avait manifestement pas été aspiré depuis des jours : miettes et emballages au sol.\"},{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"Les oreillers étaient moelleux, avec le choix entre plusieurs fermetés.\"}],\"summary_en\":\"A guest on a seminar trip found the corridor dirty with crumbs and wrappers on the floor, but praised the pillows, which came in several firmness options.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 138,
+        "output": 222,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0001481,
+    "latency_ms": 1268
+  }
+}

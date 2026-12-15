@@ -1,0 +1,26 @@
+{
+  "key": "47dfcc4986e074f64bd3a2f93d23b8ab755cfe996a90a7dbfe44ad3ab2aa9178",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0208",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:29:00.143Z",
+  "request_message": "<review>\nWe were celebrating our anniversary with a short break. Waking up to a view over the rooftops with the morning sun pouring in was a treat. Aurélie went out of their way to help us and was always smiling. We would happily come back.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"Waking up to a view over the rooftops with the morning sun pouring in was a treat.\"},{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"went out of their way to help us and was always smiling\"}],\"summary_en\":\"Guests celebrating an anniversary loved the rooftop view with morning sun and praised a helpful, smiling staff member.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 85,
+        "output": 183,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.004466,
+    "latency_ms": 2361
+  }
+}

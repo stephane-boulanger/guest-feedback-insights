@@ -1,0 +1,26 @@
+{
+  "key": "f9faeabccd326ea12f031cb6635571e450750be733871badfb09b26c76625c2b",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0268",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:29:32.865Z",
+  "request_message": "<review>\nLlegamos a las cuatro y la habitación aún no estaba lista.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"check_in_out\",\"polarity\":\"negative\",\"quote\":\"Llegamos a las cuatro y la habitación aún no estaba lista.\"}],\"summary_en\":\"The guest arrived at four o'clock and the room was still not ready.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 39,
+        "output": 122,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.003062,
+    "latency_ms": 2558
+  }
+}

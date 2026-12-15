@@ -1,0 +1,26 @@
+{
+  "key": "c089de9231e88e9bf5c36c7f731ba8521739878424316ca29eadb223273915a6",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0227",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:20:11.874Z",
+  "request_message": "<review>\nGreta vom Service war ein echter Glücksfall: aufmerksam, humorvoll, professionell. Ein rundum gelungener Aufenthalt.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"Greta vom Service war ein echter Glücksfall: aufmerksam, humorvoll, professionell.\"}],\"summary_en\":\"The guest praises Greta from the service team as attentive, humorous and professional, and calls the stay thoroughly successful.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 68,
+        "output": 149,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0001046,
+    "latency_ms": 1137
+  }
+}

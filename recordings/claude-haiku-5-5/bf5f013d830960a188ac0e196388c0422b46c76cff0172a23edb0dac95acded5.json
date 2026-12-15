@@ -1,0 +1,26 @@
+{
+  "key": "bf5f013d830960a188ac0e196388c0422b46c76cff0172a23edb0dac95acded5",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0075",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:19:16.485Z",
+  "request_message": "<review>\nThe fire exit was chained shut and the extinguisher was empty. A stay I would rather forget.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"negative\",\"urgency\":\"high\",\"themes\":[{\"theme\":\"safety\",\"polarity\":\"negative\",\"quote\":\"The fire exit was chained shut and the extinguisher was empty.\"}],\"summary_en\":\"The guest reports that the fire exit was chained shut and the fire extinguisher was empty during their stay.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 45,
+        "output": 127,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0000913,
+    "latency_ms": 866
+  }
+}

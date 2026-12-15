@@ -1,0 +1,26 @@
+{
+  "key": "f0dec2453d947c22316da872cdd35f722149d72fb9eb139b9b7fa3f2fab29c31",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0035",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:19:02.146Z",
+  "request_message": "<review>\nWir sind im Winter für vier Nächte angereist. Die Toilette sah aus, als sei sie seit Tagen nicht mehr gereinigt worden. Alles im Zimmer funktionierte, von der Heizung bis zum Safe. Das Frühstücksbuffet war riesig und herrlich frisch. Keine Schlange, kein Warten, wir waren sofort dran.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"cleanliness\",\"polarity\":\"negative\",\"quote\":\"Die Toilette sah aus, als sei sie seit Tagen nicht mehr gereinigt worden.\"},{\"theme\":\"maintenance\",\"polarity\":\"positive\",\"quote\":\"Alles im Zimmer funktionierte, von der Heizung bis zum Safe.\"},{\"theme\":\"food_beverage\",\"polarity\":\"positive\",\"quote\":\"Das Frühstücksbuffet war riesig und herrlich frisch.\"},{\"theme\":\"check_in_out\",\"polarity\":\"positive\",\"quote\":\"Keine Schlange, kein Warten, wir waren sofort dran.\"}],\"summary_en\":\"Guest stayed four winter nights; the toilet looked uncleaned, but in-room equipment worked, the breakfast buffet was fresh and check-in had no queue.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 148,
+        "output": 320,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00019810000000000002,
+    "latency_ms": 1915
+  }
+}

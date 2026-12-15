@@ -1,0 +1,26 @@
+{
+  "key": "b475cbb0df70859ecc2b7f59394aafb3d0793d19372a54bf3685fbf5268e39e6",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0075",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:23:42.812Z",
+  "request_message": "<review>\nThe fire exit was chained shut and the extinguisher was empty. A stay I would rather forget.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"negative\",\"urgency\":\"high\",\"themes\":[{\"theme\":\"safety\",\"polarity\":\"negative\",\"quote\":\"The fire exit was chained shut and the extinguisher was empty.\"}],\"summary_en\":\"The guest reports a chained-shut fire exit and an empty fire extinguisher, a serious fire safety concern, and a stay they would rather forget.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 45,
+        "output": 142,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.001743,
+    "latency_ms": 1331
+  }
+}

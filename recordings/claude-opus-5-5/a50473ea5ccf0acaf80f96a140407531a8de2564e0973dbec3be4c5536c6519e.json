@@ -1,0 +1,26 @@
+{
+  "key": "a50473ea5ccf0acaf80f96a140407531a8de2564e0973dbec3be4c5536c6519e",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "hld-43",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:31:40.129Z",
+  "request_message": "<review>\nDas Frühstück wäre allein schon wegen der frisch gebackenen Waffeln einen Besuch wert. Schade nur, dass ich mich in der App dauernd neu anmelden musste.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"food_beverage\",\"polarity\":\"positive\",\"quote\":\"Das Frühstück wäre allein schon wegen der frisch gebackenen Waffeln einen Besuch wert.\"},{\"theme\":\"connectivity\",\"polarity\":\"negative\",\"quote\":\"dass ich mich in der App dauernd neu anmelden musste\"}],\"summary_en\":\"The guest praised the breakfast, especially the freshly baked waffles, but was annoyed at having to log in to the app repeatedly.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 82,
+        "output": 206,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.004914,
+    "latency_ms": 1956
+  }
+}

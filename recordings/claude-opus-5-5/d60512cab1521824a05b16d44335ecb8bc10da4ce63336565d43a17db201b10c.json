@@ -1,0 +1,26 @@
+{
+  "key": "d60512cab1521824a05b16d44335ecb8bc10da4ce63336565d43a17db201b10c",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0285",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:29:39.860Z",
+  "request_message": "<review>\nIch habe im Oktober mit einer Freundin hier übernachtet. Als eine Glühbirne ausfiel, wurde sie noch am selben Vormittag ersetzt.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"maintenance\",\"polarity\":\"positive\",\"quote\":\"Als eine Glühbirne ausfiel, wurde sie noch am selben Vormittag ersetzt.\"}],\"summary_en\":\"The guest reports that a failed light bulb in the room was replaced the same morning.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 77,
+        "output": 137,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.003514,
+    "latency_ms": 1433
+  }
+}

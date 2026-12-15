@@ -1,0 +1,26 @@
+{
+  "key": "4c2d2d32378daf047c936f8c56e3e32cc2a40ee7c1a4a6e47a1bbcba0dd2f722",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0349",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:20:59.933Z",
+  "request_message": "<review>\nLa habitación era diminuta, apenas cabía la maleta abierta. Cada vez que pedíamos algo, tardaban una eternidad y había que insistir. No lo recomiendo. Gracias de antemano. [NAME]\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"room_comfort\",\"polarity\":\"negative\",\"quote\":\"La habitación era diminuta, apenas cabía la maleta abierta.\"},{\"theme\":\"staff_service\",\"polarity\":\"negative\",\"quote\":\"Cada vez que pedíamos algo, tardaban una eternidad y había que insistir.\"}],\"summary_en\":\"The guest found the room very small and reports that requests took a very long time and had to be repeated.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 91,
+        "output": 181,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00012289999999999998,
+    "latency_ms": 1915
+  }
+}

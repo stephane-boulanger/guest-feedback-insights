@@ -1,0 +1,26 @@
+{
+  "key": "e5d129d3adc5382eeb3bfa707ef7390c52654df2a96a27c3e1dba15523c44cba",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0118",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:24:03.777Z",
+  "request_message": "<review>\nI was on my own for a week of work meetings. Not a single hold-up from arrival to departure. A stay we will remember fondly.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"check_in_out\",\"polarity\":\"positive\",\"quote\":\"Not a single hold-up from arrival to departure.\"}],\"summary_en\":\"A guest on a week-long work trip had a smooth stay with no delays from arrival to departure and remembers it fondly.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 55,
+        "output": 130,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.001643,
+    "latency_ms": 1401
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "key": "33a1efcdf30546642a7e83ff50bec56c9b7a1fbcaf07f7bafec979130a27ea30",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0279",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:29:36.939Z",
+  "request_message": "<review>\nÉramos un grupo de seis compañeros de la universidad. Ubicación perfecta, a cinco minutos andando de todo. Volveremos sin duda.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"location\",\"polarity\":\"positive\",\"quote\":\"Ubicación perfecta, a cinco minutos andando de todo.\"}],\"summary_en\":\"A group of university friends praised the hotel's perfect location within walking distance of everything and plan to return.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 68,
+        "output": 126,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.003258,
+    "latency_ms": 1521
+  }
+}

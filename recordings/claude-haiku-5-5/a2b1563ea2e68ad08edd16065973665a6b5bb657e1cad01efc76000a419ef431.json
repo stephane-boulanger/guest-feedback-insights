@@ -1,0 +1,26 @@
+{
+  "key": "a2b1563ea2e68ad08edd16065973665a6b5bb657e1cad01efc76000a419ef431",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "hld-57",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:22:02.195Z",
+  "request_message": "<review>\nI usually skip hotel breakfast but went back for seconds of that homemade granola. So good.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"food_beverage\",\"polarity\":\"positive\",\"quote\":\"went back for seconds of that homemade granola. So good.\"}],\"summary_en\":\"The guest usually skips breakfast but went back for seconds of the homemade granola, which they found very good.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 44,
+        "output": 125,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0000902,
+    "latency_ms": 1269
+  }
+}

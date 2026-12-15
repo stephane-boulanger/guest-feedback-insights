@@ -1,0 +1,26 @@
+{
+  "key": "bf0f8db7bee3e1f3538401727c4eaf70b348d02e1e0aa7345b8a28f956e95804",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "hld-29",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:26:50.061Z",
+  "request_message": "<review>\nLoved being able to leave my bags after checkout. The hotel car park was far too tight for our little hatchback and the price of a night's stay was steep for what you get.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"check_in_out\",\"polarity\":\"positive\",\"quote\":\"Loved being able to leave my bags after checkout.\"},{\"theme\":\"facilities\",\"polarity\":\"negative\",\"quote\":\"The hotel car park was far too tight for our little hatchback\"},{\"theme\":\"value_billing\",\"polarity\":\"negative\",\"quote\":\"the price of a night's stay was steep for what you get\"}],\"summary_en\":\"The guest liked the luggage storage after checkout but found the hotel car park too tight and the room price too high for the value.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 65,
+        "output": 211,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002473,
+    "latency_ms": 1940
+  }
+}

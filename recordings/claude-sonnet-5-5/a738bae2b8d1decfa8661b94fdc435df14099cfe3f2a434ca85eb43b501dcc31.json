@@ -1,0 +1,26 @@
+{
+  "key": "a738bae2b8d1decfa8661b94fdc435df14099cfe3f2a434ca85eb43b501dcc31",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0276",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:25:16.243Z",
+  "request_message": "<review>\nUne seule nuit, en route vers nos vacances. Il y avait des prises à portée de main de chaque côté du lit, et même des ports USB. Nous reviendrons sans hésiter.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"connectivity\",\"polarity\":\"positive\",\"quote\":\"Il y avait des prises à portée de main de chaque côté du lit, et même des ports USB.\"}],\"summary_en\":\"The guest stayed one night and liked the sockets and USB ports on both sides of the bed, and would happily return.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 78,
+        "output": 142,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.001809,
+    "latency_ms": 1982
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "key": "d1350dfbed523343460d30f04997a1a2e61eb1aef4065bd851c985e8f3e17656",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0277",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:25:17.258Z",
+  "request_message": "<review>\nEiner der beiden Aufzüge war außer Betrieb, der andere ewig unterwegs. Das WLAN war quälend langsam, selbst E-Mails luden minutenlang. Die Handtücher hatten gelbliche Flecken und rochen nach Moder. Referenz: [BOOKING_REF]. Mit freundlichen Grüßen, [NAME]\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"facilities\",\"polarity\":\"negative\",\"quote\":\"Einer der beiden Aufzüge war außer Betrieb, der andere ewig unterwegs.\"},{\"theme\":\"connectivity\",\"polarity\":\"negative\",\"quote\":\"Das WLAN war quälend langsam, selbst E-Mails luden minutenlang.\"},{\"theme\":\"cleanliness\",\"polarity\":\"negative\",\"quote\":\"Die Handtücher hatten gelbliche Flecken und rochen nach Moder.\"}],\"summary_en\":\"The guest reports one lift out of order and the other very slow, painfully slow Wi-Fi, and stained, musty-smelling towels.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 142,
+        "output": 260,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.003117,
+    "latency_ms": 2508
+  }
+}

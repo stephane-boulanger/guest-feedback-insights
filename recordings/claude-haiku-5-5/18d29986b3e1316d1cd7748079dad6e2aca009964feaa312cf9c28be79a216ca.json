@@ -1,0 +1,26 @@
+{
+  "key": "18d29986b3e1316d1cd7748079dad6e2aca009964feaa312cf9c28be79a216ca",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0040",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:19:03.406Z",
+  "request_message": "<review>\nFuimos una semana en familia durante las vacaciones de verano. Nos dieron la habitación antes de la hora y pudimos descansar enseguida.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"check_in_out\",\"polarity\":\"positive\",\"quote\":\"Nos dieron la habitación antes de la hora y pudimos descansar enseguida.\"}],\"summary_en\":\"The family stayed one week in summer and was given their room early, so they could rest straight away.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 66,
+        "output": 131,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00009539999999999999,
+    "latency_ms": 947
+  }
+}

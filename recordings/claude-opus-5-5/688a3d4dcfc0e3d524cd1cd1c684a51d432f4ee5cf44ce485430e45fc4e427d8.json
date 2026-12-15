@@ -1,0 +1,26 @@
+{
+  "key": "688a3d4dcfc0e3d524cd1cd1c684a51d432f4ee5cf44ce485430e45fc4e427d8",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0145",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:28:26.563Z",
+  "request_message": "<review>\nGetting to the old town took forty minutes by bus. A stay I would rather forget. I booked under reference [BOOKING_REF].\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"location\",\"polarity\":\"negative\",\"quote\":\"Getting to the old town took forty minutes by bus.\"}],\"summary_en\":\"The guest found the hotel far from the old town, a forty-minute bus ride, and describes the stay as one they would rather forget.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 57,
+        "output": 129,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.003274,
+    "latency_ms": 1565
+  }
+}

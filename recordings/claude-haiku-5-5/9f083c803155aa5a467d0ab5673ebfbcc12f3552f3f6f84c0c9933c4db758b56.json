@@ -1,0 +1,26 @@
+{
+  "key": "9f083c803155aa5a467d0ab5673ebfbcc12f3552f3f6f84c0c9933c4db758b56",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0038",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:19:02.667Z",
+  "request_message": "<review>\nMoi, c'est [NAME], et voici mon avis sur mon dernier séjour. Le lit était d'un confort remarquable, j'ai dormi comme un bébé.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"Le lit était d'un confort remarquable, j'ai dormi comme un bébé.\"}],\"summary_en\":\"The guest found the bed remarkably comfortable and slept very well during their stay.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 73,
+        "output": 131,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00009609999999999999,
+    "latency_ms": 981
+  }
+}

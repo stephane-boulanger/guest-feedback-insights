@@ -1,0 +1,26 @@
+{
+  "key": "48118b3ab6e28745c3f1c06f2502c9056af3454b6f6aa59e9a64cefd94514138",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0154",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:28:31.522Z",
+  "request_message": "<review>\nLa entrada se hace en el mostrador del vestíbulo. Pedimos el servicio de habitaciones y tardó una hora en llegar; la pizza llegó helada. Me fui con mal sabor de boca.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"check_in_out\",\"polarity\":\"neutral\",\"quote\":\"La entrada se hace en el mostrador del vestíbulo.\"},{\"theme\":\"food_beverage\",\"polarity\":\"negative\",\"quote\":\"Pedimos el servicio de habitaciones y tardó una hora en llegar; la pizza llegó helada.\"}],\"summary_en\":\"Guest notes check-in is at the lobby desk and complains that room service took an hour and the pizza arrived cold.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 86,
+        "output": 197,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00475,
+    "latency_ms": 2329
+  }
+}

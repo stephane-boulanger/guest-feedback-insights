@@ -1,0 +1,26 @@
+{
+  "key": "a0e158f026514167855d10de7182c29e97bc0486e0170b9d0e010e9a5935458f",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0397",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:26:10.903Z",
+  "request_message": "<review>\nLo bueno: Habitación amplia, luminosa y con unas vistas preciosas. Cuando mi hijo se mareó, enseguida nos trajeron lo que necesitábamos y se interesaron por él.\nLo malo: Me cobraron dos veces la estancia y todavía espero que me devuelvan el dinero.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"mixed\",\"urgency\":\"medium\",\"themes\":[{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"Habitación amplia, luminosa y con unas vistas preciosas.\"},{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"Cuando mi hijo se mareó, enseguida nos trajeron lo que necesitábamos y se interesaron por él.\"},{\"theme\":\"value_billing\",\"polarity\":\"negative\",\"quote\":\"Me cobraron dos veces la estancia y todavía espero que me devuelvan el dinero.\"}],\"summary_en\":\"Guest enjoyed a spacious, bright room with lovely views and attentive staff, but was charged twice for the stay and is still waiting for a refund.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 126,
+        "output": 273,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.003215,
+    "latency_ms": 1862
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "key": "e13f533f2a2acc32997ead3dccd5cc816fc8e4c3a990ae123c24adbfe0d3b2a2",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0386",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:26:06.545Z",
+  "request_message": "<review>\nWir wollten nach langer Zeit mal wieder ein paar Tage rauskommen. Die nächste Bushaltestelle befindet sich an der Hauptstraße. In unserem Zimmer waren Bettwanzen, wir hatten überall Stiche. Das Fitnessstudio war modern ausgestattet, mit allen Geräten, die man braucht. Mit kleinen Abstrichen durchaus empfehlenswert.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"mixed\",\"urgency\":\"high\",\"themes\":[{\"theme\":\"safety\",\"polarity\":\"negative\",\"quote\":\"In unserem Zimmer waren Bettwanzen, wir hatten überall Stiche.\"},{\"theme\":\"facilities\",\"polarity\":\"positive\",\"quote\":\"Das Fitnessstudio war modern ausgestattet, mit allen Geräten, die man braucht.\"},{\"theme\":\"location\",\"polarity\":\"neutral\",\"quote\":\"Die nächste Bushaltestelle befindet sich an der Hauptstraße.\"}],\"summary_en\":\"Guest found bed bugs in the room and was bitten, but praised the modern gym and noted the bus stop is on the main road; mildly recommends the hotel.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 165,
+        "output": 264,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.003203,
+    "latency_ms": 2191
+  }
+}

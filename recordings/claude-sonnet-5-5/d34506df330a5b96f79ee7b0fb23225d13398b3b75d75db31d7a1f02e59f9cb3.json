@@ -1,0 +1,26 @@
+{
+  "key": "d34506df330a5b96f79ee7b0fb23225d13398b3b75d75db31d7a1f02e59f9cb3",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "hld-46",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:26:56.315Z",
+  "request_message": "<review>\nJe rêve encore de la tarte fine aux pommes du resto. Un délice !\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"food_beverage\",\"polarity\":\"positive\",\"quote\":\"Je rêve encore de la tarte fine aux pommes du resto. Un délice !\"}],\"summary_en\":\"The guest raves about the thin apple tart at the hotel restaurant, calling it a delight.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 42,
+        "output": 136,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.001677,
+    "latency_ms": 1159
+  }
+}

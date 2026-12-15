@@ -1,0 +1,26 @@
+{
+  "key": "acc9dfa4daed8eb2af959abafe6aa58b84b1a2cd9c50194a8beea76685759dbe",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0256",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:25:07.206Z",
+  "request_message": "<review>\nWe were celebrating our anniversary with a short break. I was treated with contempt because of my accent and my religion, and I will be reporting it. Not what we had hoped for, and we will go elsewhere next time.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"negative\",\"urgency\":\"high\",\"themes\":[{\"theme\":\"staff_service\",\"polarity\":\"negative\",\"quote\":\"I was treated with contempt because of my accent and my religion, and I will be reporting it.\"}],\"summary_en\":\"The guest says they were treated with contempt by staff because of their accent and religion, plans to report it, and will not return.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 79,
+        "output": 137,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.001761,
+    "latency_ms": 1911
+  }
+}

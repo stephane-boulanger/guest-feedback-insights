@@ -1,0 +1,26 @@
+{
+  "key": "ca28990306f20ccf7479d9192d9c7740196cc8e813a27388819c66398ad92243",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0005",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:18:51.251Z",
+  "request_message": "<review>\nI was travelling on business for a two-day conference. Booked through the direct offer and saved a good chunk of money. The bathroom was spotless, with not a trace of limescale anywhere. Check-in opens at 3 p.m. and check-out is at noon. We recommend it without hesitation.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"cleanliness\",\"polarity\":\"positive\",\"quote\":\"The bathroom was spotless, with not a trace of limescale anywhere.\"},{\"theme\":\"value_billing\",\"polarity\":\"positive\",\"quote\":\"Booked through the direct offer and saved a good chunk of money.\"}],\"summary_en\":\"Business guest stayed for a conference, praised the spotless bathroom and said booking the direct offer saved money; recommends the hotel.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 107,
+        "output": 187,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0001275,
+    "latency_ms": 1332
+  }
+}

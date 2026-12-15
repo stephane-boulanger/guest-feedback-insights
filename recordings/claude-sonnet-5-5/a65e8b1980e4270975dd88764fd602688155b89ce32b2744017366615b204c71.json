@@ -1,0 +1,26 @@
+{
+  "key": "a65e8b1980e4270975dd88764fd602688155b89ce32b2744017366615b204c71",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0135",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:24:11.174Z",
+  "request_message": "<review>\nPro: Selbst um Mitternacht konnten wir noch ohne Umstände einchecken.\nContra: Eine Servicepauschale wurde uns erst ganz zum Schluss genannt.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"check_in_out\",\"polarity\":\"positive\",\"quote\":\"Selbst um Mitternacht konnten wir noch ohne Umstände einchecken.\"},{\"theme\":\"value_billing\",\"polarity\":\"negative\",\"quote\":\"Eine Servicepauschale wurde uns erst ganz zum Schluss genannt.\"}],\"summary_en\":\"Guests praised the smooth check-in at midnight but complained that a service fee was only disclosed at the very end of the stay.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 83,
+        "output": 200,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002399,
+    "latency_ms": 1488
+  }
+}

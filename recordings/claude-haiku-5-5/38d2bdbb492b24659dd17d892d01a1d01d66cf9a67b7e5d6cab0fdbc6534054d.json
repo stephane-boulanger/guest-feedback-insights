@@ -1,0 +1,26 @@
+{
+  "key": "38d2bdbb492b24659dd17d892d01a1d01d66cf9a67b7e5d6cab0fdbc6534054d",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0024",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:18:59.089Z",
+  "request_message": "<review>\nChambre spacieuse et lumineuse, avec une vue dégagée sur les toits. Quelle chaleur humaine ! L'équipe nous a gratifiés d'un soupir à chaque demande. Le quartier est vivant, avec plein de commerces et de terrasses à proximité.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"Chambre spacieuse et lumineuse, avec une vue dégagée sur les toits\"},{\"theme\":\"staff_service\",\"polarity\":\"negative\",\"quote\":\"L'équipe nous a gratifiés d'un soupir à chaque demande.\"},{\"theme\":\"location\",\"polarity\":\"positive\",\"quote\":\"Le quartier est vivant, avec plein de commerces et de terrasses à proximité.\"}],\"summary_en\":\"The guest liked the spacious, bright room with rooftop views and the lively neighbourhood, but sarcastically reports staff sighing at every request.\",\"confidence\":\"low\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 113,
+        "output": 593,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0003311,
+    "latency_ms": 2710
+  }
+}

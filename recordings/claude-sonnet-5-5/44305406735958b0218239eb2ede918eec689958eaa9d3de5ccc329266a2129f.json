@@ -1,0 +1,26 @@
+{
+  "key": "44305406735958b0218239eb2ede918eec689958eaa9d3de5ccc329266a2129f",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0197",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:24:37.729Z",
+  "request_message": "<review>\nNos alojamos cinco noches con dos niños pequeños. El conserje no sabía responder a preguntas básicas y nos dio indicaciones equivocadas. Mi número de reserva era [BOOKING_REF]. Atentamente, [NAME].\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"staff_service\",\"polarity\":\"negative\",\"quote\":\"El conserje no sabía responder a preguntas básicas y nos dio indicaciones equivocadas.\"}],\"summary_en\":\"A guest staying five nights with two young children says the concierge could not answer basic questions and gave wrong directions.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 101,
+        "output": 143,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.001865,
+    "latency_ms": 1192
+  }
+}

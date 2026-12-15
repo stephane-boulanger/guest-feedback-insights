@@ -1,0 +1,26 @@
+{
+  "key": "47f21202848a8d631bda2e6d0ce1de145f7ff0f4a01561db31857b5d1ef477ba",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0328",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:25:40.248Z",
+  "request_message": "<review>\nDes gens vraiment attentionnés, qui anticipaient même nos besoins. Une odeur de tabac froid imprégnait la chambre dès l'entrée. Du bon et du moins bon, au final.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"Des gens vraiment attentionnés, qui anticipaient même nos besoins.\"},{\"theme\":\"cleanliness\",\"polarity\":\"negative\",\"quote\":\"Une odeur de tabac froid imprégnait la chambre dès l'entrée.\"}],\"summary_en\":\"Guest found the staff very attentive and anticipating needs, but the room smelled strongly of stale tobacco on entry.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 84,
+        "output": 197,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002371,
+    "latency_ms": 1680
+  }
+}

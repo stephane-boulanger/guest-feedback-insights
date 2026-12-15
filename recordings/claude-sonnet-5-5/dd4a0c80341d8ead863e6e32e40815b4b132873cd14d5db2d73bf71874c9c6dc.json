@@ -1,0 +1,26 @@
+{
+  "key": "dd4a0c80341d8ead863e6e32e40815b4b132873cd14d5db2d73bf71874c9c6dc",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0207",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:24:43.456Z",
+  "request_message": "<review>\nWe were on a road trip and stopped for two nights. The coffee tasted like dishwater and the juice was watery. The corridor carpet was filthy and the walls were smeared with who knows what. Not what we had hoped for, and we will go elsewhere next time.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"food_beverage\",\"polarity\":\"negative\",\"quote\":\"The coffee tasted like dishwater and the juice was watery.\"},{\"theme\":\"cleanliness\",\"polarity\":\"negative\",\"quote\":\"The corridor carpet was filthy and the walls were smeared with who knows what.\"}],\"summary_en\":\"Guest found the coffee and juice poor and the corridor carpet and walls dirty during a two-night stay, and will not return.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 97,
+        "output": 186,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002287,
+    "latency_ms": 1537
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "key": "64f194551f18124229f6d2a2f34270cf331bc1f75bcf8bc69f9580b1f48d4adb",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0417",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:21:26.366Z",
+  "request_message": "<review>\nLes oreillers étaient moelleux, avec le choix entre plusieurs fermetés. Ça sentait le frais et le propre dès l'ouverture de la porte. Nous reviendrons sans hésiter.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"Les oreillers étaient moelleux, avec le choix entre plusieurs fermetés.\"},{\"theme\":\"cleanliness\",\"polarity\":\"positive\",\"quote\":\"Ça sentait le frais et le propre dès l'ouverture de la porte.\"}],\"summary_en\":\"The guest praised the soft pillows with a choice of firmness and a fresh, clean smell on entering the room, and says they will return.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 86,
+        "output": 200,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0001319,
+    "latency_ms": 1359
+  }
+}

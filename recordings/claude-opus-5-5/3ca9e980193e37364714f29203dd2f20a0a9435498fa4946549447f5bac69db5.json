@@ -1,0 +1,26 @@
+{
+  "key": "3ca9e980193e37364714f29203dd2f20a0a9435498fa4946549447f5bac69db5",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0054",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:27:34.044Z",
+  "request_message": "<review>\nViajé por trabajo y me quedé tres noches. El gimnasio estaba muy bien equipado, con máquinas nuevas de todo tipo. Nos fuimos encantados.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"facilities\",\"polarity\":\"positive\",\"quote\":\"El gimnasio estaba muy bien equipado, con máquinas nuevas de todo tipo.\"}],\"summary_en\":\"A business traveller stayed three nights, praised the well-equipped gym with new machines and left very happy.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 77,
+        "output": 139,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.003554,
+    "latency_ms": 2039
+  }
+}

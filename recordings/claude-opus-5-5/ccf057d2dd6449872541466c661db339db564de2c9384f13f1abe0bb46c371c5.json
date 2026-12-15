@@ -1,0 +1,26 @@
+{
+  "key": "ccf057d2dd6449872541466c661db339db564de2c9384f13f1abe0bb46c371c5",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0338",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:30:11.418Z",
+  "request_message": "<review>\nEin stabiles Netz war nicht vorhanden. Beim Abreisen musste ich keine einzige Minute anstehen. Das Hotel steht in einem Wohnviertel am Stadtrand. Die Kaution von 110 € wurde nicht zurückgebucht, obwohl man es uns zugesagt hat.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"mixed\",\"urgency\":\"medium\",\"themes\":[{\"theme\":\"connectivity\",\"polarity\":\"negative\",\"quote\":\"Ein stabiles Netz war nicht vorhanden.\"},{\"theme\":\"check_in_out\",\"polarity\":\"positive\",\"quote\":\"Beim Abreisen musste ich keine einzige Minute anstehen.\"},{\"theme\":\"location\",\"polarity\":\"neutral\",\"quote\":\"Das Hotel steht in einem Wohnviertel am Stadtrand.\"},{\"theme\":\"value_billing\",\"polarity\":\"negative\",\"quote\":\"Die Kaution von 110 € wurde nicht zurückgebucht, obwohl man es uns zugesagt hat.\"}],\"summary_en\":\"Guest reports unstable internet, a quick check-out, a residential location on the outskirts, and a 110 € deposit not refunded despite a promise.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 126,
+        "output": 308,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00713,
+    "latency_ms": 3249
+  }
+}

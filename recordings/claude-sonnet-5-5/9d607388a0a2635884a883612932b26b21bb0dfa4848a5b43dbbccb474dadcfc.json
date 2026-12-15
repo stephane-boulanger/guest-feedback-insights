@@ -1,0 +1,26 @@
+{
+  "key": "9d607388a0a2635884a883612932b26b21bb0dfa4848a5b43dbbccb474dadcfc",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "hld-27",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:26:49.078Z",
+  "request_message": "<review>\nEndlich mal ein Zimmer, in dem man den Koffer offen liegen lassen kann und noch reichlich Platz hat. Die Schiebetür zum Bad lief wunderbar leicht auf ihrer Schiene.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"Endlich mal ein Zimmer, in dem man den Koffer offen liegen lassen kann und noch reichlich Platz hat.\"}],\"summary_en\":\"The guest praises the spacious room, with plenty of space even with a suitcase left open, and mentions the bathroom sliding door ran smoothly.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 94,
+        "output": 169,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002111,
+    "latency_ms": 1453
+  }
+}

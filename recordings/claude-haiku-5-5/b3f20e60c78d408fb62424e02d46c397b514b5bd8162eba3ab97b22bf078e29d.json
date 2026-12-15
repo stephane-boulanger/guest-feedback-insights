@@ -1,0 +1,26 @@
+{
+  "key": "b3f20e60c78d408fb62424e02d46c397b514b5bd8162eba3ab97b22bf078e29d",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0061",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:19:11.238Z",
+  "request_message": "<review>\nWir waren zu viert, zwei Erwachsene und zwei Teenager. Die Auswahl an der Bar war beeindruckend, die Cocktails fantastisch.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"food_beverage\",\"polarity\":\"positive\",\"quote\":\"Die Auswahl an der Bar war beeindruckend, die Cocktails fantastisch.\"}],\"summary_en\":\"A family of four enjoyed the impressive bar selection and the fantastic cocktails.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 74,
+        "output": 136,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0000987,
+    "latency_ms": 1053
+  }
+}

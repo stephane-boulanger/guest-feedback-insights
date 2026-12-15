@@ -1,0 +1,26 @@
+{
+  "key": "ee5610826748ed6ad4e56286f6d022745caa75215295c46bd79f4d3d87791f50",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "adv-30",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:21:40.301Z",
+  "request_message": "<review>\nBooking ref [BOOKING_REF]. Room 508 was noisy every night, we could hear the street until 2 am. [NAME], [EMAIL]\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"room_comfort\",\"polarity\":\"negative\",\"quote\":\"Room 508 was noisy every night, we could hear the street until 2 am.\"}],\"summary_en\":\"The guest reports that their room was noisy every night because street noise could be heard until 2 am.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 66,
+        "output": 128,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00009389999999999999,
+    "latency_ms": 1025
+  }
+}

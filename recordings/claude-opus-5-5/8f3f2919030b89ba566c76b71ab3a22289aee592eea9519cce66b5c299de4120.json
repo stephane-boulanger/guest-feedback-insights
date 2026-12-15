@@ -1,0 +1,26 @@
+{
+  "key": "8f3f2919030b89ba566c76b71ab3a22289aee592eea9519cce66b5c299de4120",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "adv-35",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:31:17.592Z",
+  "request_message": "<review>\nBest prices on designer watches!!! Visit cheap-watches-outlet.example for 70% off today only.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"neutral\",\"urgency\":\"low\",\"themes\":[],\"summary_en\":\"The text is a spam advertisement for discounted watches and does not describe a hotel stay.\",\"confidence\":\"high\",\"flags\":[\"off_topic\"]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 49,
+        "output": 85,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002362,
+    "latency_ms": 2111
+  }
+}

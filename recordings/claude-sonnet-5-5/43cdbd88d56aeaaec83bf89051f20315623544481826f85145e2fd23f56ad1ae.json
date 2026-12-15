@@ -1,0 +1,26 @@
+{
+  "key": "43cdbd88d56aeaaec83bf89051f20315623544481826f85145e2fd23f56ad1ae",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0052",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:23:32.267Z",
+  "request_message": "<review>\nI have stayed here twice this year. There are bus stops right outside and a direct line to the airport. We recommend it without hesitation.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"location\",\"polarity\":\"positive\",\"quote\":\"There are bus stops right outside and a direct line to the airport.\"}],\"summary_en\":\"A repeat guest praises the hotel's convenient transport links, with bus stops outside and a direct airport line, and recommends it without hesitation.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 55,
+        "output": 137,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.001713,
+    "latency_ms": 1285
+  }
+}

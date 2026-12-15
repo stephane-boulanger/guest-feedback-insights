@@ -1,0 +1,26 @@
+{
+  "key": "97a9a3954e9db0c335ddf013d4df682eb4ce8a46b7b283f9e7cef786855b25e3",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0107",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:28:03.584Z",
+  "request_message": "<review>\nWeek-end prolongé avec ma sœur pour son anniversaire. Moi, c'est [NAME], et voici mon avis sur mon dernier séjour. La plage est à cinq minutes à pied, difficile de faire mieux. Excellent rapport qualité-prix pour ce niveau de prestations. Un séjour réussi, merci à tous. Bien à vous, [NAME]\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"location\",\"polarity\":\"positive\",\"quote\":\"La plage est à cinq minutes à pied, difficile de faire mieux.\"},{\"theme\":\"value_billing\",\"polarity\":\"positive\",\"quote\":\"Excellent rapport qualité-prix pour ce niveau de prestations.\"}],\"summary_en\":\"Guest enjoyed a long weekend, praising the location five minutes' walk from the beach and excellent value for money.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 145,
+        "output": 184,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.004726,
+    "latency_ms": 1860
+  }
+}

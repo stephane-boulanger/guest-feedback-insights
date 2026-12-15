@@ -1,0 +1,26 @@
+{
+  "key": "0b48db51653473c2798ad6eae930f2d52726e6d20dc0dc11b239fd9ab400ea35",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0269",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:20:28.785Z",
+  "request_message": "<review>\nWe stayed for three nights at the end of September. Oh lovely, a used tissue under the bed, such attention to detail. Two stars at best.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"cleanliness\",\"polarity\":\"negative\",\"quote\":\"a used tissue under the bed, such attention to detail\"}],\"summary_en\":\"The guest stayed three nights in September and found a used tissue under the bed, rating the stay two stars at best.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 59,
+        "output": 127,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0000927,
+    "latency_ms": 885
+  }
+}

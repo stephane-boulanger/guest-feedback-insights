@@ -1,0 +1,26 @@
+{
+  "key": "ed63f540da75e3fbb19e034158c03e0f26c5e56517692758d9bded8d1fb4ac0f",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "hld-40",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:26:54.079Z",
+  "request_message": "<review>\nLa conexión aguantó de maravilla incluso en las videollamadas largas. Eso sí, a las nueve ya no servían cenas y me pareció prontísimo.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"connectivity\",\"polarity\":\"positive\",\"quote\":\"La conexión aguantó de maravilla incluso en las videollamadas largas.\"},{\"theme\":\"food_beverage\",\"polarity\":\"negative\",\"quote\":\"a las nueve ya no servían cenas y me pareció prontísimo\"}],\"summary_en\":\"The guest found the internet connection excellent even during long video calls, but thought dinner service ending at nine was too early.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 70,
+        "output": 186,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002233,
+    "latency_ms": 1410
+  }
+}

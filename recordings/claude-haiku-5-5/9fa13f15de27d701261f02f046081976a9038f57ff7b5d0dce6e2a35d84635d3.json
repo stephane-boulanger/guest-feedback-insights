@@ -1,0 +1,26 @@
+{
+  "key": "9fa13f15de27d701261f02f046081976a9038f57ff7b5d0dce6e2a35d84635d3",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0384",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:21:14.449Z",
+  "request_message": "<review>\nNous avons passé trois nuits ici à l'occasion d'un week-end entre amis. L'établissement est situé sur une avenue qui mène à la plage. Le lit était d'un confort remarquable, j'ai dormi comme un bébé.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"Le lit était d'un confort remarquable, j'ai dormi comme un bébé.\"}],\"summary_en\":\"The guest stayed three nights with friends and found the bed remarkably comfortable.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 97,
+        "output": 132,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.000099,
+    "latency_ms": 1324
+  }
+}

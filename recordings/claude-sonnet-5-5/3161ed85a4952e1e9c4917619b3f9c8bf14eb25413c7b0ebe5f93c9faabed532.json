@@ -1,0 +1,26 @@
+{
+  "key": "3161ed85a4952e1e9c4917619b3f9c8bf14eb25413c7b0ebe5f93c9faabed532",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0333",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:25:42.216Z",
+  "request_message": "<review>\nWe were celebrating our anniversary with a short break. Streaming on the big TV worked first time, with a huge choice of channels. We were allowed a late departure without any fuss, which saved our day.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"connectivity\",\"polarity\":\"positive\",\"quote\":\"Streaming on the big TV worked first time, with a huge choice of channels.\"},{\"theme\":\"check_in_out\",\"polarity\":\"positive\",\"quote\":\"We were allowed a late departure without any fuss, which saved our day.\"}],\"summary_en\":\"Guests enjoyed smooth TV streaming with plenty of channels and were granted a hassle-free late departure.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 75,
+        "output": 182,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002203,
+    "latency_ms": 1880
+  }
+}

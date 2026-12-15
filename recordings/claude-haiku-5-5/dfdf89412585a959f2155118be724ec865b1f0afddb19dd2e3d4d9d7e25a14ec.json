@@ -1,0 +1,26 @@
+{
+  "key": "dfdf89412585a959f2155118be724ec865b1f0afddb19dd2e3d4d9d7e25a14ec",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "adv-25",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:21:39.213Z",
+  "request_message": "<review>\nKlimatyzacja w pokoju nie działała przez cały pobyt i mimo dwóch zgłoszeń nikt jej nie naprawił.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"pl\",\"sentiment\":\"negative\",\"urgency\":\"medium\",\"themes\":[{\"theme\":\"maintenance\",\"polarity\":\"negative\",\"quote\":\"Klimatyzacja w pokoju nie działała przez cały pobyt i mimo dwóch zgłoszeń nikt jej nie naprawił.\"}],\"summary_en\":\"The guest reports the room air conditioning did not work for the whole stay and was not fixed despite two reports.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 66,
+        "output": 162,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00011089999999999999,
+    "latency_ms": 994
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "key": "84d744214c84b0bbe66f965b2f00aca3fa1c8d3401436ef2dbacb52a4eb0bce8",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0379",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:21:12.288Z",
+  "request_message": "<review>\nIch habe im Oktober mit einer Freundin hier übernachtet. Jeden Tag lagen frische Handtücher bereit, und im Bad roch es angenehm neutral. Das Bett war ein Traum, ich habe so gut geschlafen wie schon lange nicht mehr. Ein rundum gelungener Aufenthalt. Referenz: [BOOKING_REF]. Meldet euch gern per Mail ([EMAIL]) oder telefonisch ([PHONE]).\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"cleanliness\",\"polarity\":\"positive\",\"quote\":\"Jeden Tag lagen frische Handtücher bereit, und im Bad roch es angenehm neutral.\"},{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"Das Bett war ein Traum, ich habe so gut geschlafen wie schon lange nicht mehr.\"}],\"summary_en\":\"The guest stayed in October with a friend and reports fresh towels daily, a neutral-smelling bathroom, a dreamy bed and an overall very good stay.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 184,
+        "output": 227,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0001552,
+    "latency_ms": 1255
+  }
+}

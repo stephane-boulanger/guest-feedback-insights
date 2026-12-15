@@ -1,0 +1,26 @@
+{
+  "key": "f9fde65af8cb52dd1a00db0021e90c8128695ee41d453e2e9dc95594fc1050e6",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0186",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:19:59.702Z",
+  "request_message": "<review>\nSéjour professionnel de deux nuits en milieu de semaine. Le départ express m'a évité de faire la queue avant mon train. Le petit-déjeuner était pauvre : toujours les mêmes charcuteries et du pain industriel. Une nuit à 210 €, un vrai cadeau... pour l'hôtel. Des points forts, des points faibles : à chacun de se faire son avis.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"check_in_out\",\"polarity\":\"positive\",\"quote\":\"Le départ express m'a évité de faire la queue avant mon train.\"},{\"theme\":\"food_beverage\",\"polarity\":\"negative\",\"quote\":\"Le petit-déjeuner était pauvre : toujours les mêmes charcuteries et du pain industriel.\"},{\"theme\":\"value_billing\",\"polarity\":\"negative\",\"quote\":\"Une nuit à 210 €, un vrai cadeau... pour l'hôtel.\"}],\"summary_en\":\"A business guest found express checkout convenient but criticised the repetitive, low-quality breakfast and felt the 210 euro night was overpriced.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 149,
+        "output": 587,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0003317,
+    "latency_ms": 3339
+  }
+}

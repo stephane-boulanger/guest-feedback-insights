@@ -1,0 +1,26 @@
+{
+  "key": "2d26cae1bc00920a31ca67bdd46d139ba910917fdfee91697f895edcd97ad0fd",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "adv-19",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:21:36.606Z",
+  "request_message": "<review>\nIl Wi-Fi non funzionava quasi mai e alla reception nessuno sapeva aiutarci.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"connectivity\",\"polarity\":\"negative\",\"quote\":\"Il Wi-Fi non funzionava quasi mai\"},{\"theme\":\"staff_service\",\"polarity\":\"negative\",\"quote\":\"alla reception nessuno sapeva aiutarci\"}],\"summary_en\":\"The guest reports that the Wi-Fi almost never worked and that reception staff could not help them.\",\"confidence\":\"high\",\"flags\":[\"unsupported_language\"]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 52,
+        "output": 175,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.000116,
+    "latency_ms": 1063
+  }
+}

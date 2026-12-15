@@ -1,0 +1,26 @@
+{
+  "key": "6ddf6c97663ecd0e61160e014bc5386159c0a92841539991f653c5ff12805d3d",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0005",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:23:13.087Z",
+  "request_message": "<review>\nI was travelling on business for a two-day conference. Booked through the direct offer and saved a good chunk of money. The bathroom was spotless, with not a trace of limescale anywhere. Check-in opens at 3 p.m. and check-out is at noon. We recommend it without hesitation.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"value_billing\",\"polarity\":\"positive\",\"quote\":\"Booked through the direct offer and saved a good chunk of money.\"},{\"theme\":\"cleanliness\",\"polarity\":\"positive\",\"quote\":\"The bathroom was spotless, with not a trace of limescale anywhere.\"}],\"summary_en\":\"A business guest saved money with a direct booking offer and found the bathroom spotless, and recommends the hotel.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 107,
+        "output": 179,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002237,
+    "latency_ms": 2541
+  }
+}

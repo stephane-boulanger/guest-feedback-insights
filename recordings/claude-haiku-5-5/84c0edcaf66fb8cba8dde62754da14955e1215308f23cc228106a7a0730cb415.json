@@ -1,0 +1,26 @@
+{
+  "key": "84c0edcaf66fb8cba8dde62754da14955e1215308f23cc228106a7a0730cb415",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0374",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:21:09.722Z",
+  "request_message": "<review>\nWe stayed for three nights at the end of September. The app crashed every time I tried to unlock the door with my phone. Not a single hair, stain or crumb to be found anywhere in the room. Overall an average stay, with good moments and less good ones.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"connectivity\",\"polarity\":\"negative\",\"quote\":\"The app crashed every time I tried to unlock the door with my phone.\"},{\"theme\":\"cleanliness\",\"polarity\":\"positive\",\"quote\":\"Not a single hair, stain or crumb to be found anywhere in the room.\"}],\"summary_en\":\"Guest stayed three nights in September; the app crashed when unlocking the door by phone, but the room was spotless. Overall average.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 91,
+        "output": 187,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0001259,
+    "latency_ms": 1129
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "key": "64c84a749b041d5c02db8585349daa3d3bb5b8de659fd7d8193df52ee42d8cd5",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0140",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:28:23.658Z",
+  "request_message": "<review>\nI have stayed here twice this year. Everything in the room was in perfect working order. The station is five minutes away on foot, which made getting around easy.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"maintenance\",\"polarity\":\"positive\",\"quote\":\"Everything in the room was in perfect working order.\"},{\"theme\":\"location\",\"polarity\":\"positive\",\"quote\":\"The station is five minutes away on foot, which made getting around easy.\"}],\"summary_en\":\"A repeat guest found all room equipment in perfect working order and appreciated the short walk to the station.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 59,
+        "output": 161,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.003922,
+    "latency_ms": 2409
+  }
+}

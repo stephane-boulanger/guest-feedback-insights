@@ -1,0 +1,26 @@
+{
+  "key": "910bda2fa9ad7a72fba3047e94f964573df60a274254080e5231361e14ec1375",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0189",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:19:59.211Z",
+  "request_message": "<review>\nIch war mit meiner Mutter unterwegs. Bis zwei Uhr nachts war von der Straße unten Lärm zu hören, trotz geschlossenem Fenster. Das war leider unser erster und letzter Aufenthalt.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"room_comfort\",\"polarity\":\"negative\",\"quote\":\"Bis zwei Uhr nachts war von der Straße unten Lärm zu hören, trotz geschlossenem Fenster.\"}],\"summary_en\":\"The guest was disturbed by street noise until 2 a.m. despite a closed window and does not plan to return.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 98,
+        "output": 154,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00011009999999999999,
+    "latency_ms": 1078
+  }
+}

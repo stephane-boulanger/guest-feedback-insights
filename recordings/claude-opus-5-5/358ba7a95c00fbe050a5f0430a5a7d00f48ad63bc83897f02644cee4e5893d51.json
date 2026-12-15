@@ -1,0 +1,26 @@
+{
+  "key": "358ba7a95c00fbe050a5f0430a5a7d00f48ad63bc83897f02644cee4e5893d51",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "hld-01",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:31:17.299Z",
+  "request_message": "<review>\nI was halfway through a question when the chap at the desk turned his back on me. That about sums it up.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"staff_service\",\"polarity\":\"negative\",\"quote\":\"I was halfway through a question when the chap at the desk turned his back on me.\"}],\"summary_en\":\"The guest reports that a front desk staff member rudely turned away while they were still asking a question.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 44,
+        "output": 126,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.003162,
+    "latency_ms": 1431
+  }
+}

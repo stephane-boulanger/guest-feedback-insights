@@ -1,0 +1,26 @@
+{
+  "key": "8479da53e97ebeb9d2305877fd764c15c9b573b2139c74b40e5974607c3e89b1",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0262",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:25:08.863Z",
+  "request_message": "<review>\nC'était notre première visite, fin octobre. Le chauffage est resté en panne pendant les quatre nuits malgré nos demandes répétées. Les cocktails du bar étaient délicieux et bien dosés. Je reviendrais peut-être, mais pas les yeux fermés. Cordialement, [NAME]\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"mixed\",\"urgency\":\"medium\",\"themes\":[{\"theme\":\"maintenance\",\"polarity\":\"negative\",\"quote\":\"Le chauffage est resté en panne pendant les quatre nuits malgré nos demandes répétées.\"},{\"theme\":\"food_beverage\",\"polarity\":\"positive\",\"quote\":\"Les cocktails du bar étaient délicieux et bien dosés.\"}],\"summary_en\":\"The heating stayed broken for all four nights despite repeated requests, while the bar cocktails were delicious; the guest might return but with reservations.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 121,
+        "output": 205,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002525,
+    "latency_ms": 1519
+  }
+}

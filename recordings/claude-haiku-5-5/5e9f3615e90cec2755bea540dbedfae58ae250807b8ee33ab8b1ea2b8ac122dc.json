@@ -1,0 +1,26 @@
+{
+  "key": "5e9f3615e90cec2755bea540dbedfae58ae250807b8ee33ab8b1ea2b8ac122dc",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0094",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:19:23.467Z",
+  "request_message": "<review>\nMi pareja y yo teníamos ganas de escaparnos unos días. Había enchufes y puertos USB junto a la cama, a cada lado. El gimnasio estaba muy bien equipado, con máquinas nuevas de todo tipo. Pedí un favor a última hora y lo resolvieron en cinco minutos, con una sonrisa.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"connectivity\",\"polarity\":\"positive\",\"quote\":\"Había enchufes y puertos USB junto a la cama, a cada lado.\"},{\"theme\":\"facilities\",\"polarity\":\"positive\",\"quote\":\"El gimnasio estaba muy bien equipado, con máquinas nuevas de todo tipo.\"},{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"Pedí un favor a última hora y lo resolvieron en cinco minutos, con una sonrisa.\"}],\"summary_en\":\"The guest and partner enjoyed a short stay with bedside sockets and USB ports, a well-equipped gym, and quick, friendly handling of a last-minute request.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 133,
+        "output": 269,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0001711,
+    "latency_ms": 1322
+  }
+}

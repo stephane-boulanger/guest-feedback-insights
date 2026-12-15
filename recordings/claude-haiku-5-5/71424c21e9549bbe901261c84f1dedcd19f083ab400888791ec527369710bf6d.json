@@ -1,0 +1,26 @@
+{
+  "key": "71424c21e9549bbe901261c84f1dedcd19f083ab400888791ec527369710bf6d",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0123",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:19:35.782Z",
+  "request_message": "<review>\nAuf unsere Bitten wurde nie reagiert, wir mussten dreimal nachfragen. Zimmer 322 war winzig, der Koffer fand kaum Platz.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"staff_service\",\"polarity\":\"negative\",\"quote\":\"Auf unsere Bitten wurde nie reagiert, wir mussten dreimal nachfragen.\"},{\"theme\":\"room_comfort\",\"polarity\":\"negative\",\"quote\":\"Zimmer 322 war winzig, der Koffer fand kaum Platz.\"}],\"summary_en\":\"The guest reports that repeated requests went unanswered, requiring three follow-ups, and that room 322 was very small.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 76,
+        "output": 368,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0002149,
+    "latency_ms": 1828
+  }
+}

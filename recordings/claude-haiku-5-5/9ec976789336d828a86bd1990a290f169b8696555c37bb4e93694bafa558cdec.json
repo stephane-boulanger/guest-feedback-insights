@@ -1,0 +1,26 @@
+{
+  "key": "9ec976789336d828a86bd1990a290f169b8696555c37bb4e93694bafa558cdec",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0272",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:20:29.491Z",
+  "request_message": "<review>\nIm Zimmer hatte ich gar keinen Netzempfang, nur auf dem Flur ging etwas.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"connectivity\",\"polarity\":\"negative\",\"quote\":\"Im Zimmer hatte ich gar keinen Netzempfang, nur auf dem Flur ging etwas.\"}],\"summary_en\":\"The guest had no mobile signal in the room and only got some reception in the corridor.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 53,
+        "output": 139,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0000981,
+    "latency_ms": 974
+  }
+}

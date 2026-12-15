@@ -1,0 +1,26 @@
+{
+  "key": "5a4ee968166d3f6e9427fb286f63b62cae8a11464096e7d7e5d67b586621bfef",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "hld-14",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:21:46.931Z",
+  "request_message": "<review>\nMon train arrivait tôt et j’ai pu prendre ma chambre dès 9 h, le bonheur ! Réservation [BOOKING_REF].\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"check_in_out\",\"polarity\":\"positive\",\"quote\":\"j’ai pu prendre ma chambre dès 9 h, le bonheur !\"}],\"summary_en\":\"The guest arrived early by train and was able to get into their room at 9 a.m., which they were happy about.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 68,
+        "output": 137,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0000986,
+    "latency_ms": 1029
+  }
+}

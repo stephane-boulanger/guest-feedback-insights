@@ -1,0 +1,26 @@
+{
+  "key": "bd49fad0bee3ff020cb6e80e55dab7bf37016d3e8d2a5c765d9c44b1569a26b0",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "hld-42",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:21:57.818Z",
+  "request_message": "<review>\nLes rideaux laissent passer beaucoup trop de lumière, debout à l’aube malgré moi. Au buffet du matin, presque rien de salé à se mettre sous la dent.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"room_comfort\",\"polarity\":\"negative\",\"quote\":\"Les rideaux laissent passer beaucoup trop de lumière, debout à l’aube malgré moi.\"},{\"theme\":\"food_beverage\",\"polarity\":\"negative\",\"quote\":\"Au buffet du matin, presque rien de salé à se mettre sous la dent.\"}],\"summary_en\":\"The guest says the curtains let in too much light, waking them at dawn, and the morning buffet had almost no savoury options.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 77,
+        "output": 203,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0001325,
+    "latency_ms": 1251
+  }
+}

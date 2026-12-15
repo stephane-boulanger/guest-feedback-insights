@@ -1,0 +1,26 @@
+{
+  "key": "6719735e254f5fe950da615853283e4c72a8c8167ec67f0d0eb42905107c26d6",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0329",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:25:40.336Z",
+  "request_message": "<review>\nKein Fleck auf dem Teppich, kein Staub auf den Regalen: Hier wird gründlich geputzt. Die Buchung war unkompliziert, und der Preis entsprach genau dem Angebot.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"cleanliness\",\"polarity\":\"positive\",\"quote\":\"Kein Fleck auf dem Teppich, kein Staub auf den Regalen: Hier wird gründlich geputzt.\"},{\"theme\":\"value_billing\",\"polarity\":\"positive\",\"quote\":\"Die Buchung war unkompliziert, und der Preis entsprach genau dem Angebot.\"}],\"summary_en\":\"The guest praises the thorough cleaning, the easy booking and a price that matched the offer.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 89,
+        "output": 204,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002451,
+    "latency_ms": 1761
+  }
+}

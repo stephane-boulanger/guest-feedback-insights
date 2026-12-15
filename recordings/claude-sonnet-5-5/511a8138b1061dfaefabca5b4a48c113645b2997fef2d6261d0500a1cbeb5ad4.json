@@ -1,0 +1,26 @@
+{
+  "key": "511a8138b1061dfaefabca5b4a48c113645b2997fef2d6261d0500a1cbeb5ad4",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0267",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:25:11.390Z",
+  "request_message": "<review>\nI was travelling on business for a two-day conference. The in-room safe was broken and the repair we were promised never happened. Not what we had hoped for, and we will go elsewhere next time.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"negative\",\"urgency\":\"medium\",\"themes\":[{\"theme\":\"maintenance\",\"polarity\":\"negative\",\"quote\":\"The in-room safe was broken and the repair we were promised never happened.\"}],\"summary_en\":\"The guest reports a broken in-room safe whose promised repair never happened, and says they will stay elsewhere next time.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 72,
+        "output": 134,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.001717,
+    "latency_ms": 1698
+  }
+}

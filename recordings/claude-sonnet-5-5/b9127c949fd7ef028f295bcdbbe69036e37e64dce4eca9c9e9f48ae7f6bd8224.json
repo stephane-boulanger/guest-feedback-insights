@@ -1,0 +1,26 @@
+{
+  "key": "b9127c949fd7ef028f295bcdbbe69036e37e64dce4eca9c9e9f48ae7f6bd8224",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0092",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:23:51.551Z",
+  "request_message": "<review>\nRien de bon dans l'assiette : viande sèche, légumes surcuits, sauce sortie d'un sachet.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"food_beverage\",\"polarity\":\"negative\",\"quote\":\"Rien de bon dans l'assiette : viande sèche, légumes surcuits, sauce sortie d'un sachet.\"}],\"summary_en\":\"The guest complained about a poor meal with dry meat, overcooked vegetables and a packaged sauce.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 55,
+        "output": 152,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.001863,
+    "latency_ms": 2038
+  }
+}

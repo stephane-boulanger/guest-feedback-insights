@@ -1,0 +1,26 @@
+{
+  "key": "ff814095a642a60d78640cf7f7a20ebc683a31574ff9986c38f86b4833e00813",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "hld-56",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:27:00.298Z",
+  "request_message": "<review>\nTodo el personal fue un encanto conmigo. Por desgracia me robaron la cartera en el vestíbulo. Me llamo [NAME] y me pueden localizar en el [PHONE] o en [EMAIL].\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"mixed\",\"urgency\":\"high\",\"themes\":[{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"Todo el personal fue un encanto conmigo.\"},{\"theme\":\"safety\",\"polarity\":\"negative\",\"quote\":\"Por desgracia me robaron la cartera en el vestíbulo.\"}],\"summary_en\":\"The guest found the staff delightful but reports that their wallet was stolen in the hotel lobby.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 89,
+        "output": 169,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002101,
+    "latency_ms": 1304
+  }
+}

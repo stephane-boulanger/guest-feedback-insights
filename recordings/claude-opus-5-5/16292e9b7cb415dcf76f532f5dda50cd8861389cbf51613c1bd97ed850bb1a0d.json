@@ -1,0 +1,26 @@
+{
+  "key": "16292e9b7cb415dcf76f532f5dda50cd8861389cbf51613c1bd97ed850bb1a0d",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0159",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:28:33.914Z",
+  "request_message": "<review>\nRapport qualité-prix décevant. Les couloirs et le hall étaient toujours nets, la moquette sans la moindre tache. Je suis joignable par e-mail à [EMAIL] ou au [PHONE]. Cordialement, [NAME]\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"value_billing\",\"polarity\":\"negative\",\"quote\":\"Rapport qualité-prix décevant.\"},{\"theme\":\"cleanliness\",\"polarity\":\"positive\",\"quote\":\"Les couloirs et le hall étaient toujours nets, la moquette sans la moindre tache.\"}],\"summary_en\":\"The guest found the value for money disappointing but praised the consistently clean corridors, lobby and carpets.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 101,
+        "output": 181,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00449,
+    "latency_ms": 2392
+  }
+}

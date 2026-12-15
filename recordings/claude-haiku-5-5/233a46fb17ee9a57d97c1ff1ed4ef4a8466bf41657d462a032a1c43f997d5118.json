@@ -1,0 +1,26 @@
+{
+  "key": "233a46fb17ee9a57d97c1ff1ed4ef4a8466bf41657d462a032a1c43f997d5118",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0034",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:19:01.686Z",
+  "request_message": "<review>\nIt was a one-night stopover on the way to a family visit. Everything in the room was in perfect working order. Waking up to a view over the rooftops with the morning sun pouring in was a treat. The beach is a short drive away.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"maintenance\",\"polarity\":\"positive\",\"quote\":\"Everything in the room was in perfect working order.\"},{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"Waking up to a view over the rooftops with the morning sun pouring in was a treat.\"}],\"summary_en\":\"Guest on a one-night stopover found everything in the room working perfectly and enjoyed the rooftop view and morning sun.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 84,
+        "output": 182,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0001227,
+    "latency_ms": 1574
+  }
+}

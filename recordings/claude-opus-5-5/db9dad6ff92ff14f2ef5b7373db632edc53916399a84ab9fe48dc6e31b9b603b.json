@@ -1,0 +1,26 @@
+{
+  "key": "db9dad6ff92ff14f2ef5b7373db632edc53916399a84ab9fe48dc6e31b9b603b",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0405",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:30:48.628Z",
+  "request_message": "<review>\nLes œufs étaient cuits à la demande et le café vraiment très bon. Le spa est décevant : un sauna minuscule et bondé, un hammam à peine tiède.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"food_beverage\",\"polarity\":\"positive\",\"quote\":\"Les œufs étaient cuits à la demande et le café vraiment très bon.\"},{\"theme\":\"facilities\",\"polarity\":\"negative\",\"quote\":\"Le spa est décevant : un sauna minuscule et bondé, un hammam à peine tiède.\"}],\"summary_en\":\"The guest praised the made-to-order eggs and very good coffee but found the spa disappointing, with a tiny crowded sauna and a barely warm hammam.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 73,
+        "output": 211,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.004978,
+    "latency_ms": 2528
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "key": "c7a6ffe23f5112ea4c3aafc7722aa4cd4450604aae72172cf42ee458ed85874e",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0113",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:28:06.357Z",
+  "request_message": "<review>\nVeníamos a celebrar nuestro aniversario de bodas. Está a un paso de la playa y de la parada de autobús. Nos dieron la habitación antes de la hora y pudimos descansar enseguida. Dormimos como bebés. Gracias por una estancia tan agradable.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"location\",\"polarity\":\"positive\",\"quote\":\"Está a un paso de la playa y de la parada de autobús.\"},{\"theme\":\"check_in_out\",\"polarity\":\"positive\",\"quote\":\"Nos dieron la habitación antes de la hora y pudimos descansar enseguida.\"},{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"Dormimos como bebés.\"}],\"summary_en\":\"Guests celebrating an anniversary praised the location near the beach and bus stop, early room access, and excellent sleep.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 111,
+        "output": 219,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00529,
+    "latency_ms": 2335
+  }
+}

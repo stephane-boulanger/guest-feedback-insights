@@ -1,0 +1,26 @@
+{
+  "key": "9706c55120de2cdd0b906e68a10cf785d055882c3301921c6ab2d8a1adec3d51",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0350",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:25:50.383Z",
+  "request_message": "<review>\nÉramos un grupo de seis compañeros de la universidad. Pude cargar el portátil, el móvil y la cámara a la vez gracias a los enchufes de sobra. Dormir con ese calor fue imposible; aquello parecía un horno. Había una fuga bajo el lavabo y el suelo del baño siempre estaba encharcado. Una estancia con luces y sombras.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"connectivity\",\"polarity\":\"positive\",\"quote\":\"Pude cargar el portátil, el móvil y la cámara a la vez gracias a los enchufes de sobra.\"},{\"theme\":\"room_comfort\",\"polarity\":\"negative\",\"quote\":\"Dormir con ese calor fue imposible; aquello parecía un horno.\"},{\"theme\":\"maintenance\",\"polarity\":\"negative\",\"quote\":\"Había una fuga bajo el lavabo y el suelo del baño siempre estaba encharcado.\"}],\"summary_en\":\"Guest liked the plentiful sockets for charging devices but found the room unbearably hot for sleeping and reported a leak under the sink that left the bathroom floor wet.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 144,
+        "output": 276,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.003281,
+    "latency_ms": 1829
+  }
+}

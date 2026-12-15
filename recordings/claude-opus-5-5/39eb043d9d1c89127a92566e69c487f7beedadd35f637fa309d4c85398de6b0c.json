@@ -1,0 +1,26 @@
+{
+  "key": "39eb043d9d1c89127a92566e69c487f7beedadd35f637fa309d4c85398de6b0c",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0064",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:27:39.145Z",
+  "request_message": "<review>\nThe invoice was clear, itemised and spot on. Tiny room: we had to shuffle sideways around the bed. It could have been better, but it could also have been a lot worse.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"value_billing\",\"polarity\":\"positive\",\"quote\":\"The invoice was clear, itemised and spot on.\"},{\"theme\":\"room_comfort\",\"polarity\":\"negative\",\"quote\":\"Tiny room: we had to shuffle sideways around the bed.\"}],\"summary_en\":\"Guest praised a clear, accurate invoice but found the room very small, calling the stay acceptable overall.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 69,
+        "output": 172,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.004182,
+    "latency_ms": 1826
+  }
+}

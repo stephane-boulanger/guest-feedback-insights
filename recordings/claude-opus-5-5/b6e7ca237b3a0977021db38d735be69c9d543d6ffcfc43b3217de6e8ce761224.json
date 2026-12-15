@@ -1,0 +1,26 @@
+{
+  "key": "b6e7ca237b3a0977021db38d735be69c9d543d6ffcfc43b3217de6e8ce761224",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0168",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:28:38.338Z",
+  "request_message": "<review>\nWeek-end prolongé avec ma sœur pour son anniversaire. Je m'appelle [NAME] et je voyage souvent pour le travail. Points positifs : Les œufs étaient cuits à la demande et le café vraiment très bon.\nPoints négatifs : Un grand bravo pour l'insonorisation : nous avons suivi en direct la dispute du couple d'à côté. Réservation n° [BOOKING_REF].\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"food_beverage\",\"polarity\":\"positive\",\"quote\":\"Les œufs étaient cuits à la demande et le café vraiment très bon.\"},{\"theme\":\"room_comfort\",\"polarity\":\"negative\",\"quote\":\"Un grand bravo pour l'insonorisation : nous avons suivi en direct la dispute du couple d'à côté.\"}],\"summary_en\":\"Guest praised the made-to-order eggs and very good coffee but sarcastically criticised poor soundproofing, as they could hear the neighbours arguing.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 160,
+        "output": 220,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.005506,
+    "latency_ms": 2033
+  }
+}

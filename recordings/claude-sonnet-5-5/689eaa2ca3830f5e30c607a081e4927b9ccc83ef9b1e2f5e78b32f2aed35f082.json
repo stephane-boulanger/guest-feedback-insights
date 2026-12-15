@@ -1,0 +1,26 @@
+{
+  "key": "689eaa2ca3830f5e30c607a081e4927b9ccc83ef9b1e2f5e78b32f2aed35f082",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "hld-30",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:26:49.643Z",
+  "request_message": "<review>\nÀ ce tarif-là j’ai rarement eu autant pour mon argent. Très bonne affaire !\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"value_billing\",\"polarity\":\"positive\",\"quote\":\"À ce tarif-là j’ai rarement eu autant pour mon argent. Très bonne affaire !\"}],\"summary_en\":\"The guest felt the stay was excellent value for money at the price paid.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 49,
+        "output": 133,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.001661,
+    "latency_ms": 1259
+  }
+}

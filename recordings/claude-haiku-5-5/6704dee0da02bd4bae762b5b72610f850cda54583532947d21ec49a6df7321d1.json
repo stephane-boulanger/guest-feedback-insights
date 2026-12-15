@@ -1,0 +1,26 @@
+{
+  "key": "6704dee0da02bd4bae762b5b72610f850cda54583532947d21ec49a6df7321d1",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "hld-54",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:22:01.117Z",
+  "request_message": "<review>\nMême en regardant sous le lit je n’ai pas trouvé un grain de poussière. Autre bon point, j’ai pu ouvrir la porte avec mon téléphone du premier coup à chaque fois.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"cleanliness\",\"polarity\":\"positive\",\"quote\":\"Même en regardant sous le lit je n’ai pas trouvé un grain de poussière.\"},{\"theme\":\"connectivity\",\"polarity\":\"positive\",\"quote\":\"j’ai pu ouvrir la porte avec mon téléphone du premier coup à chaque fois.\"}],\"summary_en\":\"The guest found the room spotless, even under the bed, and opened the door with their phone on the first try every time.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 85,
+        "output": 197,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00013030000000000002,
+    "latency_ms": 1134
+  }
+}

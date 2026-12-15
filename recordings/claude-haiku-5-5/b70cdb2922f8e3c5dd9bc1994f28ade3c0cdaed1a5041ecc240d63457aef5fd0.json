@@ -1,0 +1,26 @@
+{
+  "key": "b70cdb2922f8e3c5dd9bc1994f28ade3c0cdaed1a5041ecc240d63457aef5fd0",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0343",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:20:56.590Z",
+  "request_message": "<review>\nLas sábanas tenían manchas y olían a rancio. No lo recomiendo.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"cleanliness\",\"polarity\":\"negative\",\"quote\":\"Las sábanas tenían manchas y olían a rancio.\"}],\"summary_en\":\"The guest reports that the bed sheets were stained and smelled stale, and does not recommend the hotel.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 43,
+        "output": 129,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00009209999999999999,
+    "latency_ms": 956
+  }
+}

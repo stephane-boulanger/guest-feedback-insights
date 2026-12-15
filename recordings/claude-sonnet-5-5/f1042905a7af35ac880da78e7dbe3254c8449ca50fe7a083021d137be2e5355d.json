@@ -1,0 +1,26 @@
+{
+  "key": "f1042905a7af35ac880da78e7dbe3254c8449ca50fe7a083021d137be2e5355d",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0172",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:24:26.879Z",
+  "request_message": "<review>\nIt was a one-night stopover on the way to a family visit. Not once did I tire of the evening menu; everything was full of flavour. Our questions were answered with real knowledge and warmth.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"food_beverage\",\"polarity\":\"positive\",\"quote\":\"Not once did I tire of the evening menu; everything was full of flavour.\"},{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"Our questions were answered with real knowledge and warmth.\"}],\"summary_en\":\"The guest enjoyed flavourful evening meals and found the staff knowledgeable and warm during a one-night stopover.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 73,
+        "output": 180,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002179,
+    "latency_ms": 2194
+  }
+}

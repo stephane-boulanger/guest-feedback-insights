@@ -1,0 +1,26 @@
+{
+  "key": "fbb983057e19f4a4bd90a52f062b643b83aa271be059b1e930c1732d829dd7b7",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0320",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:30:00.149Z",
+  "request_message": "<review>\nWe were celebrating our anniversary with a short break. A quiet neighbourhood with lovely shops and parks on the doorstep. The bed was wonderfully comfortable and I slept like a log. Not a single hold-up from arrival to departure.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"location\",\"polarity\":\"positive\",\"quote\":\"A quiet neighbourhood with lovely shops and parks on the doorstep.\"},{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"The bed was wonderfully comfortable and I slept like a log.\"},{\"theme\":\"check_in_out\",\"polarity\":\"positive\",\"quote\":\"Not a single hold-up from arrival to departure.\"}],\"summary_en\":\"Guest praises the quiet neighbourhood with shops and parks, a very comfortable bed, and a smooth arrival and departure.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 93,
+        "output": 228,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.005398,
+    "latency_ms": 1975
+  }
+}

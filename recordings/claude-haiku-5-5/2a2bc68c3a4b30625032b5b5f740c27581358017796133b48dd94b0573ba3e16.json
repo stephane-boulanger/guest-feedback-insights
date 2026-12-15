@@ -1,0 +1,26 @@
+{
+  "key": "2a2bc68c3a4b30625032b5b5f740c27581358017796133b48dd94b0573ba3e16",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0111",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:19:31.764Z",
+  "request_message": "<review>\nNous avons réservé ce séjour à la dernière minute, pour un mariage chez des amis. Beaucoup trop cher pour ce que c'est : 125 € la nuit pour ça, c'est du vol. Nos bagages ont été gardés toute la journée après le départ, c'était très pratique.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"value_billing\",\"polarity\":\"negative\",\"quote\":\"Beaucoup trop cher pour ce que c'est : 125 € la nuit pour ça, c'est du vol.\"},{\"theme\":\"check_in_out\",\"polarity\":\"positive\",\"quote\":\"Nos bagages ont été gardés toute la journée après le départ, c'était très pratique.\"}],\"summary_en\":\"Guest found the last-minute wedding stay overpriced at 125 € per night, but praised being able to leave luggage at the hotel all day after checkout.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 116,
+        "output": 559,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00031440000000000005,
+    "latency_ms": 2756
+  }
+}

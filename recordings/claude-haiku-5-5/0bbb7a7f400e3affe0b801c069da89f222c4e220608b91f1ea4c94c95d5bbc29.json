@@ -1,0 +1,26 @@
+{
+  "key": "0bbb7a7f400e3affe0b801c069da89f222c4e220608b91f1ea4c94c95d5bbc29",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "hld-52",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:22:00.467Z",
+  "request_message": "<review>\nHay un ascensor junto a la escalera. Me vino genial poder salir dos horas más tarde de lo habitual y me pareció excelente la relación calidad-precio.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"check_in_out\",\"polarity\":\"positive\",\"quote\":\"Me vino genial poder salir dos horas más tarde de lo habitual\"},{\"theme\":\"value_billing\",\"polarity\":\"positive\",\"quote\":\"me pareció excelente la relación calidad-precio\"}],\"summary_en\":\"The guest says a late check-out two hours later than usual was very helpful and rates the value for money as excellent.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 72,
+        "output": 175,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.000118,
+    "latency_ms": 1068
+  }
+}

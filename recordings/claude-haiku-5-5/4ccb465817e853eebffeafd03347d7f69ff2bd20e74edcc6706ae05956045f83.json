@@ -1,0 +1,26 @@
+{
+  "key": "4ccb465817e853eebffeafd03347d7f69ff2bd20e74edcc6706ae05956045f83",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0199",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:20:02.887Z",
+  "request_message": "<review>\nDas Bett war ein Traum, ich habe so gut geschlafen wie schon lange nicht mehr. Wenn wir etwas brauchten, war es innerhalb weniger Minuten erledigt.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"Das Bett war ein Traum, ich habe so gut geschlafen wie schon lange nicht mehr.\"},{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"Wenn wir etwas brauchten, war es innerhalb weniger Minuten erledigt.\"}],\"summary_en\":\"The guest slept very well on a dreamlike bed and reports that any requests were handled within a few minutes.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 84,
+        "output": 203,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0001332,
+    "latency_ms": 1076
+  }
+}

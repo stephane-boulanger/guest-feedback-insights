@@ -1,0 +1,26 @@
+{
+  "key": "81667b04c85146bfbd5b0120f973f4127e6179b472aedb098e29651b6124d3c6",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "hld-58",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:27:01.344Z",
+  "request_message": "<review>\nÀ deux pas du métro, super pratique, et un accueil vraiment chaleureux. Mais avec ce vacarme à travers la cloison j’ai dû dormir deux heures à tout casser.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"location\",\"polarity\":\"positive\",\"quote\":\"À deux pas du métro, super pratique\"},{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"un accueil vraiment chaleureux\"},{\"theme\":\"room_comfort\",\"polarity\":\"negative\",\"quote\":\"avec ce vacarme à travers la cloison j’ai dû dormir deux heures à tout casser\"}],\"summary_en\":\"Guest praised the convenient location near the metro and the warm welcome, but got very little sleep because of noise through the wall.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 80,
+        "output": 223,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002623,
+    "latency_ms": 1675
+  }
+}

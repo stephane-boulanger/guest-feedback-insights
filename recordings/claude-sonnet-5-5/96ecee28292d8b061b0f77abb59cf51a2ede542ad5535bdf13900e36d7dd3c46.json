@@ -1,0 +1,26 @@
+{
+  "key": "96ecee28292d8b061b0f77abb59cf51a2ede542ad5535bdf13900e36d7dd3c46",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0012",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:23:14.326Z",
+  "request_message": "<review>\nThe pillows were soft but supportive, and the mattress was just firm enough. Overall, a thoroughly enjoyable stay.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"The pillows were soft but supportive, and the mattress was just firm enough.\"}],\"summary_en\":\"The guest enjoyed the stay and praised the soft yet supportive pillows and the comfortably firm mattress.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 56,
+        "output": 137,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.001715,
+    "latency_ms": 1238
+  }
+}

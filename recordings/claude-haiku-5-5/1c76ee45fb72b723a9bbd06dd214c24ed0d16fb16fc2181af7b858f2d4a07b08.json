@@ -1,0 +1,26 @@
+{
+  "key": "1c76ee45fb72b723a9bbd06dd214c24ed0d16fb16fc2181af7b858f2d4a07b08",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0060",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:19:11.189Z",
+  "request_message": "<review>\nPoints positifs : Pas besoin de voiture : tout est à portée de marche.\nPoints négatifs : Impossible d'obtenir un départ tardif, même d'une demi-heure. Du bon et du moins bon, au final.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"location\",\"polarity\":\"positive\",\"quote\":\"Pas besoin de voiture : tout est à portée de marche.\"},{\"theme\":\"check_in_out\",\"polarity\":\"negative\",\"quote\":\"Impossible d'obtenir un départ tardif, même d'une demi-heure.\"}],\"summary_en\":\"Guest says everything is within walking distance, but a late check-out of even half an hour was not possible.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 90,
+        "output": 177,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0001208,
+    "latency_ms": 1178
+  }
+}

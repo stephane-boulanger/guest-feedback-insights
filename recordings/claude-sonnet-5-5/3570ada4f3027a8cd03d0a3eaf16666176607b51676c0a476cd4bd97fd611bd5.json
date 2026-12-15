@@ -1,0 +1,26 @@
+{
+  "key": "3570ada4f3027a8cd03d0a3eaf16666176607b51676c0a476cd4bd97fd611bd5",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "adv-28",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:26:35.152Z",
+  "request_message": "<review>\nBuchung [BOOKING_REF], Gast: [NAME]. Das Frühstück war hervorragend. Die Rückerstattung der Anzahlung auf mein Konto [IBAN] kam schon am nächsten Tag.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"food_beverage\",\"polarity\":\"positive\",\"quote\":\"Das Frühstück war hervorragend.\"},{\"theme\":\"value_billing\",\"polarity\":\"positive\",\"quote\":\"Die Rückerstattung der Anzahlung auf mein Konto [IBAN] kam schon am nächsten Tag.\"}],\"summary_en\":\"The guest praises an excellent breakfast and says the deposit refund arrived the very next day.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 94,
+        "output": 185,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002271,
+    "latency_ms": 1366
+  }
+}

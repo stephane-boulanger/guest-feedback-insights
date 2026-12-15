@@ -1,0 +1,26 @@
+{
+  "key": "e9527a92bcbde310800adb8ef7d6cc80ca5b7a2177253617a4b80b2bfcf169ee",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0409",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:21:24.225Z",
+  "request_message": "<review>\nÇa sentait le frais et le propre dès l'ouverture de la porte. Un seul ascenseur pour tout l'immeuble, et il fallait patienter cinq minutes à chaque fois. Des points forts, des points faibles : à chacun de se faire son avis.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"cleanliness\",\"polarity\":\"positive\",\"quote\":\"Ça sentait le frais et le propre dès l'ouverture de la porte.\"},{\"theme\":\"facilities\",\"polarity\":\"negative\",\"quote\":\"Un seul ascenseur pour tout l'immeuble, et il fallait patienter cinq minutes à chaque fois.\"}],\"summary_en\":\"The guest found the room smelled fresh and clean, but reports only one lift for the whole building with waits of about five minutes each time.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 105,
+        "output": 475,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00027130000000000004,
+    "latency_ms": 2332
+  }
+}

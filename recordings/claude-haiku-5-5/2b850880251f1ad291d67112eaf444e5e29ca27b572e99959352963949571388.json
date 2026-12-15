@@ -1,0 +1,26 @@
+{
+  "key": "2b850880251f1ad291d67112eaf444e5e29ca27b572e99959352963949571388",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0303",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:20:41.282Z",
+  "request_message": "<review>\nLes ascenseurs étaient rapides, nous n'avons jamais attendu. Le repas commandé en chambre est arrivé chaud, savoureux et joliment dressé.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"facilities\",\"polarity\":\"positive\",\"quote\":\"Les ascenseurs étaient rapides, nous n'avons jamais attendu.\"},{\"theme\":\"food_beverage\",\"polarity\":\"positive\",\"quote\":\"Le repas commandé en chambre est arrivé chaud, savoureux et joliment dressé.\"}],\"summary_en\":\"The guest found the lifts fast with no waiting, and the room service meal arrived hot, tasty and nicely presented.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 74,
+        "output": 198,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0001297,
+    "latency_ms": 1179
+  }
+}

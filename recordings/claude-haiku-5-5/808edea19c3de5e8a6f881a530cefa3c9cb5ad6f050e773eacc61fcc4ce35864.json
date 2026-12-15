@@ -1,0 +1,26 @@
+{
+  "key": "808edea19c3de5e8a6f881a530cefa3c9cb5ad6f050e773eacc61fcc4ce35864",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0301",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:20:40.709Z",
+  "request_message": "<review>\nMein Name ist [NAME]. Man hat uns stets mit einem Lächeln begrüßt, und kein Wunsch war zu viel. Der Fernseher fand keine Sender, die Bedienung war ein Rätsel. Für eine Rückmeldung nutzen Sie bitte [EMAIL].\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"Man hat uns stets mit einem Lächeln begrüßt, und kein Wunsch war zu viel.\"},{\"theme\":\"connectivity\",\"polarity\":\"negative\",\"quote\":\"Der Fernseher fand keine Sender, die Bedienung war ein Rätsel.\"}],\"summary_en\":\"Guest praised the friendly staff who were always willing to help, but reported the TV could not find any channels and was hard to operate.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 122,
+        "output": 206,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0001385,
+    "latency_ms": 1205
+  }
+}

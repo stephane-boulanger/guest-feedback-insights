@@ -1,0 +1,26 @@
+{
+  "key": "108fe2275c334be94198dd7b25e8a7df66d28e8f02e2d37bb6b503c1e455157b",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0187",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:24:33.234Z",
+  "request_message": "<review>\nViajé por trabajo y me quedé tres noches. Me robaron la cámara y el portátil mientras estábamos fuera. Todo estaba impecable, desde las sábanas hasta el baño.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"mixed\",\"urgency\":\"high\",\"themes\":[{\"theme\":\"safety\",\"polarity\":\"negative\",\"quote\":\"Me robaron la cámara y el portátil mientras estábamos fuera.\"},{\"theme\":\"cleanliness\",\"polarity\":\"positive\",\"quote\":\"Todo estaba impecable, desde las sábanas hasta el baño.\"}],\"summary_en\":\"The guest had a camera and laptop stolen from the room during a three-night business stay, though the room and bathroom were spotlessly clean.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 82,
+        "output": 191,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002307,
+    "latency_ms": 2121
+  }
+}

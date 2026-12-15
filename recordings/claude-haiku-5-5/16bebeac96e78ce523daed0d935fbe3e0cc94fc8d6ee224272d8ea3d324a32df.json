@@ -1,0 +1,26 @@
+{
+  "key": "16bebeac96e78ce523daed0d935fbe3e0cc94fc8d6ee224272d8ea3d324a32df",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0352",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:21:01.048Z",
+  "request_message": "<review>\nAsistí a un congreso y pasé allí una semana. Nos trataron con desprecio por ser extranjeros; fue una discriminación clara. El acceso es complicado: calles estrechas, sin señalizar y muy difícil llegar en coche. El spa es minúsculo: con cuatro personas ya estaba lleno.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"negative\",\"urgency\":\"high\",\"themes\":[{\"theme\":\"staff_service\",\"polarity\":\"negative\",\"quote\":\"Nos trataron con desprecio por ser extranjeros; fue una discriminación clara.\"},{\"theme\":\"location\",\"polarity\":\"negative\",\"quote\":\"El acceso es complicado: calles estrechas, sin señalizar y muy difícil llegar en coche.\"},{\"theme\":\"facilities\",\"polarity\":\"negative\",\"quote\":\"El spa es minúsculo: con cuatro personas ya estaba lleno.\"}],\"summary_en\":\"The guest reports being treated with contempt for being foreign, difficult access by car with unmarked narrow streets, and a very small spa that was full with four people.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 124,
+        "output": 258,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00016470000000000002,
+    "latency_ms": 1371
+  }
+}

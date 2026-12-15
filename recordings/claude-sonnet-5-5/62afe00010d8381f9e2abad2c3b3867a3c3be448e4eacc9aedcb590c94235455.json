@@ -1,0 +1,26 @@
+{
+  "key": "62afe00010d8381f9e2abad2c3b3867a3c3be448e4eacc9aedcb590c94235455",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0029",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:23:23.061Z",
+  "request_message": "<review>\nGemessen an dem, was geboten wird, war der Preis mehr als fair.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"value_billing\",\"polarity\":\"positive\",\"quote\":\"Gemessen an dem, was geboten wird, war der Preis mehr als fair.\"}],\"summary_en\":\"The guest felt the price was more than fair for what the hotel offered.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 42,
+        "output": 124,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.001557,
+    "latency_ms": 1093
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "key": "3cdd82ab0704bae07d0b69104aff9c8f05c855dc611e119193bc2b763d503215",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0151",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:24:18.020Z",
+  "request_message": "<review>\nC'était notre première visite, fin octobre. Il est possible de commander un plateau-repas en chambre jusqu'à 22 h. Le chauffage se règle facilement et chauffe vite. Le spa est décevant : un sauna minuscule et bondé, un hammam à peine tiède. Bien à vous, [NAME]\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"food_beverage\",\"polarity\":\"neutral\",\"quote\":\"Il est possible de commander un plateau-repas en chambre jusqu'à 22 h.\"},{\"theme\":\"maintenance\",\"polarity\":\"positive\",\"quote\":\"Le chauffage se règle facilement et chauffe vite.\"},{\"theme\":\"facilities\",\"polarity\":\"negative\",\"quote\":\"Le spa est décevant : un sauna minuscule et bondé, un hammam à peine tiède.\"}],\"summary_en\":\"The guest notes room service tray meals are available until 10 pm and the heating works well, but found the spa disappointing with a tiny crowded sauna and a barely warm steam room.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 124,
+        "output": 265,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.003131,
+    "latency_ms": 1998
+  }
+}

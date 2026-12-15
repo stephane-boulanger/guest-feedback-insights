@@ -1,0 +1,26 @@
+{
+  "key": "2f8f7b04974eadcf623b693bca1ad9a4c8f40e3bb49c62c9155dd8ba56e3158f",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "hld-04",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:26:40.087Z",
+  "request_message": "<review>\nHasta las juntas de los azulejos de la ducha estaban impecables. Da gusto así.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"cleanliness\",\"polarity\":\"positive\",\"quote\":\"Hasta las juntas de los azulejos de la ducha estaban impecables.\"}],\"summary_en\":\"The guest praises the spotless bathroom, noting even the shower tile grout was immaculate.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 47,
+        "output": 132,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.001647,
+    "latency_ms": 1922
+  }
+}

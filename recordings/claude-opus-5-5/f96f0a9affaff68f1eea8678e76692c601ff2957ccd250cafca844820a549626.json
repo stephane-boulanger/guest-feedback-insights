@@ -1,0 +1,26 @@
+{
+  "key": "f96f0a9affaff68f1eea8678e76692c601ff2957ccd250cafca844820a549626",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0097",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:27:58.576Z",
+  "request_message": "<review>\nUne seule nuit, en route vers nos vacances. Le radiateur de la chambre était en panne. Une odeur de tabac froid imprégnait la chambre dès l'entrée. Nous avons fini nos assiettes sans en laisser une miette. Les oreillers étaient plats comme des crêpes. Des points forts, des points faibles : à chacun de se faire son avis. Vous pouvez me contacter au [PHONE] si besoin. Réservation n° [BOOKING_REF].\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"maintenance\",\"polarity\":\"negative\",\"quote\":\"Le radiateur de la chambre était en panne.\"},{\"theme\":\"cleanliness\",\"polarity\":\"negative\",\"quote\":\"Une odeur de tabac froid imprégnait la chambre dès l'entrée.\"},{\"theme\":\"food_beverage\",\"polarity\":\"positive\",\"quote\":\"Nous avons fini nos assiettes sans en laisser une miette.\"},{\"theme\":\"room_comfort\",\"polarity\":\"negative\",\"quote\":\"Les oreillers étaient plats comme des crêpes.\"}],\"summary_en\":\"One-night guest reports a broken radiator, a stale tobacco smell in the room and flat pillows, but enjoyed the meal.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 181,
+        "output": 281,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00681,
+    "latency_ms": 2324
+  }
+}

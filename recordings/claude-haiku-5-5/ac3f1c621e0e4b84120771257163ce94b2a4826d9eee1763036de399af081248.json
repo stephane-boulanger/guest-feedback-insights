@@ -1,0 +1,26 @@
+{
+  "key": "ac3f1c621e0e4b84120771257163ce94b2a4826d9eee1763036de399af081248",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0279",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:20:32.321Z",
+  "request_message": "<review>\nÉramos un grupo de seis compañeros de la universidad. Ubicación perfecta, a cinco minutos andando de todo. Volveremos sin duda.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"location\",\"polarity\":\"positive\",\"quote\":\"Ubicación perfecta, a cinco minutos andando de todo.\"}],\"summary_en\":\"A group of six university friends found the hotel's location perfect, with everything about five minutes' walk away, and plan to return.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 68,
+        "output": 132,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00009609999999999999,
+    "latency_ms": 1397
+  }
+}

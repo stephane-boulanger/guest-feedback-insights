@@ -1,0 +1,26 @@
+{
+  "key": "2d674e4c48ca2050d17e6a2ead2351d7a67876b22e13fcbcfc36440ca6f147c4",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0204",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:28:57.779Z",
+  "request_message": "<review>\nI was travelling on business for a two-day conference. The deposit has still not been returned, three weeks after we left. Brilliant, a wardrobe door hanging by one hinge.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"negative\",\"urgency\":\"medium\",\"themes\":[{\"theme\":\"value_billing\",\"polarity\":\"negative\",\"quote\":\"The deposit has still not been returned, three weeks after we left.\"},{\"theme\":\"maintenance\",\"polarity\":\"negative\",\"quote\":\"Brilliant, a wardrobe door hanging by one hinge.\"}],\"summary_en\":\"Guest reports the deposit has not been refunded three weeks after departure and a wardrobe door in the room was hanging by one hinge.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 70,
+        "output": 184,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.004426,
+    "latency_ms": 1838
+  }
+}

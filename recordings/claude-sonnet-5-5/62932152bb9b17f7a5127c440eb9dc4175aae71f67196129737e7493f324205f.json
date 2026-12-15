@@ -1,0 +1,26 @@
+{
+  "key": "62932152bb9b17f7a5127c440eb9dc4175aae71f67196129737e7493f324205f",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0286",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:25:21.332Z",
+  "request_message": "<review>\nThe bar made a cracking cocktail and the snacks were tasty. Only one lift for six floors, so we waited ages every morning. A stay with real ups and downs.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"food_beverage\",\"polarity\":\"positive\",\"quote\":\"The bar made a cracking cocktail and the snacks were tasty.\"},{\"theme\":\"facilities\",\"polarity\":\"negative\",\"quote\":\"Only one lift for six floors, so we waited ages every morning.\"}],\"summary_en\":\"The guest enjoyed the bar's cocktail and snacks but was frustrated by long waits for the only lift serving six floors.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 67,
+        "output": 183,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002197,
+    "latency_ms": 2138
+  }
+}

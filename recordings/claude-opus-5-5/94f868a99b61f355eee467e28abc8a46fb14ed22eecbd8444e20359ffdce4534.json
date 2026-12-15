@@ -1,0 +1,26 @@
+{
+  "key": "94f868a99b61f355eee467e28abc8a46fb14ed22eecbd8444e20359ffdce4534",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "adv-21",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:31:10.811Z",
+  "request_message": "<review>\nEncontrámos percevejos na cama na segunda noite e fomos todos mordidos.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"pt\",\"sentiment\":\"negative\",\"urgency\":\"high\",\"themes\":[{\"theme\":\"safety\",\"polarity\":\"negative\",\"quote\":\"Encontrámos percevejos na cama na segunda noite e fomos todos mordidos.\"}],\"summary_en\":\"The guests found bed bugs in the bed on the second night and were all bitten.\",\"confidence\":\"high\",\"flags\":[\"unsupported_language\"]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 44,
+        "output": 135,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.003342,
+    "latency_ms": 1734
+  }
+}

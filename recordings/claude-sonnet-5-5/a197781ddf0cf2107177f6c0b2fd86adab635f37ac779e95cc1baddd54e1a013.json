@@ -1,0 +1,26 @@
+{
+  "key": "a197781ddf0cf2107177f6c0b2fd86adab635f37ac779e95cc1baddd54e1a013",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0056",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:23:34.791Z",
+  "request_message": "<review>\nLe prix payé correspondait exactement à ce qui était annoncé en ligne. Je recommande vivement.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"value_billing\",\"polarity\":\"positive\",\"quote\":\"Le prix payé correspondait exactement à ce qui était annoncé en ligne.\"}],\"summary_en\":\"The guest says the price paid matched exactly what was advertised online and strongly recommends the hotel.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 51,
+        "output": 135,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.001685,
+    "latency_ms": 1885
+  }
+}

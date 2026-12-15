@@ -1,0 +1,26 @@
+{
+  "key": "8650fe3fd5a5a32fa9a8ef5441b5c3c52e29f2e4b324bbbc736f11a21b4d4300",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0175",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:19:53.850Z",
+  "request_message": "<review>\nSéjour professionnel de deux nuits en milieu de semaine. La chambre est minuscule : impossible d'ouvrir deux valises en même temps. Le restaurant fermait à 21 h, bien trop tôt pour dîner. Nos demandes restaient sans réponse, il fallait toujours relancer.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"room_comfort\",\"polarity\":\"negative\",\"quote\":\"La chambre est minuscule : impossible d'ouvrir deux valises en même temps.\"},{\"theme\":\"food_beverage\",\"polarity\":\"negative\",\"quote\":\"Le restaurant fermait à 21 h, bien trop tôt pour dîner.\"},{\"theme\":\"staff_service\",\"polarity\":\"negative\",\"quote\":\"Nos demandes restaient sans réponse, il fallait toujours relancer.\"}],\"summary_en\":\"Business guest found the room very small, the restaurant closed too early at 9 pm, and requests went unanswered until they were chased.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 120,
+        "output": 249,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0001598,
+    "latency_ms": 1349
+  }
+}

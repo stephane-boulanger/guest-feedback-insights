@@ -1,0 +1,26 @@
+{
+  "key": "34ea9d5c0e36a7cdd529f66a2b17c6407d8ae7ef9e13697a2b2b6e246602c661",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0395",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:21:18.383Z",
+  "request_message": "<review>\nNous avons passé trois nuits ici à l'occasion d'un week-end entre amis. Le couloir n'avait manifestement pas été aspiré depuis des jours : miettes et emballages au sol. De grandes fenêtres, beaucoup de place pour poser les valises et un balcon où l'on respire. Le salon du rez-de-chaussée est un endroit où l'on a envie de traîner avec un livre.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"cleanliness\",\"polarity\":\"negative\",\"quote\":\"Le couloir n'avait manifestement pas été aspiré depuis des jours : miettes et emballages au sol.\"},{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"De grandes fenêtres, beaucoup de place pour poser les valises et un balcon où l'on respire.\"},{\"theme\":\"facilities\",\"polarity\":\"positive\",\"quote\":\"Le salon du rez-de-chaussée est un endroit où l'on a envie de traîner avec un livre.\"}],\"summary_en\":\"Guest stayed three nights with friends; found the corridor dirty with crumbs and wrappers, but liked the large windows, space, balcony and ground-floor lounge.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 155,
+        "output": 291,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0001843,
+    "latency_ms": 1382
+  }
+}

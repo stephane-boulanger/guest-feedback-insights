@@ -1,0 +1,26 @@
+{
+  "key": "342d1c9106bb108a09a5808d2cc332d6ccb97f9fae38fb47f7b6719d995cc622",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0130",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:19:37.888Z",
+  "request_message": "<review>\nVeníamos a celebrar nuestro aniversario de bodas. Lo bueno: No hicimos cola ni un minuto, ni a la llegada ni a la salida.\nLo malo: La tele solo cogía cuatro canales y la señal se cortaba.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"check_in_out\",\"polarity\":\"positive\",\"quote\":\"No hicimos cola ni un minuto, ni a la llegada ni a la salida.\"},{\"theme\":\"connectivity\",\"polarity\":\"negative\",\"quote\":\"La tele solo cogía cuatro canales y la señal se cortaba.\"}],\"summary_en\":\"The couple celebrating their anniversary had no queue at check-in or check-out, but the TV got only four channels and the signal kept cutting out.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 103,
+        "output": 198,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0001326,
+    "latency_ms": 1226
+  }
+}

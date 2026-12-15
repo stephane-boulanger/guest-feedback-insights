@@ -1,0 +1,26 @@
+{
+  "key": "4609eea15397c8b0413bc9ac794030702904c254dabaccd78e6c51a5b5d39fab",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0283",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:20:35.031Z",
+  "request_message": "<review>\nWenn wir etwas brauchten, war es innerhalb weniger Minuten erledigt. Die Zimmer stehen ab 15 Uhr zur Verfügung. Das Bett war ein Traum, ich habe so gut geschlafen wie schon lange nicht mehr. Von uns eine klare Empfehlung.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"Wenn wir etwas brauchten, war es innerhalb weniger Minuten erledigt.\"},{\"theme\":\"check_in_out\",\"polarity\":\"neutral\",\"quote\":\"Die Zimmer stehen ab 15 Uhr zur Verfügung.\"},{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"Das Bett war ein Traum, ich habe so gut geschlafen wie schon lange nicht mehr.\"}],\"summary_en\":\"The guest says requests were handled within minutes, rooms are available from 15:00, and the bed was excellent, so they recommend the hotel.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 126,
+        "output": 267,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0001694,
+    "latency_ms": 1955
+  }
+}

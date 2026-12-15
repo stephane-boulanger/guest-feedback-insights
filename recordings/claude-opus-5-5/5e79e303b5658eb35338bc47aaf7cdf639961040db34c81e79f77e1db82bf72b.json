@@ -1,0 +1,26 @@
+{
+  "key": "5e79e303b5658eb35338bc47aaf7cdf639961040db34c81e79f77e1db82bf72b",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0134",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:28:20.238Z",
+  "request_message": "<review>\nPoints positifs : Le chauffage se règle facilement et chauffe vite. Un départ tardif nous a été accordé sans aucune difficulté.\nPoints négatifs : Nous avons découvert des punaises de lit dans le matelas, avec des piqûres sur tout le corps le matin. Notre vue donnait sur un mur en béton à deux mètres de la fenêtre. Un séjour en demi-teinte.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"mixed\",\"urgency\":\"high\",\"themes\":[{\"theme\":\"maintenance\",\"polarity\":\"positive\",\"quote\":\"Le chauffage se règle facilement et chauffe vite.\"},{\"theme\":\"check_in_out\",\"polarity\":\"positive\",\"quote\":\"Un départ tardif nous a été accordé sans aucune difficulté.\"},{\"theme\":\"safety\",\"polarity\":\"negative\",\"quote\":\"Nous avons découvert des punaises de lit dans le matelas, avec des piqûres sur tout le corps le matin.\"},{\"theme\":\"room_comfort\",\"polarity\":\"negative\",\"quote\":\"Notre vue donnait sur un mur en béton à deux mètres de la fenêtre.\"}],\"summary_en\":\"Guest praised the easy heating and a granted late check-out, but found bed bugs in the mattress with bites all over and had a view of a concrete wall.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 155,
+        "output": 311,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.007306,
+    "latency_ms": 2521
+  }
+}

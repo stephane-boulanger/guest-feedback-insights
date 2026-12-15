@@ -1,0 +1,26 @@
+{
+  "key": "42f52f6f98870fb270a8eed8436a37467ff43c598d484554ae3545bdc3571518",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "hld-51",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:26:58.847Z",
+  "request_message": "<review>\nDer Herr an der Rezeption hat mich von oben herab behandelt. Sowas muss ich mir im Urlaub wirklich nicht geben.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"staff_service\",\"polarity\":\"negative\",\"quote\":\"Der Herr an der Rezeption hat mich von oben herab behandelt.\"}],\"summary_en\":\"The guest felt the receptionist treated them condescendingly and was unhappy with this behaviour during their holiday.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 66,
+        "output": 137,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.001735,
+    "latency_ms": 1696
+  }
+}

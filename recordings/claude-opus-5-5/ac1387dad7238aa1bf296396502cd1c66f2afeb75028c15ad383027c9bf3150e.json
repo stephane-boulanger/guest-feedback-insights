@@ -1,0 +1,26 @@
+{
+  "key": "ac1387dad7238aa1bf296396502cd1c66f2afeb75028c15ad383027c9bf3150e",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0314",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:29:58.075Z",
+  "request_message": "<review>\nEsperamos cuarenta minutos en la fila para hacer el check-in. Nadie nos hizo sentir como una molestia; todos se desvivieron por nosotros. Localizador de la reserva: [BOOKING_REF]. Un saludo, [NAME].\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"check_in_out\",\"polarity\":\"negative\",\"quote\":\"Esperamos cuarenta minutos en la fila para hacer el check-in.\"},{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"Nadie nos hizo sentir como una molestia; todos se desvivieron por nosotros.\"}],\"summary_en\":\"The guest waited forty minutes in the check-in queue but found the staff extremely attentive and welcoming.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 104,
+        "output": 193,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.004742,
+    "latency_ms": 2910
+  }
+}

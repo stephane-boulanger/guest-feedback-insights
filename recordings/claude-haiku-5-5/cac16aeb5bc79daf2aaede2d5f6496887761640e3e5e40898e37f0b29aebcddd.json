@@ -1,0 +1,26 @@
+{
+  "key": "cac16aeb5bc79daf2aaede2d5f6496887761640e3e5e40898e37f0b29aebcddd",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0315",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:20:47.002Z",
+  "request_message": "<review>\nAsistí a un congreso y pasé allí una semana. Les escribe [NAME], que estuvo alojado la semana pasada. Carísimo para lo que es; no vale lo que cuesta. Salir fue igual de fácil: dejé la tarjeta, firmé y listo en un minuto. Una estancia con luces y sombras. Gracias de antemano. [NAME]\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"value_billing\",\"polarity\":\"negative\",\"quote\":\"Carísimo para lo que es; no vale lo que cuesta.\"},{\"theme\":\"check_in_out\",\"polarity\":\"positive\",\"quote\":\"Salir fue igual de fácil: dejé la tarjeta, firmé y listo en un minuto.\"}],\"summary_en\":\"Guest stayed one week for a congress, found the hotel very expensive for what it offers, but checking out was quick and easy.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 141,
+        "output": 196,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0001354,
+    "latency_ms": 1235
+  }
+}

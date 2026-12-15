@@ -1,0 +1,26 @@
+{
+  "key": "5808de16e7c55997ef4a89d405bcaea90bd4fc81956961d74c1c38148c141a70",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0401",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:26:13.407Z",
+  "request_message": "<review>\nLes cocktails du bar étaient délicieux et bien dosés. Le chauffage se règle facilement et chauffe vite. Les oreillers étaient moelleux, avec le choix entre plusieurs fermetés. Je recommande vivement.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"food_beverage\",\"polarity\":\"positive\",\"quote\":\"Les cocktails du bar étaient délicieux et bien dosés.\"},{\"theme\":\"maintenance\",\"polarity\":\"positive\",\"quote\":\"Le chauffage se règle facilement et chauffe vite.\"},{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"Les oreillers étaient moelleux, avec le choix entre plusieurs fermetés.\"}],\"summary_en\":\"The guest praises the delicious bar cocktails, the easily adjustable and fast heating, and the soft pillows with a choice of firmness, and recommends the hotel.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 97,
+        "output": 254,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002967,
+    "latency_ms": 2503
+  }
+}

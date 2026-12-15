@@ -1,0 +1,26 @@
+{
+  "key": "913341c8f49234e939d239872cfca5d4b7d345b8232cb108a883dc2a65ceb910",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0389",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:30:39.885Z",
+  "request_message": "<review>\nWir sind im Winter für vier Nächte angereist. Alles im Zimmer funktionierte, von der Heizung bis zum Safe. Die Dachterrasse ist ein toller Ort, um den Abend ausklingen zu lassen.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"maintenance\",\"polarity\":\"positive\",\"quote\":\"Alles im Zimmer funktionierte, von der Heizung bis zum Safe.\"},{\"theme\":\"facilities\",\"polarity\":\"positive\",\"quote\":\"Die Dachterrasse ist ein toller Ort, um den Abend ausklingen zu lassen.\"}],\"summary_en\":\"Guest stayed four winter nights; all in-room equipment worked, from heating to safe, and the rooftop terrace was a great place to end the evening.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 98,
+        "output": 210,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.005058,
+    "latency_ms": 1980
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "key": "e4cb5bedb6c06a89a8353c9330f29b59cd997be27b01f68cd2aa3bb406d8f755",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0077",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:19:16.833Z",
+  "request_message": "<review>\nNot once did I tire of the evening menu; everything was full of flavour. Karim went out of their way to help us and was always smiling. Overall, a thoroughly enjoyable stay. I booked under reference [BOOKING_REF].\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"food_beverage\",\"polarity\":\"positive\",\"quote\":\"everything was full of flavour\"},{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"Karim went out of their way to help us and was always smiling\"}],\"summary_en\":\"Guest enjoyed the flavourful evening menu and found staff member Karim very helpful and friendly, describing the stay as thoroughly enjoyable.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 89,
+        "output": 178,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0001212,
+    "latency_ms": 995
+  }
+}

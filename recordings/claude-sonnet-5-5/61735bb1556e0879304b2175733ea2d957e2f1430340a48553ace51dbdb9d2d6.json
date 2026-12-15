@@ -1,0 +1,26 @@
+{
+  "key": "61735bb1556e0879304b2175733ea2d957e2f1430340a48553ace51dbdb9d2d6",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0014",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:23:15.824Z",
+  "request_message": "<review>\nThis was a long weekend away with my partner. Everyone we dealt with was friendly, attentive and genuinely helpful. A stay we will remember fondly.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"Everyone we dealt with was friendly, attentive and genuinely helpful.\"}],\"summary_en\":\"The guest enjoyed a long weekend and praised the friendly, attentive and helpful staff.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 64,
+        "output": 132,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.001681,
+    "latency_ms": 1497
+  }
+}

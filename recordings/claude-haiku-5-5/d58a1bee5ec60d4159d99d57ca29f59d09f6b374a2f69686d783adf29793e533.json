@@ -1,0 +1,26 @@
+{
+  "key": "d58a1bee5ec60d4159d99d57ca29f59d09f6b374a2f69686d783adf29793e533",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0062",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:19:11.834Z",
+  "request_message": "<review>\nLe personnel a été aux petits soins avec nous du début à la fin. Le restaurant propose un menu du jour et une carte courte. Tout s'est bien passé, nous sommes ravis.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"Le personnel a été aux petits soins avec nous du début à la fin.\"},{\"theme\":\"food_beverage\",\"polarity\":\"neutral\",\"quote\":\"Le restaurant propose un menu du jour et une carte courte.\"}],\"summary_en\":\"The guest says staff were very attentive throughout the stay and notes the restaurant offers a daily menu and a short à la carte.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 79,
+        "output": 187,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0001247,
+    "latency_ms": 1387
+  }
+}

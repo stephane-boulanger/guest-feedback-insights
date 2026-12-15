@@ -1,0 +1,26 @@
+{
+  "key": "81602c096c0f1fda9ecb9ddba224217313d88c2681ddf4cf3cd62f40dc22a5ee",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0319",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:25:35.632Z",
+  "request_message": "<review>\nThis was a long weekend away with my partner. Whisper quiet at night; we didn't hear a thing from the street or the neighbours. A stay we will remember fondly.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"Whisper quiet at night; we didn't hear a thing from the street or the neighbours.\"}],\"summary_en\":\"A guest enjoyed a long weekend stay and praised the very quiet room at night, with no noise from the street or neighbours.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 67,
+        "output": 145,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.001817,
+    "latency_ms": 1296
+  }
+}

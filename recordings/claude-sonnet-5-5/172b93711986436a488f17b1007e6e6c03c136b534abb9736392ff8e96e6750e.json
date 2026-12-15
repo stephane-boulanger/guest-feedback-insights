@@ -1,0 +1,26 @@
+{
+  "key": "172b93711986436a488f17b1007e6e6c03c136b534abb9736392ff8e96e6750e",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0142",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:24:14.529Z",
+  "request_message": "<review>\nIch war mit meiner Mutter unterwegs. Um halb zehn war das Buffet schon fast leer und wurde nicht mehr aufgefüllt. Ich würde das Haus nicht weiterempfehlen.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"food_beverage\",\"polarity\":\"negative\",\"quote\":\"Um halb zehn war das Buffet schon fast leer und wurde nicht mehr aufgefüllt.\"}],\"summary_en\":\"The guest found the breakfast buffet almost empty and not refilled at 9:30 and would not recommend the hotel.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 91,
+        "output": 151,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.001925,
+    "latency_ms": 1245
+  }
+}

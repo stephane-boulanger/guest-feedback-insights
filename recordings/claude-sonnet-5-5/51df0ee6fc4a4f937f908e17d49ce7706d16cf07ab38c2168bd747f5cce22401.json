@@ -1,0 +1,26 @@
+{
+  "key": "51df0ee6fc4a4f937f908e17d49ce7706d16cf07ab38c2168bd747f5cce22401",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0403",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:26:12.645Z",
+  "request_message": "<review>\nA group of us came for a weekend reunion. Pros: The bar made a cracking cocktail and the snacks were tasty.\nCons: Pages took minutes to load; I might as well have been on dial-up.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"food_beverage\",\"polarity\":\"positive\",\"quote\":\"The bar made a cracking cocktail and the snacks were tasty.\"},{\"theme\":\"connectivity\",\"polarity\":\"negative\",\"quote\":\"Pages took minutes to load; I might as well have been on dial-up.\"}],\"summary_en\":\"Guest enjoyed the bar's cocktails and snacks but found the internet extremely slow.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 81,
+        "output": 176,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002155,
+    "latency_ms": 1396
+  }
+}

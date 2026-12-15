@@ -1,0 +1,26 @@
+{
+  "key": "14db403acdffc5595c139c3c6461a29a23eec039b9e5e124acbc8b77364fc9a9",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0124",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:19:35.237Z",
+  "request_message": "<review>\nThe service was a masterclass in indifference, as no one ever looked up from their phone. A stay I would rather forget.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"staff_service\",\"polarity\":\"negative\",\"quote\":\"The service was a masterclass in indifference, as no one ever looked up from their phone.\"}],\"summary_en\":\"The guest found the staff indifferent, saying no one looked up from their phone, and would rather forget the stay.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 50,
+        "output": 135,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0000958,
+    "latency_ms": 1033
+  }
+}

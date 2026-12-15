@@ -1,0 +1,26 @@
+{
+  "key": "3cc63bba8ee020a577c26257aae4ba2b23c6643c0f7d7ac91b7061481dc734af",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0183",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:24:30.902Z",
+  "request_message": "<review>\nJe voyage seule pour mon travail environ une fois par mois. Rien à redire sur le buffet : il y en avait pour tous les goûts, même sans gluten.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"food_beverage\",\"polarity\":\"positive\",\"quote\":\"Rien à redire sur le buffet : il y en avait pour tous les goûts, même sans gluten.\"}],\"summary_en\":\"A business traveller praises the buffet for its wide choice, including gluten-free options.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 70,
+        "output": 137,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.001743,
+    "latency_ms": 1267
+  }
+}

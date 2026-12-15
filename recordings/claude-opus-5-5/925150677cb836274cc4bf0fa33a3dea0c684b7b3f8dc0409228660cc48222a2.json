@@ -1,0 +1,26 @@
+{
+  "key": "925150677cb836274cc4bf0fa33a3dea0c684b7b3f8dc0409228660cc48222a2",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0242",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:29:18.839Z",
+  "request_message": "<review>\nLo bueno: La cama era comodísima y dormí de un tirón todas las noches.\nLo malo: Rui nos contestó de mala gana y sin mirarnos. Tiene cosas buenas y otras mejorables, así que lo dejo en un aprobado.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"La cama era comodísima y dormí de un tirón todas las noches.\"},{\"theme\":\"staff_service\",\"polarity\":\"negative\",\"quote\":\"nos contestó de mala gana y sin mirarnos\"}],\"summary_en\":\"The guest found the bed very comfortable and slept well, but a staff member answered them rudely without looking at them.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 105,
+        "output": 177,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.004426,
+    "latency_ms": 2689
+  }
+}

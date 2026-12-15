@@ -1,0 +1,26 @@
+{
+  "key": "08eb3456aa19403832c1aa299db8e16794a50c16848620699d43aa877823f4a4",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0099",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:19:25.462Z",
+  "request_message": "<review>\nLe repas commandé en chambre est arrivé chaud, savoureux et joliment dressé.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"food_beverage\",\"polarity\":\"positive\",\"quote\":\"Le repas commandé en chambre est arrivé chaud, savoureux et joliment dressé.\"}],\"summary_en\":\"The guest reports that the room service meal arrived hot, tasty and nicely presented.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 46,
+        "output": 136,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00009589999999999999,
+    "latency_ms": 947
+  }
+}

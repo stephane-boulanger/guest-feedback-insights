@@ -1,0 +1,26 @@
+{
+  "key": "95b3bb8456238db40aa5b397decaee93857a1b3d1e6ffb46f093427bf1aeadcf",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0353",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:21:01.925Z",
+  "request_message": "<review>\nÜber Pfingsten hatten wir ein paar freie Tage genommen. Das Viertel ist lebendig, mit vielen kleinen Läden und Cafés.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"location\",\"polarity\":\"positive\",\"quote\":\"Das Viertel ist lebendig, mit vielen kleinen Läden und Cafés.\"}],\"summary_en\":\"The guest stayed over Pentecost and described the neighbourhood as lively, with many small shops and cafés.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 71,
+        "output": 278,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0001694,
+    "latency_ms": 1992
+  }
+}

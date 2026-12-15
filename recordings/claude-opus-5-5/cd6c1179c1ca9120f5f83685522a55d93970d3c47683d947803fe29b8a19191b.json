@@ -1,0 +1,26 @@
+{
+  "key": "cd6c1179c1ca9120f5f83685522a55d93970d3c47683d947803fe29b8a19191b",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0027",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:27:20.107Z",
+  "request_message": "<review>\nA group of us came for a weekend reunion. Hello from [NAME]; here are my thoughts on the visit. The gym was cramped, with two treadmills and no free weights. Not once did we have to ask twice for anything. I might return, but only if a few things changed.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"facilities\",\"polarity\":\"negative\",\"quote\":\"The gym was cramped, with two treadmills and no free weights.\"},{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"Not once did we have to ask twice for anything.\"}],\"summary_en\":\"Guest on a group reunion found the gym cramped and poorly equipped but praised staff responsiveness, and might return if things improved.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 98,
+        "output": 176,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.004378,
+    "latency_ms": 2290
+  }
+}

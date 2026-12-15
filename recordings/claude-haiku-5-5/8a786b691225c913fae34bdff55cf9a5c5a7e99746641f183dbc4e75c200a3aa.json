@@ -1,0 +1,26 @@
+{
+  "key": "8a786b691225c913fae34bdff55cf9a5c5a7e99746641f183dbc4e75c200a3aa",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0013",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:18:54.446Z",
+  "request_message": "<review>\nWe were celebrating our anniversary with a short break. Pros: Not once did we need a taxi, since everything was within walking distance.\nCons: The dinner was bland and the pasta overcooked. Overall an average stay, with good moments and less good ones.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"location\",\"polarity\":\"positive\",\"quote\":\"Not once did we need a taxi, since everything was within walking distance.\"},{\"theme\":\"food_beverage\",\"polarity\":\"negative\",\"quote\":\"The dinner was bland and the pasta overcooked.\"}],\"summary_en\":\"Guests on an anniversary break found the hotel within walking distance of everything but thought the dinner was bland and the pasta overcooked.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 95,
+        "output": 179,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0001223,
+    "latency_ms": 1213
+  }
+}

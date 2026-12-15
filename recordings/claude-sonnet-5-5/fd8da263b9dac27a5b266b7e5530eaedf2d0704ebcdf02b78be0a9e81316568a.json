@@ -1,0 +1,26 @@
+{
+  "key": "fd8da263b9dac27a5b266b7e5530eaedf2d0704ebcdf02b78be0a9e81316568a",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0417",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:26:19.258Z",
+  "request_message": "<review>\nLes oreillers étaient moelleux, avec le choix entre plusieurs fermetés. Ça sentait le frais et le propre dès l'ouverture de la porte. Nous reviendrons sans hésiter.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"Les oreillers étaient moelleux, avec le choix entre plusieurs fermetés.\"},{\"theme\":\"cleanliness\",\"polarity\":\"positive\",\"quote\":\"Ça sentait le frais et le propre dès l'ouverture de la porte.\"}],\"summary_en\":\"The guest praised the soft pillows with a choice of firmness and the fresh, clean smell of the room, and would happily return.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 86,
+        "output": 198,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002385,
+    "latency_ms": 1430
+  }
+}

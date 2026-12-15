@@ -1,0 +1,26 @@
+{
+  "key": "12cc69704221049409c9ac64019f02b4b7846371c2488112f95d1452aa327522",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0106",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:23:58.068Z",
+  "request_message": "<review>\nNous avons réservé ce séjour à la dernière minute, pour un mariage chez des amis. Le restaurant fermait à 21 h, bien trop tôt pour dîner.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"food_beverage\",\"polarity\":\"negative\",\"quote\":\"Le restaurant fermait à 21 h, bien trop tôt pour dîner.\"}],\"summary_en\":\"The guest found the hotel restaurant closed far too early at 9 pm to have dinner.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 75,
+        "output": 134,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.001723,
+    "latency_ms": 1595
+  }
+}

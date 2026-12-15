@@ -1,0 +1,26 @@
+{
+  "key": "2f22192b911bbe69ebff828d85f375a90a14994f7fb2f8f853c525c1a47cb8cd",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0096",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:23:52.950Z",
+  "request_message": "<review>\nDie Zimmer stehen ab 15 Uhr zur Verfügung. Das Zimmer war makellos sauber, selbst in den Ecken. Ohne Auto ist man hier aufgeschmissen. Alles in allem ein gemischtes Bild.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"cleanliness\",\"polarity\":\"positive\",\"quote\":\"Das Zimmer war makellos sauber, selbst in den Ecken.\"},{\"theme\":\"location\",\"polarity\":\"negative\",\"quote\":\"Ohne Auto ist man hier aufgeschmissen.\"}],\"summary_en\":\"The guest found the room spotlessly clean but felt the hotel's location is hard to manage without a car.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 104,
+        "output": 176,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002201,
+    "latency_ms": 1399
+  }
+}

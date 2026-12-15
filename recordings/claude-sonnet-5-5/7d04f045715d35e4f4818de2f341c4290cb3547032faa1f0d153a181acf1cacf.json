@@ -1,0 +1,26 @@
+{
+  "key": "7d04f045715d35e4f4818de2f341c4290cb3547032faa1f0d153a181acf1cacf",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0230",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:24:53.958Z",
+  "request_message": "<review>\nWir sind im Winter für vier Nächte angereist. Auf jede Frage bekamen wir sofort eine kompetente Antwort. Gerne jederzeit wieder!\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"Auf jede Frage bekamen wir sofort eine kompetente Antwort.\"}],\"summary_en\":\"The guest stayed four nights in winter and praised the staff for giving immediate, competent answers to every question, and would happily return.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 75,
+        "output": 142,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.001803,
+    "latency_ms": 1199
+  }
+}

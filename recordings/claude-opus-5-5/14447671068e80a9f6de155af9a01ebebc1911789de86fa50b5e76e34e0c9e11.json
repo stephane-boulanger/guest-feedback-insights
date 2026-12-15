@@ -1,0 +1,26 @@
+{
+  "key": "14447671068e80a9f6de155af9a01ebebc1911789de86fa50b5e76e34e0c9e11",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0376",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:30:32.877Z",
+  "request_message": "<review>\nWe travelled with our elderly parents for a week in the spring. Everything smelled fresh and the sheets were crisp. There was a mistake on the invoice, corrected on the spot, but it was irritating all the same. I might return, but only if a few things changed. My booking reference was [BOOKING_REF].\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"cleanliness\",\"polarity\":\"positive\",\"quote\":\"Everything smelled fresh and the sheets were crisp.\"},{\"theme\":\"value_billing\",\"polarity\":\"negative\",\"quote\":\"There was a mistake on the invoice, corrected on the spot, but it was irritating all the same.\"}],\"summary_en\":\"Guest found the room fresh with crisp sheets but was irritated by an invoice error, though it was corrected on the spot.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 111,
+        "output": 189,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00469,
+    "latency_ms": 1741
+  }
+}

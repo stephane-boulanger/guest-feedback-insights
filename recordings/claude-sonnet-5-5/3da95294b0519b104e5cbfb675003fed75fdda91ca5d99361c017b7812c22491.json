@@ -1,0 +1,26 @@
+{
+  "key": "3da95294b0519b104e5cbfb675003fed75fdda91ca5d99361c017b7812c22491",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0337",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:25:44.801Z",
+  "request_message": "<review>\nBooked through the direct offer and saved a good chunk of money. There are bus stops right outside and a direct line to the airport. Highly recommended.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"value_billing\",\"polarity\":\"positive\",\"quote\":\"Booked through the direct offer and saved a good chunk of money.\"},{\"theme\":\"location\",\"polarity\":\"positive\",\"quote\":\"There are bus stops right outside and a direct line to the airport.\"}],\"summary_en\":\"The guest saved money with a direct booking offer and appreciated the bus stops outside and the direct airport line, recommending the hotel.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 60,
+        "output": 177,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002123,
+    "latency_ms": 2234
+  }
+}

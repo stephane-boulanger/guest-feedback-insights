@@ -1,0 +1,26 @@
+{
+  "key": "7ad62e6e448bb4282ded6ef836ea1574c45632d1d5be196f587b6b1a609b7a9a",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0004",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:27:05.710Z",
+  "request_message": "<review>\nDie Auswahl an der Bar war beeindruckend, die Cocktails fantastisch.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"food_beverage\",\"polarity\":\"positive\",\"quote\":\"Die Auswahl an der Bar war beeindruckend, die Cocktails fantastisch.\"}],\"summary_en\":\"The guest praises the impressive bar selection and fantastic cocktails.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 46,
+        "output": 131,
+        "cache_read": 0,
+        "cache_write": 2330
+      }
+    },
+    "cost_usd": 0.014454,
+    "latency_ms": 1915
+  }
+}

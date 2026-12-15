@@ -1,0 +1,26 @@
+{
+  "key": "58eda4240d1642615d45f0252772120419c509dc7b3f9077bfdf9373ae971e10",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0066",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:27:39.909Z",
+  "request_message": "<review>\nWir wollten nach langer Zeit mal wieder ein paar Tage rauskommen. Die kaputte Deckenlampe wurde dreimal gemeldet und ist bis heute nicht ersetzt. Im Zimmer hatte ich gar keinen Netzempfang, nur auf dem Flur ging etwas.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"negative\",\"urgency\":\"medium\",\"themes\":[{\"theme\":\"maintenance\",\"polarity\":\"negative\",\"quote\":\"Die kaputte Deckenlampe wurde dreimal gemeldet und ist bis heute nicht ersetzt.\"},{\"theme\":\"connectivity\",\"polarity\":\"negative\",\"quote\":\"Im Zimmer hatte ich gar keinen Netzempfang, nur auf dem Flur ging etwas.\"}],\"summary_en\":\"Guest reports a broken ceiling lamp reported three times and still not replaced, and no mobile signal in the room, only in the corridor.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 126,
+        "output": 224,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00545,
+    "latency_ms": 2088
+  }
+}

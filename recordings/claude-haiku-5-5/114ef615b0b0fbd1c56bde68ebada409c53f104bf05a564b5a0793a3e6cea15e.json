@@ -1,0 +1,26 @@
+{
+  "key": "114ef615b0b0fbd1c56bde68ebada409c53f104bf05a564b5a0793a3e6cea15e",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0268",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:20:28.516Z",
+  "request_message": "<review>\nLlegamos a las cuatro y la habitación aún no estaba lista.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"check_in_out\",\"polarity\":\"negative\",\"quote\":\"Llegamos a las cuatro y la habitación aún no estaba lista.\"}],\"summary_en\":\"The guest arrived at four o'clock and the room was not yet ready.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 39,
+        "output": 123,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0000887,
+    "latency_ms": 846
+  }
+}

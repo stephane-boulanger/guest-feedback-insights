@@ -1,0 +1,26 @@
+{
+  "key": "252fe36515f87c20557dedf9d4e1f1c2a0e753502589dec877bb52d190684fab",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0196",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:24:38.738Z",
+  "request_message": "<review>\nWe travelled with our elderly parents for a week in the spring. Not once were we disturbed by noise, and the room stayed pleasantly cool in the evening. Not what I would call a smooth arrival: no key, no room and no explanation for over an hour.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"Not once were we disturbed by noise, and the room stayed pleasantly cool in the evening.\"},{\"theme\":\"check_in_out\",\"polarity\":\"negative\",\"quote\":\"no key, no room and no explanation for over an hour\"}],\"summary_en\":\"Guest enjoyed a quiet, pleasantly cool room but had a poor arrival, waiting over an hour with no key, no room and no explanation.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 94,
+        "output": 198,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002401,
+    "latency_ms": 2313
+  }
+}

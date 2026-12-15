@@ -1,0 +1,26 @@
+{
+  "key": "545ba0cc63e78d06841c250d4f0493e4007ec85973ef478c5e19e8b29b0f57d3",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0272",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:25:15.764Z",
+  "request_message": "<review>\nIm Zimmer hatte ich gar keinen Netzempfang, nur auf dem Flur ging etwas.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"connectivity\",\"polarity\":\"negative\",\"quote\":\"Im Zimmer hatte ich gar keinen Netzempfang, nur auf dem Flur ging etwas.\"}],\"summary_en\":\"The guest had no mobile reception in the room and only got a signal in the hallway.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 53,
+        "output": 376,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.004099,
+    "latency_ms": 3995
+  }
+}

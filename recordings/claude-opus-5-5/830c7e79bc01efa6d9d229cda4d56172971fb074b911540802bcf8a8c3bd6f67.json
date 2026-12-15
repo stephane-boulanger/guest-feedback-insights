@@ -1,0 +1,26 @@
+{
+  "key": "830c7e79bc01efa6d9d229cda4d56172971fb074b911540802bcf8a8c3bd6f67",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0079",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:27:47.265Z",
+  "request_message": "<review>\nOur room was not ready at three in the afternoon, so we sat with our suitcases in the lobby. The service was a masterclass in indifference, as no one ever looked up from their phone.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"check_in_out\",\"polarity\":\"negative\",\"quote\":\"Our room was not ready at three in the afternoon, so we sat with our suitcases in the lobby.\"},{\"theme\":\"staff_service\",\"polarity\":\"negative\",\"quote\":\"The service was a masterclass in indifference, as no one ever looked up from their phone.\"}],\"summary_en\":\"The guest's room was not ready at 3 pm, forcing them to wait in the lobby, and staff were indifferent and absorbed in their phones.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 72,
+        "output": 205,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.004854,
+    "latency_ms": 1854
+  }
+}

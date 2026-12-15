@@ -1,0 +1,26 @@
+{
+  "key": "717170f30f82173d0ee2ce1e22611bcd22a945fc7a6d67ae41bc2822bc1af98c",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0063",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:27:37.942Z",
+  "request_message": "<review>\nUne seule nuit, en route vers nos vacances. Nous sommes arrivés vers 17 h et repartis le lendemain à 10 h. Un arrêt de bus se trouve devant l'entrée.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"neutral\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"location\",\"polarity\":\"neutral\",\"quote\":\"Un arrêt de bus se trouve devant l'entrée.\"}],\"summary_en\":\"Guest stayed one night en route to holidays, arriving around 5 pm and leaving at 10 am, noting a bus stop in front of the entrance.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 84,
+        "output": 145,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.003702,
+    "latency_ms": 1763
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "key": "740e2e6bfaa268104e71a7631bdb159b63d5fae1c9fe5800294ab93947f8793d",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0307",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:25:30.756Z",
+  "request_message": "<review>\nSalió más barato de lo que pensábamos y encima nos devolvieron el depósito al instante. La llave digital en el móvil funcionó siempre a la primera.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"value_billing\",\"polarity\":\"positive\",\"quote\":\"Salió más barato de lo que pensábamos y encima nos devolvieron el depósito al instante.\"},{\"theme\":\"connectivity\",\"polarity\":\"positive\",\"quote\":\"La llave digital en el móvil funcionó siempre a la primera.\"}],\"summary_en\":\"The guest found the stay cheaper than expected, got the deposit refunded immediately, and the digital mobile key always worked on the first try.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 69,
+        "output": 197,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002341,
+    "latency_ms": 1618
+  }
+}

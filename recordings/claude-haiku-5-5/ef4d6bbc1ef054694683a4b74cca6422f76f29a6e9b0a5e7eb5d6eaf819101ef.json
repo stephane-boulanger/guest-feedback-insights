@@ -1,0 +1,26 @@
+{
+  "key": "ef4d6bbc1ef054694683a4b74cca6422f76f29a6e9b0a5e7eb5d6eaf819101ef",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "hld-18",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:21:48.263Z",
+  "request_message": "<review>\nTrois heures de visio sans la moindre coupure du wifi. Mention spéciale à la personne de l’accueil qui s’est démenée pour retrouver mon parapluie.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"connectivity\",\"polarity\":\"positive\",\"quote\":\"Trois heures de visio sans la moindre coupure du wifi.\"},{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"Mention spéciale à la personne de l’accueil qui s’est démenée pour retrouver mon parapluie.\"}],\"summary_en\":\"The guest had three hours of video calls without any Wi-Fi interruption and praised a receptionist who worked hard to find their lost umbrella.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 74,
+        "output": 206,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00013370000000000002,
+    "latency_ms": 1332
+  }
+}

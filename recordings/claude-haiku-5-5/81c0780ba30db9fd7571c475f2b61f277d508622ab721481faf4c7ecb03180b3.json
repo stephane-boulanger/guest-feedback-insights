@@ -1,0 +1,26 @@
+{
+  "key": "81c0780ba30db9fd7571c475f2b61f277d508622ab721481faf4c7ecb03180b3",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0425",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:21:28.440Z",
+  "request_message": "<review>\nThere are bus stops right outside and a direct line to the airport. The restaurant served a delicious dinner, and the portions were generous. A stay we will remember fondly. I booked under reference [BOOKING_REF]. Kind regards, [NAME]\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"location\",\"polarity\":\"positive\",\"quote\":\"There are bus stops right outside and a direct line to the airport.\"},{\"theme\":\"food_beverage\",\"polarity\":\"positive\",\"quote\":\"The restaurant served a delicious dinner, and the portions were generous.\"}],\"summary_en\":\"The guest praises the nearby bus stops and airport connection and enjoyed a delicious, generous dinner at the restaurant.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 94,
+        "output": 179,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00012220000000000002,
+    "latency_ms": 1046
+  }
+}

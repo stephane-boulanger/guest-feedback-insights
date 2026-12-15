@@ -1,0 +1,26 @@
+{
+  "key": "2a4ba156bfca0ab561a4a9cdfbb413186c6d6eed1626df3a70fa47b0e77b590a",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0359",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:25:54.381Z",
+  "request_message": "<review>\nI made this trip for a friend's wedding. It was stifling at night, even with the window wide open. The nearest metro stop was a long uphill trek. Great Wi-Fi if you enjoy staring at a loading circle.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"room_comfort\",\"polarity\":\"negative\",\"quote\":\"It was stifling at night, even with the window wide open.\"},{\"theme\":\"location\",\"polarity\":\"negative\",\"quote\":\"The nearest metro stop was a long uphill trek.\"},{\"theme\":\"connectivity\",\"polarity\":\"negative\",\"quote\":\"Great Wi-Fi if you enjoy staring at a loading circle.\"}],\"summary_en\":\"Guest found the room stiflingly hot at night, the metro a long uphill walk away, and the Wi-Fi sarcastically slow.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 85,
+        "output": 223,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002633,
+    "latency_ms": 1553
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "key": "c872e42538892e89e6cb31dad1a24be0980283890be7527575862d02caba9f52",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0229",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:20:12.979Z",
+  "request_message": "<review>\nI was travelling on business for a two-day conference. Not a single hidden fee; the invoice matched the quote exactly. We left with a smile and will recommend it to friends.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"value_billing\",\"polarity\":\"positive\",\"quote\":\"Not a single hidden fee; the invoice matched the quote exactly.\"}],\"summary_en\":\"Guest reports no hidden fees and an invoice matching the quote, and says they will recommend the hotel to friends.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 68,
+        "output": 135,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0000976,
+    "latency_ms": 1104
+  }
+}

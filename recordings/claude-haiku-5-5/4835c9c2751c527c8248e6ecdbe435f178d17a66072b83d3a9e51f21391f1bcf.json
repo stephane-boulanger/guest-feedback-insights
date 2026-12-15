@@ -1,0 +1,26 @@
+{
+  "key": "4835c9c2751c527c8248e6ecdbe435f178d17a66072b83d3a9e51f21391f1bcf",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0213",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:20:06.408Z",
+  "request_message": "<review>\nVeníamos a celebrar nuestro aniversario de bodas. Limpieza de diez. Nos fuimos encantados.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"cleanliness\",\"polarity\":\"positive\",\"quote\":\"Limpieza de diez.\"}],\"summary_en\":\"The guests came to celebrate their wedding anniversary, praised the cleanliness and left very happy.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 57,
+        "output": 117,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0000875,
+    "latency_ms": 902
+  }
+}
