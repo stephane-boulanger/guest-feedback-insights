@@ -58,8 +58,9 @@ export function loadResults(db: DatabaseSync, runId: string): ReviewResult[] {
   return rows.map((r) => JSON.parse(r.json) as ReviewResult);
 }
 
-export function reviewQueue(db: DatabaseSync, runId: string): { review_id: string; queue_reasons: string }[] {
+/** Everything a person must look at: queued reviews and API errors (which keep their own status). */
+export function reviewQueue(db: DatabaseSync, runId: string): { review_id: string; status: string; queue_reasons: string }[] {
   return db
-    .prepare("SELECT review_id, queue_reasons FROM results WHERE run_id = ? AND status = 'queued' ORDER BY review_id")
-    .all(runId) as { review_id: string; queue_reasons: string }[];
+    .prepare("SELECT review_id, status, queue_reasons FROM results WHERE run_id = ? AND status IN ('queued', 'error') ORDER BY review_id")
+    .all(runId) as { review_id: string; status: string; queue_reasons: string }[];
 }
