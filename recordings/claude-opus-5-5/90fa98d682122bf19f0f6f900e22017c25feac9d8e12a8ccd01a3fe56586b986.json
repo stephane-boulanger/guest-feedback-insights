@@ -1,0 +1,26 @@
+{
+  "key": "90fa98d682122bf19f0f6f900e22017c25feac9d8e12a8ccd01a3fe56586b986",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0075",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:27:49.313Z",
+  "request_message": "<review>\nThe fire exit was chained shut and the extinguisher was empty. A stay I would rather forget.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"negative\",\"urgency\":\"high\",\"themes\":[{\"theme\":\"safety\",\"polarity\":\"negative\",\"quote\":\"The fire exit was chained shut and the extinguisher was empty.\"}],\"summary_en\":\"Guest reports a chained-shut fire exit and an empty fire extinguisher, describing a stay they would rather forget.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 45,
+        "output": 133,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.003306,
+    "latency_ms": 6192
+  }
+}

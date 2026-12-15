@@ -1,0 +1,26 @@
+{
+  "key": "656ac54244af63818815ba5980b05d07ad8c263eb1ddf255b7df840a50ecdc87",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0037",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:27:25.391Z",
+  "request_message": "<review>\nFür 190 € pro Nacht bekommt man hier erstaunlich viel.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"value_billing\",\"polarity\":\"positive\",\"quote\":\"Für 190 € pro Nacht bekommt man hier erstaunlich viel.\"}],\"summary_en\":\"The guest finds the nightly rate of 190 euros good value for what the hotel offers.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 42,
+        "output": 131,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.003254,
+    "latency_ms": 1499
+  }
+}

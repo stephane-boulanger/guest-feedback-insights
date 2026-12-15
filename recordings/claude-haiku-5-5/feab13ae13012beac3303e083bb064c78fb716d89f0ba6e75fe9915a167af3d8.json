@@ -1,0 +1,26 @@
+{
+  "key": "feab13ae13012beac3303e083bb064c78fb716d89f0ba6e75fe9915a167af3d8",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0083",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:19:19.090Z",
+  "request_message": "<review>\nWeek-end prolongé avec ma sœur pour son anniversaire. Nadia m'a répondu d'un ton franchement désagréable alors que je posais une simple question. Le repas commandé en chambre est arrivé chaud, savoureux et joliment dressé. Il y avait toujours de la place au parking, jamais besoin de tourner. Je reviendrais peut-être, mais pas les yeux fermés.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"mixed\",\"urgency\":\"medium\",\"themes\":[{\"theme\":\"staff_service\",\"polarity\":\"negative\",\"quote\":\"Nadia m'a répondu d'un ton franchement désagréable alors que je posais une simple question.\"},{\"theme\":\"food_beverage\",\"polarity\":\"positive\",\"quote\":\"Le repas commandé en chambre est arrivé chaud, savoureux et joliment dressé.\"},{\"theme\":\"facilities\",\"polarity\":\"positive\",\"quote\":\"Il y avait toujours de la place au parking, jamais besoin de tourner.\"}],\"summary_en\":\"The guest enjoyed hot, tasty room service and easy parking, but was unhappy with a staff member's rude tone when asking a simple question.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 153,
+        "output": 263,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00017010000000000001,
+    "latency_ms": 1318
+  }
+}

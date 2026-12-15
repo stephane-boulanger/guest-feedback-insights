@@ -1,0 +1,26 @@
+{
+  "key": "d085bb3b8b1c02fb6db95af964b928d1aaf922de400c18ade588c25e5593c418",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0294",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:20:39.696Z",
+  "request_message": "<review>\nSuper, la douche était encore « décorée » des cheveux des précédents occupants, quelle belle attention. Nos bagages ont été gardés toute la journée après le départ, c'était très pratique. Il faisait une chaleur étouffante dans la pièce malgré la fenêtre ouverte. Du bon et du moins bon, au final.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"cleanliness\",\"polarity\":\"negative\",\"quote\":\"la douche était encore « décorée » des cheveux des précédents occupants\"},{\"theme\":\"check_in_out\",\"polarity\":\"positive\",\"quote\":\"Nos bagages ont été gardés toute la journée après le départ, c'était très pratique.\"},{\"theme\":\"room_comfort\",\"polarity\":\"negative\",\"quote\":\"Il faisait une chaleur étouffante dans la pièce malgré la fenêtre ouverte.\"}],\"summary_en\":\"The guest found hair left in the shower, appreciated same-day luggage storage after checkout, and said the room was stiflingly hot despite an open window.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 127,
+        "output": 575,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0003235,
+    "latency_ms": 2835
+  }
+}

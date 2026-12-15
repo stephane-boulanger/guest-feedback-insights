@@ -1,0 +1,26 @@
+{
+  "key": "41519a951c80521c978011b41eb6239ca95cabd91c9836dbc39c7412aa07cb71",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "hld-33",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:21:54.724Z",
+  "request_message": "<review>\nFair price for a weekend and the bathroom was spotless. I'm still in the room and the tap is dripping nonstop. The repair is still outstanding. Could you get it fixed today?\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"mixed\",\"urgency\":\"medium\",\"themes\":[{\"theme\":\"value_billing\",\"polarity\":\"positive\",\"quote\":\"Fair price for a weekend\"},{\"theme\":\"cleanliness\",\"polarity\":\"positive\",\"quote\":\"the bathroom was spotless\"},{\"theme\":\"maintenance\",\"polarity\":\"negative\",\"quote\":\"the tap is dripping nonstop. The repair is still outstanding.\"}],\"summary_en\":\"Guest found the price fair and the bathroom spotless, but a dripping tap in the room has an outstanding repair and they want it fixed today.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 74,
+        "output": 213,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00013720000000000003,
+    "latency_ms": 1911
+  }
+}

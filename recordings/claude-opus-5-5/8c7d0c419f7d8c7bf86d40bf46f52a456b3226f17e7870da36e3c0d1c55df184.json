@@ -1,0 +1,26 @@
+{
+  "key": "8c7d0c419f7d8c7bf86d40bf46f52a456b3226f17e7870da36e3c0d1c55df184",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0105",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:28:01.814Z",
+  "request_message": "<review>\nLa bañera tenía moho en las juntas y olía a humedad.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"cleanliness\",\"polarity\":\"negative\",\"quote\":\"La bañera tenía moho en las juntas y olía a humedad.\"}],\"summary_en\":\"The guest reports mould in the bathtub joints and a damp smell.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 36,
+        "output": 120,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00301,
+    "latency_ms": 1222
+  }
+}

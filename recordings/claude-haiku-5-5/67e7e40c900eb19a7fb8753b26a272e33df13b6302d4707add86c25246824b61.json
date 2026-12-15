@@ -1,0 +1,26 @@
+{
+  "key": "67e7e40c900eb19a7fb8753b26a272e33df13b6302d4707add86c25246824b61",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0412",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:21:23.750Z",
+  "request_message": "<review>\nWe were celebrating our anniversary with a short break. Plenty of sockets next to the bed and USB ports in the wall. Feel free to contact me at [EMAIL] if you need more details.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"connectivity\",\"polarity\":\"positive\",\"quote\":\"Plenty of sockets next to the bed and USB ports in the wall.\"}],\"summary_en\":\"Guest on an anniversary break praised the abundance of bedside sockets and wall USB ports.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 75,
+        "output": 129,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0000953,
+    "latency_ms": 914
+  }
+}

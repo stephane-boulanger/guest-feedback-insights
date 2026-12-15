@@ -1,0 +1,26 @@
+{
+  "key": "9fd86e17ecc1b59fdc9ad83bf5a7f0dd1c33797f818641fc6c6a582846debc84",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0205",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:28:58.065Z",
+  "request_message": "<review>\nWe travelled with our elderly parents for a week in the spring. Not a single hold-up from arrival to departure. Not once did we wait for a lift, even at peak times. We would happily come back.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"check_in_out\",\"polarity\":\"positive\",\"quote\":\"Not a single hold-up from arrival to departure.\"},{\"theme\":\"facilities\",\"polarity\":\"positive\",\"quote\":\"Not once did we wait for a lift, even at peak times.\"}],\"summary_en\":\"Guests travelling with elderly parents had a smooth stay with no delays from arrival to departure and no waiting for lifts, and would return.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 74,
+        "output": 177,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.004302,
+    "latency_ms": 1850
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "key": "aeacc2eb6fecea946ad5438b9f3792f6b18cc89911d78ecaffbe776c2cfe13f8",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "hld-46",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:21:58.828Z",
+  "request_message": "<review>\nJe rêve encore de la tarte fine aux pommes du resto. Un délice !\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"food_beverage\",\"polarity\":\"positive\",\"quote\":\"Je rêve encore de la tarte fine aux pommes du resto. Un délice !\"}],\"summary_en\":\"The guest loved the apple tart from the hotel restaurant and still thinks about it.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 42,
+        "output": 133,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.000094,
+    "latency_ms": 1010
+  }
+}

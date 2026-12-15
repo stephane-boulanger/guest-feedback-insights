@@ -1,0 +1,26 @@
+{
+  "key": "b2d73053c1e93ceca15f8bc5061fd1febe30231006210629ec5649528862b446",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0200",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:24:39.626Z",
+  "request_message": "<review>\nThe pool was lovely and never overcrowded.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"facilities\",\"polarity\":\"positive\",\"quote\":\"The pool was lovely and never overcrowded.\"}],\"summary_en\":\"The guest enjoyed the pool, describing it as lovely and never overcrowded.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 29,
+        "output": 116,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.001451,
+    "latency_ms": 1896
+  }
+}

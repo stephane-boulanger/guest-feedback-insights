@@ -26,8 +26,9 @@ jobs:
       # Unit tests need no network and no key: the model is replayed from recordings/.
       - run: npm test
       - run: npm run data:check
+      # Fails when a committed recording is missing or a written threshold is missed.
       - name: Evaluation (offline replay)
-        run: npm run eval -- --report out/eval-report.md
+        run: npm run eval -- --strict --report out/eval-report.md
       - run: npm run console:build
       - run: npx playwright install --with-deps chromium
       - run: npm run e2e

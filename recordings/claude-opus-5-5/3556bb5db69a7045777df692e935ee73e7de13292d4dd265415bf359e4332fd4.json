@@ -1,0 +1,26 @@
+{
+  "key": "3556bb5db69a7045777df692e935ee73e7de13292d4dd265415bf359e4332fd4",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0302",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:29:49.542Z",
+  "request_message": "<review>\nPros: Ewan remembered our names and asked after our daughter each morning.\nCons: Pages took minutes to load; I might as well have been on dial-up. You can reach me on [PHONE] or by e-mail at [EMAIL]. I booked under reference [BOOKING_REF].\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"Ewan remembered our names and asked after our daughter each morning.\"},{\"theme\":\"connectivity\",\"polarity\":\"negative\",\"quote\":\"Pages took minutes to load; I might as well have been on dial-up.\"}],\"summary_en\":\"Guest praises a staff member who remembered the family personally but complains of very slow internet.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 109,
+        "output": 170,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.004302,
+    "latency_ms": 1857
+  }
+}

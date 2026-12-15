@@ -1,0 +1,26 @@
+{
+  "key": "d6cb1965406a5e2f6adf3f90650c2c52d0ba39aa1dcd2f214bc2402eeb195247",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0424",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:26:21.298Z",
+  "request_message": "<review>\nLes oreillers étaient moelleux, avec le choix entre plusieurs fermetés. Tout s'est bien passé, nous sommes ravis.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"Les oreillers étaient moelleux, avec le choix entre plusieurs fermetés.\"}],\"summary_en\":\"The guests were delighted with their stay and praised the soft pillows with a choice of firmness levels.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 65,
+        "output": 139,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.001753,
+    "latency_ms": 1236
+  }
+}

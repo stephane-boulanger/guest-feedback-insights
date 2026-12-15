@@ -1,0 +1,26 @@
+{
+  "key": "33625055b1af6c76da5e9206bd55a0829934e3abfbe6668d2435443e488f74fc",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "hld-44",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:21:58.102Z",
+  "request_message": "<review>\nLa tarifa de fin de semana nos salió fenomenal para lo que suele costar una noche. Dejo aquí el localizador por si sirve, [BOOKING_REF].\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"value_billing\",\"polarity\":\"positive\",\"quote\":\"La tarifa de fin de semana nos salió fenomenal para lo que suele costar una noche.\"}],\"summary_en\":\"The guest says the weekend rate was excellent compared with what a night usually costs.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 73,
+        "output": 132,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00009659999999999999,
+    "latency_ms": 929
+  }
+}

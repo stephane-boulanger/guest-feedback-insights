@@ -1,0 +1,26 @@
+{
+  "key": "74b3e767650caa41207374916d2443adfae334bc28f5d6a2dc798a653213386d",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0155",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:28:31.231Z",
+  "request_message": "<review>\nEl desayuno era escaso y repetitivo: siempre lo mismo. Me fui con mal sabor de boca.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"food_beverage\",\"polarity\":\"negative\",\"quote\":\"El desayuno era escaso y repetitivo: siempre lo mismo.\"}],\"summary_en\":\"The guest found the breakfast meagre and repetitive and left with a bad impression.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 53,
+        "output": 127,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.003218,
+    "latency_ms": 1277
+  }
+}

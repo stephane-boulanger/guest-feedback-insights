@@ -1,0 +1,26 @@
+{
+  "key": "7428ba1c4d0bfe0f0b9932f9860fa7cbd1afca86010df95e8adedb931fe1d82d",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0288",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:25:21.792Z",
+  "request_message": "<review>\nAucune mauvaise surprise sur la facture : tout était conforme à la réservation.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"value_billing\",\"polarity\":\"positive\",\"quote\":\"Aucune mauvaise surprise sur la facture : tout était conforme à la réservation.\"}],\"summary_en\":\"The guest reports no unpleasant surprises on the invoice, which matched the booking.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 44,
+        "output": 133,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.001651,
+    "latency_ms": 1940
+  }
+}

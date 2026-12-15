@@ -1,0 +1,26 @@
+{
+  "key": "51eb91a4f3f9168765dff58aa67811784c022a1940b6380a867691a77606bca0",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0023",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:23:20.467Z",
+  "request_message": "<review>\nIt was a one-night stopover on the way to a family visit. Every footstep from the room above came straight through the ceiling. Ewan went out of their way to help us and was always smiling. The app crashed every time I tried to unlock the door with my phone.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"room_comfort\",\"polarity\":\"negative\",\"quote\":\"Every footstep from the room above came straight through the ceiling.\"},{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"Ewan went out of their way to help us and was always smiling.\"},{\"theme\":\"connectivity\",\"polarity\":\"negative\",\"quote\":\"The app crashed every time I tried to unlock the door with my phone.\"}],\"summary_en\":\"Guest found the room noisy from upstairs footsteps and the unlock app kept crashing, but praised a staff member who was helpful and friendly.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 91,
+        "output": 231,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002725,
+    "latency_ms": 1920
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "key": "6f6fd25833460500d533472f6d446df1518518ae6e3e7278ecdce5e166e25244",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0178",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:19:55.903Z",
+  "request_message": "<review>\nUne seule nuit, en route vers nos vacances. La note comportait une erreur de calcul, corrigée sur place, mais ça agace. L'enregistrement n'en finissait pas, formulaire sur formulaire pour une simple nuit.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"value_billing\",\"polarity\":\"negative\",\"quote\":\"La note comportait une erreur de calcul, corrigée sur place\"},{\"theme\":\"check_in_out\",\"polarity\":\"negative\",\"quote\":\"L'enregistrement n'en finissait pas, formulaire sur formulaire pour une simple nuit.\"}],\"summary_en\":\"Guest on a one-night stop found a calculation error on the bill, corrected on site, and a slow check-in with many forms to fill in.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 96,
+        "output": 495,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00028040000000000004,
+    "latency_ms": 2495
+  }
+}

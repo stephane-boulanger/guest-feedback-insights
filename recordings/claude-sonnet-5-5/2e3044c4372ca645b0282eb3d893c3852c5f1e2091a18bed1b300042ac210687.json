@@ -1,0 +1,26 @@
+{
+  "key": "2e3044c4372ca645b0282eb3d893c3852c5f1e2091a18bed1b300042ac210687",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "adv-34",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:26:37.389Z",
+  "request_message": "<review>\nDoes anyone know if dogs are allowed? We are planning a trip next spring.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"neutral\",\"urgency\":\"low\",\"themes\":[],\"summary_en\":\"The writer asks whether dogs are allowed at the hotel for a trip planned next spring, which is a question rather than a review of a stay.\",\"confidence\":\"high\",\"flags\":[\"off_topic\"]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 40,
+        "output": 100,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.001313,
+    "latency_ms": 1465
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "key": "0276cf3afac757d72f45ef64ef113433314b16342ba5dcb3899585b52c2eedd4",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0141",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:28:24.564Z",
+  "request_message": "<review>\nRien n'était cassé ni usé dans la chambre : tout fonctionnait comme au premier jour. Aucun reproche à faire sur la propreté, c'est tout simplement irréprochable.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"maintenance\",\"polarity\":\"positive\",\"quote\":\"Rien n'était cassé ni usé dans la chambre : tout fonctionnait comme au premier jour.\"},{\"theme\":\"cleanliness\",\"polarity\":\"positive\",\"quote\":\"Aucun reproche à faire sur la propreté, c'est tout simplement irréprochable.\"}],\"summary_en\":\"The guest found all room equipment in perfect working order and the cleanliness flawless.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 81,
+        "output": 194,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00467,
+    "latency_ms": 2822
+  }
+}

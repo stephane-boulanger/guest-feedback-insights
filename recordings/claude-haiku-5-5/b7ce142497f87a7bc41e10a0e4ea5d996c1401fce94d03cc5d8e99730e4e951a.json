@@ -1,0 +1,26 @@
+{
+  "key": "b7ce142497f87a7bc41e10a0e4ea5d996c1401fce94d03cc5d8e99730e4e951a",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "hld-47",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:21:58.936Z",
+  "request_message": "<review>\nIn zwei Minuten war die Abreise erledigt. Und das WLAN hat selbst beim Hochladen meiner riesigen Dateien super mitgespielt.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"check_in_out\",\"polarity\":\"positive\",\"quote\":\"In zwei Minuten war die Abreise erledigt.\"},{\"theme\":\"connectivity\",\"polarity\":\"positive\",\"quote\":\"das WLAN hat selbst beim Hochladen meiner riesigen Dateien super mitgespielt.\"}],\"summary_en\":\"The guest says check-out took only two minutes and the Wi-Fi worked well even when uploading large files.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 71,
+        "output": 188,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0001244,
+    "latency_ms": 1075
+  }
+}

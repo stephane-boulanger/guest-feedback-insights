@@ -1,0 +1,26 @@
+{
+  "key": "57c7978fefec5f0114b8b0d27271a5350492078fffcf47bfd193e6df17c94db5",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0305",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:20:42.851Z",
+  "request_message": "<review>\nJe voyage seule pour mon travail environ une fois par mois. Aucune trace d'insectes ni de nuisibles, nous avons dormi sans crainte. On avait l'impression de déranger chaque fois qu'on s'adressait à quelqu'un. Impossible d'obtenir un départ tardif, même d'une demi-heure. Chambre spacieuse et lumineuse, avec une vue dégagée sur les toits. Du bon et du moins bon, au final.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"safety\",\"polarity\":\"positive\",\"quote\":\"Aucune trace d'insectes ni de nuisibles, nous avons dormi sans crainte.\"},{\"theme\":\"staff_service\",\"polarity\":\"negative\",\"quote\":\"On avait l'impression de déranger chaque fois qu'on s'adressait à quelqu'un.\"},{\"theme\":\"check_in_out\",\"polarity\":\"negative\",\"quote\":\"Impossible d'obtenir un départ tardif, même d'une demi-heure.\"},{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"Chambre spacieuse et lumineuse, avec une vue dégagée sur les toits.\"}],\"summary_en\":\"The guest, a monthly business traveller, found the room spacious, bright and pest-free, but felt unwelcome with staff and could not get a late check-out.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 174,
+        "output": 322,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00020170000000000002,
+    "latency_ms": 1568
+  }
+}

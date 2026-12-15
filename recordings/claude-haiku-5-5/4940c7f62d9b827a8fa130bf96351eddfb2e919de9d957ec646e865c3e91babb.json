@@ -1,0 +1,26 @@
+{
+  "key": "4940c7f62d9b827a8fa130bf96351eddfb2e919de9d957ec646e865c3e91babb",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0065",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:19:12.899Z",
+  "request_message": "<review>\nI was travelling on business for a two-day conference. Perfect location, a short walk from the old town. Secure private parking was easy to use and the lifts were fast and silent. Not exactly restful: thin walls, a lumpy pillow and traffic noise until 3 a.m. Overall an average stay, with good moments and less good ones. I booked under reference [BOOKING_REF].\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"location\",\"polarity\":\"positive\",\"quote\":\"Perfect location, a short walk from the old town.\"},{\"theme\":\"facilities\",\"polarity\":\"positive\",\"quote\":\"Secure private parking was easy to use and the lifts were fast and silent.\"},{\"theme\":\"room_comfort\",\"polarity\":\"negative\",\"quote\":\"thin walls, a lumpy pillow and traffic noise until 3 a.m.\"}],\"summary_en\":\"Business guest found the location and parking good, but reported thin walls, a lumpy pillow and traffic noise until 3 a.m.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 136,
+        "output": 228,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0001509,
+    "latency_ms": 1318
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "key": "1d12d75319e733e4771f61b0889535def26e2d473d5eb92f5145210c35704fc9",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0244",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:20:20.321Z",
+  "request_message": "<review>\nLo bueno: Todo funcionaba perfectamente: ducha, luces y aire acondicionado. Ubicación perfecta, a cinco minutos andando de todo.\nLo malo: El spa es minúsculo: con cuatro personas ya estaba lleno. Cada vez que pedíamos algo, tardaban una eternidad y había que insistir.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"maintenance\",\"polarity\":\"positive\",\"quote\":\"Todo funcionaba perfectamente: ducha, luces y aire acondicionado.\"},{\"theme\":\"location\",\"polarity\":\"positive\",\"quote\":\"Ubicación perfecta, a cinco minutos andando de todo.\"},{\"theme\":\"facilities\",\"polarity\":\"negative\",\"quote\":\"El spa es minúsculo: con cuatro personas ya estaba lleno.\"},{\"theme\":\"staff_service\",\"polarity\":\"negative\",\"quote\":\"Cada vez que pedíamos algo, tardaban una eternidad y había que insistir.\"}],\"summary_en\":\"The guest found in-room equipment working well and the location perfect, but said the spa is too small and staff were slow to respond to requests.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 136,
+        "output": 292,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0001829,
+    "latency_ms": 2155
+  }
+}

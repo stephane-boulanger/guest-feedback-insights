@@ -1,0 +1,26 @@
+{
+  "key": "7ccaea34eed73e75839d5d533f606f4ef2a197393615b3e012e4f80de363e3fb",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0361",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:21:05.019Z",
+  "request_message": "<review>\nA group of us came for a weekend reunion. Asked to leave our bags for a few hours after departure, we were refused and had to haul them around all day. Two stars at best.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"check_in_out\",\"polarity\":\"negative\",\"quote\":\"Asked to leave our bags for a few hours after departure, we were refused and had to haul them around all day.\"}],\"summary_en\":\"Guests were refused luggage storage after checking out and had to carry their bags around all day.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 67,
+        "output": 135,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0000975,
+    "latency_ms": 911
+  }
+}

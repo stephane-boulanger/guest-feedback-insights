@@ -1,0 +1,26 @@
+{
+  "key": "17903597a6ea6bf82671b28cd2622a4d50ebdaffde309fd12f0ddd11fdaf1d83",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0233",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:24:55.710Z",
+  "request_message": "<review>\nRoom service arrived hot and quickly, and the burger was the best I had had in ages. Booked through the direct offer and saved a good chunk of money. We were told noon for check-out, yet were hassled at 10:30 to leave.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"food_beverage\",\"polarity\":\"positive\",\"quote\":\"Room service arrived hot and quickly, and the burger was the best I had had in ages.\"},{\"theme\":\"value_billing\",\"polarity\":\"positive\",\"quote\":\"Booked through the direct offer and saved a good chunk of money.\"},{\"theme\":\"check_in_out\",\"polarity\":\"negative\",\"quote\":\"We were told noon for check-out, yet were hassled at 10:30 to leave.\"}],\"summary_en\":\"Guest praised hot, fast room service and savings from the direct booking offer, but was pushed to leave at 10:30 despite being told check-out was at noon.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 87,
+        "output": 249,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002897,
+    "latency_ms": 1750
+  }
+}

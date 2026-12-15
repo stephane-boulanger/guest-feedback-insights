@@ -1,0 +1,26 @@
+{
+  "key": "acd93c8395dff5cd752fdbb8a8fe3e9da649731fa9a52e0a8a1966c14b463f06",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0421",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:30:56.639Z",
+  "request_message": "<review>\nNous avons passé trois nuits ici à l'occasion d'un week-end entre amis. Une nuit sans le moindre bruit et à la bonne température : exactement ce qu'il me fallait. On rejoint le centre en un quart d'heure grâce au bus qui s'arrête devant la porte. Je suis joignable par e-mail à [EMAIL] ou au [PHONE]. Dossier [BOOKING_REF], séjour de la semaine dernière.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"Une nuit sans le moindre bruit et à la bonne température : exactement ce qu'il me fallait.\"},{\"theme\":\"location\",\"polarity\":\"positive\",\"quote\":\"On rejoint le centre en un quart d'heure grâce au bus qui s'arrête devant la porte.\"}],\"summary_en\":\"Guest enjoyed a quiet room at a comfortable temperature and convenient bus access to the centre right outside the hotel.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 172,
+        "output": 210,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.005354,
+    "latency_ms": 2101
+  }
+}

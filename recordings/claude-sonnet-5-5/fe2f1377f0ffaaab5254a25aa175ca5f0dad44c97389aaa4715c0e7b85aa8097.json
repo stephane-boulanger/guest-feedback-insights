@@ -1,0 +1,26 @@
+{
+  "key": "fe2f1377f0ffaaab5254a25aa175ca5f0dad44c97389aaa4715c0e7b85aa8097",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0247",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:25:06.063Z",
+  "request_message": "<review>\nNous voyagions en famille, avec deux enfants de six et neuf ans. Équipe souriante, disponible et toujours de bonne humeur. L'enregistrement se fait à partir de 15 h et le départ avant 11 h. Le prix payé correspondait exactement à ce qui était annoncé en ligne. Un grand bravo pour l'insonorisation : nous avons suivi en direct la dispute du couple d'à côté.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"Équipe souriante, disponible et toujours de bonne humeur.\"},{\"theme\":\"value_billing\",\"polarity\":\"positive\",\"quote\":\"Le prix payé correspondait exactement à ce qui était annoncé en ligne.\"},{\"theme\":\"room_comfort\",\"polarity\":\"negative\",\"quote\":\"Un grand bravo pour l'insonorisation : nous avons suivi en direct la dispute du couple d'à côté.\"}],\"summary_en\":\"A family praises the friendly, available staff and a price matching the online offer, but sarcastically complains that soundproofing is poor and they heard the neighbours arguing.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 161,
+        "output": 609,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.006645,
+    "latency_ms": 4775
+  }
+}

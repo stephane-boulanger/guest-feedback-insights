@@ -1,0 +1,26 @@
+{
+  "key": "9e69ec8837f68880d71dcb8a9b6fad6ce499062db7a3ea8eba58cad8fee157bd",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "hld-34",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:26:52.244Z",
+  "request_message": "<review>\nUn vrai régal, la soupe de courge du dîner ! Et pour avoir connu cette chambre avant les travaux, je trouve la réparation du parquet très réussie.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"food_beverage\",\"polarity\":\"positive\",\"quote\":\"Un vrai régal, la soupe de courge du dîner !\"},{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"je trouve la réparation du parquet très réussie\"}],\"summary_en\":\"The guest enjoyed the pumpkin soup at dinner and found the room's floor repair very well done.\",\"confidence\":\"low\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 73,
+        "output": 173,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002109,
+    "latency_ms": 2183
+  }
+}

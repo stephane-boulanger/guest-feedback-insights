@@ -1,0 +1,26 @@
+{
+  "key": "27c303387ec499704f00536cffeccddbea6e31bf2aafe1763a46dbfbf1967183",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0019",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:23:18.798Z",
+  "request_message": "<review>\nUna tarifa honrada y transparente, sin costes escondidos. No tuve ni un solo corte de conexión en toda la semana trabajando desde el cuarto. Cenamos en el restaurante del hotel y la comida estaba deliciosa. Para ser una doble, había mucho espacio para movernos con las maletas abiertas. Una estancia que repetiría con los ojos cerrados.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"value_billing\",\"polarity\":\"positive\",\"quote\":\"Una tarifa honrada y transparente, sin costes escondidos.\"},{\"theme\":\"connectivity\",\"polarity\":\"positive\",\"quote\":\"No tuve ni un solo corte de conexión en toda la semana trabajando desde el cuarto.\"},{\"theme\":\"food_beverage\",\"polarity\":\"positive\",\"quote\":\"Cenamos en el restaurante del hotel y la comida estaba deliciosa.\"},{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"Para ser una doble, había mucho espacio para movernos con las maletas abiertas.\"}],\"summary_en\":\"The guest praises the fair, transparent rate, stable connection for remote work, delicious hotel restaurant food and a spacious double room, and would stay again.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 147,
+        "output": 311,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.003637,
+    "latency_ms": 2300
+  }
+}

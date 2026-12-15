@@ -1,0 +1,26 @@
+{
+  "key": "d8ce3a39396a7c99963efedb4059aed36bbe91591d6aa9a9ea08c77984a95980",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0128",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:19:37.287Z",
+  "request_message": "<review>\nC'était notre première visite, fin octobre. Points positifs : Des gens vraiment attentionnés, qui anticipaient même nos besoins. Les couloirs et le hall étaient toujours nets, la moquette sans la moindre tache.\nPoints négatifs : Arrivés à 16 h, la chambre n'était toujours pas prête : on nous a demandé de repasser plus tard. Rien de bon dans l'assiette : viande sèche, légumes surcuits, sauce sortie d'un sachet. Du bon et du moins bon, au final.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"Des gens vraiment attentionnés, qui anticipaient même nos besoins.\"},{\"theme\":\"cleanliness\",\"polarity\":\"positive\",\"quote\":\"Les couloirs et le hall étaient toujours nets, la moquette sans la moindre tache.\"},{\"theme\":\"check_in_out\",\"polarity\":\"negative\",\"quote\":\"Arrivés à 16 h, la chambre n'était toujours pas prête : on nous a demandé de repasser plus tard.\"},{\"theme\":\"food_beverage\",\"polarity\":\"negative\",\"quote\":\"Rien de bon dans l'assiette : viande sèche, légumes surcuits, sauce sortie d'un sachet.\"}],\"summary_en\":\"First visit in late October: staff were attentive and halls clean, but the room was not ready at 4 pm and the meal was poor.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 200,
+        "output": 335,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0002108,
+    "latency_ms": 1505
+  }
+}

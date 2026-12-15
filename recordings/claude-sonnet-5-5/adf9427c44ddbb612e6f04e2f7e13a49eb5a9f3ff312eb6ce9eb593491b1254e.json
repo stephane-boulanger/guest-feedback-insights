@@ -1,0 +1,26 @@
+{
+  "key": "adf9427c44ddbb612e6f04e2f7e13a49eb5a9f3ff312eb6ce9eb593491b1254e",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0261",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:25:08.625Z",
+  "request_message": "<review>\nWe came as a family of four during the school holidays. Plenty of options for vegetarians and for those avoiding gluten, all clearly labelled. Every footstep from the room above came straight through the ceiling. It could have been better, but it could also have been a lot worse.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"food_beverage\",\"polarity\":\"positive\",\"quote\":\"Plenty of options for vegetarians and for those avoiding gluten, all clearly labelled.\"},{\"theme\":\"room_comfort\",\"polarity\":\"negative\",\"quote\":\"Every footstep from the room above came straight through the ceiling.\"}],\"summary_en\":\"A family praised the clearly labelled vegetarian and gluten-free food options but complained of footstep noise from the room above coming through the ceiling.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 96,
+        "output": 198,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002405,
+    "latency_ms": 1418
+  }
+}

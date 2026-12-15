@@ -1,0 +1,26 @@
+{
+  "key": "e6596a42637947f6035888fc3def62ce775e9cd7b8dc575990aeb38f4c2238f7",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0313",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:25:32.586Z",
+  "request_message": "<review>\nEstuvimos dos noches de paso, de camino a casa de mis padres. Limpieza de diez. Menudo festín de desayuno: dos lonchas de jamón triste y un café aguado. Una de cal y otra de arena.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"cleanliness\",\"polarity\":\"positive\",\"quote\":\"Limpieza de diez.\"},{\"theme\":\"food_beverage\",\"polarity\":\"negative\",\"quote\":\"Menudo festín de desayuno: dos lonchas de jamón triste y un café aguado.\"}],\"summary_en\":\"Guest found the cleanliness excellent but the breakfast very poor, with minimal ham and watery coffee.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 92,
+        "output": 178,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002197,
+    "latency_ms": 1357
+  }
+}

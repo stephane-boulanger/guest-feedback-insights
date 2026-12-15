@@ -1,0 +1,26 @@
+{
+  "key": "ad6b9b5cf9eca4870914bfb004f9b8a3c076e6fe284ae242e0ac1a7673bc7526",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0277",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:20:33.076Z",
+  "request_message": "<review>\nEiner der beiden Aufzüge war außer Betrieb, der andere ewig unterwegs. Das WLAN war quälend langsam, selbst E-Mails luden minutenlang. Die Handtücher hatten gelbliche Flecken und rochen nach Moder. Referenz: [BOOKING_REF]. Mit freundlichen Grüßen, [NAME]\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"facilities\",\"polarity\":\"negative\",\"quote\":\"Einer der beiden Aufzüge war außer Betrieb, der andere ewig unterwegs.\"},{\"theme\":\"connectivity\",\"polarity\":\"negative\",\"quote\":\"Das WLAN war quälend langsam, selbst E-Mails luden minutenlang.\"},{\"theme\":\"cleanliness\",\"polarity\":\"negative\",\"quote\":\"Die Handtücher hatten gelbliche Flecken und rochen nach Moder.\"}],\"summary_en\":\"Guest reports one of two lifts was out of service and the other very slow, slow Wi-Fi, and towels with yellow stains that smelled mouldy.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 142,
+        "output": 610,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0003425,
+    "latency_ms": 2852
+  }
+}

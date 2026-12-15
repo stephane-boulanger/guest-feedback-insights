@@ -1,0 +1,26 @@
+{
+  "key": "54adc34330bdbc85af2e7a5af1590a913af6636be60fd05c881176f7ad1f8501",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0216",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:24:47.922Z",
+  "request_message": "<review>\nI was on my own for a week of work meetings. My name is [NAME], and I travel a fair amount for work. What a peaceful retreat, if you enjoy hearing your neighbours' every conversation until dawn. Not close to the station at all, contrary to what the listing implied. Thanks for reading, [NAME]\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"room_comfort\",\"polarity\":\"negative\",\"quote\":\"What a peaceful retreat, if you enjoy hearing your neighbours' every conversation until dawn.\"},{\"theme\":\"location\",\"polarity\":\"negative\",\"quote\":\"Not close to the station at all, contrary to what the listing implied.\"}],\"summary_en\":\"Guest complains of heavy noise from neighbouring rooms through the night and says the hotel is not close to the station as the listing suggested.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 115,
+        "output": 194,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002403,
+    "latency_ms": 2225
+  }
+}

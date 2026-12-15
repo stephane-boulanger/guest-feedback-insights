@@ -1,0 +1,26 @@
+{
+  "key": "20ba549de8ffa59dfc8ae059ab7076e2afd7ffc0065bc16fca909f49141816ad",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0074",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:23:43.037Z",
+  "request_message": "<review>\nLa llave digital del móvil no abría la puerta ni a la tercera y la aplicación se colgaba.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"connectivity\",\"polarity\":\"negative\",\"quote\":\"La llave digital del móvil no abría la puerta ni a la tercera y la aplicación se colgaba.\"}],\"summary_en\":\"The guest's mobile key failed to open the room door even after several attempts, and the app kept freezing.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 49,
+        "output": 141,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.001741,
+    "latency_ms": 1962
+  }
+}

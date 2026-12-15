@@ -264,6 +264,18 @@ test("a review opened anywhere can be traced, with its quotes marked as evidence
   await expect(dialog).toBeHidden();
   await expect(page).toHaveURL(/#pipeline$/);
   await expect(page.getByRole("button", { name: /Your pick/ })).toHaveAttribute("aria-pressed", "true");
+  // The focus lands on the trace, which is brought into view.
+  await expect(page.locator("ol.trace")).toBeFocused();
+  await expect(page.locator("ol.trace")).toBeInViewport();
+});
+
+test("the sandbox keeps a text past the limit whole and queues it", async ({ page }) => {
+  await open(page, "#pipeline");
+  const box = page.getByRole("textbox", { name: "A guest review, in any language" });
+  const long = "The room was fine. ".repeat(440);
+  await box.fill(long);
+  expect((await box.inputValue()).length).toBe(long.length);
+  await expect(page.locator(".card .decision").last()).toContainText("Sent to a person");
 });
 
 test("the evals view names its landmarks once and scales its bars at 375px", async ({ page }) => {

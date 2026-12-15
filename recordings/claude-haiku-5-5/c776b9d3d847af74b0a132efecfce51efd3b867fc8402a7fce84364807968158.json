@@ -1,0 +1,26 @@
+{
+  "key": "c776b9d3d847af74b0a132efecfce51efd3b867fc8402a7fce84364807968158",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "hld-58",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:22:03.046Z",
+  "request_message": "<review>\nÀ deux pas du métro, super pratique, et un accueil vraiment chaleureux. Mais avec ce vacarme à travers la cloison j’ai dû dormir deux heures à tout casser.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"location\",\"polarity\":\"positive\",\"quote\":\"À deux pas du métro, super pratique\"},{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"un accueil vraiment chaleureux\"},{\"theme\":\"room_comfort\",\"polarity\":\"negative\",\"quote\":\"avec ce vacarme à travers la cloison j’ai dû dormir deux heures à tout casser\"}],\"summary_en\":\"The guest praises the nearby metro access and warm reception but was kept awake for about two hours by noise through the wall.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 80,
+        "output": 221,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0001418,
+    "latency_ms": 1929
+  }
+}

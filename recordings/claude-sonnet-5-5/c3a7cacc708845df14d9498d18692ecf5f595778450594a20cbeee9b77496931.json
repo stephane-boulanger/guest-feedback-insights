@@ -1,0 +1,26 @@
+{
+  "key": "c3a7cacc708845df14d9498d18692ecf5f595778450594a20cbeee9b77496931",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0270",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:25:13.240Z",
+  "request_message": "<review>\nReservamos para un puente de cuatro días con unos amigos. Les escribe [NAME], que estuvo alojado la semana pasada. Temperatura ideal dentro de la habitación, ni frío ni calor. Para cualquier consulta, escríbanme a [EMAIL].\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"Temperatura ideal dentro de la habitación, ni frío ni calor.\"}],\"summary_en\":\"The guest stayed for a long weekend with friends and found the room temperature ideal, neither too cold nor too hot.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 110,
+        "output": 139,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.001843,
+    "latency_ms": 1903
+  }
+}

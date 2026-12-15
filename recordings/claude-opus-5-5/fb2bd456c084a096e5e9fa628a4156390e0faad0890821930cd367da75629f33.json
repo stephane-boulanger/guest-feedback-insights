@@ -1,0 +1,26 @@
+{
+  "key": "fb2bd456c084a096e5e9fa628a4156390e0faad0890821930cd367da75629f33",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0067",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:27:39.804Z",
+  "request_message": "<review>\nI have stayed here twice this year. The concierge had no idea about anything and just shrugged at every question. The bar is open until midnight. I cannot recommend it.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"staff_service\",\"polarity\":\"negative\",\"quote\":\"The concierge had no idea about anything and just shrugged at every question.\"},{\"theme\":\"food_beverage\",\"polarity\":\"neutral\",\"quote\":\"The bar is open until midnight.\"}],\"summary_en\":\"A repeat guest found the concierge unhelpful and uninformed, noted the bar's midnight closing time, and does not recommend the hotel.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 65,
+        "output": 178,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.004286,
+    "latency_ms": 1862
+  }
+}

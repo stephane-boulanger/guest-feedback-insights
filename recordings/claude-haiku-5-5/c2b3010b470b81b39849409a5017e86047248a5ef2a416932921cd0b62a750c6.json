@@ -1,0 +1,26 @@
+{
+  "key": "c2b3010b470b81b39849409a5017e86047248a5ef2a416932921cd0b62a750c6",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0393",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:21:17.793Z",
+  "request_message": "<review>\nWe travelled with our elderly parents for a week in the spring. Check-in took two minutes and our room was ready on arrival. Everything in the room was in perfect working order. The hotel is not on the seafront; it sits one street behind. We would happily come back.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"check_in_out\",\"polarity\":\"positive\",\"quote\":\"Check-in took two minutes and our room was ready on arrival.\"},{\"theme\":\"maintenance\",\"polarity\":\"positive\",\"quote\":\"Everything in the room was in perfect working order.\"},{\"theme\":\"location\",\"polarity\":\"neutral\",\"quote\":\"The hotel is not on the seafront; it sits one street behind.\"}],\"summary_en\":\"Guest with elderly parents praised a quick check-in, a ready room, well-working equipment, and said they would return; the hotel is one street back from the seafront.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 94,
+        "output": 226,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00014570000000000002,
+    "latency_ms": 1197
+  }
+}

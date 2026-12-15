@@ -1,0 +1,26 @@
+{
+  "key": "20f71e19f2a94b285a92e7cb0b69b1e1b85365cc7d6ab22fceaa1f61043dbf77",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0008",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:23:13.000Z",
+  "request_message": "<review>\nWe were celebrating our anniversary with a short break. Pros: Excellent value for money.\nCons: The coffee tasted like dishwater and the juice was watery. It could have been better, but it could also have been a lot worse.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"value_billing\",\"polarity\":\"positive\",\"quote\":\"Excellent value for money.\"},{\"theme\":\"food_beverage\",\"polarity\":\"negative\",\"quote\":\"The coffee tasted like dishwater and the juice was watery.\"}],\"summary_en\":\"Guest found the stay excellent value for money but disliked the weak, poor-tasting coffee and watery juice.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 85,
+        "output": 165,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002053,
+    "latency_ms": 1640
+  }
+}

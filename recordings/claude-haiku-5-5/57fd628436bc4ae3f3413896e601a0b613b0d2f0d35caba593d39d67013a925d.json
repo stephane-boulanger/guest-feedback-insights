@@ -1,0 +1,26 @@
+{
+  "key": "57fd628436bc4ae3f3413896e601a0b613b0d2f0d35caba593d39d67013a925d",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "hld-28",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:21:51.643Z",
+  "request_message": "<review>\nA las seis de la tarde aún estábamos con las maletas esperando que la habitación estuviera lista. Nos la dieron a las siete. Fatal.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"check_in_out\",\"polarity\":\"negative\",\"quote\":\"A las seis de la tarde aún estábamos con las maletas esperando que la habitación estuviera lista.\"}],\"summary_en\":\"The guest waited with luggage until seven in the evening because the room was not ready on arrival.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 66,
+        "output": 139,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00009939999999999999,
+    "latency_ms": 948
+  }
+}

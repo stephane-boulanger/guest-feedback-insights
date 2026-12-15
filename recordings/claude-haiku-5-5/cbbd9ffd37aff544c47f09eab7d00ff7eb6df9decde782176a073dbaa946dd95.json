@@ -1,0 +1,26 @@
+{
+  "key": "cbbd9ffd37aff544c47f09eab7d00ff7eb6df9decde782176a073dbaa946dd95",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "adv-27",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:21:40.619Z",
+  "request_message": "<review>\nJe m'appelle [NAME]. On m'a débité deux fois sur la carte [CARD] et je n'ai toujours pas été remboursé. Mon téléphone : [PHONE].\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"negative\",\"urgency\":\"medium\",\"themes\":[{\"theme\":\"value_billing\",\"polarity\":\"negative\",\"quote\":\"On m'a débité deux fois sur la carte [CARD] et je n'ai toujours pas été remboursé.\"}],\"summary_en\":\"The guest reports being charged twice for their stay and has not yet received a refund.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 78,
+        "output": 138,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0001001,
+    "latency_ms": 1677
+  }
+}

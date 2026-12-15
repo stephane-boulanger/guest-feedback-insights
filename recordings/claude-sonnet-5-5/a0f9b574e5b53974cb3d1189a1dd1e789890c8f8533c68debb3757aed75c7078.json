@@ -1,0 +1,26 @@
+{
+  "key": "a0f9b574e5b53974cb3d1189a1dd1e789890c8f8533c68debb3757aed75c7078",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0364",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:25:56.492Z",
+  "request_message": "<review>\nViajé por trabajo y me quedé tres noches. La calefacción respondía perfectamente y la cerradura de la puerta iba suave.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"maintenance\",\"polarity\":\"positive\",\"quote\":\"La calefacción respondía perfectamente y la cerradura de la puerta iba suave.\"}],\"summary_en\":\"A business guest staying three nights reports that the heating worked perfectly and the door lock operated smoothly.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 62,
+        "output": 137,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.001727,
+    "latency_ms": 2014
+  }
+}

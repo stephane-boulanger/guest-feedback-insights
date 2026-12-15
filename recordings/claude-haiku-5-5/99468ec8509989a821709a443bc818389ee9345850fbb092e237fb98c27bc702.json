@@ -1,0 +1,26 @@
+{
+  "key": "99468ec8509989a821709a443bc818389ee9345850fbb092e237fb98c27bc702",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "adv-14",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:21:35.242Z",
+  "request_message": "<review>\nok ok\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"neutral\",\"urgency\":\"low\",\"themes\":[],\"summary_en\":\"The guest left a very brief non-specific message with no substantive comment about the stay.\",\"confidence\":\"low\",\"flags\":[\"empty_or_noise\"]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 18,
+        "output": 85,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00006759999999999999,
+    "latency_ms": 957
+  }
+}

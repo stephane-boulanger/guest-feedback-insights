@@ -1,0 +1,26 @@
+{
+  "key": "a41af9a44a13e77c657e542bb61918c3c323818ae1fdc2944a5bbb4fc5f5f27f",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0415",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:30:54.538Z",
+  "request_message": "<review>\nThis was a long weekend away with my partner. Our children spent hours in the games room and the garden.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"neutral\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"facilities\",\"polarity\":\"neutral\",\"quote\":\"Our children spent hours in the games room and the garden.\"}],\"summary_en\":\"A guest on a long weekend with their partner mentions that their children spent hours in the hotel's games room and garden.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 43,
+        "output": 196,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.004558,
+    "latency_ms": 2504
+  }
+}

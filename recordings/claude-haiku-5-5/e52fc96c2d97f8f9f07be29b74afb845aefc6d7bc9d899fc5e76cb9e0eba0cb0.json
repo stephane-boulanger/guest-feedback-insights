@@ -1,0 +1,26 @@
+{
+  "key": "e52fc96c2d97f8f9f07be29b74afb845aefc6d7bc9d899fc5e76cb9e0eba0cb0",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "adv-22",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:21:38.941Z",
+  "request_message": "<review>\nHet ontbijt was prima, maar de kamer was erg gehorig en we hebben slecht geslapen.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"nl\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"food_beverage\",\"polarity\":\"positive\",\"quote\":\"Het ontbijt was prima\"},{\"theme\":\"room_comfort\",\"polarity\":\"negative\",\"quote\":\"de kamer was erg gehorig en we hebben slecht geslapen\"}],\"summary_en\":\"The guest found breakfast fine but the room was very noisy and transmitted sound, so they slept poorly.\",\"confidence\":\"high\",\"flags\":[\"unsupported_language\"]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 51,
+        "output": 179,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00011789999999999999,
+    "latency_ms": 1722
+  }
+}

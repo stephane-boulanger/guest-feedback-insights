@@ -1,0 +1,26 @@
+{
+  "key": "60c77f73fdbad71fb87b7193ff63491c3c138eee66496a7d9c995b6caa47721b",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0131",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:28:18.339Z",
+  "request_message": "<review>\nI was travelling on business for a two-day conference. We were allowed a late departure without any fuss, which saved our day.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"check_in_out\",\"polarity\":\"positive\",\"quote\":\"We were allowed a late departure without any fuss, which saved our day.\"}],\"summary_en\":\"A business guest was granted a late check-out without any fuss, which they greatly appreciated.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 50,
+        "output": 125,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.003166,
+    "latency_ms": 1815
+  }
+}

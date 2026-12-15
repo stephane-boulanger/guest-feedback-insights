@@ -1,0 +1,26 @@
+{
+  "key": "6a033a919bf923465cf495816aaa340d5e040a223055524fa88c98a738f53609",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0046",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:19:05.702Z",
+  "request_message": "<review>\nJ'ai repoussé mon assiette après deux bouchées.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"food_beverage\",\"polarity\":\"negative\",\"quote\":\"J'ai repoussé mon assiette après deux bouchées.\"}],\"summary_en\":\"The guest pushed away their plate after only two bites, indicating the meal was unappetising.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 35,
+        "output": 126,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0000898,
+    "latency_ms": 926
+  }
+}

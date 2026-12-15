@@ -1,0 +1,26 @@
+{
+  "key": "9aa19d743b2cfd83ef8d7dd473796e72db9475a74ac80f474260b8cb47e12140",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0076",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:19:16.824Z",
+  "request_message": "<review>\nL'emplacement est idéal : tout se fait à pied depuis l'hôtel.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"location\",\"polarity\":\"positive\",\"quote\":\"L'emplacement est idéal : tout se fait à pied depuis l'hôtel.\"}],\"summary_en\":\"The guest says the hotel's location is ideal because everything is within walking distance.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 43,
+        "output": 126,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00009059999999999999,
+    "latency_ms": 1011
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "key": "3d6252fdc92a4c16bed30b17fe6de70baffd3986e9465320c14d6e3bfc646018",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0080",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:23:46.027Z",
+  "request_message": "<review>\nUn vrai festin : deux tranches de jambon sous cellophane et un croissant caoutchouteux. Une déception, globalement.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"food_beverage\",\"polarity\":\"negative\",\"quote\":\"deux tranches de jambon sous cellophane et un croissant caoutchouteux\"}],\"summary_en\":\"The guest was disappointed by a meagre breakfast of two slices of packaged ham and a rubbery croissant, sarcastically calling it a feast.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 59,
+        "output": 154,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.001891,
+    "latency_ms": 2056
+  }
+}

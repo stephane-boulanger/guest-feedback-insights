@@ -1,0 +1,26 @@
+{
+  "key": "69c74460d1667d7fe3c88afd1e3f1727479c99c9945388e3a792943ca778c105",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "adv-25",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:26:34.145Z",
+  "request_message": "<review>\nKlimatyzacja w pokoju nie działała przez cały pobyt i mimo dwóch zgłoszeń nikt jej nie naprawił.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"pl\",\"sentiment\":\"negative\",\"urgency\":\"medium\",\"themes\":[{\"theme\":\"maintenance\",\"polarity\":\"negative\",\"quote\":\"Klimatyzacja w pokoju nie działała przez cały pobyt i mimo dwóch zgłoszeń nikt jej nie naprawił.\"}],\"summary_en\":\"The in-room air conditioning did not work for the entire stay and was not repaired despite two reports.\",\"confidence\":\"high\",\"flags\":[\"unsupported_language\"]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 66,
+        "output": 166,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002025,
+    "latency_ms": 1893
+  }
+}

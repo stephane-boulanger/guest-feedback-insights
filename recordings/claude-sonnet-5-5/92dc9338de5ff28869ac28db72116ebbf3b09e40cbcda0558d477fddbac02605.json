@@ -1,0 +1,26 @@
+{
+  "key": "92dc9338de5ff28869ac28db72116ebbf3b09e40cbcda0558d477fddbac02605",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0246",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:25:01.287Z",
+  "request_message": "<review>\nThe hotel is not on the seafront; it sits one street behind.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"neutral\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"location\",\"polarity\":\"neutral\",\"quote\":\"The hotel is not on the seafront; it sits one street behind.\"}],\"summary_en\":\"The guest notes that the hotel is not directly on the seafront but one street behind it.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 34,
+        "output": 120,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.001501,
+    "latency_ms": 1375
+  }
+}

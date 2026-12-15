@@ -1,0 +1,26 @@
+{
+  "key": "04203d7b49077263e0323b9ea931dae169507953df25f5be85dbc1ac4eab6571",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0028",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:27:21.269Z",
+  "request_message": "<review>\nWe travelled with our elderly parents for a week in the spring. Too far from everything, so we needed a taxi every time we went out. Tomás went out of their way to help us and was always smiling. I might return, but only if a few things changed.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"location\",\"polarity\":\"negative\",\"quote\":\"Too far from everything, so we needed a taxi every time we went out.\"},{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"went out of their way to help us and was always smiling\"}],\"summary_en\":\"Guests found the hotel too far from everything, needing taxis, but praised a staff member who was helpful and always smiling.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 86,
+        "output": 171,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00423,
+    "latency_ms": 2837
+  }
+}

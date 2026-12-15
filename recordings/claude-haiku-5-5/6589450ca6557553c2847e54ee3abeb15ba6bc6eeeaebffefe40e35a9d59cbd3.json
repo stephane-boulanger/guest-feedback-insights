@@ -1,0 +1,26 @@
+{
+  "key": "6589450ca6557553c2847e54ee3abeb15ba6bc6eeeaebffefe40e35a9d59cbd3",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0118",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:19:34.800Z",
+  "request_message": "<review>\nI was on my own for a week of work meetings. Not a single hold-up from arrival to departure. A stay we will remember fondly.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"neutral\",\"urgency\":\"low\",\"themes\":[],\"summary_en\":\"Guest on a week-long work trip reports a smooth stay from arrival to departure and says they will remember it fondly.\",\"confidence\":\"low\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 55,
+        "output": 490,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0002738,
+    "latency_ms": 2773
+  }
+}

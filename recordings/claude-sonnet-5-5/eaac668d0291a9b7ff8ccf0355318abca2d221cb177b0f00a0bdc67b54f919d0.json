@@ -1,0 +1,26 @@
+{
+  "key": "eaac668d0291a9b7ff8ccf0355318abca2d221cb177b0f00a0bdc67b54f919d0",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0211",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:24:45.316Z",
+  "request_message": "<review>\nSéjour professionnel de deux nuits en milieu de semaine. Quelqu'un est entré dans notre chambre en pleine nuit avec une clé, nous nous sommes réveillés face à un inconnu. Jan m'a répondu d'un ton franchement désagréable alors que je posais une simple question. Nous ne reviendrons jamais.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"negative\",\"urgency\":\"high\",\"themes\":[{\"theme\":\"safety\",\"polarity\":\"negative\",\"quote\":\"Quelqu'un est entré dans notre chambre en pleine nuit avec une clé, nous nous sommes réveillés face à un inconnu.\"},{\"theme\":\"staff_service\",\"polarity\":\"negative\",\"quote\":\"Jan m'a répondu d'un ton franchement désagréable alors que je posais une simple question.\"}],\"summary_en\":\"A guest reports a stranger entering their room at night with a key, and an unpleasant response from a staff member to a simple question; they will not return.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 132,
+        "output": 222,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002717,
+    "latency_ms": 1858
+  }
+}

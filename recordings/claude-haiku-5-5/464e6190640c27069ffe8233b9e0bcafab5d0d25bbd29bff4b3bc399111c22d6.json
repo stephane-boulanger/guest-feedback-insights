@@ -1,0 +1,26 @@
+{
+  "key": "464e6190640c27069ffe8233b9e0bcafab5d0d25bbd29bff4b3bc399111c22d6",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0286",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:20:35.383Z",
+  "request_message": "<review>\nThe bar made a cracking cocktail and the snacks were tasty. Only one lift for six floors, so we waited ages every morning. A stay with real ups and downs.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"food_beverage\",\"polarity\":\"positive\",\"quote\":\"The bar made a cracking cocktail and the snacks were tasty.\"},{\"theme\":\"facilities\",\"polarity\":\"negative\",\"quote\":\"Only one lift for six floors, so we waited ages every morning.\"}],\"summary_en\":\"Guest praised the bar's cocktails and snacks but found the single lift for six floors caused long morning waits.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 67,
+        "output": 177,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0001185,
+    "latency_ms": 1792
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "key": "c004b39ea3ad6803a22fcee57e1922ad5a4eb1de305379657a3b6a55c8c753b6",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0363",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:21:06.455Z",
+  "request_message": "<review>\nI was on my own for a week of work meetings. Getting to the old town took forty minutes by bus. Overall, a disappointing stay.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"location\",\"polarity\":\"negative\",\"quote\":\"Getting to the old town took forty minutes by bus.\"}],\"summary_en\":\"Guest on a week of work meetings found the trip to the old town took forty minutes by bus and rated the stay disappointing.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 57,
+        "output": 128,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.000093,
+    "latency_ms": 1629
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "key": "7d336a0f70b928ceb088ce52d3a808dcf41a34d3dd1be069c4acc9a6236d5f56",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "hld-16",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:26:44.613Z",
+  "request_message": "<review>\nQué maravilla poder ir andando al casco antiguo en un momento. Y las sábanas, de un blanco impecable.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"location\",\"polarity\":\"positive\",\"quote\":\"Qué maravilla poder ir andando al casco antiguo en un momento.\"},{\"theme\":\"cleanliness\",\"polarity\":\"positive\",\"quote\":\"Y las sábanas, de un blanco impecable.\"}],\"summary_en\":\"The guest loved being able to walk to the old town quickly and found the sheets impeccably white and clean.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 56,
+        "output": 171,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002055,
+    "latency_ms": 1313
+  }
+}

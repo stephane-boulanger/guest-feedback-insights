@@ -1,0 +1,26 @@
+{
+  "key": "73ad665b3c3f93d05b4f006f718a99ea4f518f3509a80ffd5ba8e58e35bff2a9",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0135",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:19:39.919Z",
+  "request_message": "<review>\nPro: Selbst um Mitternacht konnten wir noch ohne Umstände einchecken.\nContra: Eine Servicepauschale wurde uns erst ganz zum Schluss genannt.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"check_in_out\",\"polarity\":\"positive\",\"quote\":\"Selbst um Mitternacht konnten wir noch ohne Umstände einchecken.\"},{\"theme\":\"value_billing\",\"polarity\":\"negative\",\"quote\":\"Eine Servicepauschale wurde uns erst ganz zum Schluss genannt.\"}],\"summary_en\":\"Guest checked in smoothly at midnight but was only told about a service fee at the very end.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 83,
+        "output": 189,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0001261,
+    "latency_ms": 1073
+  }
+}

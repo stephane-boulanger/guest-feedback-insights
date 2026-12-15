@@ -1,0 +1,26 @@
+{
+  "key": "8d0204f625e0fb4cdb798ba62082f066284049fd6a6a11142e5ea2227e4d9f3d",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0265",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:20:27.670Z",
+  "request_message": "<review>\nWe were on a road trip and stopped for two nights. Breakfast was cold, greasy and repetitive. Fire exits were clearly marked and there was a working smoke alarm in the room. I might return, but only if a few things changed.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"food_beverage\",\"polarity\":\"negative\",\"quote\":\"Breakfast was cold, greasy and repetitive.\"},{\"theme\":\"safety\",\"polarity\":\"positive\",\"quote\":\"Fire exits were clearly marked and there was a working smoke alarm in the room.\"}],\"summary_en\":\"Guest stayed two nights on a road trip, found breakfast cold, greasy and repetitive, but praised the clearly marked fire exits and working smoke alarm.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 87,
+        "output": 197,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0001305,
+    "latency_ms": 1117
+  }
+}

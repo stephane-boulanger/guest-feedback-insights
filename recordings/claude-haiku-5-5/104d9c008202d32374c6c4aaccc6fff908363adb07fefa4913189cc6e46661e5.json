@@ -1,0 +1,26 @@
+{
+  "key": "104d9c008202d32374c6c4aaccc6fff908363adb07fefa4913189cc6e46661e5",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0132",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:19:39.006Z",
+  "request_message": "<review>\nThe app let us open the door with our phones, which was brilliant. Highly recommended.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"connectivity\",\"polarity\":\"positive\",\"quote\":\"The app let us open the door with our phones, which was brilliant.\"}],\"summary_en\":\"The guest praised the hotel app, which let them open the door with their phone.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 40,
+        "output": 116,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0000853,
+    "latency_ms": 1118
+  }
+}

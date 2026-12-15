@@ -1,0 +1,26 @@
+{
+  "key": "bba06a43616b87f0bf4ece55ace5b48b348a3bfae49a39f8e3aa3fe40d416f46",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0408",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:30:50.616Z",
+  "request_message": "<review>\nA group of us came for a weekend reunion. Room service arrived hot and quickly, and the burger was the best I had had in ages. The mattress sagged like a hammock and I woke up with a sore back.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"food_beverage\",\"polarity\":\"positive\",\"quote\":\"Room service arrived hot and quickly, and the burger was the best I had had in ages.\"},{\"theme\":\"room_comfort\",\"polarity\":\"negative\",\"quote\":\"The mattress sagged like a hammock and I woke up with a sore back.\"}],\"summary_en\":\"Guest praised fast, hot room service and an excellent burger but complained of a sagging mattress that caused back pain.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 78,
+        "output": 189,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.004558,
+    "latency_ms": 2463
+  }
+}

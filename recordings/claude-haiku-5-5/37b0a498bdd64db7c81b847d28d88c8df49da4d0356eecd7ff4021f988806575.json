@@ -1,0 +1,26 @@
+{
+  "key": "37b0a498bdd64db7c81b847d28d88c8df49da4d0356eecd7ff4021f988806575",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "hld-41",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:21:57.796Z",
+  "request_message": "<review>\nPlenty of room to spread out, even with the travel cot up. The trek up that hill to get here from the tram stop was miserable though.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"Plenty of room to spread out, even with the travel cot up.\"},{\"theme\":\"location\",\"polarity\":\"negative\",\"quote\":\"The trek up that hill to get here from the tram stop was miserable though.\"}],\"summary_en\":\"The guest found the room spacious enough even with a travel cot, but found the walk uphill from the tram stop to the hotel miserable.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 56,
+        "output": 357,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0002074,
+    "latency_ms": 1991
+  }
+}

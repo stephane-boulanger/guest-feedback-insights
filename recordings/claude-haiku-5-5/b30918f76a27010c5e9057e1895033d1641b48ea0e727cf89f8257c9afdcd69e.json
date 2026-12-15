@@ -1,0 +1,26 @@
+{
+  "key": "b30918f76a27010c5e9057e1895033d1641b48ea0e727cf89f8257c9afdcd69e",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0169",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:19:50.453Z",
+  "request_message": "<review>\nI was travelling on business for a two-day conference. The pool is open from 8 a.m. to 8 p.m. Big windows, lovely natural light and thick curtains that blocked it all out when needed. Overall, a thoroughly enjoyable stay.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"facilities\",\"polarity\":\"neutral\",\"quote\":\"The pool is open from 8 a.m. to 8 p.m.\"},{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"Big windows, lovely natural light and thick curtains that blocked it all out when needed.\"}],\"summary_en\":\"Business guest on a two-day conference stay found the pool hours useful and praised the room's windows, light and curtains, overall enjoyable.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 96,
+        "output": 193,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0001294,
+    "latency_ms": 1255
+  }
+}

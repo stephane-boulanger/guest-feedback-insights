@@ -1,0 +1,26 @@
+{
+  "key": "7c7762434aa23cf3057c61a9bafc536a2944c61285e6271a19250e8eaad47db2",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0102",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:19:27.066Z",
+  "request_message": "<review>\nCambiaban las toallas y hacían la cama cada día, y el suelo del baño siempre brillaba.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"cleanliness\",\"polarity\":\"positive\",\"quote\":\"Cambiaban las toallas y hacían la cama cada día, y el suelo del baño siempre brillaba.\"}],\"summary_en\":\"The guest reports that towels and bed were changed daily and the bathroom floor always looked spotless.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 51,
+        "output": 144,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00010039999999999999,
+    "latency_ms": 1067
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "key": "4de2abb00eefc009abee36cd545967c2994d932226dcc7d48ca426e05e75a6e2",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0021",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:18:56.385Z",
+  "request_message": "<review>\nWe were celebrating our anniversary with a short break. Waking up to a view over the rooftops with the morning sun pouring in was a treat. We would happily come back.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"Waking up to a view over the rooftops with the morning sun pouring in was a treat.\"}],\"summary_en\":\"Guest celebrated an anniversary on a short break, enjoyed the rooftop view and morning sun, and would return.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 65,
+        "output": 142,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0001008,
+    "latency_ms": 1037
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "key": "313b72b74477e7fa1c6f2ceada1efb4013d8f8f418586884a1f3dd822d624add",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0070",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:27:42.069Z",
+  "request_message": "<review>\nNous voyagions en famille, avec deux enfants de six et neuf ans. Ça sentait le frais et le propre dès l'ouverture de la porte. Tout s'est bien passé, nous sommes ravis.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"cleanliness\",\"polarity\":\"positive\",\"quote\":\"Ça sentait le frais et le propre dès l'ouverture de la porte.\"}],\"summary_en\":\"A family with two children found the room fresh and clean on arrival and was delighted with their stay.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 87,
+        "output": 131,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.003434,
+    "latency_ms": 2159
+  }
+}

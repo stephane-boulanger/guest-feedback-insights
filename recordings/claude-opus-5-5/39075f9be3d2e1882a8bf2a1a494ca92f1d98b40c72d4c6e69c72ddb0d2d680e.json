@@ -1,0 +1,26 @@
+{
+  "key": "39075f9be3d2e1882a8bf2a1a494ca92f1d98b40c72d4c6e69c72ddb0d2d680e",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0399",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:30:46.066Z",
+  "request_message": "<review>\nNot what I would call a smooth arrival: no key, no room and no explanation for over an hour. A mouse ran across the floor and we saw droppings behind the wardrobe. Not close to the station at all, contrary to what the listing implied. A stay I would rather forget. Thanks for reading, [NAME]\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"negative\",\"urgency\":\"high\",\"themes\":[{\"theme\":\"check_in_out\",\"polarity\":\"negative\",\"quote\":\"no key, no room and no explanation for over an hour\"},{\"theme\":\"safety\",\"polarity\":\"negative\",\"quote\":\"A mouse ran across the floor and we saw droppings behind the wardrobe.\"},{\"theme\":\"location\",\"polarity\":\"negative\",\"quote\":\"Not close to the station at all, contrary to what the listing implied.\"}],\"summary_en\":\"Guest waited over an hour for a key and room without explanation, saw a mouse and droppings in the room, and found the hotel far from the station despite the listing.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 113,
+        "output": 230,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.005518,
+    "latency_ms": 2678
+  }
+}

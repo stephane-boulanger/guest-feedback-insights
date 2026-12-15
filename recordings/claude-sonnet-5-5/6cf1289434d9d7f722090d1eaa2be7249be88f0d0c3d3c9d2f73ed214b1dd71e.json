@@ -1,0 +1,26 @@
+{
+  "key": "6cf1289434d9d7f722090d1eaa2be7249be88f0d0c3d3c9d2f73ed214b1dd71e",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0324",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:25:37.817Z",
+  "request_message": "<review>\nReservamos para un puente de cuatro días con unos amigos. Karim nos atendió con una amabilidad increíble y resolvió todas nuestras dudas. Las toallas y la ropa de cama estaban blanquísimas y bien planchadas.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"Karim nos atendió con una amabilidad increíble y resolvió todas nuestras dudas.\"},{\"theme\":\"cleanliness\",\"polarity\":\"positive\",\"quote\":\"Las toallas y la ropa de cama estaban blanquísimas y bien planchadas.\"}],\"summary_en\":\"The guest praises a staff member's exceptional friendliness and helpfulness, and found the towels and bed linen spotlessly white and well ironed.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 99,
+        "output": 210,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002531,
+    "latency_ms": 1739
+  }
+}

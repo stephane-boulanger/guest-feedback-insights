@@ -1,0 +1,26 @@
+{
+  "key": "84b648b4107ce05c044283940d447c39e53cfe85889d2836c2c58c265d2482e9",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0076",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:27:45.411Z",
+  "request_message": "<review>\nL'emplacement est idéal : tout se fait à pied depuis l'hôtel.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"location\",\"polarity\":\"positive\",\"quote\":\"L'emplacement est idéal : tout se fait à pied depuis l'hôtel.\"}],\"summary_en\":\"The guest praises the ideal location, with everything reachable on foot from the hotel.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 43,
+        "output": 128,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.003198,
+    "latency_ms": 1909
+  }
+}

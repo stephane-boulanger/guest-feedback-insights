@@ -1,0 +1,26 @@
+{
+  "key": "3c1afed363176a47396791c268b7c1a068bd119303fbd0acd72ad1878d17834d",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0432",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:26:25.694Z",
+  "request_message": "<review>\nC'était notre première visite, fin octobre. Nous avons fini nos assiettes sans en laisser une miette. Réservation n° [BOOKING_REF]. Merci et bonne continuation, [NAME]\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"food_beverage\",\"polarity\":\"positive\",\"quote\":\"Nous avons fini nos assiettes sans en laisser une miette.\"}],\"summary_en\":\"A first-time guest visiting in late October enjoyed the food so much that they finished every plate.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 85,
+        "output": 129,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.001693,
+    "latency_ms": 2051
+  }
+}

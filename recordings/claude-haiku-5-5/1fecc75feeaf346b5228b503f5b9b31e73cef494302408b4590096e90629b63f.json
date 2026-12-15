@@ -1,0 +1,26 @@
+{
+  "key": "1fecc75feeaf346b5228b503f5b9b31e73cef494302408b4590096e90629b63f",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0126",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:19:36.661Z",
+  "request_message": "<review>\nNous avons passé trois nuits ici à l'occasion d'un week-end entre amis. On n'entendait strictement rien de la rue, même fenêtre entrouverte. Le départ express m'a évité de faire la queue avant mon train. Réservation n° [BOOKING_REF].\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"On n'entendait strictement rien de la rue, même fenêtre entrouverte.\"},{\"theme\":\"check_in_out\",\"polarity\":\"positive\",\"quote\":\"Le départ express m'a évité de faire la queue avant mon train.\"}],\"summary_en\":\"The guest stayed three nights for a weekend with friends, was not disturbed by street noise, and appreciated the express check-out that avoided a queue.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 111,
+        "output": 325,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00019690000000000002,
+    "latency_ms": 1860
+  }
+}

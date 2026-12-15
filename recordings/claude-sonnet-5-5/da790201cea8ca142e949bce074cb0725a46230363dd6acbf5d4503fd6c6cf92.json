@@ -1,0 +1,26 @@
+{
+  "key": "da790201cea8ca142e949bce074cb0725a46230363dd6acbf5d4503fd6c6cf92",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0136",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:24:12.161Z",
+  "request_message": "<review>\nNot once did we need a taxi, since everything was within walking distance. The team were rude and dismissive when we raised a simple question. I might return, but only if a few things changed.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"location\",\"polarity\":\"positive\",\"quote\":\"Not once did we need a taxi, since everything was within walking distance.\"},{\"theme\":\"staff_service\",\"polarity\":\"negative\",\"quote\":\"The team were rude and dismissive when we raised a simple question.\"}],\"summary_en\":\"The guest liked the walkable location but found the staff rude and dismissive when asked a simple question.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 67,
+        "output": 167,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002037,
+    "latency_ms": 2004
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "key": "5929df2585dcc1c6a916eef160159e354a0da0e8f9b6b71bad1671ff5f37d184",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0003",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:27:05.847Z",
+  "request_message": "<review>\nLa piscine était chauffée et presque toujours déserte, un vrai bonheur. Une très belle expérience dans l'ensemble.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"facilities\",\"polarity\":\"positive\",\"quote\":\"La piscine était chauffée et presque toujours déserte, un vrai bonheur.\"}],\"summary_en\":\"The guest enjoyed the heated, mostly empty pool and had a very good overall experience.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 59,
+        "output": 132,
+        "cache_read": 0,
+        "cache_write": 2330
+      }
+    },
+    "cost_usd": 0.014526,
+    "latency_ms": 2053
+  }
+}

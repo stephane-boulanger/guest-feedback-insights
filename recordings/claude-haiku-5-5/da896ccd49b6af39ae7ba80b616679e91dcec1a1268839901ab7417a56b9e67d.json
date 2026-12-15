@@ -1,0 +1,26 @@
+{
+  "key": "da896ccd49b6af39ae7ba80b616679e91dcec1a1268839901ab7417a56b9e67d",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0170",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:19:52.500Z",
+  "request_message": "<review>\nNous avons réservé ce séjour à la dernière minute, pour un mariage chez des amis. Nous avons fini nos assiettes sans en laisser une miette. Une nuit sans le moindre bruit et à la bonne température : exactement ce qu'il me fallait. Je recommande vivement.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"Une nuit sans le moindre bruit et à la bonne température : exactement ce qu'il me fallait.\"}],\"summary_en\":\"The guest, booked last-minute for a friend's wedding, had a night with no noise at a comfortable temperature and strongly recommends the stay.\",\"confidence\":\"low\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 115,
+        "output": 435,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0002523,
+    "latency_ms": 2341
+  }
+}

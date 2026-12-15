@@ -1,0 +1,26 @@
+{
+  "key": "ddce8233150b7d8533f3889c5b147e135d695eae216820bf77a9410d6b1d7ac9",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0239",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:29:16.807Z",
+  "request_message": "<review>\nWe stayed for three nights at the end of September. The Wi-Fi kept dropping and was unusable for video calls. The bar closed at 9 p.m., so we had nowhere to get a drink in the evening. The station is five minutes away on foot, which made getting around easy.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"connectivity\",\"polarity\":\"negative\",\"quote\":\"The Wi-Fi kept dropping and was unusable for video calls.\"},{\"theme\":\"food_beverage\",\"polarity\":\"negative\",\"quote\":\"The bar closed at 9 p.m., so we had nowhere to get a drink in the evening.\"},{\"theme\":\"location\",\"polarity\":\"positive\",\"quote\":\"The station is five minutes away on foot, which made getting around easy.\"}],\"summary_en\":\"Guest reports unreliable Wi-Fi and an early bar closing time, but praises the convenient location near the station.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 101,
+        "output": 232,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00551,
+    "latency_ms": 1987
+  }
+}

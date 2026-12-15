@@ -1,0 +1,26 @@
+{
+  "key": "24250f620091129b85e13ae251a0f57ec10c7a7451f069d5a9d1d851b73de2f4",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "hld-01",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:26:38.165Z",
+  "request_message": "<review>\nI was halfway through a question when the chap at the desk turned his back on me. That about sums it up.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"staff_service\",\"polarity\":\"negative\",\"quote\":\"I was halfway through a question when the chap at the desk turned his back on me.\"}],\"summary_en\":\"The guest says a front desk employee turned his back on them in the middle of a question, which they felt summed up their stay.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 44,
+        "output": 133,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.001651,
+    "latency_ms": 1262
+  }
+}

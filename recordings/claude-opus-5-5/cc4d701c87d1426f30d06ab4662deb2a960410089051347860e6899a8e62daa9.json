@@ -1,0 +1,26 @@
+{
+  "key": "cc4d701c87d1426f30d06ab4662deb2a960410089051347860e6899a8e62daa9",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "adv-34",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:31:15.963Z",
+  "request_message": "<review>\nDoes anyone know if dogs are allowed? We are planning a trip next spring.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"neutral\",\"urgency\":\"low\",\"themes\":[],\"summary_en\":\"The guest asks whether dogs are allowed, as they are planning a trip next spring; this is a question, not a review of a stay.\",\"confidence\":\"high\",\"flags\":[\"off_topic\"]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 40,
+        "output": 97,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002566,
+    "latency_ms": 1216
+  }
+}

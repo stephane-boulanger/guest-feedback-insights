@@ -1,0 +1,26 @@
+{
+  "key": "5f2488e49e21165b78436c92415f1e12667da11f790c34c1d72c7199c74f5eb4",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0156",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:19:46.530Z",
+  "request_message": "<review>\nCobertura wifi excelente en todo el edificio. El bar cerraba a las diez y después no había nada que tomar. Me robaron la cámara y el portátil mientras estábamos fuera. Mi número de reserva era [BOOKING_REF]. Pueden llamarme al [PHONE] o escribirme a [EMAIL].\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"mixed\",\"urgency\":\"high\",\"themes\":[{\"theme\":\"connectivity\",\"polarity\":\"positive\",\"quote\":\"Cobertura wifi excelente en todo el edificio.\"},{\"theme\":\"food_beverage\",\"polarity\":\"negative\",\"quote\":\"El bar cerraba a las diez y después no había nada que tomar.\"},{\"theme\":\"safety\",\"polarity\":\"negative\",\"quote\":\"Me robaron la cámara y el portátil mientras estábamos fuera.\"}],\"summary_en\":\"Guest praises excellent Wi-Fi, says the bar closed at ten with no drinks afterwards, and reports a camera and laptop stolen while out.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 128,
+        "output": 240,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00015610000000000003,
+    "latency_ms": 1394
+  }
+}

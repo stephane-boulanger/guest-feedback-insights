@@ -1,0 +1,26 @@
+{
+  "key": "e6c4091b67d061bf1eed632b3e2588486ec9195e96b7cef1b172c2ef8c4cede9",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "hld-33",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:31:34.908Z",
+  "request_message": "<review>\nFair price for a weekend and the bathroom was spotless. I'm still in the room and the tap is dripping nonstop. The repair is still outstanding. Could you get it fixed today?\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"mixed\",\"urgency\":\"medium\",\"themes\":[{\"theme\":\"value_billing\",\"polarity\":\"positive\",\"quote\":\"Fair price for a weekend\"},{\"theme\":\"cleanliness\",\"polarity\":\"positive\",\"quote\":\"the bathroom was spotless\"},{\"theme\":\"maintenance\",\"polarity\":\"negative\",\"quote\":\"the tap is dripping nonstop. The repair is still outstanding.\"}],\"summary_en\":\"Guest found the price fair and the bathroom spotless, but a constantly dripping tap is still unrepaired and they ask for it to be fixed today.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 74,
+        "output": 216,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.005082,
+    "latency_ms": 2108
+  }
+}

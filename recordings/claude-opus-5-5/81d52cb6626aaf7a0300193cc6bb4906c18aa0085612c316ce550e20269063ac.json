@@ -1,0 +1,26 @@
+{
+  "key": "81d52cb6626aaf7a0300193cc6bb4906c18aa0085612c316ce550e20269063ac",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0326",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:30:03.584Z",
+  "request_message": "<review>\nWir sind im Winter für vier Nächte angereist. Hallo, ich bin [NAME] und war letzte Woche zu Gast. Bis zwei Uhr nachts war von der Straße unten Lärm zu hören, trotz geschlossenem Fenster. Das Bad war ziemlich schmutzig, im Duschabfluss hingen fremde Haare. Hier buchen wir nicht noch einmal.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"room_comfort\",\"polarity\":\"negative\",\"quote\":\"Bis zwei Uhr nachts war von der Straße unten Lärm zu hören, trotz geschlossenem Fenster.\"},{\"theme\":\"cleanliness\",\"polarity\":\"negative\",\"quote\":\"Das Bad war ziemlich schmutzig, im Duschabfluss hingen fremde Haare.\"}],\"summary_en\":\"Guest reports street noise until 2 a.m. despite closed windows and a dirty bathroom with hair in the shower drain, and will not book again.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 158,
+        "output": 227,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.005638,
+    "latency_ms": 2273
+  }
+}

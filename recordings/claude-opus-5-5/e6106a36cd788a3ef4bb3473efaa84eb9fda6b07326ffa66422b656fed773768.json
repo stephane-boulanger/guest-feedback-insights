@@ -1,0 +1,26 @@
+{
+  "key": "e6106a36cd788a3ef4bb3473efaa84eb9fda6b07326ffa66422b656fed773768",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0201",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:28:56.215Z",
+  "request_message": "<review>\nLe chauffage est resté en panne pendant les quatre nuits malgré nos demandes répétées.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"negative\",\"urgency\":\"medium\",\"themes\":[{\"theme\":\"maintenance\",\"polarity\":\"negative\",\"quote\":\"Le chauffage est resté en panne pendant les quatre nuits\"},{\"theme\":\"staff_service\",\"polarity\":\"negative\",\"quote\":\"malgré nos demandes répétées\"}],\"summary_en\":\"The heating stayed broken for all four nights despite the guests' repeated requests.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 48,
+        "output": 161,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.003878,
+    "latency_ms": 1622
+  }
+}

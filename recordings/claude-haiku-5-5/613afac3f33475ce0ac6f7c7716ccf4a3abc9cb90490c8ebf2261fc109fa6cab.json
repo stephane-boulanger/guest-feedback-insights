@@ -1,0 +1,26 @@
+{
+  "key": "613afac3f33475ce0ac6f7c7716ccf4a3abc9cb90490c8ebf2261fc109fa6cab",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0100",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:19:27.342Z",
+  "request_message": "<review>\nA quiet neighbourhood with lovely shops and parks on the doorstep. The bar closed at 9 p.m., so we had nowhere to get a drink in the evening. An intruder walked into our room in the middle of the night.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"mixed\",\"urgency\":\"high\",\"themes\":[{\"theme\":\"location\",\"polarity\":\"positive\",\"quote\":\"A quiet neighbourhood with lovely shops and parks on the doorstep.\"},{\"theme\":\"food_beverage\",\"polarity\":\"negative\",\"quote\":\"The bar closed at 9 p.m., so we had nowhere to get a drink in the evening.\"},{\"theme\":\"safety\",\"polarity\":\"negative\",\"quote\":\"An intruder walked into our room in the middle of the night.\"}],\"summary_en\":\"Guest praises the quiet neighbourhood, complains the bar closed at 9 p.m., and reports an intruder entered their room at night.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 87,
+        "output": 238,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.000151,
+    "latency_ms": 1941
+  }
+}

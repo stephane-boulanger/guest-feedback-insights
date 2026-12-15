@@ -1,0 +1,26 @@
+{
+  "key": "f60da503563838376f8cf1757dad6b9a282fbd35ab5fa2889e2660e8be59c31b",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0082",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:19:18.536Z",
+  "request_message": "<review>\nWir sind mit den Kindern über das verlängerte Wochenende gekommen. Der Zugang zum Haus war nachts kontrolliert, das gab ein gutes Gefühl. Das Frühstück war lieblos, die Auswahl dürftig. Unterm Strich solide, aber mit Luft nach oben.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"safety\",\"polarity\":\"positive\",\"quote\":\"Der Zugang zum Haus war nachts kontrolliert, das gab ein gutes Gefühl.\"},{\"theme\":\"food_beverage\",\"polarity\":\"negative\",\"quote\":\"Das Frühstück war lieblos, die Auswahl dürftig.\"}],\"summary_en\":\"The guest liked the controlled night-time access to the building but found the breakfast uninspiring with a limited selection.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 125,
+        "output": 194,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0001328,
+    "latency_ms": 1164
+  }
+}

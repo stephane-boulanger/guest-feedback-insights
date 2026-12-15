@@ -1,0 +1,26 @@
+{
+  "key": "9012708479635364ac8faf6f7a4c2a1b12f81580e1db5c86cec1407a263ff1f2",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0340",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:20:55.634Z",
+  "request_message": "<review>\nI have stayed here twice this year. Too far from everything, so we needed a taxi every time we went out. The TV only showed three channels and the remote hardly responded. A stay I would rather forget.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"location\",\"polarity\":\"negative\",\"quote\":\"Too far from everything, so we needed a taxi every time we went out.\"},{\"theme\":\"connectivity\",\"polarity\":\"negative\",\"quote\":\"The TV only showed three channels and the remote hardly responded.\"}],\"summary_en\":\"Guest stayed twice and found the hotel too far from everything, needing taxis, and the TV had few channels with an unresponsive remote.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 75,
+        "output": 180,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0001208,
+    "latency_ms": 1374
+  }
+}

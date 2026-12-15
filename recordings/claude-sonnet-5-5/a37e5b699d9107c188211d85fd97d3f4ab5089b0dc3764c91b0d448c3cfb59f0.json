@@ -1,0 +1,26 @@
+{
+  "key": "a37e5b699d9107c188211d85fd97d3f4ab5089b0dc3764c91b0d448c3cfb59f0",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0143",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:24:14.691Z",
+  "request_message": "<review>\nLa salle de sport est bien équipée, avec de vrais poids et des machines récentes.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"facilities\",\"polarity\":\"positive\",\"quote\":\"La salle de sport est bien équipée, avec de vrais poids et des machines récentes.\"}],\"summary_en\":\"The guest praises the well-equipped gym, which has real weights and recent machines.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 43,
+        "output": 129,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.001609,
+    "latency_ms": 1103
+  }
+}

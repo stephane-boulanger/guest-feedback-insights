@@ -1,0 +1,26 @@
+{
+  "key": "77eb6c091c64370a4c2d52dbef0cdd3af8a0f92477bf2e4dc74ad229f3e266c8",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0243",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:25:01.345Z",
+  "request_message": "<review>\nI was travelling on business for a two-day conference. Everything smelled fresh and the sheets were crisp. The bed was wonderfully comfortable and I slept like a log. Overall, a thoroughly enjoyable stay. Please call me on [PHONE] to discuss this. For the record, the booking ID is [BOOKING_REF].\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"cleanliness\",\"polarity\":\"positive\",\"quote\":\"Everything smelled fresh and the sheets were crisp.\"},{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"The bed was wonderfully comfortable and I slept like a log.\"}],\"summary_en\":\"A business traveller enjoyed a stay with a fresh, clean room, crisp sheets and a very comfortable bed.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 124,
+        "output": 180,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002281,
+    "latency_ms": 2125
+  }
+}

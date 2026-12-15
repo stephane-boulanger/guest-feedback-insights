@@ -155,3 +155,10 @@ describe("digest voices and suggestions", () => {
     expect(mail).toContain("not a model; the team decides");
   });
 });
+
+describe("check values", () => {
+  it("print counts whole and small costs with two significant digits", async () => {
+    const { formatCheckValue } = await import("../src/evals/format.ts");
+    expect([11, 1268, 0.000156, 0.986, 0, null].map((v) => formatCheckValue(v))).toEqual(["11", "1268", "0.00016", "0.986", "0", "n/a"]);
+  });
+});

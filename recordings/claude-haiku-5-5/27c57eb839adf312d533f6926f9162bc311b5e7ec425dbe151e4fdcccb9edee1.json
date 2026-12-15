@@ -1,0 +1,26 @@
+{
+  "key": "27c57eb839adf312d533f6926f9162bc311b5e7ec425dbe151e4fdcccb9edee1",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0407",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:21:22.835Z",
+  "request_message": "<review>\nNos alojamos cinco noches con dos niños pequeños. El barrio no tiene nada: ni tiendas, ni cafés, ni un sitio donde cenar a pie. No encontré ni una sola mancha en todo el cuarto; nada que objetar.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"location\",\"polarity\":\"negative\",\"quote\":\"El barrio no tiene nada: ni tiendas, ni cafés, ni un sitio donde cenar a pie.\"},{\"theme\":\"cleanliness\",\"polarity\":\"positive\",\"quote\":\"No encontré ni una sola mancha en todo el cuarto; nada que objetar.\"}],\"summary_en\":\"The guest stayed five nights with two young children, found the room spotless, but said the neighbourhood lacks shops, cafés and places to eat nearby.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 103,
+        "output": 474,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0002706,
+    "latency_ms": 2196
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "key": "222c6dedfdcde5307ab2aad2d841d8425e065f59cf1d90beb9b806d27297badb",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0398",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:26:11.248Z",
+  "request_message": "<review>\nIt sits in a residential neighbourhood near a park. It was a stay like any other.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"neutral\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"location\",\"polarity\":\"neutral\",\"quote\":\"It sits in a residential neighbourhood near a park.\"}],\"summary_en\":\"The guest notes the hotel is in a residential neighbourhood near a park and describes the stay as ordinary.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 40,
+        "output": 126,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.001573,
+    "latency_ms": 1806
+  }
+}

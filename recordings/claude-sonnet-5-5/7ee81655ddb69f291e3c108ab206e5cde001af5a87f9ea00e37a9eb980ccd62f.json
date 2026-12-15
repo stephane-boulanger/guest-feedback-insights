@@ -1,0 +1,26 @@
+{
+  "key": "7ee81655ddb69f291e3c108ab206e5cde001af5a87f9ea00e37a9eb980ccd62f",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0107",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:23:58.685Z",
+  "request_message": "<review>\nWeek-end prolongé avec ma sœur pour son anniversaire. Moi, c'est [NAME], et voici mon avis sur mon dernier séjour. La plage est à cinq minutes à pied, difficile de faire mieux. Excellent rapport qualité-prix pour ce niveau de prestations. Un séjour réussi, merci à tous. Bien à vous, [NAME]\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"location\",\"polarity\":\"positive\",\"quote\":\"La plage est à cinq minutes à pied, difficile de faire mieux.\"},{\"theme\":\"value_billing\",\"polarity\":\"positive\",\"quote\":\"Excellent rapport qualité-prix pour ce niveau de prestations.\"}],\"summary_en\":\"The guest enjoyed a successful stay, praising the beach being a five-minute walk away and the excellent value for money.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 145,
+        "output": 184,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002363,
+    "latency_ms": 2090
+  }
+}

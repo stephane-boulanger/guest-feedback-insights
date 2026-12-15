@@ -1,0 +1,26 @@
+{
+  "key": "f457129470bdb3ff72f0deecfe1246e20f32cf2d2b26a6ecc210083872a301f8",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0274",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:20:30.591Z",
+  "request_message": "<review>\nIt was a one-night stopover on the way to a family visit. Our questions were answered with real knowledge and warmth. Perfect location, a short walk from the old town.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"Our questions were answered with real knowledge and warmth.\"},{\"theme\":\"location\",\"polarity\":\"positive\",\"quote\":\"Perfect location, a short walk from the old town.\"}],\"summary_en\":\"Guest stopped over for one night and praised the staff's knowledgeable, warm answers and the hotel's location near the old town.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 65,
+        "output": 169,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0001143,
+    "latency_ms": 1100
+  }
+}

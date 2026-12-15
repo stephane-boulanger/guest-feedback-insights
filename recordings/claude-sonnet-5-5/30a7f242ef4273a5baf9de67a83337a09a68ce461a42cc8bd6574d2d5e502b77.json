@@ -1,0 +1,26 @@
+{
+  "key": "30a7f242ef4273a5baf9de67a83337a09a68ce461a42cc8bd6574d2d5e502b77",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "hld-10",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:26:42.483Z",
+  "request_message": "<review>\nDépart tardif obtenu sans souci ! Le nouveau pommeau de douche marche à merveille. Petit bémol pour les traces de doigts sur le miroir.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"check_in_out\",\"polarity\":\"positive\",\"quote\":\"Départ tardif obtenu sans souci !\"},{\"theme\":\"maintenance\",\"polarity\":\"positive\",\"quote\":\"Le nouveau pommeau de douche marche à merveille.\"},{\"theme\":\"cleanliness\",\"polarity\":\"negative\",\"quote\":\"Petit bémol pour les traces de doigts sur le miroir.\"}],\"summary_en\":\"The guest easily got a late check-out and praised the new shower head, but noted fingerprints on the mirror.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 72,
+        "output": 219,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002567,
+    "latency_ms": 1718
+  }
+}

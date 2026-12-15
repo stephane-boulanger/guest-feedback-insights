@@ -1,0 +1,26 @@
+{
+  "key": "1f0c53d3deb677578a87e72ffee1f583fbedadb58cf17a75fe4c28dcde4af6a3",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0036",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:23:25.916Z",
+  "request_message": "<review>\nWir sind mit den Kindern über das verlängerte Wochenende gekommen. Parken war kein Problem, die Tiefgarage hatte immer einen freien Platz. Wir kommen sehr gerne wieder.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"facilities\",\"polarity\":\"positive\",\"quote\":\"Parken war kein Problem, die Tiefgarage hatte immer einen freien Platz.\"}],\"summary_en\":\"A family stayed over a long weekend, found parking easy in the hotel's underground garage, and would gladly return.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 90,
+        "output": 140,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.001813,
+    "latency_ms": 1226
+  }
+}

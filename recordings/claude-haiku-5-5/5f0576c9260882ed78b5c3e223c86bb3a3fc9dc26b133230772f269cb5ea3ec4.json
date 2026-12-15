@@ -1,0 +1,26 @@
+{
+  "key": "5f0576c9260882ed78b5c3e223c86bb3a3fc9dc26b133230772f269cb5ea3ec4",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0091",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:19:22.822Z",
+  "request_message": "<review>\nIl y avait des cheveux qui n'étaient pas les miens sur l'oreiller. Le café était tiède, le jus de fruit dilué, les viennoiseries rassises.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"cleanliness\",\"polarity\":\"negative\",\"quote\":\"Il y avait des cheveux qui n'étaient pas les miens sur l'oreiller.\"},{\"theme\":\"food_beverage\",\"polarity\":\"negative\",\"quote\":\"Le café était tiède, le jus de fruit dilué, les viennoiseries rassises.\"}],\"summary_en\":\"The guest found hair that was not theirs on the pillow, and the breakfast coffee was lukewarm, the juice diluted and the pastries stale.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 75,
+        "output": 423,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0002423,
+    "latency_ms": 2081
+  }
+}

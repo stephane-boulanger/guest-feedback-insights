@@ -1,0 +1,26 @@
+{
+  "key": "8f9ca7c11d34085db72ef15addcb44f752f439e478e0c0b0908fa5e5709b2336",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0015",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:23:16.829Z",
+  "request_message": "<review>\nMit dem Zug waren wir in zwanzig Minuten am Flughafen. Der Kaffee schmeckte wie warmes Spülwasser.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"location\",\"polarity\":\"positive\",\"quote\":\"Mit dem Zug waren wir in zwanzig Minuten am Flughafen.\"},{\"theme\":\"food_beverage\",\"polarity\":\"negative\",\"quote\":\"Der Kaffee schmeckte wie warmes Spülwasser.\"}],\"summary_en\":\"The guest liked the quick train connection to the airport but found the coffee terrible, comparing it to warm dishwater.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 67,
+        "output": 188,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002247,
+    "latency_ms": 2196
+  }
+}

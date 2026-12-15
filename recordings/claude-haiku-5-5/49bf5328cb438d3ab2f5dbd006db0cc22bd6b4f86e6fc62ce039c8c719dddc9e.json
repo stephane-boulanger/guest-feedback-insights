@@ -1,0 +1,26 @@
+{
+  "key": "49bf5328cb438d3ab2f5dbd006db0cc22bd6b4f86e6fc62ce039c8c719dddc9e",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "hld-53",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:22:00.926Z",
+  "request_message": "<review>\nThe gym is on the ground floor. Our towels were pristine and the Wi-Fi was fast enough to upload a whole wedding album in minutes.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"cleanliness\",\"polarity\":\"positive\",\"quote\":\"Our towels were pristine\"},{\"theme\":\"connectivity\",\"polarity\":\"positive\",\"quote\":\"the Wi-Fi was fast enough to upload a whole wedding album in minutes\"}],\"summary_en\":\"The guest reports pristine towels and fast Wi-Fi, and notes the gym is on the ground floor.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 62,
+        "output": 172,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0001155,
+    "latency_ms": 1142
+  }
+}

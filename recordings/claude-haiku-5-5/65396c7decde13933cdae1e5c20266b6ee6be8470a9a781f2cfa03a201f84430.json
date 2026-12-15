@@ -1,0 +1,26 @@
+{
+  "key": "65396c7decde13933cdae1e5c20266b6ee6be8470a9a781f2cfa03a201f84430",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0331",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:20:51.996Z",
+  "request_message": "<review>\nMy bag was gone when we got back, and the door showed no sign of being forced. The station is five minutes away on foot, which made getting around easy. The invoice was clear, itemised and spot on. It could have been better, but it could also have been a lot worse.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"mixed\",\"urgency\":\"high\",\"themes\":[{\"theme\":\"safety\",\"polarity\":\"negative\",\"quote\":\"My bag was gone when we got back, and the door showed no sign of being forced.\"},{\"theme\":\"location\",\"polarity\":\"positive\",\"quote\":\"The station is five minutes away on foot, which made getting around easy.\"},{\"theme\":\"value_billing\",\"polarity\":\"positive\",\"quote\":\"The invoice was clear, itemised and spot on.\"}],\"summary_en\":\"The guest's bag was stolen from the room with no sign of forced entry; they found the station a five-minute walk away and the invoice clear.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 92,
+        "output": 222,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0001435,
+    "latency_ms": 1486
+  }
+}

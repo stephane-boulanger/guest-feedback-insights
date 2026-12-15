@@ -1,0 +1,26 @@
+{
+  "key": "d9c43b76d5bc60041297d8708e1c82302e3f3b1996c15a883ebf421bcfa2bbba",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0299",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:29:47.952Z",
+  "request_message": "<review>\nLa piscina está en la azotea y abre de 9:00 a 20:00. Había enchufes y puertos USB junto a la cama, a cada lado.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"neutral\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"facilities\",\"polarity\":\"neutral\",\"quote\":\"La piscina está en la azotea y abre de 9:00 a 20:00.\"},{\"theme\":\"connectivity\",\"polarity\":\"neutral\",\"quote\":\"Había enchufes y puertos USB junto a la cama, a cada lado.\"}],\"summary_en\":\"Guest notes the rooftop pool opens 9:00 to 20:00 and that there were sockets and USB ports on both sides of the bed.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 64,
+        "output": 197,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.004662,
+    "latency_ms": 1979
+  }
+}

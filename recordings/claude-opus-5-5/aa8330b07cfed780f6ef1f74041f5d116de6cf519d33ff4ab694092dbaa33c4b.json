@@ -1,0 +1,26 @@
+{
+  "key": "aa8330b07cfed780f6ef1f74041f5d116de6cf519d33ff4ab694092dbaa33c4b",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0223",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:29:07.059Z",
+  "request_message": "<review>\nNous avons passé trois nuits ici à l'occasion d'un week-end entre amis. Nous avons payé moins cher que dans bien des établissements comparables.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"value_billing\",\"polarity\":\"positive\",\"quote\":\"Nous avons payé moins cher que dans bien des établissements comparables.\"}],\"summary_en\":\"The guest stayed three nights for a weekend with friends and paid less than at many comparable hotels.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 69,
+        "output": 131,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.003362,
+    "latency_ms": 1339
+  }
+}

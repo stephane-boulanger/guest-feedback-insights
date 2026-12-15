@@ -1,0 +1,26 @@
+{
+  "key": "4e1608851b9f6ccaa6149ee04e2ed66ba3fee74933a5aaeae74ee3e7d88ab280",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0146",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:19:43.037Z",
+  "request_message": "<review>\nExcellent rapport qualité-prix pour ce niveau de prestations. Une très belle expérience dans l'ensemble.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"value_billing\",\"polarity\":\"positive\",\"quote\":\"Excellent rapport qualité-prix pour ce niveau de prestations.\"}],\"summary_en\":\"The guest found the value for money excellent for the level of service and had a very good overall experience.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 56,
+        "output": 127,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0000924,
+    "latency_ms": 958
+  }
+}

@@ -1,5 +1,6 @@
 // Turns metrics into threshold checks (docs/eval-plan.md) and a Markdown report.
 
+import { formatCheckValue } from "./format.ts";
 import type { LabelRecord, Split } from "../data/types.ts";
 import type { ReviewResult } from "../pipeline/run.ts";
 import { THEME_IDS } from "../taxonomy.ts";
@@ -159,7 +160,7 @@ export function renderMarkdown(report: EvalReport): string {
     lines.push("## Thresholds (docs/eval-plan.md)", "", "| Check | Value | Detail | Threshold | Result |", "|---|---|---|---|---|");
     for (const c of report.checks) {
       const result = c.pass === null ? "not evaluable" : c.pass ? "pass" : "**miss**";
-      lines.push(`| ${c.metric} | ${fmt(c.value)} | ${c.detail} | ${c.threshold} | ${result} |`);
+      lines.push(`| ${c.metric} | ${formatCheckValue(c.value)} | ${c.detail} | ${c.threshold} | ${result} |`);
     }
     lines.push("");
   }

@@ -1,0 +1,26 @@
+{
+  "key": "46faea4082f12f84a9626be522b6983a1af1595f80eddfdc06bc28d770ed6add",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0264",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:20:27.371Z",
+  "request_message": "<review>\nQuatre nuits avec mes parents, pour l'anniversaire de mariage de ces derniers. Le salon du rez-de-chaussée est un endroit où l'on a envie de traîner avec un livre. Je recommande vivement.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"facilities\",\"polarity\":\"positive\",\"quote\":\"Le salon du rez-de-chaussée est un endroit où l'on a envie de traîner avec un livre.\"}],\"summary_en\":\"The guest stayed four nights with their parents for an anniversary and praised the ground-floor lounge as a pleasant place to read, recommending the hotel.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 93,
+        "output": 160,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0001126,
+    "latency_ms": 1071
+  }
+}

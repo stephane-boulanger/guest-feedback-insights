@@ -1,0 +1,26 @@
+{
+  "key": "d0f16bb7cfb00cda8fa108b854a2c7437995eb37891d61d7e96d3a2d4ac591b2",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0073",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:19:15.619Z",
+  "request_message": "<review>\nNos alojamos cinco noches con dos niños pequeños. Lo bueno: Nadie nos hizo sentir como una molestia; todos se desvivieron por nosotros.\nLo malo: Una bienvenida de lujo: una hora de pie en el vestíbulo para recibir una llave.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"Nadie nos hizo sentir como una molestia; todos se desvivieron por nosotros.\"},{\"theme\":\"check_in_out\",\"polarity\":\"negative\",\"quote\":\"una hora de pie en el vestíbulo para recibir una llave.\"}],\"summary_en\":\"The guest stayed five nights with two young children; staff were very welcoming, but waiting an hour in the lobby to get a key was a poor arrival.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 116,
+        "output": 202,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0001359,
+    "latency_ms": 1133
+  }
+}

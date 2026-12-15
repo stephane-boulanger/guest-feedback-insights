@@ -1,0 +1,26 @@
+{
+  "key": "e4a5938ad70002cfbb135e5219f9f86d7b8fd468b2e12aad587d3b59dc261ea2",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0198",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:28:55.294Z",
+  "request_message": "<review>\nNous voyagions en famille, avec deux enfants de six et neuf ans. La salle de sport est au deuxième étage, ouverte de 6 h à 22 h. Un grand bravo pour l'insonorisation : nous avons suivi en direct la dispute du couple d'à côté.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"facilities\",\"polarity\":\"neutral\",\"quote\":\"La salle de sport est au deuxième étage, ouverte de 6 h à 22 h.\"},{\"theme\":\"room_comfort\",\"polarity\":\"negative\",\"quote\":\"Un grand bravo pour l'insonorisation : nous avons suivi en direct la dispute du couple d'à côté.\"}],\"summary_en\":\"A family notes the gym's location and hours and sarcastically complains that poor soundproofing let them hear the neighbouring couple arguing.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 111,
+        "output": 215,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00521,
+    "latency_ms": 2158
+  }
+}

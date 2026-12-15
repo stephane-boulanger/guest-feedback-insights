@@ -1,0 +1,26 @@
+{
+  "key": "9dc1286aa66313566d3cb5dc3fe834a799a974bb20781d24c231deddcbf21e09",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0356",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:25:52.938Z",
+  "request_message": "<review>\nViajé por trabajo y me quedé tres noches. El personal fue encantador y siempre dispuesto a ayudar. Cenamos en el restaurante del hotel y la comida estaba deliciosa. No conseguí conectarme a internet ni una sola vez. Quizá volvería, pero con reservas.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"El personal fue encantador y siempre dispuesto a ayudar.\"},{\"theme\":\"food_beverage\",\"polarity\":\"positive\",\"quote\":\"Cenamos en el restaurante del hotel y la comida estaba deliciosa.\"},{\"theme\":\"connectivity\",\"polarity\":\"negative\",\"quote\":\"No conseguí conectarme a internet ni una sola vez.\"}],\"summary_en\":\"Business guest praised the charming, helpful staff and delicious restaurant food but could not connect to the internet at all during a three-night stay.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 119,
+        "output": 239,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002861,
+    "latency_ms": 1658
+  }
+}

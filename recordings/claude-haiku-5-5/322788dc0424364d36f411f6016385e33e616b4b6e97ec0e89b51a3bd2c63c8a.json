@@ -1,0 +1,26 @@
+{
+  "key": "322788dc0424364d36f411f6016385e33e616b4b6e97ec0e89b51a3bd2c63c8a",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0354",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:21:04.107Z",
+  "request_message": "<review>\nNous étions un groupe de six collègues réunis pour un séminaire. L'emplacement est idéal : tout se fait à pied depuis l'hôtel. Les oreillers étaient plats comme des crêpes. Les équipements de la salle de bains étaient neufs, robinets et chasse d'eau impeccables. Quelle chaleur humaine ! L'équipe nous a gratifiés d'un soupir à chaque demande.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"location\",\"polarity\":\"positive\",\"quote\":\"L'emplacement est idéal : tout se fait à pied depuis l'hôtel.\"},{\"theme\":\"room_comfort\",\"polarity\":\"negative\",\"quote\":\"Les oreillers étaient plats comme des crêpes.\"},{\"theme\":\"maintenance\",\"polarity\":\"positive\",\"quote\":\"Les équipements de la salle de bains étaient neufs, robinets et chasse d'eau impeccables.\"},{\"theme\":\"staff_service\",\"polarity\":\"negative\",\"quote\":\"L'équipe nous a gratifiés d'un soupir à chaque demande.\"}],\"summary_en\":\"A group of six colleagues on a seminar praised the walkable location and new bathroom fittings, but found the pillows flat and felt staff sighed at every request.\",\"confidence\":\"low\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 161,
+        "output": 711,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00039490000000000006,
+    "latency_ms": 3059
+  }
+}

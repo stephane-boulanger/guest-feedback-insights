@@ -1,0 +1,26 @@
+{
+  "key": "8951e4bac39c04e16799455165978d1000f570fa7ebc66c268d17f7c4e3da3a8",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0429",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:26:26.243Z",
+  "request_message": "<review>\nWir sind mit den Kindern über das verlängerte Wochenende gekommen. Für Veganer gab es genau eine Sorte Marmelade. Das war es. Das Geld war hier gut angelegt.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"food_beverage\",\"polarity\":\"negative\",\"quote\":\"Für Veganer gab es genau eine Sorte Marmelade.\"}],\"summary_en\":\"A guest staying with children found the vegan breakfast choice very poor, with only one kind of jam, and ends with a likely sarcastic remark about value for money.\",\"confidence\":\"low\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 86,
+        "output": 501,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.005415,
+    "latency_ms": 3821
+  }
+}

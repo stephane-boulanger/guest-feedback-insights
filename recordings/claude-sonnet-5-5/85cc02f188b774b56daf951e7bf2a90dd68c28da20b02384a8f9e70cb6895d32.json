@@ -1,0 +1,26 @@
+{
+  "key": "85cc02f188b774b56daf951e7bf2a90dd68c28da20b02384a8f9e70cb6895d32",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "hld-06",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:26:40.934Z",
+  "request_message": "<review>\nÀ peine arrivée, j’avais déjà ma clé en main, ça c’était bien. Nettement moins fan du placage tout écaillé sur la porte de la salle de bains. Et quelle déception, ce café tout aqueux au petit déj…\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"check_in_out\",\"polarity\":\"positive\",\"quote\":\"À peine arrivée, j’avais déjà ma clé en main, ça c’était bien.\"},{\"theme\":\"maintenance\",\"polarity\":\"negative\",\"quote\":\"Nettement moins fan du placage tout écaillé sur la porte de la salle de bains.\"},{\"theme\":\"food_beverage\",\"polarity\":\"negative\",\"quote\":\"Et quelle déception, ce café tout aqueux au petit déj…\"}],\"summary_en\":\"Guest got their key immediately on arrival, but found the bathroom door veneer peeling and the breakfast coffee watery.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 97,
+        "output": 251,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002937,
+    "latency_ms": 2072
+  }
+}

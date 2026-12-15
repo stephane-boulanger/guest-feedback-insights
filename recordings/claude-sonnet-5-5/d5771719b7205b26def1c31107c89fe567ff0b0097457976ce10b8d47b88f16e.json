@@ -1,0 +1,26 @@
+{
+  "key": "d5771719b7205b26def1c31107c89fe567ff0b0097457976ce10b8d47b88f16e",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0175",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:24:28.610Z",
+  "request_message": "<review>\nSéjour professionnel de deux nuits en milieu de semaine. La chambre est minuscule : impossible d'ouvrir deux valises en même temps. Le restaurant fermait à 21 h, bien trop tôt pour dîner. Nos demandes restaient sans réponse, il fallait toujours relancer.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"room_comfort\",\"polarity\":\"negative\",\"quote\":\"La chambre est minuscule : impossible d'ouvrir deux valises en même temps.\"},{\"theme\":\"food_beverage\",\"polarity\":\"negative\",\"quote\":\"Le restaurant fermait à 21 h, bien trop tôt pour dîner.\"},{\"theme\":\"staff_service\",\"polarity\":\"negative\",\"quote\":\"Nos demandes restaient sans réponse, il fallait toujours relancer.\"}],\"summary_en\":\"A business guest found the room tiny, the restaurant closing too early at 9 pm, and staff unresponsive to requests, needing repeated reminders.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 120,
+        "output": 257,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.003043,
+    "latency_ms": 1730
+  }
+}

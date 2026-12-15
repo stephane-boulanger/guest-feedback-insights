@@ -1,0 +1,26 @@
+{
+  "key": "d4c7a38f6a8b91e89c67a6514cdcf18119f5e70db411f3453e2aa33c2dfd84c5",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0240",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:29:16.759Z",
+  "request_message": "<review>\nWe travelled with our elderly parents for a week in the spring. We loved the rooftop terrace and the cosy lounge area downstairs. Highly recommended.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"facilities\",\"polarity\":\"positive\",\"quote\":\"We loved the rooftop terrace and the cosy lounge area downstairs.\"}],\"summary_en\":\"Guests travelling with elderly parents loved the rooftop terrace and cosy lounge area and highly recommend the hotel.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 65,
+        "output": 140,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.003526,
+    "latency_ms": 1486
+  }
+}

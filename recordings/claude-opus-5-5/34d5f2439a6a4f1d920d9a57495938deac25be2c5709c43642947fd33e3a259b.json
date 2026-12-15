@@ -1,0 +1,26 @@
+{
+  "key": "34d5f2439a6a4f1d920d9a57495938deac25be2c5709c43642947fd33e3a259b",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0202",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:28:57.572Z",
+  "request_message": "<review>\nThe app crashed every time I tried to unlock the door with my phone. I will take this to court if the double charge isn't repaid within the week. The team were rude and dismissive when we raised a simple question.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"negative\",\"urgency\":\"high\",\"themes\":[{\"theme\":\"connectivity\",\"polarity\":\"negative\",\"quote\":\"The app crashed every time I tried to unlock the door with my phone.\"},{\"theme\":\"value_billing\",\"polarity\":\"negative\",\"quote\":\"I will take this to court if the double charge isn't repaid within the week.\"},{\"theme\":\"staff_service\",\"polarity\":\"negative\",\"quote\":\"The team were rude and dismissive when we raised a simple question.\"}],\"summary_en\":\"Guest reports the mobile key app repeatedly crashed, threatens legal action over an unrefunded double charge, and found staff rude and dismissive.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 75,
+        "output": 233,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.005426,
+    "latency_ms": 2278
+  }
+}

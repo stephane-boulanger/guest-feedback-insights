@@ -1,0 +1,26 @@
+{
+  "key": "ca6ab2ca5ccb649086088bd3ff4b13ecaa0b0c1c6ca0e112ca3751a6e77ddbce",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0346",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:25:47.999Z",
+  "request_message": "<review>\nQuatre nuits avec mes parents, pour l'anniversaire de mariage de ces derniers. Le chauffage se règle facilement et chauffe vite. On rejoint le centre en un quart d'heure grâce au bus qui s'arrête devant la porte.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"maintenance\",\"polarity\":\"positive\",\"quote\":\"Le chauffage se règle facilement et chauffe vite.\"},{\"theme\":\"location\",\"polarity\":\"positive\",\"quote\":\"On rejoint le centre en un quart d'heure grâce au bus qui s'arrête devant la porte.\"}],\"summary_en\":\"Guest enjoyed a four-night family stay, praising the easily adjustable, fast heating and the bus stop in front of the hotel that reaches the centre in fifteen minutes.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 103,
+        "output": 211,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002549,
+    "latency_ms": 1837
+  }
+}

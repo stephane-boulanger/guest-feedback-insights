@@ -1,0 +1,26 @@
+{
+  "key": "0f3d2001f663a92a7ab2663bd1d1c712af06356fb3b19833d503703a0af165a6",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0355",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:21:02.426Z",
+  "request_message": "<review>\nFuimos una semana en familia durante las vacaciones de verano. La llave digital en el móvil funcionó siempre a la primera. Dormimos como bebés. Una estancia que repetiría con los ojos cerrados. Mi número de reserva era [BOOKING_REF].\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"connectivity\",\"polarity\":\"positive\",\"quote\":\"La llave digital en el móvil funcionó siempre a la primera.\"},{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"Dormimos como bebés.\"}],\"summary_en\":\"A family enjoyed a one-week summer stay; the mobile digital key always worked first time and they slept very well.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 108,
+        "output": 167,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0001176,
+    "latency_ms": 1172
+  }
+}

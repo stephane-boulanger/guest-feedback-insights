@@ -1,0 +1,26 @@
+{
+  "key": "5fa86fe8a5f3d307b765662f0c6f26975b5fd175cc7b01c06bafefe587ffa4f6",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0194",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:24:37.520Z",
+  "request_message": "<review>\nJe voyage seule pour mon travail environ une fois par mois. Rui a pris le temps de répondre à toutes nos questions et de nous conseiller des sorties. Un vrai festin : deux tranches de jambon sous cellophane et un croissant caoutchouteux. Du bon et du moins bon, au final.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"Rui a pris le temps de répondre à toutes nos questions et de nous conseiller des sorties.\"},{\"theme\":\"food_beverage\",\"polarity\":\"negative\",\"quote\":\"Un vrai festin : deux tranches de jambon sous cellophane et un croissant caoutchouteux.\"}],\"summary_en\":\"The guest praised a staff member for answering questions and suggesting outings, but found the breakfast poor, with packaged ham and a rubbery croissant.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 120,
+        "output": 220,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002673,
+    "latency_ms": 2339
+  }
+}

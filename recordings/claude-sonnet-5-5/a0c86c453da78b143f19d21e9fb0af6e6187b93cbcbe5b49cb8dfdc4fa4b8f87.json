@@ -1,0 +1,26 @@
+{
+  "key": "a0c86c453da78b143f19d21e9fb0af6e6187b93cbcbe5b49cb8dfdc4fa4b8f87",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0290",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:25:22.951Z",
+  "request_message": "<review>\nThis was a long weekend away with my partner. Perfect location, a short walk from the old town. A well-equipped gym with plenty of free weights. The concierge sorted a taxi and tickets for a show in minutes without any fuss.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"location\",\"polarity\":\"positive\",\"quote\":\"Perfect location, a short walk from the old town.\"},{\"theme\":\"facilities\",\"polarity\":\"positive\",\"quote\":\"A well-equipped gym with plenty of free weights.\"},{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"The concierge sorted a taxi and tickets for a show in minutes without any fuss.\"}],\"summary_en\":\"Guest praised the location near the old town, the well-equipped gym and a concierge who quickly arranged a taxi and show tickets.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 87,
+        "output": 221,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002617,
+    "latency_ms": 1618
+  }
+}

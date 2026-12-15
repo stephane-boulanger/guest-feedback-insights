@@ -1,0 +1,26 @@
+{
+  "key": "67c70302501f71287b4bf9ca24b071a84c33638fb139b320bf6554923967d385",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0078",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:19:17.371Z",
+  "request_message": "<review>\nÇa sentait le frais et le propre dès l'ouverture de la porte. Rien de confortable dans ce lit : on sentait les ressorts dans le dos. Nous sommes arrivés très tôt, et nous avons pu récupérer la chambre bien avant l'heure prévue.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"cleanliness\",\"polarity\":\"positive\",\"quote\":\"Ça sentait le frais et le propre dès l'ouverture de la porte.\"},{\"theme\":\"room_comfort\",\"polarity\":\"negative\",\"quote\":\"Rien de confortable dans ce lit : on sentait les ressorts dans le dos.\"},{\"theme\":\"check_in_out\",\"polarity\":\"positive\",\"quote\":\"nous avons pu récupérer la chambre bien avant l'heure prévue.\"}],\"summary_en\":\"The guest found the room fresh and clean and got the room early, but said the bed was uncomfortable with springs felt in the back.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 111,
+        "output": 248,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0001584,
+    "latency_ms": 1257
+  }
+}

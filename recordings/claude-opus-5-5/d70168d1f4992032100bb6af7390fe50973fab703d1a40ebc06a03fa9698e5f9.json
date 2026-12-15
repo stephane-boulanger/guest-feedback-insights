@@ -1,0 +1,26 @@
+{
+  "key": "d70168d1f4992032100bb6af7390fe50973fab703d1a40ebc06a03fa9698e5f9",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0005",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:27:08.343Z",
+  "request_message": "<review>\nI was travelling on business for a two-day conference. Booked through the direct offer and saved a good chunk of money. The bathroom was spotless, with not a trace of limescale anywhere. Check-in opens at 3 p.m. and check-out is at noon. We recommend it without hesitation.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"value_billing\",\"polarity\":\"positive\",\"quote\":\"Booked through the direct offer and saved a good chunk of money.\"},{\"theme\":\"cleanliness\",\"polarity\":\"positive\",\"quote\":\"The bathroom was spotless, with not a trace of limescale anywhere.\"},{\"theme\":\"check_in_out\",\"polarity\":\"neutral\",\"quote\":\"Check-in opens at 3 p.m. and check-out is at noon.\"}],\"summary_en\":\"Business guest saved money booking directly, found the bathroom spotless, noted check-in and check-out times, and recommends the hotel.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 107,
+        "output": 235,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.005594,
+    "latency_ms": 2631
+  }
+}

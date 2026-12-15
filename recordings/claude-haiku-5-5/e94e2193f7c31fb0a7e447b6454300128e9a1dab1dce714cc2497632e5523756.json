@@ -1,0 +1,26 @@
+{
+  "key": "e94e2193f7c31fb0a7e447b6454300128e9a1dab1dce714cc2497632e5523756",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0416",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:21:25.362Z",
+  "request_message": "<review>\nTrato cercano y profesional, de esos que te hacen sentir en casa. La piscina está en la azotea y abre de 9:00 a 20:00. Lo recomendamos de principio a fin.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"Trato cercano y profesional, de esos que te hacen sentir en casa.\"},{\"theme\":\"facilities\",\"polarity\":\"neutral\",\"quote\":\"La piscina está en la azotea y abre de 9:00 a 20:00.\"}],\"summary_en\":\"The guest praises the close, professional staff, and notes the rooftop pool is open 9:00 to 20:00, recommending the hotel.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 80,
+        "output": 194,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0001283,
+    "latency_ms": 1136
+  }
+}

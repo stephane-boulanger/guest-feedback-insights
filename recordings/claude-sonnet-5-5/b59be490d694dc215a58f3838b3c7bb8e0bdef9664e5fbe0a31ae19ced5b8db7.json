@@ -1,0 +1,26 @@
+{
+  "key": "b59be490d694dc215a58f3838b3c7bb8e0bdef9664e5fbe0a31ae19ced5b8db7",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0132",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:24:10.156Z",
+  "request_message": "<review>\nThe app let us open the door with our phones, which was brilliant. Highly recommended.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"connectivity\",\"polarity\":\"positive\",\"quote\":\"The app let us open the door with our phones, which was brilliant.\"}],\"summary_en\":\"The guest praised the app that let them open the door with their phones and highly recommends the hotel.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 40,
+        "output": 122,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.001533,
+    "latency_ms": 1252
+  }
+}

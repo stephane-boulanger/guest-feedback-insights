@@ -1,0 +1,26 @@
+{
+  "key": "d3d46b23873e6be6067880b18f705e2f0aee701972319fe1ea01f204c5a186d8",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0012",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:27:11.168Z",
+  "request_message": "<review>\nThe pillows were soft but supportive, and the mattress was just firm enough. Overall, a thoroughly enjoyable stay.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"The pillows were soft but supportive, and the mattress was just firm enough.\"}],\"summary_en\":\"The guest praised the comfortable pillows and mattress and enjoyed the stay overall.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 56,
+        "output": 129,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00327,
+    "latency_ms": 1890
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "key": "fb0561f90a45f37639a53ab4c8e55e35374e0ea16e351b5137bdd52e79e83133",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0262",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:20:26.552Z",
+  "request_message": "<review>\nC'était notre première visite, fin octobre. Le chauffage est resté en panne pendant les quatre nuits malgré nos demandes répétées. Les cocktails du bar étaient délicieux et bien dosés. Je reviendrais peut-être, mais pas les yeux fermés. Cordialement, [NAME]\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"mixed\",\"urgency\":\"medium\",\"themes\":[{\"theme\":\"maintenance\",\"polarity\":\"negative\",\"quote\":\"Le chauffage est resté en panne pendant les quatre nuits malgré nos demandes répétées.\"},{\"theme\":\"food_beverage\",\"polarity\":\"positive\",\"quote\":\"Les cocktails du bar étaient délicieux et bien dosés.\"}],\"summary_en\":\"The guest reports the heating was broken for four nights despite repeated requests, but enjoyed the delicious bar cocktails.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 121,
+        "output": 200,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0001354,
+    "latency_ms": 1047
+  }
+}

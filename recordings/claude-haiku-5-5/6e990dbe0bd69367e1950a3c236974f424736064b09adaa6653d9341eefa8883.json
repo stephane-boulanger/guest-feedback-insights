@@ -1,0 +1,26 @@
+{
+  "key": "6e990dbe0bd69367e1950a3c236974f424736064b09adaa6653d9341eefa8883",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0215",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:20:08.377Z",
+  "request_message": "<review>\nWe were on a road trip and stopped for two nights. Hi, I'm [NAME] and this is my honest review. A bargain compared with similar places we have tried. Our questions were answered with real knowledge and warmth.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"value_billing\",\"polarity\":\"positive\",\"quote\":\"A bargain compared with similar places we have tried.\"},{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"Our questions were answered with real knowledge and warmth.\"}],\"summary_en\":\"Guest stayed two nights on a road trip, found the hotel a bargain and praised staff for knowledgeable, warm answers to their questions.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 83,
+        "output": 410,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00023660000000000003,
+    "latency_ms": 1968
+  }
+}

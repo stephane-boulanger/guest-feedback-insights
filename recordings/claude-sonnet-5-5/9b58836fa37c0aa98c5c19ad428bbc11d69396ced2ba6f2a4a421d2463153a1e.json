@@ -1,0 +1,26 @@
+{
+  "key": "9b58836fa37c0aa98c5c19ad428bbc11d69396ced2ba6f2a4a421d2463153a1e",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0068",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:23:39.912Z",
+  "request_message": "<review>\nPros: Check-out was a breeze. Not once did we have to ask twice for anything.\nCons: The room smelled of stale smoke and damp towels the whole time. It could have been better, but it could also have been a lot worse.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"check_in_out\",\"polarity\":\"positive\",\"quote\":\"Check-out was a breeze.\"},{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"Not once did we have to ask twice for anything.\"},{\"theme\":\"cleanliness\",\"polarity\":\"negative\",\"quote\":\"The room smelled of stale smoke and damp towels the whole time.\"}],\"summary_en\":\"Guest found check-out easy and staff responsive, but the room smelled of stale smoke and damp towels throughout the stay.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 87,
+        "output": 212,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002527,
+    "latency_ms": 1464
+  }
+}

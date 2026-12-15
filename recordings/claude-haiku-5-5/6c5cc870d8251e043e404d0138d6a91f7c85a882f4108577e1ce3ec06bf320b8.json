@@ -1,0 +1,26 @@
+{
+  "key": "6c5cc870d8251e043e404d0138d6a91f7c85a882f4108577e1ce3ec06bf320b8",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0420",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:21:26.322Z",
+  "request_message": "<review>\nFui sola, un fin de semana para desconectar. Limpieza de diez.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"cleanliness\",\"polarity\":\"positive\",\"quote\":\"Limpieza de diez.\"}],\"summary_en\":\"A guest who travelled alone for a weekend away rated the cleanliness very highly.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 41,
+        "output": 112,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00008340000000000001,
+    "latency_ms": 959
+  }
+}

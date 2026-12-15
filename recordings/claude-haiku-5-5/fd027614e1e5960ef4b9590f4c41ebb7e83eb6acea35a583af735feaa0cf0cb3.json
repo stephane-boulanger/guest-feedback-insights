@@ -1,0 +1,26 @@
+{
+  "key": "fd027614e1e5960ef4b9590f4c41ebb7e83eb6acea35a583af735feaa0cf0cb3",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0155",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:19:45.953Z",
+  "request_message": "<review>\nEl desayuno era escaso y repetitivo: siempre lo mismo. Me fui con mal sabor de boca.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"food_beverage\",\"polarity\":\"negative\",\"quote\":\"El desayuno era escaso y repetitivo: siempre lo mismo.\"}],\"summary_en\":\"The guest found the breakfast scant and repetitive, with the same options every day, and left disappointed.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 53,
+        "output": 132,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0000946,
+    "latency_ms": 1023
+  }
+}

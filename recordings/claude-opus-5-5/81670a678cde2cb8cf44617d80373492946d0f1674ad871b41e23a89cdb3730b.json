@@ -1,0 +1,26 @@
+{
+  "key": "81670a678cde2cb8cf44617d80373492946d0f1674ad871b41e23a89cdb3730b",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0247",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:29:22.400Z",
+  "request_message": "<review>\nNous voyagions en famille, avec deux enfants de six et neuf ans. Équipe souriante, disponible et toujours de bonne humeur. L'enregistrement se fait à partir de 15 h et le départ avant 11 h. Le prix payé correspondait exactement à ce qui était annoncé en ligne. Un grand bravo pour l'insonorisation : nous avons suivi en direct la dispute du couple d'à côté.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"Équipe souriante, disponible et toujours de bonne humeur.\"},{\"theme\":\"check_in_out\",\"polarity\":\"neutral\",\"quote\":\"L'enregistrement se fait à partir de 15 h et le départ avant 11 h.\"},{\"theme\":\"value_billing\",\"polarity\":\"positive\",\"quote\":\"Le prix payé correspondait exactement à ce qui était annoncé en ligne.\"},{\"theme\":\"room_comfort\",\"polarity\":\"negative\",\"quote\":\"Un grand bravo pour l'insonorisation : nous avons suivi en direct la dispute du couple d'à côté.\"}],\"summary_en\":\"Family praises friendly staff and transparent pricing, notes check-in/out times, but sarcastically criticises poor soundproofing that let them hear neighbours arguing.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 161,
+        "output": 327,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00765,
+    "latency_ms": 3561
+  }
+}

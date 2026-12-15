@@ -1,0 +1,26 @@
+{
+  "key": "ec2b7508b3829b887c60cf000468135319f1d8f186218d7ad4d5cebc8f956813",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "hld-23",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:26:47.923Z",
+  "request_message": "<review>\nDer neue Wasserhahn im Bad funktioniert tadellos. Aus dem WLAN bin ich dagegen alle paar Minuten rausgeflogen.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"maintenance\",\"polarity\":\"positive\",\"quote\":\"Der neue Wasserhahn im Bad funktioniert tadellos.\"},{\"theme\":\"connectivity\",\"polarity\":\"negative\",\"quote\":\"Aus dem WLAN bin ich dagegen alle paar Minuten rausgeflogen.\"}],\"summary_en\":\"The guest says the new bathroom tap works perfectly but the Wi-Fi kept disconnecting every few minutes.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 72,
+        "output": 197,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002347,
+    "latency_ms": 1902
+  }
+}

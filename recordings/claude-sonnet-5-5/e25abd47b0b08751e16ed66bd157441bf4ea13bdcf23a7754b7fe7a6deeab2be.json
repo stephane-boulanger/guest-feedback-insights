@@ -1,0 +1,26 @@
+{
+  "key": "e25abd47b0b08751e16ed66bd157441bf4ea13bdcf23a7754b7fe7a6deeab2be",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0173",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:24:26.966Z",
+  "request_message": "<review>\nWeek-end prolongé avec ma sœur pour son anniversaire. Idéalement situé... pour ceux qui aiment marcher une heure. Un chargeur universel était fourni à côté du bureau, une attention bien pensée. Un séjour en demi-teinte.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"location\",\"polarity\":\"negative\",\"quote\":\"Idéalement situé... pour ceux qui aiment marcher une heure.\"},{\"theme\":\"connectivity\",\"polarity\":\"positive\",\"quote\":\"Un chargeur universel était fourni à côté du bureau, une attention bien pensée.\"}],\"summary_en\":\"The guest ironically says the hotel is far from everything (an hour's walk) but appreciated the universal charger provided by the desk; overall a lukewarm stay.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 105,
+        "output": 204,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002483,
+    "latency_ms": 1625
+  }
+}

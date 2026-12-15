@@ -1,0 +1,26 @@
+{
+  "key": "a76e531c6feeaa16f41f0a77a3ff0c6b34477649a37e4effbdf5fa650c1cbb83",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "hld-43",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:21:57.861Z",
+  "request_message": "<review>\nDas Frühstück wäre allein schon wegen der frisch gebackenen Waffeln einen Besuch wert. Schade nur, dass ich mich in der App dauernd neu anmelden musste.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"food_beverage\",\"polarity\":\"positive\",\"quote\":\"Das Frühstück wäre allein schon wegen der frisch gebackenen Waffeln einen Besuch wert.\"},{\"theme\":\"connectivity\",\"polarity\":\"negative\",\"quote\":\"Schade nur, dass ich mich in der App dauernd neu anmelden musste.\"}],\"summary_en\":\"The guest praises the freshly baked waffles at breakfast but was repeatedly forced to log in again in the app.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 82,
+        "output": 205,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.000134,
+    "latency_ms": 1128
+  }
+}

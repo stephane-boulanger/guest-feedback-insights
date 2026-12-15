@@ -1,0 +1,26 @@
+{
+  "key": "cc841c604bb0d0c423d8635e9b3241e458368071311067e12df7f05fe24b91da",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0094",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:23:52.507Z",
+  "request_message": "<review>\nMi pareja y yo teníamos ganas de escaparnos unos días. Había enchufes y puertos USB junto a la cama, a cada lado. El gimnasio estaba muy bien equipado, con máquinas nuevas de todo tipo. Pedí un favor a última hora y lo resolvieron en cinco minutos, con una sonrisa.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"connectivity\",\"polarity\":\"positive\",\"quote\":\"Había enchufes y puertos USB junto a la cama, a cada lado.\"},{\"theme\":\"facilities\",\"polarity\":\"positive\",\"quote\":\"El gimnasio estaba muy bien equipado, con máquinas nuevas de todo tipo.\"},{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"Pedí un favor a última hora y lo resolvieron en cinco minutos, con una sonrisa.\"}],\"summary_en\":\"The guest praised the bedside sockets and USB ports, the well-equipped gym with new machines, and staff who quickly handled a last-minute request with a smile.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 133,
+        "output": 266,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.003159,
+    "latency_ms": 1744
+  }
+}

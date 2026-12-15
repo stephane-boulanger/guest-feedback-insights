@@ -1,0 +1,26 @@
+{
+  "key": "ca8c2ec5a8cc1eb4f07a0788766e6d820c116cbbee01cf3a4e69c949357383f5",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0161",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:28:34.961Z",
+  "request_message": "<review>\nI have stayed here twice this year. Our children spent hours in the games room and the garden.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"facilities\",\"polarity\":\"positive\",\"quote\":\"Our children spent hours in the games room and the garden.\"}],\"summary_en\":\"A repeat guest says their children spent hours enjoying the games room and the garden.\",\"confidence\":\"low\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 41,
+        "output": 115,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00293,
+    "latency_ms": 2186
+  }
+}

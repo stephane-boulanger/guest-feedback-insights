@@ -1,0 +1,26 @@
+{
+  "key": "f2e51aa149e45edede0511c78d5b2a67d554d501f37da7ee0280622aa9abe5cc",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "hld-13",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:26:43.300Z",
+  "request_message": "<review>\nSomeone stole my backpack from the lobby while I was standing right there. As for the question about breakfast, it's a buffet.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"negative\",\"urgency\":\"high\",\"themes\":[{\"theme\":\"safety\",\"polarity\":\"negative\",\"quote\":\"Someone stole my backpack from the lobby while I was standing right there.\"},{\"theme\":\"food_beverage\",\"polarity\":\"neutral\",\"quote\":\"As for the question about breakfast, it's a buffet.\"}],\"summary_en\":\"A guest reports their backpack was stolen from the lobby while they were standing there, and mentions that breakfast is a buffet.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 53,
+        "output": 178,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002119,
+    "latency_ms": 1534
+  }
+}

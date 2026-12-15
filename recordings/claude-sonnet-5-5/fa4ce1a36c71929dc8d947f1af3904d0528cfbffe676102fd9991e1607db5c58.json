@@ -1,0 +1,26 @@
+{
+  "key": "fa4ce1a36c71929dc8d947f1af3904d0528cfbffe676102fd9991e1607db5c58",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0010",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:23:14.130Z",
+  "request_message": "<review>\nCéntrico, sí, si el centro está en otra ciudad.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"location\",\"polarity\":\"negative\",\"quote\":\"Céntrico, sí, si el centro está en otra ciudad.\"}],\"summary_en\":\"The guest sarcastically says the hotel is described as central but is actually very far from the city centre.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 36,
+        "output": 123,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.001535,
+    "latency_ms": 1130
+  }
+}

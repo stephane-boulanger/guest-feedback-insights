@@ -1,0 +1,26 @@
+{
+  "key": "a285ddec36adb70913f585dae958cde743a65dd197119c1acf20ddb0f8a7ba58",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0309",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:20:44.106Z",
+  "request_message": "<review>\nViajamos con mis suegros para celebrar su cumpleaños. El aeropuerto queda a media hora en taxi. El colchón estaba hundido y me desperté con dolor de espalda.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"room_comfort\",\"polarity\":\"negative\",\"quote\":\"El colchón estaba hundido y me desperté con dolor de espalda.\"}],\"summary_en\":\"The guest reports that the mattress was sagging and they woke up with back pain; the airport is half an hour away by taxi.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 80,
+        "output": 138,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0001003,
+    "latency_ms": 979
+  }
+}

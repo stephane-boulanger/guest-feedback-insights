@@ -1,0 +1,26 @@
+{
+  "key": "86caf1e2d986cf0523c7aa864f8abddb3781ac8607659beda03184c7a8542705",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0363",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:25:55.809Z",
+  "request_message": "<review>\nI was on my own for a week of work meetings. Getting to the old town took forty minutes by bus. Overall, a disappointing stay.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"location\",\"polarity\":\"negative\",\"quote\":\"Getting to the old town took forty minutes by bus.\"}],\"summary_en\":\"A solo business guest found the hotel far from the old town, a forty-minute bus ride, and described the stay as disappointing overall.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 57,
+        "output": 130,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.001647,
+    "latency_ms": 1427
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "key": "3c04939fa6a3b20d65e0bd16ec10dda5234acf35b130386f3b5cd136c8f5c4ba",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0110",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:19:29.481Z",
+  "request_message": "<review>\nLa douche fuyait et l'eau s'infiltrait jusque dans le couloir de la salle de bains. Nous ne reviendrons jamais.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"negative\",\"urgency\":\"medium\",\"themes\":[{\"theme\":\"maintenance\",\"polarity\":\"negative\",\"quote\":\"La douche fuyait et l'eau s'infiltrait jusque dans le couloir de la salle de bains.\"}],\"summary_en\":\"The guest reports a leaking shower that let water seep into the bathroom corridor, and says they will not return.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 64,
+        "output": 146,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0001027,
+    "latency_ms": 967
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "key": "622c231ed787a92ada9409bd90ea24dd1c3fd64b1f818e86398fc04feb1b2140",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "hld-22",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:21:50.545Z",
+  "request_message": "<review>\nPour situer, l’entrée donne sur une place et il y a deux ascenseurs. Ce qui m’a choquée, c’est qu’un réceptionniste m’a menacée de représailles si je parlais de lui dans mon avis.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"negative\",\"urgency\":\"high\",\"themes\":[{\"theme\":\"staff_service\",\"polarity\":\"negative\",\"quote\":\"un réceptionniste m’a menacée de représailles si je parlais de lui dans mon avis\"}],\"summary_en\":\"A receptionist threatened the guest with retaliation if she mentioned him in her review.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 94,
+        "output": 319,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0001922,
+    "latency_ms": 1840
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "key": "6675f355cfbc7a1bd8f45b08f82f4eb570eed2f159c3ba582982bb1bdaf98e92",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0370",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:30:29.557Z",
+  "request_message": "<review>\nIt was stifling at night, even with the window wide open.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"room_comfort\",\"polarity\":\"negative\",\"quote\":\"It was stifling at night, even with the window wide open.\"}],\"summary_en\":\"The guest found the room stifling at night, even with the window wide open.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 30,
+        "output": 112,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002826,
+    "latency_ms": 2001
+  }
+}

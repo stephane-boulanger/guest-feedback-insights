@@ -1,0 +1,26 @@
+{
+  "key": "5b0dbf0a1b6bca3e3f9c9f02e8b9cbb52669456986c15992b652101de3a8c777",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0193",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:28:53.135Z",
+  "request_message": "<review>\nUne seule nuit, en route vers nos vacances. Le personnel semblait ne pas savoir ce qu'il faisait : trois questions, trois réponses différentes. Une déception, globalement.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"staff_service\",\"polarity\":\"negative\",\"quote\":\"Le personnel semblait ne pas savoir ce qu'il faisait : trois questions, trois réponses différentes.\"}],\"summary_en\":\"One-night stopover guest found staff incompetent, giving inconsistent answers, and was overall disappointed.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 80,
+        "output": 150,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.003786,
+    "latency_ms": 2144
+  }
+}

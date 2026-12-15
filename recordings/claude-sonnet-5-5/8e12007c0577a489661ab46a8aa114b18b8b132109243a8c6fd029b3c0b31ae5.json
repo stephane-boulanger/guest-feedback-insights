@@ -1,0 +1,26 @@
+{
+  "key": "8e12007c0577a489661ab46a8aa114b18b8b132109243a8c6fd029b3c0b31ae5",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0007",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:23:12.755Z",
+  "request_message": "<review>\nEl colchón estaba hundido y me desperté con dolor de espalda. Pagamos 215 € por noche y mereció cada céntimo.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"room_comfort\",\"polarity\":\"negative\",\"quote\":\"El colchón estaba hundido y me desperté con dolor de espalda.\"},{\"theme\":\"value_billing\",\"polarity\":\"positive\",\"quote\":\"Pagamos 215 € por noche y mereció cada céntimo.\"}],\"summary_en\":\"The guest found the mattress sagging and woke up with back pain, yet felt the nightly price was fully worth it.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 61,
+        "output": 184,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002195,
+    "latency_ms": 1683
+  }
+}

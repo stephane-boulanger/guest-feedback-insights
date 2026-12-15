@@ -1,0 +1,26 @@
+{
+  "key": "10df3bdfa92e4338d93fe86892bb531cb30f0d49905c05d41073bb5ddcadfa3f",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0069",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:19:15.838Z",
+  "request_message": "<review>\nNous sommes restés une semaine pendant les vacances scolaires. Arrivés à 16 h, la chambre n'était toujours pas prête : on nous a demandé de repasser plus tard. Le petit-déjeuner est servi de 7 h à 10 h 30. Je me suis réveillé reposé, ce qui n'arrive jamais à l'hôtel. Ça sentait le frais et le propre dès l'ouverture de la porte.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"check_in_out\",\"polarity\":\"negative\",\"quote\":\"Arrivés à 16 h, la chambre n'était toujours pas prête : on nous a demandé de repasser plus tard.\"},{\"theme\":\"food_beverage\",\"polarity\":\"neutral\",\"quote\":\"Le petit-déjeuner est servi de 7 h à 10 h 30.\"},{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"Je me suis réveillé reposé, ce qui n'arrive jamais à l'hôtel.\"},{\"theme\":\"cleanliness\",\"polarity\":\"positive\",\"quote\":\"Ça sentait le frais et le propre dès l'ouverture de la porte.\"}],\"summary_en\":\"The guest's room was not ready at 16:00 on arrival, but they found the room fresh and clean and slept well during their week-long stay.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 165,
+        "output": 621,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0003503,
+    "latency_ms": 2938
+  }
+}

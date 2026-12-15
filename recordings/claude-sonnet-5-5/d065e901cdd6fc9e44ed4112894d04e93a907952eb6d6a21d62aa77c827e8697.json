@@ -1,0 +1,26 @@
+{
+  "key": "d065e901cdd6fc9e44ed4112894d04e93a907952eb6d6a21d62aa77c827e8697",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0224",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:24:51.975Z",
+  "request_message": "<review>\nNous étions un groupe de six collègues réunis pour un séminaire. Tarif très honnête compte tenu de ce qui est proposé. Il y avait toujours de la place au parking, jamais besoin de tourner. L'établissement est situé sur une avenue qui mène à la plage. Je recommande vivement. Dossier [BOOKING_REF], séjour de la semaine dernière.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"value_billing\",\"polarity\":\"positive\",\"quote\":\"Tarif très honnête compte tenu de ce qui est proposé.\"},{\"theme\":\"facilities\",\"polarity\":\"positive\",\"quote\":\"Il y avait toujours de la place au parking, jamais besoin de tourner.\"},{\"theme\":\"location\",\"polarity\":\"positive\",\"quote\":\"L'établissement est situé sur une avenue qui mène à la plage.\"}],\"summary_en\":\"A guest on a group seminar stay praises the fair price, the always-available hotel parking and the location on an avenue leading to the beach, and recommends the hotel.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 146,
+        "output": 243,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002955,
+    "latency_ms": 2216
+  }
+}

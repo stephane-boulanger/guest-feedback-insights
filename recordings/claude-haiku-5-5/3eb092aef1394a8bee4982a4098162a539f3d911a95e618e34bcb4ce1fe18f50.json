@@ -1,0 +1,26 @@
+{
+  "key": "3eb092aef1394a8bee4982a4098162a539f3d911a95e618e34bcb4ce1fe18f50",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0385",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:21:14.409Z",
+  "request_message": "<review>\nA group of us came for a weekend reunion. Excellent value for money. We found bed bugs in the mattress and woke up covered in bites.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"mixed\",\"urgency\":\"high\",\"themes\":[{\"theme\":\"value_billing\",\"polarity\":\"positive\",\"quote\":\"Excellent value for money.\"},{\"theme\":\"safety\",\"polarity\":\"negative\",\"quote\":\"We found bed bugs in the mattress and woke up covered in bites.\"}],\"summary_en\":\"Guest praised the value for money but reports finding bed bugs in the mattress and waking up covered in bites.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 58,
+        "output": 162,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00011009999999999999,
+    "latency_ms": 987
+  }
+}

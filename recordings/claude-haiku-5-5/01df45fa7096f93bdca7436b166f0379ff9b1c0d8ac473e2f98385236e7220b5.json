@@ -1,0 +1,26 @@
+{
+  "key": "01df45fa7096f93bdca7436b166f0379ff9b1c0d8ac473e2f98385236e7220b5",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0310",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:20:44.379Z",
+  "request_message": "<review>\nFui sola, un fin de semana para desconectar. Se llega a pie al casco antiguo con un paseo corto. Un miembro del personal me acosó con insinuaciones y comentarios sobre mi cuerpo. Localizador de la reserva: [BOOKING_REF]. Un saludo, [NAME].\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"mixed\",\"urgency\":\"high\",\"themes\":[{\"theme\":\"location\",\"polarity\":\"positive\",\"quote\":\"Se llega a pie al casco antiguo con un paseo corto.\"},{\"theme\":\"staff_service\",\"polarity\":\"negative\",\"quote\":\"Un miembro del personal me acosó con insinuaciones y comentarios sobre mi cuerpo.\"}],\"summary_en\":\"A solo female guest reports being harassed by a staff member with suggestive comments about her body; she also notes the old town is a short walk away.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 121,
+        "output": 196,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00013340000000000002,
+    "latency_ms": 1211
+  }
+}

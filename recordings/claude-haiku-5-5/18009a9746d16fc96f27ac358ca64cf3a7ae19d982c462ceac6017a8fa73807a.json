@@ -1,0 +1,26 @@
+{
+  "key": "18009a9746d16fc96f27ac358ca64cf3a7ae19d982c462ceac6017a8fa73807a",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0257",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:20:25.137Z",
+  "request_message": "<review>\nUn vrai festin : deux tranches de jambon sous cellophane et un croissant caoutchouteux.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"food_beverage\",\"polarity\":\"negative\",\"quote\":\"deux tranches de jambon sous cellophane et un croissant caoutchouteux\"}],\"summary_en\":\"The guest sarcastically describes a poor breakfast: two slices of ham in cellophane and a rubbery croissant.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 50,
+        "output": 335,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00019580000000000002,
+    "latency_ms": 2204
+  }
+}

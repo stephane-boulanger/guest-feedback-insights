@@ -1,0 +1,26 @@
+{
+  "key": "6de93b66bda05f9c37a2d606be90bb481739f1e3dcceaec130a3e79982c727f9",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0162",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:19:49.198Z",
+  "request_message": "<review>\nNous étions un groupe de six collègues réunis pour un séminaire. Une nuit sans le moindre bruit et à la bonne température : exactement ce qu'il me fallait. Un seul ascenseur pour tout l'immeuble, et il fallait patienter cinq minutes à chaque fois.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"Une nuit sans le moindre bruit et à la bonne température\"},{\"theme\":\"facilities\",\"polarity\":\"negative\",\"quote\":\"Un seul ascenseur pour tout l'immeuble, et il fallait patienter cinq minutes à chaque fois.\"}],\"summary_en\":\"A six-colleague seminar group found the night quiet and at a comfortable temperature, but waited five minutes each time for the single lift.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 116,
+        "output": 439,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0002544,
+    "latency_ms": 2160
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "key": "43ae669124749d4f0fb4fa552709b520d80ca9f5ef896ed6886fcd8e59fb85b8",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0081",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:19:18.397Z",
+  "request_message": "<review>\nPoints positifs : Le prix payé correspondait exactement à ce qui était annoncé en ligne. Le lit était d'un confort remarquable, j'ai dormi comme un bébé.\nPoints négatifs : Pas de consigne pour les bagages : nous avons trimballé nos valises toute la journée après le départ. Rien de bon dans l'assiette : viande sèche, légumes surcuits, sauce sortie d'un sachet. Du bon et du moins bon, au final.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"value_billing\",\"polarity\":\"positive\",\"quote\":\"Le prix payé correspondait exactement à ce qui était annoncé en ligne.\"},{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"Le lit était d'un confort remarquable, j'ai dormi comme un bébé.\"},{\"theme\":\"check_in_out\",\"polarity\":\"negative\",\"quote\":\"Pas de consigne pour les bagages : nous avons trimballé nos valises toute la journée après le départ.\"},{\"theme\":\"food_beverage\",\"polarity\":\"negative\",\"quote\":\"Rien de bon dans l'assiette : viande sèche, légumes surcuits, sauce sortie d'un sachet.\"}],\"summary_en\":\"Guest found the price matched the online listing and the bed very comfortable, but there was no luggage storage after checkout and the food was poor.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 176,
+        "output": 328,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0002049,
+    "latency_ms": 1563
+  }
+}

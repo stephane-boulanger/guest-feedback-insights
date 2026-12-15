@@ -1,0 +1,26 @@
+{
+  "key": "d09d810dafe5b0b537e1780e40c9c4021057b0ca34b99d863c9e7c6f2587cbd2",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0129",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:28:17.075Z",
+  "request_message": "<review>\nDas Geld war hier gut angelegt. Während unseres Aufenthalts ist uns nichts abhandengekommen. Für eine Rückmeldung nutzen Sie bitte [EMAIL].\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"value_billing\",\"polarity\":\"positive\",\"quote\":\"Das Geld war hier gut angelegt.\"},{\"theme\":\"safety\",\"polarity\":\"positive\",\"quote\":\"Während unseres Aufenthalts ist uns nichts abhandengekommen.\"}],\"summary_en\":\"The guest felt the stay was good value for money and noted that nothing went missing during their stay.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 84,
+        "output": 167,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.004142,
+    "latency_ms": 1733
+  }
+}

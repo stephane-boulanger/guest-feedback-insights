@@ -1,0 +1,26 @@
+{
+  "key": "0ecd5bdfc5c50384b869b463ff97f3444f4dd5eedfa43930c423a2b03595b798",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0278",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:29:36.715Z",
+  "request_message": "<review>\nI was on my own for a week of work meetings. My name is [NAME], and I travel a fair amount for work. Pros: The pillows were soft but supportive, and the mattress was just firm enough.\nCons: Too far from everything, so we needed a taxi every time we went out. A stay with real ups and downs. My booking reference was [BOOKING_REF].\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"The pillows were soft but supportive, and the mattress was just firm enough.\"},{\"theme\":\"location\",\"polarity\":\"negative\",\"quote\":\"Too far from everything, so we needed a taxi every time we went out.\"}],\"summary_en\":\"A business guest praised the comfortable pillows and mattress but found the hotel too far from everything, requiring taxis for every outing.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 129,
+        "output": 184,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.004662,
+    "latency_ms": 1753
+  }
+}

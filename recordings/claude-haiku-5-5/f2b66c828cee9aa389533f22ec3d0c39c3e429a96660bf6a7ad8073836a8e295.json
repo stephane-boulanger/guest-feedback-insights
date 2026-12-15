@@ -1,0 +1,26 @@
+{
+  "key": "f2b66c828cee9aa389533f22ec3d0c39c3e429a96660bf6a7ad8073836a8e295",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0429",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:21:30.640Z",
+  "request_message": "<review>\nWir sind mit den Kindern über das verlängerte Wochenende gekommen. Für Veganer gab es genau eine Sorte Marmelade. Das war es. Das Geld war hier gut angelegt.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"food_beverage\",\"polarity\":\"negative\",\"quote\":\"Für Veganer gab es genau eine Sorte Marmelade.\"}],\"summary_en\":\"A family guest found only one vegan jam option and sarcastically said their money was well spent.\",\"confidence\":\"low\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 86,
+        "output": 403,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0002334,
+    "latency_ms": 2199
+  }
+}

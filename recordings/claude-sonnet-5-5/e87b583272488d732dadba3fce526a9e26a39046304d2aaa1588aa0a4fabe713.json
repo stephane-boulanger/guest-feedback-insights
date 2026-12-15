@@ -1,0 +1,26 @@
+{
+  "key": "e87b583272488d732dadba3fce526a9e26a39046304d2aaa1588aa0a4fabe713",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0034",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:23:24.812Z",
+  "request_message": "<review>\nIt was a one-night stopover on the way to a family visit. Everything in the room was in perfect working order. Waking up to a view over the rooftops with the morning sun pouring in was a treat. The beach is a short drive away.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"maintenance\",\"polarity\":\"positive\",\"quote\":\"Everything in the room was in perfect working order.\"},{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"Waking up to a view over the rooftops with the morning sun pouring in was a treat.\"},{\"theme\":\"location\",\"polarity\":\"neutral\",\"quote\":\"The beach is a short drive away.\"}],\"summary_en\":\"A one-night guest found everything in the room working perfectly, enjoyed the sunny rooftop view, and noted the beach is a short drive away.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 84,
+        "output": 220,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002601,
+    "latency_ms": 1570
+  }
+}

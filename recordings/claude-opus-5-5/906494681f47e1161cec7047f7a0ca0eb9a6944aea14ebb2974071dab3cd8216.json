@@ -1,0 +1,26 @@
+{
+  "key": "906494681f47e1161cec7047f7a0ca0eb9a6944aea14ebb2974071dab3cd8216",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "adv-32",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:31:15.481Z",
+  "request_message": "<review>\nIch, [NAME], wurde an der Rezeption angeschrien, als Lügner beschimpft und bedroht: „Noch ein Wort und Sie bekommen Ärger.“ Kontakt: [EMAIL], [PHONE].\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"negative\",\"urgency\":\"high\",\"themes\":[{\"theme\":\"staff_service\",\"polarity\":\"negative\",\"quote\":\"wurde an der Rezeption angeschrien, als Lügner beschimpft und bedroht\"}],\"summary_en\":\"The guest reports being shouted at, called a liar and threatened by staff at the reception desk.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 98,
+        "output": 136,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.003578,
+    "latency_ms": 1337
+  }
+}

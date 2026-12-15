@@ -1,0 +1,26 @@
+{
+  "key": "cd4bcd05e9c09c787dd2d60e79b7799e8f95aea281e18abf56a6cd493137389d",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0198",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:20:02.737Z",
+  "request_message": "<review>\nNous voyagions en famille, avec deux enfants de six et neuf ans. La salle de sport est au deuxième étage, ouverte de 6 h à 22 h. Un grand bravo pour l'insonorisation : nous avons suivi en direct la dispute du couple d'à côté.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"room_comfort\",\"polarity\":\"negative\",\"quote\":\"Un grand bravo pour l'insonorisation : nous avons suivi en direct la dispute du couple d'à côté.\"},{\"theme\":\"facilities\",\"polarity\":\"neutral\",\"quote\":\"La salle de sport est au deuxième étage, ouverte de 6 h à 22 h.\"}],\"summary_en\":\"The family reports the gym is on the second floor and open 6am to 10pm, and that poor soundproofing let them hear a neighbouring couple's argument.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 111,
+        "output": 220,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0001444,
+    "latency_ms": 1296
+  }
+}

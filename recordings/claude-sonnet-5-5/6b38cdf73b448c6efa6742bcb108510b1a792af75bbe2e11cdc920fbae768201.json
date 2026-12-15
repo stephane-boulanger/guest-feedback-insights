@@ -1,0 +1,26 @@
+{
+  "key": "6b38cdf73b448c6efa6742bcb108510b1a792af75bbe2e11cdc920fbae768201",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0006",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:23:13.030Z",
+  "request_message": "<review>\nPetite escapade en amoureux pour fêter nos dix ans de mariage. L'acompte a été prélevé deux fois sur ma carte, et deux semaines plus tard le remboursement n'est toujours pas arrivé. Pas une once d'amabilité de la part de l'équipe, jamais un sourire. Le petit-déjeuner était copieux et varié, avec du pain frais et de bonnes viennoiseries. Un séjour en demi-teinte.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"mixed\",\"urgency\":\"medium\",\"themes\":[{\"theme\":\"value_billing\",\"polarity\":\"negative\",\"quote\":\"L'acompte a été prélevé deux fois sur ma carte, et deux semaines plus tard le remboursement n'est toujours pas arrivé.\"},{\"theme\":\"staff_service\",\"polarity\":\"negative\",\"quote\":\"Pas une once d'amabilité de la part de l'équipe, jamais un sourire.\"},{\"theme\":\"food_beverage\",\"polarity\":\"positive\",\"quote\":\"Le petit-déjeuner était copieux et varié, avec du pain frais et de bonnes viennoiseries.\"}],\"summary_en\":\"Guest was charged the deposit twice and still has no refund after two weeks, found staff unfriendly, but enjoyed a plentiful and varied breakfast.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 171,
+        "output": 296,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.003535,
+    "latency_ms": 2112
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "key": "ca8aed6da92ee0b866c96c9c1e3708c86fd118e776dc5126d8e548749d89906d",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "hld-40",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:21:56.732Z",
+  "request_message": "<review>\nLa conexión aguantó de maravilla incluso en las videollamadas largas. Eso sí, a las nueve ya no servían cenas y me pareció prontísimo.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"connectivity\",\"polarity\":\"positive\",\"quote\":\"La conexión aguantó de maravilla incluso en las videollamadas largas.\"},{\"theme\":\"food_beverage\",\"polarity\":\"negative\",\"quote\":\"a las nueve ya no servían cenas y me pareció prontísimo.\"}],\"summary_en\":\"The guest praised the Wi-Fi connection for long video calls but found dinner service stopped too early at nine.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 70,
+        "output": 186,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0001233,
+    "latency_ms": 1169
+  }
+}

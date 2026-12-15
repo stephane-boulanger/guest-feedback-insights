@@ -1,0 +1,26 @@
+{
+  "key": "e431797c687bde4ef0bf8c2967ca620e72137c4954b79afdd0fe5c9aa4ddba4c",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0335",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:30:09.213Z",
+  "request_message": "<review>\nC'était notre première visite, fin octobre. Le personnel a été aux petits soins avec nous du début à la fin. Impossible d'obtenir un départ tardif, même d'une demi-heure. La connexion coupait toutes les dix minutes, impossible de suivre une réunion en ligne. Cordialement, [NAME]\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"Le personnel a été aux petits soins avec nous du début à la fin.\"},{\"theme\":\"check_in_out\",\"polarity\":\"negative\",\"quote\":\"Impossible d'obtenir un départ tardif, même d'une demi-heure.\"},{\"theme\":\"connectivity\",\"polarity\":\"negative\",\"quote\":\"La connexion coupait toutes les dix minutes, impossible de suivre une réunion en ligne.\"}],\"summary_en\":\"First-time guests praised the attentive staff but could not get even a short late check-out and the connection dropped every ten minutes.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 124,
+        "output": 248,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.005922,
+    "latency_ms": 2556
+  }
+}

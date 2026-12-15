@@ -1,0 +1,26 @@
+{
+  "key": "40556704081a58fc6a7b3b3c3b346d885de8a9c1da72959b57383eb80741410c",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0030",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:27:21.969Z",
+  "request_message": "<review>\nWe travelled with our elderly parents for a week in the spring. Immaculate throughout, right down to the corridors and the lobby floor. We would happily come back.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"cleanliness\",\"polarity\":\"positive\",\"quote\":\"Immaculate throughout, right down to the corridors and the lobby floor.\"}],\"summary_en\":\"Guests travelling with elderly parents found the hotel immaculately clean throughout, including corridors and lobby, and would return.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 64,
+        "output": 140,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.003522,
+    "latency_ms": 2165
+  }
+}

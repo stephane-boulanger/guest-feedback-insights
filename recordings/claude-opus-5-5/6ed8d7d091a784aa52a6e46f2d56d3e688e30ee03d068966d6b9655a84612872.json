@@ -1,0 +1,26 @@
+{
+  "key": "6ed8d7d091a784aa52a6e46f2d56d3e688e30ee03d068966d6b9655a84612872",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0125",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:28:13.172Z",
+  "request_message": "<review>\nJe voyage seule pour mon travail environ une fois par mois. Un coin calme, mais relié au reste de la ville par un tramway très fréquent. Le lit était d'un confort remarquable, j'ai dormi comme un bébé.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"location\",\"polarity\":\"positive\",\"quote\":\"Un coin calme, mais relié au reste de la ville par un tramway très fréquent.\"},{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"Le lit était d'un confort remarquable, j'ai dormi comme un bébé.\"}],\"summary_en\":\"A solo business traveller praises the quiet area with frequent tram links and the remarkably comfortable bed.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 94,
+        "output": 190,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.004642,
+    "latency_ms": 1875
+  }
+}

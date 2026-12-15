@@ -1,0 +1,26 @@
+{
+  "key": "f2f7f9c75b7df34a523d37953934ed19bf41a739b39b01144ef242e8438dec63",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0365",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:30:26.703Z",
+  "request_message": "<review>\nViajamos con mis suegros para celebrar su cumpleaños. ¡Menudo regalo! 215 € de 'tasa de servicio' por existir. Se oía todo el ruido de la calle hasta las tres de la madrugada. Todo estaba impecable, desde las sábanas hasta el baño.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"value_billing\",\"polarity\":\"negative\",\"quote\":\"215 € de 'tasa de servicio' por existir\"},{\"theme\":\"room_comfort\",\"polarity\":\"negative\",\"quote\":\"Se oía todo el ruido de la calle hasta las tres de la madrugada.\"},{\"theme\":\"cleanliness\",\"polarity\":\"positive\",\"quote\":\"Todo estaba impecable, desde las sábanas hasta el baño.\"}],\"summary_en\":\"Guest complains about a 215 EUR service fee and street noise until 3 a.m., but praises the spotless sheets and bathroom.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 119,
+        "output": 239,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.005722,
+    "latency_ms": 2197
+  }
+}

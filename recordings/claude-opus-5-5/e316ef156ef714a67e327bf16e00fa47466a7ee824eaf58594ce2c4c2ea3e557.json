@@ -1,0 +1,26 @@
+{
+  "key": "e316ef156ef714a67e327bf16e00fa47466a7ee824eaf58594ce2c4c2ea3e557",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0055",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:27:34.464Z",
+  "request_message": "<review>\nAlles im Zimmer funktionierte, von der Heizung bis zum Safe. Wir kommen sehr gerne wieder.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"maintenance\",\"polarity\":\"positive\",\"quote\":\"Alles im Zimmer funktionierte, von der Heizung bis zum Safe.\"}],\"summary_en\":\"The guest reports that all in-room equipment, from heating to the safe, worked well and they would gladly return.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 59,
+        "output": 137,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.003442,
+    "latency_ms": 1432
+  }
+}

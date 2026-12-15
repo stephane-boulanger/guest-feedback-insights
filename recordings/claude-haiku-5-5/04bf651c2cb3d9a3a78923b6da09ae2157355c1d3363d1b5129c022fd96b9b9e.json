@@ -1,0 +1,26 @@
+{
+  "key": "04bf651c2cb3d9a3a78923b6da09ae2157355c1d3363d1b5129c022fd96b9b9e",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0345",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:20:58.017Z",
+  "request_message": "<review>\nIch war geschäftlich unterwegs und habe eine Nacht gebucht. Der Strand liegt auf der anderen Seite der Promenade. Nach langer Fahrt war die Ankunft denkbar unkompliziert: Unterschrift, Schlüssel, fertig. Der Fernseher fand keine Sender, die Bedienung war ein Rätsel.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"check_in_out\",\"polarity\":\"positive\",\"quote\":\"Nach langer Fahrt war die Ankunft denkbar unkompliziert: Unterschrift, Schlüssel, fertig.\"},{\"theme\":\"connectivity\",\"polarity\":\"negative\",\"quote\":\"Der Fernseher fand keine Sender, die Bedienung war ein Rätsel.\"},{\"theme\":\"location\",\"polarity\":\"neutral\",\"quote\":\"Der Strand liegt auf der anderen Seite der Promenade.\"}],\"summary_en\":\"Guest on a business night found check-in easy, but the TV found no channels and was hard to operate; beach is across the promenade.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 142,
+        "output": 261,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.000168,
+    "latency_ms": 1427
+  }
+}

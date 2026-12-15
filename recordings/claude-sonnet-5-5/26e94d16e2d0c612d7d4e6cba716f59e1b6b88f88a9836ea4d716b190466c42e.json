@@ -1,0 +1,26 @@
+{
+  "key": "26e94d16e2d0c612d7d4e6cba716f59e1b6b88f88a9836ea4d716b190466c42e",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0103",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:23:56.594Z",
+  "request_message": "<review>\nWe loved the rooftop terrace and the cosy lounge area downstairs. Not one thing was broken: lights, lock and taps were all fine.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"facilities\",\"polarity\":\"positive\",\"quote\":\"We loved the rooftop terrace and the cosy lounge area downstairs.\"},{\"theme\":\"maintenance\",\"polarity\":\"positive\",\"quote\":\"Not one thing was broken: lights, lock and taps were all fine.\"}],\"summary_en\":\"The guest enjoyed the rooftop terrace and downstairs lounge and found all in-room equipment, including lights, lock and taps, working fine.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 61,
+        "output": 193,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002285,
+    "latency_ms": 2165
+  }
+}

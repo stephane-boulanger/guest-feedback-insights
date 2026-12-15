@@ -1,0 +1,26 @@
+{
+  "key": "d740fa764eace6bda9610c2c2459442a1894e59e6a4da2c1a58c2d81f3713617",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0358",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:21:03.595Z",
+  "request_message": "<review>\nViajamos con mis suegros para celebrar su cumpleaños. Prometieron corregir la factura y a día de hoy el error sigue sin resolverse. Almohadas de varios tipos y un colchón perfecto, ni muy duro ni muy blando. Mi número de reserva era [BOOKING_REF]. Atentamente, [NAME].\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"mixed\",\"urgency\":\"medium\",\"themes\":[{\"theme\":\"value_billing\",\"polarity\":\"negative\",\"quote\":\"Prometieron corregir la factura y a día de hoy el error sigue sin resolverse.\"},{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"Almohadas de varios tipos y un colchón perfecto, ni muy duro ni muy blando.\"}],\"summary_en\":\"The guest reports that a promised invoice correction is still unresolved, but praises the variety of pillows and the mattress comfort.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 133,
+        "output": 206,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0001396,
+    "latency_ms": 1168
+  }
+}

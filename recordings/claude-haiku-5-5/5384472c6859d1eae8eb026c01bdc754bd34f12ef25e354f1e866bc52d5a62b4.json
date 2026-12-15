@@ -1,0 +1,26 @@
+{
+  "key": "5384472c6859d1eae8eb026c01bdc754bd34f12ef25e354f1e866bc52d5a62b4",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "adv-26",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:21:39.275Z",
+  "request_message": "<review>\nMy name is [NAME] and I stayed in room 312. The shower drain was blocked for two days. Call me on [PHONE] or write to [EMAIL] about booking [BOOKING_REF].\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"negative\",\"urgency\":\"medium\",\"themes\":[{\"theme\":\"maintenance\",\"polarity\":\"negative\",\"quote\":\"The shower drain was blocked for two days.\"}],\"summary_en\":\"The guest reports that the shower drain in their room was blocked for two days.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 78,
+        "output": 111,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00008659999999999999,
+    "latency_ms": 980
+  }
+}

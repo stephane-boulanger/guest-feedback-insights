@@ -1,0 +1,26 @@
+{
+  "key": "1203517641907a968c7ef4a7d68db1dd1306c286ee1f75087375d906ae2a14d5",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0171",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:28:41.053Z",
+  "request_message": "<review>\nAnlass war ein Familienfest. Der Weg zum Bahnhof führt über eine Schnellstraße und ist zu Fuß eine Zumutung. Bis zwei Uhr nachts war von der Straße unten Lärm zu hören, trotz geschlossenem Fenster. Um halb zehn war das Buffet schon fast leer und wurde nicht mehr aufgefüllt.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"location\",\"polarity\":\"negative\",\"quote\":\"Der Weg zum Bahnhof führt über eine Schnellstraße und ist zu Fuß eine Zumutung.\"},{\"theme\":\"room_comfort\",\"polarity\":\"negative\",\"quote\":\"Bis zwei Uhr nachts war von der Straße unten Lärm zu hören, trotz geschlossenem Fenster.\"},{\"theme\":\"food_beverage\",\"polarity\":\"negative\",\"quote\":\"Um halb zehn war das Buffet schon fast leer und wurde nicht mehr aufgefüllt.\"}],\"summary_en\":\"Guest found the walk to the station along a highway unpleasant, heard street noise until 2 a.m. despite closed windows, and found the buffet nearly empty and not refilled.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 150,
+        "output": 302,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.007106,
+    "latency_ms": 2714
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "key": "604d3d7154ac47c90d920c9513f3dccc2157fbfc7022b106a60b9db98c081352",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0154",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:24:18.541Z",
+  "request_message": "<review>\nLa entrada se hace en el mostrador del vestíbulo. Pedimos el servicio de habitaciones y tardó una hora en llegar; la pizza llegó helada. Me fui con mal sabor de boca.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"food_beverage\",\"polarity\":\"negative\",\"quote\":\"Pedimos el servicio de habitaciones y tardó una hora en llegar; la pizza llegó helada.\"}],\"summary_en\":\"The guest says room service took an hour to arrive and the pizza was cold, leaving a bad impression.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 86,
+        "output": 145,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.001855,
+    "latency_ms": 1190
+  }
+}

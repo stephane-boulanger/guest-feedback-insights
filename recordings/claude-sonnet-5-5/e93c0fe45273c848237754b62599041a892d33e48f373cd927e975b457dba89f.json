@@ -1,0 +1,26 @@
+{
+  "key": "e93c0fe45273c848237754b62599041a892d33e48f373cd927e975b457dba89f",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0373",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:26:00.364Z",
+  "request_message": "<review>\nDas Fitnessstudio befindet sich im Untergeschoss. Dicke Vorhänge, die wirklich abdunkeln, und kein Ton vom Flur. Auch für Vegetarier und Allergiker fand sich reichlich Passendes auf der Karte.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"facilities\",\"polarity\":\"neutral\",\"quote\":\"Das Fitnessstudio befindet sich im Untergeschoss.\"},{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"Dicke Vorhänge, die wirklich abdunkeln, und kein Ton vom Flur.\"},{\"theme\":\"food_beverage\",\"polarity\":\"positive\",\"quote\":\"Auch für Vegetarier und Allergiker fand sich reichlich Passendes auf der Karte.\"}],\"summary_en\":\"The guest notes the gym is in the basement, praises the blackout curtains and quiet corridor, and finds plenty of vegetarian and allergy-friendly menu options.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 108,
+        "output": 274,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.003189,
+    "latency_ms": 2138
+  }
+}

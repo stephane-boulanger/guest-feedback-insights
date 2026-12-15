@@ -1,0 +1,26 @@
+{
+  "key": "3c16bdba7f6a03cbc192d3c3880ba9524ff67eaf3b7bce85cf5a865ab1831fa4",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0372",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:21:11.532Z",
+  "request_message": "<review>\nJe voyage seule pour mon travail environ une fois par mois. Nous sommes arrivés très tôt, et nous avons pu récupérer la chambre bien avant l'heure prévue. Un grand bravo pour l'insonorisation : nous avons suivi en direct la dispute du couple d'à côté. Les cocktails du bar étaient délicieux et bien dosés. La salle de sport est au deuxième étage, ouverte de 6 h à 22 h. Je reviendrais peut-être, mais pas les yeux fermés.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"check_in_out\",\"polarity\":\"positive\",\"quote\":\"Nous sommes arrivés très tôt, et nous avons pu récupérer la chambre bien avant l'heure prévue.\"},{\"theme\":\"room_comfort\",\"polarity\":\"negative\",\"quote\":\"Un grand bravo pour l'insonorisation : nous avons suivi en direct la dispute du couple d'à côté.\"},{\"theme\":\"food_beverage\",\"polarity\":\"positive\",\"quote\":\"Les cocktails du bar étaient délicieux et bien dosés.\"},{\"theme\":\"facilities\",\"polarity\":\"neutral\",\"quote\":\"La salle de sport est au deuxième étage, ouverte de 6 h à 22 h.\"}],\"summary_en\":\"Solo business guest praised quick early room access and bar cocktails, but complained of poor soundproofing, hearing a neighbouring couple's argument; gym is on the second floor, open 6am to 10pm.\",\"confidence\":\"low\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 195,
+        "output": 933,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0005093,
+    "latency_ms": 3864
+  }
+}

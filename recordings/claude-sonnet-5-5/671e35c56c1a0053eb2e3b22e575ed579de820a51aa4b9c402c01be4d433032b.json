@@ -1,0 +1,26 @@
+{
+  "key": "671e35c56c1a0053eb2e3b22e575ed579de820a51aa4b9c402c01be4d433032b",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0422",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:26:22.363Z",
+  "request_message": "<review>\nNos alojamos cinco noches con dos niños pequeños. Pedimos ayuda tres veces y nadie volvió a aparecer. Las paredes son de papel: oíamos hasta las conversaciones del vecino. No lo recomiendo.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"staff_service\",\"polarity\":\"negative\",\"quote\":\"Pedimos ayuda tres veces y nadie volvió a aparecer.\"},{\"theme\":\"room_comfort\",\"polarity\":\"negative\",\"quote\":\"Las paredes son de papel: oíamos hasta las conversaciones del vecino.\"}],\"summary_en\":\"A family with young children stayed five nights; staff never followed up on repeated requests for help and thin walls let them hear the neighbours. They do not recommend it.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 99,
+        "output": 203,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002461,
+    "latency_ms": 2757
+  }
+}

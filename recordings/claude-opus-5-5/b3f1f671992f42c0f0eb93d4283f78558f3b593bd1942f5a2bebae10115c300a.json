@@ -1,0 +1,26 @@
+{
+  "key": "b3f1f671992f42c0f0eb93d4283f78558f3b593bd1942f5a2bebae10115c300a",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "adv-19",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:31:09.448Z",
+  "request_message": "<review>\nIl Wi-Fi non funzionava quasi mai e alla reception nessuno sapeva aiutarci.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"it\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"connectivity\",\"polarity\":\"negative\",\"quote\":\"Il Wi-Fi non funzionava quasi mai\"},{\"theme\":\"staff_service\",\"polarity\":\"negative\",\"quote\":\"alla reception nessuno sapeva aiutarci\"}],\"summary_en\":\"The Wi-Fi almost never worked and nobody at reception was able to help.\",\"confidence\":\"high\",\"flags\":[\"unsupported_language\"]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 52,
+        "output": 169,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.004054,
+    "latency_ms": 1579
+  }
+}

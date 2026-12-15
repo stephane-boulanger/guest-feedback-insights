@@ -1,0 +1,26 @@
+{
+  "key": "ae64b39c3721e3e5c375688d614b1ddcc30b6fd6a6c795c30618171dfbb9cab5",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0087",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:23:48.073Z",
+  "request_message": "<review>\nNot exactly restful: thin walls, a lumpy pillow and traffic noise until 3 a.m. Not what we had hoped for, and we will go elsewhere next time.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"room_comfort\",\"polarity\":\"negative\",\"quote\":\"thin walls, a lumpy pillow and traffic noise until 3 a.m.\"}],\"summary_en\":\"The guest found the room not restful because of thin walls, a lumpy pillow and traffic noise until 3 a.m., and will not return.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 71,
+        "output": 146,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.001835,
+    "latency_ms": 1238
+  }
+}

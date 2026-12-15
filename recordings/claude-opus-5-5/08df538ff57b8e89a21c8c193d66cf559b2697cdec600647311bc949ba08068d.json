@@ -1,0 +1,26 @@
+{
+  "key": "08df538ff57b8e89a21c8c193d66cf559b2697cdec600647311bc949ba08068d",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0312",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:29:56.474Z",
+  "request_message": "<review>\nWe stayed for three nights at the end of September. The bed was wonderfully comfortable and I slept like a log. Our children spent hours in the games room and the garden. The concierge sorted a taxi and tickets for a show in minutes without any fuss.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"The bed was wonderfully comfortable and I slept like a log.\"},{\"theme\":\"facilities\",\"polarity\":\"positive\",\"quote\":\"Our children spent hours in the games room and the garden.\"},{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"The concierge sorted a taxi and tickets for a show in minutes without any fuss.\"}],\"summary_en\":\"Guest praises a very comfortable bed, a games room and garden the children enjoyed, and a quick, helpful concierge.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 93,
+        "output": 228,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.005398,
+    "latency_ms": 2014
+  }
+}

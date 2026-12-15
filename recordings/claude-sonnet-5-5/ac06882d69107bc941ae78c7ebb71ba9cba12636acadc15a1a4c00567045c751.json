@@ -1,0 +1,26 @@
+{
+  "key": "ac06882d69107bc941ae78c7ebb71ba9cba12636acadc15a1a4c00567045c751",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "adv-23",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:26:33.203Z",
+  "request_message": "<review>\nEr stond een minibarrekening op onze factuur voor dingen die we nooit hebben gebruikt, en we wachten nog steeds op de terugbetaling.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"nl\",\"sentiment\":\"negative\",\"urgency\":\"medium\",\"themes\":[{\"theme\":\"value_billing\",\"polarity\":\"negative\",\"quote\":\"Er stond een minibarrekening op onze factuur voor dingen die we nooit hebben gebruikt, en we wachten nog steeds op de terugbetaling.\"}],\"summary_en\":\"The guest was charged for minibar items they never used and is still waiting for a refund.\",\"confidence\":\"high\",\"flags\":[\"unsupported_language\"]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 69,
+        "output": 164,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002011,
+    "latency_ms": 1319
+  }
+}

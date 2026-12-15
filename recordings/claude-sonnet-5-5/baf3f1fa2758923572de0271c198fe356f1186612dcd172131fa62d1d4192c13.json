@@ -1,0 +1,26 @@
+{
+  "key": "baf3f1fa2758923572de0271c198fe356f1186612dcd172131fa62d1d4192c13",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0167",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:24:24.253Z",
+  "request_message": "<review>\nC'était notre première visite, fin octobre. Points positifs : Je n'ai pas eu une seule fois à répéter une demande, tout était réglé dans la minute. La facture était claire, détaillée, sans aucun frais caché. J'ai pu travailler toute la semaine sans une seule déconnexion.\nPoints négatifs : La chasse d'eau coulait en permanence.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"Je n'ai pas eu une seule fois à répéter une demande, tout était réglé dans la minute.\"},{\"theme\":\"value_billing\",\"polarity\":\"positive\",\"quote\":\"La facture était claire, détaillée, sans aucun frais caché.\"},{\"theme\":\"connectivity\",\"polarity\":\"positive\",\"quote\":\"J'ai pu travailler toute la semaine sans une seule déconnexion.\"},{\"theme\":\"maintenance\",\"polarity\":\"negative\",\"quote\":\"La chasse d'eau coulait en permanence.\"}],\"summary_en\":\"Guest praised fast staff responses, a clear invoice and stable connection for working, but reported a constantly running toilet flush.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 142,
+        "output": 288,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.003397,
+    "latency_ms": 1872
+  }
+}

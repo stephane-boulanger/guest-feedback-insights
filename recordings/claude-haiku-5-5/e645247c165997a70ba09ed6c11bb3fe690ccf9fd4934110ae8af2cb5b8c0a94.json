@@ -1,0 +1,26 @@
+{
+  "key": "e645247c165997a70ba09ed6c11bb3fe690ccf9fd4934110ae8af2cb5b8c0a94",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0177",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:19:55.198Z",
+  "request_message": "<review>\nNous étions un groupe de six collègues réunis pour un séminaire. De grandes fenêtres, beaucoup de place pour poser les valises et un balcon où l'on respire. Un séjour réussi, merci à tous.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"De grandes fenêtres, beaucoup de place pour poser les valises et un balcon où l'on respire.\"}],\"summary_en\":\"A group of six colleagues on a seminar trip praised the large windows, roomy space and balcony, and called the stay successful.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 90,
+        "output": 377,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0002208,
+    "latency_ms": 2041
+  }
+}

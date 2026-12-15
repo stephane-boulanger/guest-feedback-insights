@@ -1,0 +1,26 @@
+{
+  "key": "45d69aa602c0017cd88a311e9b86df692d9bdb5fd2d6696b45a5ab89c7131f47",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "hld-59",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:22:03.439Z",
+  "request_message": "<review>\nIm hoteleigenen Parkhaus gab es zum Glück jede Menge freie Plätze. Die Suppe abends war allerdings völlig versalzen und auf der Bettdecke waren gelbe Flecken.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"facilities\",\"polarity\":\"positive\",\"quote\":\"Im hoteleigenen Parkhaus gab es zum Glück jede Menge freie Plätze.\"},{\"theme\":\"food_beverage\",\"polarity\":\"negative\",\"quote\":\"Die Suppe abends war allerdings völlig versalzen\"},{\"theme\":\"cleanliness\",\"polarity\":\"negative\",\"quote\":\"auf der Bettdecke waren gelbe Flecken.\"}],\"summary_en\":\"Guest found plenty of free spaces in the hotel car park, but the evening soup was very salty and the duvet had yellow stains.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 90,
+        "output": 243,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0001538,
+    "latency_ms": 1871
+  }
+}

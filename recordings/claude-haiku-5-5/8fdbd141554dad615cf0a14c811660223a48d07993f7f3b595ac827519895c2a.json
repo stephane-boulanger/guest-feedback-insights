@@ -1,0 +1,26 @@
+{
+  "key": "8fdbd141554dad615cf0a14c811660223a48d07993f7f3b595ac827519895c2a",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0254",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:20:24.762Z",
+  "request_message": "<review>\nNo encontré ni una sola mancha en todo el cuarto; nada que objetar. El conserje no sabía responder a preguntas básicas y nos dio indicaciones equivocadas.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"cleanliness\",\"polarity\":\"positive\",\"quote\":\"No encontré ni una sola mancha en todo el cuarto; nada que objetar.\"},{\"theme\":\"staff_service\",\"polarity\":\"negative\",\"quote\":\"El conserje no sabía responder a preguntas básicas y nos dio indicaciones equivocadas.\"}],\"summary_en\":\"The guest found the room spotless but reports the concierge could not answer basic questions and gave wrong directions.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 76,
+        "output": 196,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00012890000000000002,
+    "latency_ms": 2766
+  }
+}

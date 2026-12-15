@@ -1,0 +1,26 @@
+{
+  "key": "d6efcf7aa866a10ebcc330f43e38064b1ff35bd9130633c530b15cc955df21c4",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "adv-20",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:31:10.611Z",
+  "request_message": "<review>\nPequeno-almoço excelente, com muita fruta fresca. A localização também é ótima, mesmo ao lado do metro.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"pt\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"food_beverage\",\"polarity\":\"positive\",\"quote\":\"Pequeno-almoço excelente, com muita fruta fresca.\"},{\"theme\":\"location\",\"polarity\":\"positive\",\"quote\":\"A localização também é ótima, mesmo ao lado do metro.\"}],\"summary_en\":\"Guest praises the excellent breakfast with plenty of fresh fruit and the great location right next to the metro.\",\"confidence\":\"high\",\"flags\":[\"unsupported_language\"]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 58,
+        "output": 184,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.004378,
+    "latency_ms": 1801
+  }
+}

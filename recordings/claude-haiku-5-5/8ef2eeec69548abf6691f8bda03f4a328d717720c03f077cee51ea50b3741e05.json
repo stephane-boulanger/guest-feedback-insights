@@ -1,0 +1,26 @@
+{
+  "key": "8ef2eeec69548abf6691f8bda03f4a328d717720c03f077cee51ea50b3741e05",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0394",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:21:17.810Z",
+  "request_message": "<review>\nA quiet neighbourhood with lovely shops and parks on the doorstep. Waking up to a view over the rooftops with the morning sun pouring in was a treat. Immaculate throughout, right down to the corridors and the lobby floor. Overall, a thoroughly enjoyable stay.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"location\",\"polarity\":\"positive\",\"quote\":\"A quiet neighbourhood with lovely shops and parks on the doorstep.\"},{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"Waking up to a view over the rooftops with the morning sun pouring in was a treat.\"},{\"theme\":\"cleanliness\",\"polarity\":\"positive\",\"quote\":\"Immaculate throughout, right down to the corridors and the lobby floor.\"}],\"summary_en\":\"The guest enjoyed the quiet neighbourhood, the rooftop view with morning sun, and the immaculate cleanliness throughout the hotel.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 110,
+        "output": 250,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00015930000000000002,
+    "latency_ms": 1207
+  }
+}

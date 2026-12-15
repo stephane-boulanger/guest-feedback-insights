@@ -1,0 +1,26 @@
+{
+  "key": "e47dc20998682a8469b12ae58030618a2cbba64f9d5230dec128e461aec0102c",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0411",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:26:16.427Z",
+  "request_message": "<review>\nLes équipements de la salle de bains étaient neufs, robinets et chasse d'eau impeccables. Nous gardons un excellent souvenir de ce séjour.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"maintenance\",\"polarity\":\"positive\",\"quote\":\"Les équipements de la salle de bains étaient neufs, robinets et chasse d'eau impeccables.\"}],\"summary_en\":\"The guest praises the new, perfectly working bathroom fixtures and has an excellent memory of the stay.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 70,
+        "output": 145,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.001823,
+    "latency_ms": 1411
+  }
+}

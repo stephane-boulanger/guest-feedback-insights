@@ -1,0 +1,26 @@
+{
+  "key": "2c9eac55ed9a6e12dd8f4ca22cd3289cdcb7c7b09231d22df8cf29f45e8e1e0a",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0382",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:26:04.353Z",
+  "request_message": "<review>\nA group of us came for a weekend reunion. Not once did I feel uneasy; the entrances are well lit and monitored.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"safety\",\"polarity\":\"positive\",\"quote\":\"Not once did I feel uneasy; the entrances are well lit and monitored.\"}],\"summary_en\":\"A guest on a group weekend reunion felt safe, noting the entrances were well lit and monitored.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 53,
+        "output": 130,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.001639,
+    "latency_ms": 1205
+  }
+}

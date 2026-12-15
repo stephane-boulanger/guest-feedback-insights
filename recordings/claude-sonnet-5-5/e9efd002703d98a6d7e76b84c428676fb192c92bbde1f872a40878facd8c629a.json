@@ -1,0 +1,26 @@
+{
+  "key": "e9efd002703d98a6d7e76b84c428676fb192c92bbde1f872a40878facd8c629a",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0259",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:25:08.261Z",
+  "request_message": "<review>\nWir sind mit den Kindern über das verlängerte Wochenende gekommen. Während unseres Aufenthalts ist uns nichts abhandengekommen. Das Viertel ist lebendig, mit vielen kleinen Läden und Cafés. Von uns eine klare Empfehlung.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"location\",\"polarity\":\"positive\",\"quote\":\"Das Viertel ist lebendig, mit vielen kleinen Läden und Cafés.\"}],\"summary_en\":\"A family stayed over a long weekend, liked the lively neighbourhood with its small shops and cafés, and clearly recommends the hotel.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 116,
+        "output": 148,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.001945,
+    "latency_ms": 1995
+  }
+}

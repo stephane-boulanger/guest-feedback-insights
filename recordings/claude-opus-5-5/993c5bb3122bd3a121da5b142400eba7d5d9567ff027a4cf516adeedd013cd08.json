@@ -1,0 +1,26 @@
+{
+  "key": "993c5bb3122bd3a121da5b142400eba7d5d9567ff027a4cf516adeedd013cd08",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0369",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:30:28.589Z",
+  "request_message": "<review>\nPros: The concierge sorted a taxi and tickets for a show in minutes without any fuss.\nCons: Getting to the old town took forty minutes by bus.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"The concierge sorted a taxi and tickets for a show in minutes without any fuss.\"},{\"theme\":\"location\",\"polarity\":\"negative\",\"quote\":\"Getting to the old town took forty minutes by bus.\"}],\"summary_en\":\"Guest praised the concierge for quickly arranging a taxi and show tickets but found the hotel far from the old town by bus.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 68,
+        "output": 182,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.004378,
+    "latency_ms": 1721
+  }
+}

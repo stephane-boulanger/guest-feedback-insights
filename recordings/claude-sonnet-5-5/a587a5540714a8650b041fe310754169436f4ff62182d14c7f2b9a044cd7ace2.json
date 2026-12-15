@@ -1,0 +1,26 @@
+{
+  "key": "a587a5540714a8650b041fe310754169436f4ff62182d14c7f2b9a044cd7ace2",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0001",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:23:11.066Z",
+  "request_message": "<review>\nI made this trip for a friend's wedding. The mattress sagged like a hammock and I woke up with a sore back. Check-in took two minutes and our room was ready on arrival. The heating came on quickly and kept the room cosy.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"room_comfort\",\"polarity\":\"negative\",\"quote\":\"The mattress sagged like a hammock and I woke up with a sore back.\"},{\"theme\":\"check_in_out\",\"polarity\":\"positive\",\"quote\":\"Check-in took two minutes and our room was ready on arrival.\"},{\"theme\":\"maintenance\",\"polarity\":\"positive\",\"quote\":\"The heating came on quickly and kept the room cosy.\"}],\"summary_en\":\"Guest found the mattress sagging and uncomfortable, but praised the quick check-in with the room ready and the heating that worked well.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 88,
+        "output": 228,
+        "cache_read": 0,
+        "cache_write": 2330
+      }
+    },
+    "cost_usd": 0.008281,
+    "latency_ms": 1984
+  }
+}
