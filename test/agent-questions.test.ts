@@ -50,6 +50,8 @@ describe("the eval's checks refuse the wrong answers an outside review wrote", (
     expect(check("q-cleanliness", "Seville leads at 37.5% (9 of 24). Edinburgh has 47.1% (8 of 17).")).not.toEqual([]);
     expect(check("q-cleanliness", "Seville has the highest share: 8 of 17, 47.1%. Edinburgh follows at 37.5% (9 of 24).")).toEqual([]);
     expect(check("q-cleanliness", "Seville has the highest share: 8 of 17, 47.1%. Edinburgh follows at 14.3% (2 of 14).")).not.toEqual([]);
+    expect(check("q-cleanliness", "Seville has the highest share: 8 of 17, 47.1%. Edinburgh has 2/14.")).not.toEqual([]);
+    expect(check("q-cleanliness", "Seville has the highest share: 8/17. Edinburgh has 9/24.")).toEqual([]);
   });
 
   it("q-breakfast-lyon: an improvement, not its denial", () => {

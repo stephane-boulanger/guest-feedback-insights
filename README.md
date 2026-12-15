@@ -182,7 +182,7 @@ gives its answer through an `answer` tool. Before the answer is accepted, code c
   numbers named as such ("week 9", "weeks 9 and 10"); the agent copies figures, it does not compute them;
 - every passage in double quotes (" ", “ ”, „ “, « ») or curly single quotes (‘ ’) is found word for word in a guest's
   own text that a tool returned, and, when a review is cited after it before the next quote or blank line, in the
-  first one cited;
+  first one cited (the first id of a group such as `[std-0406, std-0198]`);
 - no personal data that the masking rules detect appears.
 
 These are deterministic evidence checks, not claim verification: a figure can come from a tool and still sit in the

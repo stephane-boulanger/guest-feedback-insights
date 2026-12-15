@@ -88,7 +88,8 @@ const clauses = (run: AgentRun) => text(run).split(/[.!?](?=\s|$)|[;\n]|,\s|\b(?
 function sameClause(run: AgentRun, name: string, values: RegExp[], what: string): string[] {
   return clauses(run).some((c) => word(name).test(c) && values.every((v) => v.test(c))) ? [] : [what];
 }
-const SHARE = /\d+(?:[.,]\d+)?\s*%|\b\d+\s+(?:of|out of)\s+\d+\b/i;
+/** A share as an answer writes it: 47.1%, 47,1 %, 8 of 17, 8 out of 17, 8/17. */
+const SHARE = /\d+(?:[.,]\d+)?\s*%|\b\d+\s+(?:of|out of)\s+\d+\b|\b\d+\s*\/\s*\d+\b/i;
 const num = (n: number | string) => new RegExp(`(?<![\\w.])${String(n).replace(".", "[.,]")}(?![\\w])`);
 
 /** None of these phrasings: the check for an answer that denies what the data shows. */

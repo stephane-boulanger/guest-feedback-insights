@@ -137,10 +137,12 @@ export function checkGrounding(answer: string, evidence: Evidence, weeks = 12): 
     quotes.push(q);
     const bare = q.replace(/[.,;:!?…]+$/, "");
     const after = AFTER_QUOTE.exec(answer.slice(m.index + m[0].length))?.[0] ?? "";
-    const cited = [...after.matchAll(CITATION)].map((b) => idsIn(b[1]!)).find((ids) => ids.length > 0) ?? [];
-    const pool = cited.length > 0 ? cited.flatMap((id) => evidence.textsByReview.get(id) ?? []) : evidence.texts;
+    // The first review id cited after the passage, even in a group such as [std-0406, std-0198]: the passage must be
+    // in that review. Every id in the group is still checked for provenance above.
+    const first = [...after.matchAll(CITATION)].map((b) => idsIn(b[1]!)[0]).find((id) => id !== undefined);
+    const pool = first === undefined ? evidence.texts : (evidence.textsByReview.get(first) ?? []);
     if (!pool.some((t) => t.includes(bare))) {
-      errors.push(cited.length > 0 ? `"${q}" is not found word for word in ${cited.join(", ")}` : `"${q}" is not found word for word in any guest text a tool returned`);
+      errors.push(first === undefined ? `"${q}" is not found word for word in any guest text a tool returned` : `"${q}" is not found word for word in ${first}`);
     }
   }
 
