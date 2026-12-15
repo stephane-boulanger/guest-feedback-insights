@@ -15,6 +15,7 @@
   html { scroll-snap-type: y mandatory; }
   body { margin: 0; }
   .slide:focus { outline: none; }
+  .slide:focus-visible { outline: 3px solid var(--accent-ink); outline-offset: -6px; }
   .slide {
     min-height: 100vh; scroll-snap-align: start; padding: 7vh 8vw; display: flex; flex-direction: column;
     justify-content: center; gap: 2.2vh; border-bottom: 1px solid var(--line);
@@ -215,9 +216,10 @@
       if (room > 1) return;
     }
     e.preventDefault();
-    // The slide that holds the focus, else the one on screen.
+    // The slide that holds the focus while it is on screen, else the one on screen.
     const own = e.target instanceof Element ? e.target.closest(".slide") : null;
-    const now = own ? slides.indexOf(own) : slides.findIndex((s) => s.getBoundingClientRect().top > -innerHeight / 2);
+    const box = own?.getBoundingClientRect();
+    const now = box && box.bottom > 0 && box.top < innerHeight ? slides.indexOf(own) : slides.findIndex((s) => s.getBoundingClientRect().top > -innerHeight / 2);
     const next = slides[Math.min(Math.max(now + dir, 0), slides.length - 1)];
     next.scrollIntoView();
     // The focus moves with the slide, so it never stays on a slide off screen.

@@ -2,9 +2,9 @@
 
 [![CI](https://github.com/stephane-boulanger/guest-feedback-insights/actions/workflows/ci.yml/badge.svg)](https://github.com/stephane-boulanger/guest-feedback-insights/actions/workflows/ci.yml)
 
-Hotel guests write reviews in many languages. This pipeline turns them into figures a hotel team can act on: each
-review is masked for personal data, classified by Claude into themes with quotes, checked by code, and either counted
-or sent to a person. A static console and a weekly e-mail show the result; an evaluation report says how far to trust
+Hotel guests write reviews in many languages. This pipeline turns them into figures a hotel team can act on: reviews
+are masked for personal data, classified by Claude into themes with quotes, checked by code, and either counted or
+sent to a person. A static console and a weekly e-mail show the result; an evaluation report says how far to trust
 it.
 
 Every hotel, guest and review here is invented. A seeded generator composes the standard and adversarial reviews from
@@ -12,7 +12,8 @@ label cards; the 60 hold-out reviews were written apart, from generated cards. N
 
 ## What it does
 
-- **Reads 528 reviews in 8 languages** (6 hotels, 12 weeks) and classifies each into 11 hotel themes, with a polarity,
+- **Reads 528 reviews in 8 languages** (6 hotels, 12 weeks) and sends 524 to the model: 3 with no text are skipped and
+  1 over 8,000 characters is queued. 523 come back as validated classifications into 11 hotel themes, with a polarity,
   an exact quote from the review for every theme, an overall sentiment, an urgency and an English summary.
 - **Masks personal data before any model call**: e-mail, phone, card, IBAN, booking reference and names introduced by
   a cue ("my name is", "in the name of", an honorific). A name with no cue gets through (see Limits); the eval checks
