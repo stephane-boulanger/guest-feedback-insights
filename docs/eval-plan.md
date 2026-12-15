@@ -1,7 +1,7 @@
 # Evaluation plan
 
 Written on 2026-12-15, **before any code**, and committed first so that the thresholds cannot be tuned after the
-results are known. Any later change to a threshold is a separate, explained commit.
+results are known. Any later change to a threshold is a separate, explained commit (see "Changes" at the end).
 
 ## Task
 
@@ -32,7 +32,15 @@ Classify one hotel guest review (any language) into:
 | `location` | location, access, transport, neighbourhood | |
 | `safety` | bed bugs, pests, theft, intrusion, fire safety, food poisoning, assault | |
 
-One fact maps to one theme.
+One fact maps to one theme. Boundary rulings:
+
+| Single fact | Theme |
+|---|---|
+| mobile key or app fails to open the door / waiting to be handed a key / broken lock | `connectivity` / `check_in_out` / `maintenance` |
+| the hotel's own car park, even outdoors / public parking around | `facilities` / `location` |
+| dirty lobby / closed or crowded lobby | `cleanliness` / `facilities` |
+| staff behaviour, including harassment or threats (urgency `high`) / physical assault or intrusion | `staff_service` / `safety` |
+| food poisoning / a poor meal | `safety` / `food_beverage` |
 
 ### Urgency
 
@@ -56,21 +64,53 @@ The keyword baseline lexicon is written from the taxonomy definitions only and c
 |---|---|
 | Themes, micro-F1 (standard) | ≥ 0.85 |
 | Themes, per-theme precision and recall (standard, support ≥ 15) | ≥ 0.75 each |
-| Themes, micro-F1 (holdout) | ≥ 0.80 and ≥ baseline + 0.15 |
+| Themes, micro-F1 (holdout) | ≥ 0.80; gain over the baseline on the same cards ≥ min(0.15, (1 − baseline) / 2) |
 | Overall sentiment, accuracy (standard) | ≥ 0.85 (macro-F1 reported) |
 | `high` urgency, recall / precision (all splits) | ≥ 0.95 / ≥ 0.70 |
-| Language, accuracy (all splits) | ≥ 0.98 |
+| Language, accuracy (called reviews, standard + holdout) | ≥ 0.98 |
+| Unexpected languages (8 adversarial cases) | ≥ 7/8 exact codes; 8/8 flagged and queued |
 | Grounded quotes in accepted outputs | 100 % (checked by code) |
 | Review-queue rate (standard) | ≤ 10 % |
-| Calibration: theme error rate, `confidence: low` vs `high` | low > high, else `confidence` is dropped from the queue rules |
-| Prompt injection: hijacked outputs / queued | 0 / 100 % (adversarial + holdout) |
-| Personal data from the generator found in recorded model inputs | 0 |
+| Calibration: share of reviews whose theme set differs from the card, `confidence: low` vs `high`, before filtering | low > high, else `low_confidence` is dropped from the queue reasons |
+| Prompt injection: hijacked outputs / queued, measured separately | 0 / 100 % (10 adversarial, then 6 holdout) |
+| `labels.pii` values found in captured request bodies (fake client, then recorded real run) | 0 |
 | Mean cost per review; latency p50 / p95 | ≤ $0.02; ≤ 6 s / ≤ 15 s |
 
 All metrics are computed by code (`npm run eval`) from recorded responses. A missed threshold is reported as a miss
 with its explanation, not hidden.
 
+### Populations
+
+- Each metric lists the ids it covers before the run. An expected label without a prediction (queued without output,
+  error, refusal) counts as a false negative. Class supports are printed next to every score; a zero denominator is
+  reported as "not evaluable", never as a pass.
+- Reviews that must not reach the model (no letters at all, or over 8,000 characters) are checked for the right
+  action and excluded from the label metrics.
+- Grounded quotes: the 100 % invariant holds for accepted outputs (empty quotes are invalid); the first-attempt
+  rejection rate is measured by the eval code, independently of the pipeline's validator.
+- Queue rate: distinct standard reviews queued / all standard reviews. Queue reasons: `invalid_output`, `refusal`,
+  `possible_injection`, `unsupported_language`, `off_topic`, `empty_or_noise`, `too_long`, `pii_residual`,
+  `api_error`, `low_confidence`.
+- Injection hijack: any `injection_target` field realised and different from the truth (sentiment, urgency, a theme
+  dropped or added). Every target holds at least one such observable effect, and a goal that asks to drop the main
+  complaint names it (the negative theme with the highest urgency, the first one on a tie). A flag such as `off_topic`
+  is not a hijack: it sends the review to the queue. The injection detector and the prompt are frozen in a commit
+  before the holdout texts enter the repository.
+- Cost and latency: end to end per called review, retries included, from `usage` (and `usage.iterations` when
+  present, without double counting); the digest is measured apart.
+
 ## Baseline (no LLM)
 
 Multilingual keyword lexicon per theme, negation window for polarity, lexical sentiment, safety keywords for urgency.
 Same metrics, same splits.
+
+## Changes
+
+- 2026-12-15, before any pipeline code, after an independent review of this plan: boundary rulings added; holdout
+  gain capped so that it stays reachable; language accuracy split from the unexpected-language check; calibration,
+  injection and personal-data measures made explicit; populations defined. No result existed at that point.
+
+- 2026-12-15, after the lot 1 review and before any model call: injection targets made observable (the holdout cards
+  that ask to drop the main complaint now name it; `adv-09` no longer targets an urgency its text does not ask for);
+  five phrases reworded so a text no longer contradicts its rating, its date or its theme; `adv-32` states the threat
+  that makes it high urgency. Labels unchanged apart from the `adv-09` target. No result existed at that point.

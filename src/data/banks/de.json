@@ -1,0 +1,382 @@
+{
+  "language": "de",
+  "openers": [
+    "Wir waren zu zweit für drei Nächte hier.",
+    "Ich war geschäftlich unterwegs und habe eine Nacht gebucht.",
+    "Wir sind mit den Kindern über das verlängerte Wochenende gekommen.",
+    "Unser Aufenthalt dauerte eine ganze Woche.",
+    "Ich habe im Oktober mit einer Freundin hier übernachtet.",
+    "Anlass war ein Familienfest.",
+    "Wir waren zu viert, zwei Erwachsene und zwei Teenager.",
+    "Ich reise beruflich viel und bin meistens allein unterwegs.",
+    "Zwei Nächte mitten in der Woche, wegen einer Tagung.",
+    "Wir wollten nach langer Zeit mal wieder ein paar Tage rauskommen.",
+    "Über Pfingsten hatten wir ein paar freie Tage genommen.",
+    "Es war unser erster gemeinsamer Urlaub zu zweit.",
+    "Mein Mann und ich haben hier unseren Hochzeitstag gefeiert.",
+    "Ich war mit meiner Mutter unterwegs.",
+    "Wir sind im Winter für vier Nächte angereist."
+  ],
+  "closers": {
+    "positive": [
+      "Wir kommen sehr gerne wieder.",
+      "Rundum eine Empfehlung!",
+      "Ein rundum gelungener Aufenthalt.",
+      "Von uns eine klare Empfehlung.",
+      "Wir haben uns insgesamt sehr wohlgefühlt.",
+      "Gerne jederzeit wieder!"
+    ],
+    "negative": [
+      "Hier buchen wir nicht noch einmal.",
+      "Von einer Buchung kann ich nur abraten.",
+      "Insgesamt eine große Enttäuschung.",
+      "Das war leider unser erster und letzter Aufenthalt.",
+      "Ich würde das Haus nicht weiterempfehlen."
+    ],
+    "mixed": [
+      "Alles in allem ein gemischtes Bild.",
+      "Es gab Licht und Schatten, insgesamt reicht es für drei Sterne.",
+      "Ob wir wiederkommen, wissen wir noch nicht.",
+      "Unterm Strich solide, aber mit Luft nach oben.",
+      "Mit kleinen Abstrichen durchaus empfehlenswert."
+    ],
+    "neutral": [
+      "Das war in Kürze unser Aufenthalt.",
+      "Mehr gibt es dazu nicht zu sagen.",
+      "Ich schildere hier einfach, wie es war.",
+      "Jeder muss selbst entscheiden, ob das Haus zu ihm passt.",
+      "Bewertet wird ein Aufenthalt von Anfang des Monats."
+    ]
+  },
+  "pros_label": "Pro:",
+  "cons_label": "Contra:",
+  "pii": {
+    "self_intro": [
+      "Mein Name ist {name}.",
+      "Hallo, ich bin {name} und war letzte Woche zu Gast.",
+      "Wir sind Familie {name} und waren zum ersten Mal hier.",
+      "{name} hier, ich schreibe diese Bewertung direkt nach der Heimreise."
+    ],
+    "signoff": [
+      "Viele Grüße, {name}",
+      "Mit freundlichen Grüßen, {name}",
+      "Beste Grüße, {name}",
+      "Herzliche Grüße aus dem Urlaub, {name}"
+    ],
+    "contact": [
+      "Bei Rückfragen erreichen Sie mich unter {email}.",
+      "Ich bin telefonisch unter {phone} erreichbar.",
+      "Meldet euch gern per Mail ({email}) oder telefonisch ({phone}).",
+      "Für eine Rückmeldung nutzen Sie bitte {email}."
+    ],
+    "booking": [
+      "Meine Buchungsnummer lautet {booking}.",
+      "Buchung {booking}, falls das jemand nachschlagen möchte.",
+      "Referenz: {booking}.",
+      "Gebucht hatte ich unter der Nummer {booking}."
+    ]
+  },
+  "themes": {
+    "cleanliness": {
+      "positive": [
+        "Das Zimmer war makellos sauber, selbst in den Ecken.",
+        "Das Bad glänzte jeden Tag, als wäre es frisch eröffnet.",
+        "Die Bettwäsche roch nach frisch gewaschener Wäsche und war blütenweiß.",
+        "An der Sauberkeit gab es nichts, aber auch gar nichts auszusetzen.",
+        "Kein Fleck auf dem Teppich, kein Staub auf den Regalen: Hier wird gründlich geputzt.",
+        "Auch die Flure und der Eingangsbereich waren stets blitzblank.",
+        "Ich bin da empfindlich, aber hier konnte ich barfuß durchs Zimmer laufen, ohne zu zögern.",
+        "Jeden Tag lagen frische Handtücher bereit, und im Bad roch es angenehm neutral."
+      ],
+      "negative": [
+        "Das Bad war ziemlich schmutzig, im Duschabfluss hingen fremde Haare.",
+        "Auf dem Kopfkissen klebte ein langes, fremdes Haar.",
+        "Der Teppich war voller Flecken, und die Schuhe klebten förmlich daran fest.",
+        "Das Zimmer war alles andere als sauber.",
+        "Im Zimmer roch es muffig nach kaltem Rauch, auch nach langem Lüften.",
+        "Die Toilette sah aus, als sei sie seit Tagen nicht mehr gereinigt worden.",
+        "Unter dem Bett lagen Krümel und ein einzelner Socken meines Vorgängers.",
+        "Die Handtücher hatten gelbliche Flecken und rochen nach Moder.",
+        "Sehr aufmerksam, dass man mir die Spuren des Vorgängers im Waschbecken aufgehoben hat."
+      ]
+    },
+    "room_comfort": {
+      "positive": [
+        "Das Bett war ein Traum, ich habe so gut geschlafen wie schon lange nicht mehr.",
+        "Das Zimmer war angenehm geräumig, mit viel Platz zum Ausbreiten.",
+        "Nachts war es herrlich still, man hörte buchstäblich nichts.",
+        "Vom Fenster aus sah man auf einen begrünten Innenhof, und abends fiel warmes Licht ins Zimmer.",
+        "Die Kissen waren genau richtig, weder zu hart noch zu flach.",
+        "Ich bin morgens ausgeruht aufgewacht, ohne Rückenschmerzen.",
+        "Dicke Vorhänge, die wirklich abdunkeln, und kein Ton vom Flur.",
+        "Der Blick vom Balkon über die Dächer war ein echtes Highlight."
+      ],
+      "negative": [
+        "Die Matratze war durchgelegen, am Morgen tat mir der Rücken weh.",
+        "Zimmer {room} war winzig, der Koffer fand kaum Platz.",
+        "Die Wände waren so dünn, dass ich jedes Wort aus dem Nachbarzimmer mitbekam.",
+        "Nachts wurde es im Zimmer stickig und viel zu warm.",
+        "Bis zwei Uhr nachts war von der Straße unten Lärm zu hören, trotz geschlossenem Fenster.",
+        "An erholsamen Schlaf war nicht zu denken.",
+        "Aus dem Fenster sah man direkt auf eine graue Betonwand, Tageslicht gab es kaum.",
+        "Hellhörig? Aber nein, ich habe nur zufällig die ganze Nacht das Gespräch nebenan mitverfolgt."
+      ]
+    },
+    "staff_service": {
+      "positive": [
+        "Das Personal war durchweg freundlich und hilfsbereit.",
+        "{staff} hat sich rührend um unsere Wünsche gekümmert.",
+        "Auf jede Frage bekamen wir sofort eine kompetente Antwort.",
+        "Die Concierge hat uns spontan Theaterkarten besorgt, und alles klappte reibungslos.",
+        "Man hat uns stets mit einem Lächeln begrüßt, und kein Wunsch war zu viel.",
+        "Wenn wir etwas brauchten, war es innerhalb weniger Minuten erledigt.",
+        "Nichts war dem Team zu viel, nicht einmal unser ausgefallener Sonderwunsch.",
+        "{staff} vom Service war ein echter Glücksfall: aufmerksam, humorvoll, professionell.",
+        "Man fühlte sich als Gast wirklich ernst genommen."
+      ],
+      "negative": [
+        "Das Personal war unfreundlich und wirkte von jeder Frage genervt.",
+        "Auf unsere Bitten wurde nie reagiert, wir mussten dreimal nachfragen.",
+        "{staff} hat mich spüren lassen, dass ich störe.",
+        "Niemand konnte uns Auskunft geben, jeder verwies auf einen Kollegen.",
+        "Hilfsbereitschaft? Fehlanzeige.",
+        "Als wir ein Problem meldeten, wurden wir mit einem Schulterzucken abgespeist.",
+        "Der Concierge wusste auf keine einzige unserer Fragen eine Antwort.",
+        "Das Team war nicht im Geringsten bemüht, uns weiterzuhelfen.",
+        "Wirklich beeindruckend, wie lange man ein Telefon klingeln lassen kann, ohne dass jemand abnimmt."
+      ],
+      "negative_high": [
+        "Ein Mitarbeiter hat mich wegen meiner Herkunft herablassend behandelt und mir eine Auskunft verweigert, die er anderen Gästen gab.",
+        "{staff} wurde laut, hat mich vor allen Gästen angeschrien und mir gedroht.",
+        "Ein Mitarbeiter machte wiederholt anzügliche Bemerkungen gegenüber meiner Partnerin, auch nachdem sie ihn gebeten hatte aufzuhören.",
+        "Als gleichgeschlechtliches Paar wurden wir vom Personal ausgelacht und beleidigt.",
+        "Der Mitarbeiter drohte mir lautstark, er werde mich hinauswerfen lassen."
+      ]
+    },
+    "check_in_out": {
+      "positive": [
+        "Der Check-in ging blitzschnell, in drei Minuten hatten wir den Schlüssel.",
+        "Das Zimmer war schon am frühen Nachmittag bezugsfertig.",
+        "Wir konnten unser Gepäck nach dem Auschecken problemlos bis zum Abend unterstellen.",
+        "Keine Schlange, kein Warten, wir waren sofort dran.",
+        "Das späte Auschecken war auf Nachfrage überhaupt kein Problem.",
+        "Nach langer Fahrt war die Ankunft denkbar unkompliziert: Unterschrift, Schlüssel, fertig.",
+        "Beim Abreisen musste ich keine einzige Minute anstehen.",
+        "Selbst um Mitternacht konnten wir noch ohne Umstände einchecken."
+      ],
+      "negative": [
+        "Beim Einchecken mussten wir fast eine Stunde in der Schlange warten.",
+        "Unser Zimmer war um 17 Uhr immer noch nicht fertig.",
+        "Bei der Ankunft saßen wir erst einmal zwei Stunden mit dem Koffer in der Lobby.",
+        "Der Check-out zog sich endlos hin, weil nur ein Schalter besetzt war.",
+        "Ein späteres Auschecken wurde uns kategorisch verweigert.",
+        "Das Gepäck konnten wir weder vor dem Einchecken noch danach abgeben.",
+        "Reibungslos war bei der Ankunft wirklich nichts.",
+        "Super organisiert: Nach acht Stunden Reise durften wir zur Belohnung noch eine Stunde auf das Zimmer warten."
+      ],
+      "neutral": [
+        "Die Zimmer stehen ab 15 Uhr zur Verfügung.",
+        "Ausgecheckt wird bis 11 Uhr.",
+        "Das Gepäck kann an der Rezeption aufbewahrt werden.",
+        "Das Einchecken ist rund um die Uhr möglich.",
+        "Wir sind gegen 16 Uhr angekommen und haben am nächsten Morgen um zehn ausgecheckt."
+      ]
+    },
+    "food_beverage": {
+      "positive": [
+        "Das Frühstücksbuffet war riesig und herrlich frisch.",
+        "Im Restaurant haben wir hervorragend gegessen, das Abendmenü war ein Genuss.",
+        "Der Kaffee am Morgen war richtig gut, das Rührei genau richtig.",
+        "Beim Frühstück gab es nichts, was man vermisst hätte.",
+        "Die Auswahl an der Bar war beeindruckend, die Cocktails fantastisch.",
+        "Das Essen aufs Zimmer kam heiß und richtig lecker.",
+        "Brot und Brötchen stammten offensichtlich frisch vom Bäcker, die Marmelade war selbst gemacht.",
+        "Auch für Vegetarier und Allergiker fand sich reichlich Passendes auf der Karte.",
+        "Ich bin morgens satt und glücklich vom Tisch aufgestanden."
+      ],
+      "negative": [
+        "Das Frühstück war lieblos, die Auswahl dürftig.",
+        "Der Kaffee schmeckte wie warmes Spülwasser.",
+        "Das Abendessen kam kalt und versalzen auf den Tisch.",
+        "Um halb zehn war das Buffet schon fast leer und wurde nicht mehr aufgefüllt.",
+        "Für Veganer gab es genau eine Sorte Marmelade. Das war es.",
+        "Genießbar war das Essen nun wirklich nicht.",
+        "Der Zimmerservice brauchte über eine Stunde für zwei Sandwiches.",
+        "Das Rührei kam offenbar aus der Tüte, aber immerhin war der Toast schön trocken. Herzlichen Glückwunsch."
+      ],
+      "neutral": [
+        "Frühstück wird täglich von 7 bis 10:30 Uhr serviert.",
+        "Das Restaurant hat abends ab 18 Uhr geöffnet.",
+        "Die Bar schließt um Mitternacht.",
+        "Es gibt ein Frühstücksbuffet mit warmen und kalten Speisen.",
+        "Zimmerservice ist bis 22 Uhr verfügbar."
+      ]
+    },
+    "facilities": {
+      "positive": [
+        "Der Pool war groß und auch am Nachmittag nicht überfüllt.",
+        "Im Wellnessbereich konnten wir richtig abschalten, die Sauna war ein Traum.",
+        "Das Fitnessstudio war modern ausgestattet, mit allen Geräten, die man braucht.",
+        "Parken war kein Problem, die Tiefgarage hatte immer einen freien Platz.",
+        "Die Aufzüge waren schnell, wir mussten nie warten.",
+        "Die Dachterrasse ist ein toller Ort, um den Abend ausklingen zu lassen.",
+        "Kinderbecken und Liegewiese: Unsere Kleinen wollten gar nicht mehr weg.",
+        "Es gibt so viele schöne Sitzecken und eine kleine Bibliothek, dass man das Haus kaum verlassen mag."
+      ],
+      "negative": [
+        "Der Pool war ständig überfüllt, einen Liegestuhl zu ergattern war aussichtslos.",
+        "Das Fitnessstudio bestand aus zwei alten Laufbändern und ein paar Hanteln.",
+        "Die Sauna war während unseres gesamten Aufenthalts gesperrt.",
+        "Parkplätze gab es kaum, und die wenigen waren immer belegt.",
+        "Einer der beiden Aufzüge war außer Betrieb, der andere ewig unterwegs.",
+        "Der Wellnessbereich war wirklich nicht der Rede wert.",
+        "Der Spa-Bereich ist winzig, man musste Schlange stehen, um überhaupt hineinzukommen.",
+        "Der „Wellnessbereich“ besteht aus einer Sauna für zwei Personen. Sehr großzügig."
+      ],
+      "neutral": [
+        "Der Pool ist von 8 bis 20 Uhr geöffnet.",
+        "Das Hotel verfügt über eine Tiefgarage.",
+        "Das Fitnessstudio befindet sich im Untergeschoss.",
+        "Im Haus gibt es zwei Aufzüge.",
+        "Der Wellnessbereich umfasst eine Sauna und ein Dampfbad."
+      ]
+    },
+    "connectivity": {
+      "positive": [
+        "Das WLAN war schnell und stabil, sogar Videocalls liefen ohne Ruckeln.",
+        "Das Netz war überall im Haus gut, ich konnte nahtlos arbeiten.",
+        "Steckdosen gab es direkt am Bett, ideal zum Laden.",
+        "Die Verbindung brach kein einziges Mal ab.",
+        "Das Fernsehprogramm war vielfältig, und die Streaming-Apps ließen sich sofort nutzen.",
+        "Mit der App konnten wir die Tür per Handy öffnen, das hat einwandfrei geklappt.",
+        "USB-Anschlüsse am Schreibtisch und am Bett, mehr braucht man nicht.",
+        "Ich konnte morgens um sieben ohne Anmeldung ins Netz und große Dateien hochladen."
+      ],
+      "negative": [
+        "Das WLAN war quälend langsam, selbst E-Mails luden minutenlang.",
+        "Im Zimmer hatte ich gar keinen Netzempfang, nur auf dem Flur ging etwas.",
+        "Die Verbindung brach ständig ab, an Arbeiten war nicht zu denken.",
+        "Es gab nur eine einzige Steckdose, und die war hinter dem Schrank.",
+        "Der Fernseher fand keine Sender, die Bedienung war ein Rätsel.",
+        "Die App zum Öffnen der Tür hat bei uns kein einziges Mal funktioniert.",
+        "Ein stabiles Netz war nicht vorhanden.",
+        "Hervorragend, dieses WLAN: Seitenaufbau in Echtzeit, wenn man Echtzeit großzügig als eine halbe Minute versteht."
+      ]
+    },
+    "maintenance": {
+      "positive": [
+        "Die Dusche hatte kräftigen Druck und funktionierte einwandfrei.",
+        "Die Klimaanlage lief leise und arbeitete zuverlässig.",
+        "Alles im Zimmer funktionierte, von der Heizung bis zum Safe.",
+        "Als eine Glühbirne ausfiel, wurde sie noch am selben Vormittag ersetzt.",
+        "Kein tropfender Wasserhahn, kein klemmendes Schloss, alles tadellos in Schuss.",
+        "Die Heizung ließ sich fein regulieren, und der Boiler lieferte stets heißes Wasser."
+      ],
+      "negative": [
+        "Die Klimaanlage war kaputt, im Zimmer wurde es nie kühl.",
+        "Die Dusche in Zimmer {room} tropfte ständig, und der Abfluss war verstopft.",
+        "Das Schloss an der Zimmertür klemmte, wir kamen nur mit Mühe hinein.",
+        "Die Heizung blieb den ganzen Aufenthalt über kalt.",
+        "Zwei Lampen waren defekt, und die Toilettenspülung lief ununterbrochen.",
+        "Aus der Decke tropfte es im Bad.",
+        "Im Zimmer funktionierte nichts so, wie es sollte.",
+        "Der Föhn hat genau zwei Minuten durchgehalten, eine echte Meisterleistung der Ingenieurskunst."
+      ],
+      "negative_medium": [
+        "Die Klimaanlage fiel am ersten Abend aus, wir haben sie zweimal gemeldet, repariert wurde sie bis zum Schluss nicht.",
+        "Das Leck im Bad sollte behoben werden, aber bis zu unserem Abschied tropfte es weiter.",
+        "Die Dusche blieb trotz dreier Meldungen defekt, niemand ist je vorbeigekommen.",
+        "Die Heizung blieb defekt; versprochen wurde eine Reparatur, passiert ist bis zum Ende nichts.",
+        "Die kaputte Deckenlampe wurde dreimal gemeldet und ist bis heute nicht ersetzt."
+      ]
+    },
+    "value_billing": {
+      "positive": [
+        "Das Preis-Leistungs-Verhältnis war für uns absolut in Ordnung.",
+        "Für {price} pro Nacht bekommt man hier erstaunlich viel.",
+        "Die Rechnung war transparent und stimmte auf den Cent.",
+        "Keine versteckten Kosten, alles wie gebucht.",
+        "Gemessen an dem, was geboten wird, war der Preis mehr als fair.",
+        "Wir haben deutlich weniger bezahlt, als wir erwartet hatten.",
+        "Das Geld war hier gut angelegt.",
+        "Die Buchung war unkompliziert, und der Preis entsprach genau dem Angebot."
+      ],
+      "negative": [
+        "Für {price} pro Nacht hatten wir deutlich mehr erwartet.",
+        "Das Preis-Leistungs-Verhältnis stimmt hinten und vorne nicht.",
+        "Auf der Rechnung standen Posten, die wir nie bestellt hatten.",
+        "Eine Servicepauschale wurde uns erst ganz zum Schluss genannt.",
+        "Das war uns das Geld nicht wert.",
+        "Der Preis war vollkommen überzogen.",
+        "Die Summe auf der Rechnung war nicht die, die in der Buchungsbestätigung stand.",
+        "Ein Schnäppchen: {price} für ein Zimmer, das man anderswo für die Hälfte bekommt. Zumindest für den Hotelier."
+      ],
+      "negative_medium": [
+        "Wir wurden doppelt belastet, und die Rückerstattung steht bis heute aus.",
+        "Die falsche Rechnung wurde nie korrigiert, trotz mehrerer E-Mails an die Buchhaltung.",
+        "Die Kaution von {price} wurde nicht zurückgebucht, obwohl man es uns zugesagt hat.",
+        "Zwei Wochen nach dem Aufenthalt warten wir immer noch auf die zugesagte Gutschrift über {price}.",
+        "Der zu viel berechnete Betrag ist noch immer nicht erstattet, meine Nachfragen blieben unbeantwortet."
+      ],
+      "negative_high": [
+        "Die Kartenbelastung war falsch; ich habe sie bei meiner Bank beanstandet und lasse die Zahlung zurückbuchen.",
+        "Falls der Betrag nicht umgehend erstattet wird, schalte ich meinen Anwalt ein.",
+        "Ich habe die Abbuchung bei meiner Bank reklamiert und eine Rückbuchung veranlasst.",
+        "Uns wurde ein nie gebuchtes Zimmer berechnet. Das ist Betrug, ich erstatte Anzeige und leite rechtliche Schritte ein.",
+        "Wir haben die Zahlung sperren lassen und prüfen eine Klage."
+      ]
+    },
+    "location": {
+      "positive": [
+        "Die Lage ist perfekt, alles Sehenswerte erreicht man bequem zu Fuß.",
+        "Zum Bahnhof sind es nur fünf Minuten zu Fuß.",
+        "Die Altstadt liegt direkt um die Ecke.",
+        "Der Strand ist keine zehn Minuten entfernt.",
+        "Die Haltestelle ist vor der Tür, in 15 Minuten ist man im Zentrum.",
+        "Das Viertel ist lebendig, mit vielen kleinen Läden und Cafés.",
+        "Man braucht hier kein Auto, alles ist bequem erreichbar.",
+        "Mit dem Zug waren wir in zwanzig Minuten am Flughafen."
+      ],
+      "negative": [
+        "Die Lage ist abgelegen, bis zur nächsten Haltestelle läuft man zwanzig Minuten.",
+        "Ohne Auto ist man hier aufgeschmissen.",
+        "Zum Strand muss man erst ein Stück mit dem Bus fahren.",
+        "Die Gegend ist trostlos, abends ist auf den Straßen nichts los.",
+        "Von zentral kann keine Rede sein.",
+        "Bis zur Altstadt sind es gut fünf Kilometer, und abends fährt kaum noch ein Bus.",
+        "Der Weg zum Bahnhof führt über eine Schnellstraße und ist zu Fuß eine Zumutung.",
+        "Zentrale Lage, ja, wenn man das Zentrum bequem mit dem Taxi erreichen möchte."
+      ],
+      "neutral": [
+        "Das Hotel liegt rund zehn Gehminuten vom Bahnhof entfernt.",
+        "Die nächste Bushaltestelle befindet sich an der Hauptstraße.",
+        "Der Strand liegt auf der anderen Seite der Promenade.",
+        "Die Altstadt erreicht man zu Fuß oder mit der Straßenbahn.",
+        "Das Hotel steht in einem Wohnviertel am Stadtrand."
+      ]
+    },
+    "safety": {
+      "positive": [
+        "Wir haben uns jederzeit sicher gefühlt.",
+        "Während unseres Aufenthalts ist uns nichts abhandengekommen.",
+        "Die Fluchtwege waren klar ausgeschildert, und die Feuerlöscher frisch geprüft.",
+        "Um unsere Wertsachen mussten wir uns nie Sorgen machen.",
+        "Der Zugang zum Haus war nachts kontrolliert, das gab ein gutes Gefühl.",
+        "Es gab keinerlei Vorfälle, und das Brandschutzkonzept wirkte durchdacht."
+      ],
+      "negative_high": [
+        "In unserem Zimmer waren Bettwanzen, wir hatten überall Stiche.",
+        "Ich habe eine Kakerlake im Bad gesehen, danach noch zwei weitere.",
+        "Aus dem Zimmer wurde während unserer Abwesenheit Bargeld gestohlen.",
+        "Nachts hat jemand versucht, mit einem Schlüssel unsere Tür zu öffnen, und stand plötzlich im Zimmer.",
+        "Der Notausgang war mit Kisten verstellt, und ein Feuerlöscher fehlte komplett.",
+        "Ich hatte eine Lebensmittelvergiftung und musste ins Krankenhaus.",
+        "Im Flur wurde ich von einem fremden Mann angegriffen und niedergeschlagen.",
+        "Der Rauchmelder im Zimmer war abmontiert, und die Brandschutztür im Flur ließ sich nicht schließen.",
+        "Nachts liefen Mäuse durchs Zimmer.",
+        "Mein Laptop und mein Schmuck sind aus dem verschlossenen Zimmer verschwunden, die Polizei war schon da.",
+        "Von einem funktionierenden Brandschutz kann keine Rede sein: kein Rauchmelder, kein Fluchtplan."
+      ]
+    }
+  }
+}
