@@ -8,7 +8,7 @@
 //   node scripts/ask.ts --question "Which hotel has the most noise complaints?" --max-usd 0.2
 //                                            ask your own question, live, without recording it
 
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 import { parseArgs } from "node:util";
 import type { Insights } from "../src/insights/aggregate.ts";
@@ -47,6 +47,8 @@ if (insights.source.kind !== "llm") {
   // A build without the classifier's recordings has nothing for the agent to read; the console says so. A missing input
   // is not a failed threshold, so --strict does not stop the build here.
   console.error("The agent reads the model's classifications: these insights come from the keyword baseline. No agent data written.");
+  // An agent.json left by an earlier build would show answers over other data: the console shows the empty state instead.
+  rmSync("console/public/data/agent.json", { force: true });
   process.exit(0);
 }
 

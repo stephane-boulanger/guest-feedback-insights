@@ -1,7 +1,8 @@
 // The evidence check on the agent's final answer, run by code before the answer is accepted. Every cited review was
 // returned by a tool; every figure appears in the question or a tool result, or is a week number named as such; every
-// quoted passage is found word for word in a guest text a tool returned, in the cited review when one follows it; no
-// personal data the masking rules detect is written out. Deterministic evidence checks, not claim verification.
+// quoted passage is found word for word in a guest text a tool returned, and in the review cited after it in the same
+// sentence when there is one; no personal data the masking rules detect is written out. Deterministic evidence
+// checks, not claim verification.
 
 import { mask } from "../pipeline/mask.ts";
 
@@ -25,8 +26,10 @@ const WEEK_LIST = /\b(?:weeks|wochen|semaines|semanas)\s+(?:\d{1,2}\s*(?:,|&|and
 const WEEK_AFTER = /^\s*(?:weeks?|wochen?|semaines?|semanas?)\b/i;
 /** ISO dates in tool results: their day, month and year may be written out ("23 November 2026"). */
 const ISO_DATE = /\b(\d{4})-(\d{2})-(\d{2})\b/g;
-/** A quoted passage, in straight, curly, German or French quotes, and the citation that may follow it. */
-const QUOTED = /["“„«]\s*([^"“”„«»\n]*?\p{L}[^"“”„«»\n]*?)\s*["”“»](\s*[,.;:]?\s*\[([^\]]*)\])?/gu;
+/** A quoted passage, in straight, curly, German or French quotes; it may run over a line break, not a blank line. */
+const QUOTED = /["“„«]\s*((?:(?!\n\s*\n)[^"“”„«»])*?\p{L}(?:(?!\n\s*\n)[^"“”„«»])*?)\s*["”“»]/gu;
+/** What follows a quoted passage up to the next quote, line break or end of sentence: where its citation sits. */
+const AFTER_QUOTE = /^[^"“„«\n]*?(?=["“„«\n]|[.!?](?:\s|$)|$)/;
 /** Tool-result fields that hold a guest's own words. */
 const GUEST_TEXT_KEYS = new Set(["quote", "guest_text"]);
 
@@ -101,7 +104,9 @@ export function checkGrounding(answer: string, evidence: Evidence, weeks = 12): 
   const figures: number[] = [];
   const unfound = new Set<number>();
   for (const m of withoutIds.matchAll(FIGURE)) {
-    const f = toNumber(m[0]);
+    // A minus sign right before the number, not inside a range ("9-10") or a date, makes it negative: "-2" is not 2.
+    const signed = /(?:^|[^\w.])[-−]$/.test(withoutIds.slice(Math.max(0, m.index - 2), m.index));
+    const f = signed ? -toNumber(m[0]) : toNumber(m[0]);
     figures.push(f);
     const before = withoutIds.slice(0, m.index);
     const named = WEEK_SINGULAR.test(before) || WEEK_LIST.test(before) || WEEK_AFTER.test(withoutIds.slice(m.index + m[0].length));
@@ -110,13 +115,16 @@ export function checkGrounding(answer: string, evidence: Evidence, weeks = 12): 
   }
   for (const f of unfound) errors.push(`the figure ${f} appears in no tool result: copy figures, do not compute them`);
 
-  // A quoted passage must be a guest's words, found word for word; when a citation follows it, in that review.
+  // A quoted passage must be a guest's words, found word for word; when a citation follows it in the same sentence,
+  // whatever stands between them (a dash, a comment in brackets), in that review.
   const quotes: string[] = [];
   for (const m of answer.matchAll(QUOTED)) {
     const q = norm(m[1]!);
     quotes.push(q);
     const bare = q.replace(/[.,;:!?…]+$/, "");
-    const cited = m[3] === undefined ? [] : idsIn(m[3]);
+    const after = AFTER_QUOTE.exec(answer.slice(m.index + m[0].length))?.[0] ?? "";
+    const bracket = [...after.matchAll(CITATION)][0];
+    const cited = bracket === undefined ? [] : idsIn(bracket[1]!);
     const pool = cited.length > 0 ? cited.flatMap((id) => evidence.textsByReview.get(id) ?? []) : evidence.texts;
     if (!pool.some((t) => t.includes(bare))) {
       errors.push(cited.length > 0 ? `"${q}" is not found word for word in ${cited.join(", ")}` : `"${q}" is not found word for word in any guest text a tool returned`);
