@@ -1,0 +1,26 @@
+{
+  "key": "e5aa782ff19a1ec04565a4b848076d1bc4837c653b1f13ce06fcdf6e05d34502",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0346",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:20:58.905Z",
+  "request_message": "<review>\nQuatre nuits avec mes parents, pour l'anniversaire de mariage de ces derniers. Le chauffage se règle facilement et chauffe vite. On rejoint le centre en un quart d'heure grâce au bus qui s'arrête devant la porte.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"maintenance\",\"polarity\":\"positive\",\"quote\":\"Le chauffage se règle facilement et chauffe vite.\"},{\"theme\":\"location\",\"polarity\":\"positive\",\"quote\":\"On rejoint le centre en un quart d'heure grâce au bus qui s'arrête devant la porte.\"}],\"summary_en\":\"The guest stayed four nights with parents for an anniversary; the heating is easy to adjust and heats quickly, and a bus stop outside gives a quick trip to the centre.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 103,
+        "output": 208,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00013759999999999998,
+    "latency_ms": 1899
+  }
+}

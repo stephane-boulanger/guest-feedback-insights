@@ -1,0 +1,26 @@
+{
+  "key": "2a0c3f4ca1f1512e19e4151a63af9721f325a4220cb8562d431d3cd2e5e4e608",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0182",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:24:31.113Z",
+  "request_message": "<review>\nIch reise beruflich viel und bin meistens allein unterwegs. Ausgecheckt wird bis 11 Uhr. Die Klimaanlage lief leise und arbeitete zuverlässig. Im Restaurant haben wir hervorragend gegessen, das Abendmenü war ein Genuss. Gerne jederzeit wieder! Mit freundlichen Grüßen, [NAME]\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"maintenance\",\"polarity\":\"positive\",\"quote\":\"Die Klimaanlage lief leise und arbeitete zuverlässig.\"},{\"theme\":\"food_beverage\",\"polarity\":\"positive\",\"quote\":\"Im Restaurant haben wir hervorragend gegessen, das Abendmenü war ein Genuss.\"}],\"summary_en\":\"A business traveller praises the quiet, reliable air conditioning and an excellent restaurant dinner, and would happily return.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 153,
+        "output": 201,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002549,
+    "latency_ms": 1919
+  }
+}

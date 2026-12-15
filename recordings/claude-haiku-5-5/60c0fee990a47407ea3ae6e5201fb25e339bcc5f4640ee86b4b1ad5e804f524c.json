@@ -1,0 +1,26 @@
+{
+  "key": "60c0fee990a47407ea3ae6e5201fb25e339bcc5f4640ee86b4b1ad5e804f524c",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0330",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:20:51.718Z",
+  "request_message": "<review>\nLes oreillers étaient plats comme des crêpes. Un membre du personnel a tenu des propos déplacés et insistants envers ma compagne malgré ses refus répétés : c'est du harcèlement.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"mixed\",\"urgency\":\"high\",\"themes\":[{\"theme\":\"room_comfort\",\"polarity\":\"negative\",\"quote\":\"Les oreillers étaient plats comme des crêpes.\"},{\"theme\":\"staff_service\",\"polarity\":\"negative\",\"quote\":\"Un membre du personnel a tenu des propos déplacés et insistants envers ma compagne malgré ses refus répétés : c'est du harcèlement.\"}],\"summary_en\":\"The guest reports flat pillows and harassment by a staff member who kept making unwelcome remarks to their companion despite repeated refusals.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 84,
+        "output": 216,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0001397,
+    "latency_ms": 1283
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "key": "cfa9666b18225bd711673f3e9e0e3de4fd719cf1de301f557ba7dff37e69f964",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0287",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:20:35.894Z",
+  "request_message": "<review>\nWe were celebrating our anniversary with a short break. Not exactly welcoming: a cold, indifferent attitude from everyone we met. We won't be coming back.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"staff_service\",\"polarity\":\"negative\",\"quote\":\"Not exactly welcoming: a cold, indifferent attitude from everyone we met.\"}],\"summary_en\":\"The guest found staff cold and indifferent during their anniversary break and will not return.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 66,
+        "output": 128,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00009389999999999999,
+    "latency_ms": 1476
+  }
+}

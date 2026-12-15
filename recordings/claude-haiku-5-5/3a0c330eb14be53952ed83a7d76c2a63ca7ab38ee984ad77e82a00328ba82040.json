@@ -1,0 +1,26 @@
+{
+  "key": "3a0c330eb14be53952ed83a7d76c2a63ca7ab38ee984ad77e82a00328ba82040",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0322",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:20:50.509Z",
+  "request_message": "<review>\nQuelqu'un est entré dans notre chambre en pleine nuit avec une clé, nous nous sommes réveillés face à un inconnu. Pas de consigne pour les bagages : nous avons trimballé nos valises toute la journée après le départ. Aucune mauvaise surprise sur la facture : tout était conforme à la réservation. La plage est à cinq minutes à pied, difficile de faire mieux.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"mixed\",\"urgency\":\"high\",\"themes\":[{\"theme\":\"safety\",\"polarity\":\"negative\",\"quote\":\"Quelqu'un est entré dans notre chambre en pleine nuit avec une clé\"},{\"theme\":\"check_in_out\",\"polarity\":\"negative\",\"quote\":\"Pas de consigne pour les bagages\"},{\"theme\":\"value_billing\",\"polarity\":\"positive\",\"quote\":\"Aucune mauvaise surprise sur la facture : tout était conforme à la réservation.\"},{\"theme\":\"location\",\"polarity\":\"positive\",\"quote\":\"La plage est à cinq minutes à pied, difficile de faire mieux.\"}],\"summary_en\":\"A stranger entered the guests' room at night with a key; there was no luggage storage after checkout, but the bill matched the booking and the beach is a five-minute walk.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 154,
+        "output": 671,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0003742,
+    "latency_ms": 2821
+  }
+}

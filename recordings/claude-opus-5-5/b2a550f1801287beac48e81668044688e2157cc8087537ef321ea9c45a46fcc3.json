@@ -1,0 +1,26 @@
+{
+  "key": "b2a550f1801287beac48e81668044688e2157cc8087537ef321ea9c45a46fcc3",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0206",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:28:59.102Z",
+  "request_message": "<review>\nAutour de l'hôtel, ni commerce ni café : il faut marcher longtemps pour trouver quoi que ce soit.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"location\",\"polarity\":\"negative\",\"quote\":\"Autour de l'hôtel, ni commerce ni café : il faut marcher longtemps pour trouver quoi que ce soit.\"}],\"summary_en\":\"The guest complains that there are no shops or cafés near the hotel and a long walk is needed to find anything.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 58,
+        "output": 150,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.003698,
+    "latency_ms": 1529
+  }
+}

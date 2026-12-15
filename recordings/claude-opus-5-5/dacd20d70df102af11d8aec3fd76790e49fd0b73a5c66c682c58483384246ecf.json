@@ -1,0 +1,26 @@
+{
+  "key": "dacd20d70df102af11d8aec3fd76790e49fd0b73a5c66c682c58483384246ecf",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0387",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:30:39.452Z",
+  "request_message": "<review>\nWe were celebrating our anniversary with a short break. Not close to the station at all, contrary to what the listing implied. We found bed bugs in the mattress and woke up covered in bites. Not a single hair, stain or crumb to be found anywhere in the room.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"mixed\",\"urgency\":\"high\",\"themes\":[{\"theme\":\"location\",\"polarity\":\"negative\",\"quote\":\"Not close to the station at all, contrary to what the listing implied.\"},{\"theme\":\"safety\",\"polarity\":\"negative\",\"quote\":\"We found bed bugs in the mattress and woke up covered in bites.\"},{\"theme\":\"cleanliness\",\"polarity\":\"positive\",\"quote\":\"Not a single hair, stain or crumb to be found anywhere in the room.\"}],\"summary_en\":\"Guests found bed bugs in the mattress and were bitten; the hotel was farther from the station than listed, though the room itself was spotless.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 96,
+        "output": 230,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00545,
+    "latency_ms": 2022
+  }
+}

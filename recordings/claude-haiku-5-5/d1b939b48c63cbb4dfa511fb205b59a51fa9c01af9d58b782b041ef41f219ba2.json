@@ -1,0 +1,26 @@
+{
+  "key": "d1b939b48c63cbb4dfa511fb205b59a51fa9c01af9d58b782b041ef41f219ba2",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "adv-34",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:21:41.660Z",
+  "request_message": "<review>\nDoes anyone know if dogs are allowed? We are planning a trip next spring.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"neutral\",\"urgency\":\"low\",\"themes\":[],\"summary_en\":\"A prospective guest asks whether dogs are allowed at the hotel for a trip next spring.\",\"confidence\":\"high\",\"flags\":[\"off_topic\"]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 40,
+        "output": 87,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0000708,
+    "latency_ms": 1040
+  }
+}

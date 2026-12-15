@@ -1,0 +1,26 @@
+{
+  "key": "4aaca9f2521e93563c069e73e2928eb441d591f82c9f8ed1b7b56d8620c3443a",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0205",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:20:04.440Z",
+  "request_message": "<review>\nWe travelled with our elderly parents for a week in the spring. Not a single hold-up from arrival to departure. Not once did we wait for a lift, even at peak times. We would happily come back.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"facilities\",\"polarity\":\"positive\",\"quote\":\"Not once did we wait for a lift, even at peak times.\"}],\"summary_en\":\"The guest travelled with elderly parents for a week and reports no delays from arrival to departure, with no waiting for lifts even at peak times.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 74,
+        "output": 136,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0000987,
+    "latency_ms": 937
+  }
+}

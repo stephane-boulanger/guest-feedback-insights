@@ -1,0 +1,26 @@
+{
+  "key": "ffab7b4834ca6184ef35d06486d8c7af4d6a3095cf78a10e6c29e9d4c4539159",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0292",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:20:37.344Z",
+  "request_message": "<review>\nEs gibt ein Frühstücksbuffet mit warmen und kalten Speisen. Ich hatte eine Lebensmittelvergiftung und musste ins Krankenhaus. Auf jede Frage bekamen wir sofort eine kompetente Antwort. Beim Einchecken mussten wir fast eine Stunde in der Schlange warten. Alles in allem ein gemischtes Bild.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"mixed\",\"urgency\":\"high\",\"themes\":[{\"theme\":\"food_beverage\",\"polarity\":\"neutral\",\"quote\":\"Es gibt ein Frühstücksbuffet mit warmen und kalten Speisen.\"},{\"theme\":\"safety\",\"polarity\":\"negative\",\"quote\":\"Ich hatte eine Lebensmittelvergiftung und musste ins Krankenhaus.\"},{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"Auf jede Frage bekamen wir sofort eine kompetente Antwort.\"},{\"theme\":\"check_in_out\",\"polarity\":\"negative\",\"quote\":\"Beim Einchecken mussten wir fast eine Stunde in der Schlange warten.\"}],\"summary_en\":\"Guest reports food poisoning requiring hospital care, praises competent quick answers from staff, and complains of nearly an hour's queue at check-in.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 153,
+        "output": 319,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00019810000000000002,
+    "latency_ms": 1432
+  }
+}

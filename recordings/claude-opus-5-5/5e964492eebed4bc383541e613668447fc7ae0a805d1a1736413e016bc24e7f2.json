@@ -1,0 +1,26 @@
+{
+  "key": "5e964492eebed4bc383541e613668447fc7ae0a805d1a1736413e016bc24e7f2",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0221",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:29:06.670Z",
+  "request_message": "<review>\nLe chauffage se règle facilement et chauffe vite. Le repas commandé en chambre est arrivé chaud, savoureux et joliment dressé.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"Le chauffage se règle facilement et chauffe vite.\"},{\"theme\":\"food_beverage\",\"polarity\":\"positive\",\"quote\":\"Le repas commandé en chambre est arrivé chaud, savoureux et joliment dressé.\"}],\"summary_en\":\"The guest praises the easily adjustable, fast heating and a hot, tasty, well-presented room service meal.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 66,
+        "output": 189,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00451,
+    "latency_ms": 1736
+  }
+}

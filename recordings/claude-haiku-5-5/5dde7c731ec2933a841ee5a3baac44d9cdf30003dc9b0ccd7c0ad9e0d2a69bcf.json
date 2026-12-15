@@ -1,0 +1,26 @@
+{
+  "key": "5dde7c731ec2933a841ee5a3baac44d9cdf30003dc9b0ccd7c0ad9e0d2a69bcf",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0037",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:19:02.587Z",
+  "request_message": "<review>\nFür 190 € pro Nacht bekommt man hier erstaunlich viel.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"value_billing\",\"polarity\":\"positive\",\"quote\":\"Für 190 € pro Nacht bekommt man hier erstaunlich viel.\"}],\"summary_en\":\"The guest says that for 190 euros per night the hotel offers surprisingly much.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 42,
+        "output": 130,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0000925,
+    "latency_ms": 943
+  }
+}

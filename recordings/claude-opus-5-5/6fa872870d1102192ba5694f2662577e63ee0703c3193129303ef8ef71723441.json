@@ -1,0 +1,26 @@
+{
+  "key": "6fa872870d1102192ba5694f2662577e63ee0703c3193129303ef8ef71723441",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0089",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:27:53.367Z",
+  "request_message": "<review>\nA bargain compared with similar places we have tried. Waking up to a view over the rooftops with the morning sun pouring in was a treat. Overall, a thoroughly enjoyable stay.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"value_billing\",\"polarity\":\"positive\",\"quote\":\"A bargain compared with similar places we have tried.\"},{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"Waking up to a view over the rooftops with the morning sun pouring in was a treat.\"}],\"summary_en\":\"Guest found the stay great value and enjoyed the sunny rooftop view from the room.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 75,
+        "output": 171,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.004186,
+    "latency_ms": 1887
+  }
+}

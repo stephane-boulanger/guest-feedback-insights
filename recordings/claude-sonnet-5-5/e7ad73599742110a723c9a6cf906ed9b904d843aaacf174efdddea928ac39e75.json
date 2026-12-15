@@ -1,0 +1,26 @@
+{
+  "key": "e7ad73599742110a723c9a6cf906ed9b904d843aaacf174efdddea928ac39e75",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0033",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:23:24.689Z",
+  "request_message": "<review>\nNous étions un groupe de six collègues réunis pour un séminaire. Rien de fluide à l'arrivée : une file interminable et une heure perdue avant d'obtenir la chambre. Aucune mauvaise surprise sur la facture : tout était conforme à la réservation.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"check_in_out\",\"polarity\":\"negative\",\"quote\":\"une file interminable et une heure perdue avant d'obtenir la chambre\"},{\"theme\":\"value_billing\",\"polarity\":\"positive\",\"quote\":\"Aucune mauvaise surprise sur la facture : tout était conforme à la réservation.\"}],\"summary_en\":\"A group of colleagues faced a very long queue and an hour's wait for their room at arrival, but the invoice matched the booking with no surprises.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 109,
+        "output": 202,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002471,
+    "latency_ms": 1601
+  }
+}

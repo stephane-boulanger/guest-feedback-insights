@@ -1,0 +1,26 @@
+{
+  "key": "ad399cb5d76ef367a07b5a0399165b4caa26b0995d5bc0e8b24e507fbb274214",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0253",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:29:24.607Z",
+  "request_message": "<review>\nWe walked in at midnight and were upstairs within minutes. If this overcharge isn't refunded, my lawyer will be in touch. The nearest metro stop was a long uphill trek.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"mixed\",\"urgency\":\"high\",\"themes\":[{\"theme\":\"check_in_out\",\"polarity\":\"positive\",\"quote\":\"We walked in at midnight and were upstairs within minutes.\"},{\"theme\":\"value_billing\",\"polarity\":\"negative\",\"quote\":\"If this overcharge isn't refunded, my lawyer will be in touch.\"},{\"theme\":\"location\",\"polarity\":\"negative\",\"quote\":\"The nearest metro stop was a long uphill trek.\"}],\"summary_en\":\"Guest praises a fast late-night check-in but threatens legal action over an unrefunded overcharge and notes the metro is a long uphill walk.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 74,
+        "output": 229,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.005342,
+    "latency_ms": 2206
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "key": "63d13d8201edea504e05636acddf810cb91bb60e5262cccbcb4020443f47dc7f",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0109",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:23:59.942Z",
+  "request_message": "<review>\nTodo estaba impecable, desde las sábanas hasta el baño.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"cleanliness\",\"polarity\":\"positive\",\"quote\":\"Todo estaba impecable, desde las sábanas hasta el baño.\"}],\"summary_en\":\"The guest found everything spotless, from the bed linen to the bathroom.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 38,
+        "output": 123,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.001539,
+    "latency_ms": 1873
+  }
+}

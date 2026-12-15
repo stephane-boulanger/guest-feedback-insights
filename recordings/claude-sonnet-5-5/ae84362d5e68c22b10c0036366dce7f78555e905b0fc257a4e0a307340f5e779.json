@@ -1,0 +1,26 @@
+{
+  "key": "ae84362d5e68c22b10c0036366dce7f78555e905b0fc257a4e0a307340f5e779",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0406",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:26:14.682Z",
+  "request_message": "<review>\nWir waren zu zweit für drei Nächte hier. Die Wände waren so dünn, dass ich jedes Wort aus dem Nachbarzimmer mitbekam. Das Bad glänzte jeden Tag, als wäre es frisch eröffnet. Unterm Strich solide, aber mit Luft nach oben.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"room_comfort\",\"polarity\":\"negative\",\"quote\":\"Die Wände waren so dünn, dass ich jedes Wort aus dem Nachbarzimmer mitbekam.\"},{\"theme\":\"cleanliness\",\"polarity\":\"positive\",\"quote\":\"Das Bad glänzte jeden Tag, als wäre es frisch eröffnet.\"}],\"summary_en\":\"Guest found the walls very thin with neighbouring room noise, but the bathroom was spotless every day; overall a solid stay with room for improvement.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 127,
+        "output": 220,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002687,
+    "latency_ms": 1758
+  }
+}

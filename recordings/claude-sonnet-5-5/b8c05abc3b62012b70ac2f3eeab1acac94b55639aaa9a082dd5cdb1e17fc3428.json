@@ -1,0 +1,26 @@
+{
+  "key": "b8c05abc3b62012b70ac2f3eeab1acac94b55639aaa9a082dd5cdb1e17fc3428",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0210",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:24:45.696Z",
+  "request_message": "<review>\nPro: Auch die Flure und der Eingangsbereich waren stets blitzblank.\nContra: Die Matratze war durchgelegen, am Morgen tat mir der Rücken weh.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"cleanliness\",\"polarity\":\"positive\",\"quote\":\"Auch die Flure und der Eingangsbereich waren stets blitzblank.\"},{\"theme\":\"room_comfort\",\"polarity\":\"negative\",\"quote\":\"Die Matratze war durchgelegen, am Morgen tat mir der Rücken weh.\"}],\"summary_en\":\"The guest found the corridors and entrance spotless but the mattress was sagging and caused back pain.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 81,
+        "output": 191,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002305,
+    "latency_ms": 2240
+  }
+}

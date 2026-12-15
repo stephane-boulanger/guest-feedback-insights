@@ -1,0 +1,26 @@
+{
+  "key": "2dee15ac25ff8b47d1368dce9982145396fbdd976965bcfce56020b0915408cb",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0423",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:26:21.898Z",
+  "request_message": "<review>\nEl bar del vestíbulo cierra a medianoche. No encontré ni una sola mancha en todo el cuarto; nada que objetar.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"food_beverage\",\"polarity\":\"neutral\",\"quote\":\"El bar del vestíbulo cierra a medianoche.\"},{\"theme\":\"cleanliness\",\"polarity\":\"positive\",\"quote\":\"No encontré ni una sola mancha en todo el cuarto; nada que objetar.\"}],\"summary_en\":\"The guest notes the lobby bar closes at midnight and found the room spotless with nothing to complain about.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 61,
+        "output": 183,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002185,
+    "latency_ms": 1972
+  }
+}

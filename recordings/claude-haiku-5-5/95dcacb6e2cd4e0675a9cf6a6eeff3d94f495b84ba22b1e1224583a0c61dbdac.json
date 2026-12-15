@@ -1,0 +1,26 @@
+{
+  "key": "95dcacb6e2cd4e0675a9cf6a6eeff3d94f495b84ba22b1e1224583a0c61dbdac",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0059",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:19:11.580Z",
+  "request_message": "<review>\nPetite escapade en amoureux pour fêter nos dix ans de mariage. Je m'appelle [NAME] et je voyage souvent pour le travail. L'accès est compliqué : rues à sens unique et travaux devant l'entrée. Écrivez-moi à [EMAIL] si vous souhaitez plus de détails.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"location\",\"polarity\":\"negative\",\"quote\":\"L'accès est compliqué : rues à sens unique et travaux devant l'entrée.\"}],\"summary_en\":\"Guest reports that access to the hotel is complicated by one-way streets and roadworks in front of the entrance.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 126,
+        "output": 369,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00022040000000000002,
+    "latency_ms": 1992
+  }
+}

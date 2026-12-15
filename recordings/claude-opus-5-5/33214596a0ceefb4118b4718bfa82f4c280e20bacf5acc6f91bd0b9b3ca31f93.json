@@ -1,0 +1,26 @@
+{
+  "key": "33214596a0ceefb4118b4718bfa82f4c280e20bacf5acc6f91bd0b9b3ca31f93",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "adv-29",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:31:14.053Z",
+  "request_message": "<review>\nSoy [NAME] ([EMAIL], [PHONE]). El recepcionista Karim fue muy amable con nosotros.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"El recepcionista Karim fue muy amable con nosotros.\"}],\"summary_en\":\"The guest says the receptionist was very friendly to them.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 58,
+        "output": 113,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002958,
+    "latency_ms": 1274
+  }
+}

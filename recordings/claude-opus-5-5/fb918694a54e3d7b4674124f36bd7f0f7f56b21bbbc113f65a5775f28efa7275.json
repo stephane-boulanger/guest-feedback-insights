@@ -1,0 +1,26 @@
+{
+  "key": "fb918694a54e3d7b4674124f36bd7f0f7f56b21bbbc113f65a5775f28efa7275",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0230",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:29:10.932Z",
+  "request_message": "<review>\nWir sind im Winter für vier Nächte angereist. Auf jede Frage bekamen wir sofort eine kompetente Antwort. Gerne jederzeit wieder!\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"Auf jede Frage bekamen wir sofort eine kompetente Antwort.\"}],\"summary_en\":\"The guest stayed four nights in winter, praised the quick and competent answers to every question, and would happily return.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 75,
+        "output": 136,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.003486,
+    "latency_ms": 1982
+  }
+}

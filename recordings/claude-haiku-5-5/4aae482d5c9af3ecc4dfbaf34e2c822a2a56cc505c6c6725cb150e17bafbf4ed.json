@@ -1,0 +1,26 @@
+{
+  "key": "4aae482d5c9af3ecc4dfbaf34e2c822a2a56cc505c6c6725cb150e17bafbf4ed",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0375",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:21:10.879Z",
+  "request_message": "<review>\nC'était notre première visite, fin octobre. Pas une once d'amabilité de la part de l'équipe, jamais un sourire. Il est possible de commander un plateau-repas en chambre jusqu'à 22 h. Je ne reviendrai pas.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"staff_service\",\"polarity\":\"negative\",\"quote\":\"Pas une once d'amabilité de la part de l'équipe, jamais un sourire.\"},{\"theme\":\"food_beverage\",\"polarity\":\"neutral\",\"quote\":\"Il est possible de commander un plateau-repas en chambre jusqu'à 22 h.\"}],\"summary_en\":\"The guest's first visit in late October was unpleasant because staff were unfriendly, and room service can be ordered until 22:00; they will not return.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 100,
+        "output": 207,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00013680000000000002,
+    "latency_ms": 1156
+  }
+}

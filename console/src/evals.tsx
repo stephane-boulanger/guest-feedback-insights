@@ -1,7 +1,8 @@
 // The Evals view: the latest offline evaluation report, model against the keyword baseline.
 
 import { useCallback, useEffect, useState } from "react";
-import { HEADLINE_METRICS, type EvalCheckRow, type EvalMetricRow, type EvalView } from "../../src/insights/eval-view.ts";
+import { formatCheckValue } from "../../src/evals/format.ts";
+import { HEADLINE_METRICS, type EvalCheckRow, type EvalMetricRow, type EvalView, type ModelChoice } from "../../src/insights/eval-view.ts";
 import { Card } from "./charts.tsx";
 
 type Load = { state: "loading" } | { state: "error"; message: string } | { state: "ready"; data: EvalView };
@@ -69,6 +70,8 @@ function Report({ v }: { v: EvalView }) {
         <Compare rows={HEADLINE_METRICS.map((id) => v.metrics.find((m) => m.id === id)!).filter(Boolean)} modelName={modelName} />
       </Card>
 
+      {v.choice && v.choice.models.length > 1 && <Choice c={v.choice} />}
+
       <Card id="metrics-title" title="Every metric" subtitle="Same reviews, same labels, both systems behind the same local guards">
         <div className="table-scroll" role="region" aria-label="Every metric, as a table" tabIndex={0}>
           <table className="data-table">
@@ -121,7 +124,7 @@ function Report({ v }: { v: EvalView }) {
                       {c.metric}
                       {c.detail && <span className="cell-note">{c.detail}</span>}
                     </th>
-                    <td className="num">{c.value === null ? "–" : c.value.toFixed(3)}</td>
+                    <td className="num">{formatCheckValue(c.value, "–")}</td>
                     <td>{c.threshold}</td>
                     <td>
                       <Result pass={c.pass} />
@@ -134,6 +137,76 @@ function Report({ v }: { v: EvalView }) {
         </Card>
       )}
     </>
+  );
+}
+
+function Choice({ c }: { c: ModelChoice }) {
+  const top = Math.max(...c.models.map((m) => m.usd_per_1000 ?? 0));
+  const missed = c.models.filter((m) => m.misses.length > 0);
+  return (
+    <Card
+      id="choice-title"
+      title={`${c.models.length} models, one rule`}
+      subtitle={`The same ${c.reviews} reviews, prompt ${c.prompt_version}, effort ${c.effort} and validator for each. Rule written before the runs: keep the cheapest model that passes every threshold.`}
+    >
+      <div className="table-scroll" role="region" aria-label="Models compared, as a table" tabIndex={0}>
+        <table className="data-table choice-table">
+          <caption className="sr-only">Models compared on the same reviews, cheapest first</caption>
+          <thead>
+            <tr>
+              <th scope="col">Model</th>
+              <th scope="col" className="num">
+                Thresholds met
+              </th>
+              <th scope="col" className="num">
+                Hold-out theme F1
+              </th>
+              <th scope="col" className="num">
+                Sentiment accuracy
+              </th>
+              <th scope="col">Cost per 1,000 reviews</th>
+              <th scope="col" className="num">
+                Latency p95
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {c.models.map((m) => (
+              <tr key={m.model} className={m.model === c.chosen ? "chosen" : undefined}>
+                <th scope="row">
+                  <code>{m.model}</code>
+                  {m.model === c.chosen && <span className="chosen-tag">Chosen</span>}
+                </th>
+                <td className="num">
+                  {m.passed} of {m.checks}
+                </td>
+                <td className="num">{two(m.themes_holdout)}</td>
+                <td className="num">{two(m.sentiment)}</td>
+                <td>
+                  <span className="cost-cell">
+                    <span className="cost-track" aria-hidden="true">
+                      <span className="bar model" style={{ width: `${top > 0 ? Math.max(((m.usd_per_1000 ?? 0) / top) * 100, 1) : 0}%` }} />
+                    </span>
+                    {m.usd_per_1000 === null ? "–" : `$${m.usd_per_1000.toFixed(2)}`}
+                  </span>
+                </td>
+                <td className="num">{m.p95_ms === null ? "–" : `${(m.p95_ms / 1000).toFixed(1)} s`}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="choice-note">
+        {c.chosen ? (
+          <>
+            <code>{c.chosen}</code> is the cheapest model that passes every threshold.
+          </>
+        ) : (
+          "No model passes every threshold."
+        )}{" "}
+        {missed.map((m) => `${m.model} missed ${m.misses.map((x) => `${x.metric.charAt(0).toLowerCase()}${x.metric.slice(1)} (${x.detail})`).join("; ")}.`).join(" ")}
+      </p>
+    </Card>
   );
 }
 

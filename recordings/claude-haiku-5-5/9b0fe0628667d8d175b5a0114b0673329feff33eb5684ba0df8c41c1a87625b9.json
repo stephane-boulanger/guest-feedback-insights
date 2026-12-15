@@ -1,0 +1,26 @@
+{
+  "key": "9b0fe0628667d8d175b5a0114b0673329feff33eb5684ba0df8c41c1a87625b9",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0209",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:20:05.505Z",
+  "request_message": "<review>\nLa salle de bains était sale, avec du calcaire et de la moisissure noire dans les joints. Je ne reviendrai pas.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"cleanliness\",\"polarity\":\"negative\",\"quote\":\"La salle de bains était sale, avec du calcaire et de la moisissure noire dans les joints.\"}],\"summary_en\":\"The guest found the bathroom dirty, with limescale and black mould in the grout, and will not return.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 58,
+        "output": 140,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0000991,
+    "latency_ms": 1064
+  }
+}

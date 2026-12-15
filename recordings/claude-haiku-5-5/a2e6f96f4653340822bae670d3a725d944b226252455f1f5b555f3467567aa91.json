@@ -1,0 +1,26 @@
+{
+  "key": "a2e6f96f4653340822bae670d3a725d944b226252455f1f5b555f3467567aa91",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0271",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:20:29.621Z",
+  "request_message": "<review>\nThe bar made a cracking cocktail and the snacks were tasty. Everyone we dealt with was friendly, attentive and genuinely helpful. The corridor carpet was filthy and the walls were smeared with who knows what.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"food_beverage\",\"polarity\":\"positive\",\"quote\":\"The bar made a cracking cocktail and the snacks were tasty.\"},{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"Everyone we dealt with was friendly, attentive and genuinely helpful.\"},{\"theme\":\"cleanliness\",\"polarity\":\"negative\",\"quote\":\"The corridor carpet was filthy and the walls were smeared with who knows what.\"}],\"summary_en\":\"Guest praised the bar cocktails, snacks and friendly staff, but found the corridor carpet and walls filthy.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 87,
+        "output": 238,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.000151,
+    "latency_ms": 1138
+  }
+}

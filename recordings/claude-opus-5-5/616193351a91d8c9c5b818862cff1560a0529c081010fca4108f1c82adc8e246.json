@@ -1,0 +1,26 @@
+{
+  "key": "616193351a91d8c9c5b818862cff1560a0529c081010fca4108f1c82adc8e246",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0102",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:28:00.591Z",
+  "request_message": "<review>\nCambiaban las toallas y hacían la cama cada día, y el suelo del baño siempre brillaba.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"cleanliness\",\"polarity\":\"positive\",\"quote\":\"Cambiaban las toallas y hacían la cama cada día, y el suelo del baño siempre brillaba.\"}],\"summary_en\":\"The guest praises daily towel changes, bed making and a spotless bathroom floor.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 51,
+        "output": 140,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00347,
+    "latency_ms": 1575
+  }
+}

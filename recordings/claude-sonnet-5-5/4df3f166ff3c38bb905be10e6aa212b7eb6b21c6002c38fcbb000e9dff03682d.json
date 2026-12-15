@@ -1,0 +1,26 @@
+{
+  "key": "4df3f166ff3c38bb905be10e6aa212b7eb6b21c6002c38fcbb000e9dff03682d",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0003",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:23:10.918Z",
+  "request_message": "<review>\nLa piscine était chauffée et presque toujours déserte, un vrai bonheur. Une très belle expérience dans l'ensemble.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"facilities\",\"polarity\":\"positive\",\"quote\":\"La piscine était chauffée et presque toujours déserte, un vrai bonheur.\"}],\"summary_en\":\"The guest enjoyed the heated, almost always empty pool and had a very nice stay overall.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 59,
+        "output": 133,
+        "cache_read": 0,
+        "cache_write": 2330
+      }
+    },
+    "cost_usd": 0.007273,
+    "latency_ms": 1820
+  }
+}

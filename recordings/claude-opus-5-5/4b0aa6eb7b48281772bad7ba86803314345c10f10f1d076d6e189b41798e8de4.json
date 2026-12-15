@@ -1,0 +1,26 @@
+{
+  "key": "4b0aa6eb7b48281772bad7ba86803314345c10f10f1d076d6e189b41798e8de4",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "hld-20",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:31:26.820Z",
+  "request_message": "<review>\nNos guardaron las maletas hasta la noche, nos vino de perlas. La bañera estaba reluciente. Mi reserva era la [BOOKING_REF].\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"check_in_out\",\"polarity\":\"positive\",\"quote\":\"Nos guardaron las maletas hasta la noche, nos vino de perlas.\"},{\"theme\":\"cleanliness\",\"polarity\":\"positive\",\"quote\":\"La bañera estaba reluciente.\"}],\"summary_en\":\"The guest appreciated that the hotel stored their luggage until the evening and found the bathtub spotless.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 71,
+        "output": 173,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00421,
+    "latency_ms": 1757
+  }
+}

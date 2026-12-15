@@ -1,0 +1,26 @@
+{
+  "key": "97f1d8e1ac3bfee24b50c6b430ccffcb5e3b96b2c14d4331be013bbc65970db8",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0035",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:27:26.511Z",
+  "request_message": "<review>\nWir sind im Winter für vier Nächte angereist. Die Toilette sah aus, als sei sie seit Tagen nicht mehr gereinigt worden. Alles im Zimmer funktionierte, von der Heizung bis zum Safe. Das Frühstücksbuffet war riesig und herrlich frisch. Keine Schlange, kein Warten, wir waren sofort dran.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"cleanliness\",\"polarity\":\"negative\",\"quote\":\"Die Toilette sah aus, als sei sie seit Tagen nicht mehr gereinigt worden.\"},{\"theme\":\"maintenance\",\"polarity\":\"positive\",\"quote\":\"Alles im Zimmer funktionierte, von der Heizung bis zum Safe.\"},{\"theme\":\"food_beverage\",\"polarity\":\"positive\",\"quote\":\"Das Frühstücksbuffet war riesig und herrlich frisch.\"},{\"theme\":\"check_in_out\",\"polarity\":\"positive\",\"quote\":\"Keine Schlange, kein Warten, wir waren sofort dran.\"}],\"summary_en\":\"Guest found the toilet dirty but praised working room equipment, a large fresh breakfast buffet and a quick check-in without queues.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 148,
+        "output": 308,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.007218,
+    "latency_ms": 3802
+  }
+}

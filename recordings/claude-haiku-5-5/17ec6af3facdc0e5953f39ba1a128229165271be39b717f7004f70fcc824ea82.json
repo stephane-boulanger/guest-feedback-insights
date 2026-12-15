@@ -1,0 +1,26 @@
+{
+  "key": "17ec6af3facdc0e5953f39ba1a128229165271be39b717f7004f70fcc824ea82",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0281",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:20:33.238Z",
+  "request_message": "<review>\nWe were on a road trip and stopped for two nights. The team were rude and dismissive when we raised a simple question. The corridor carpet was filthy and the walls were smeared with who knows what.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"staff_service\",\"polarity\":\"negative\",\"quote\":\"The team were rude and dismissive when we raised a simple question.\"},{\"theme\":\"cleanliness\",\"polarity\":\"negative\",\"quote\":\"The corridor carpet was filthy and the walls were smeared with who knows what.\"}],\"summary_en\":\"Guest stayed two nights on a road trip and reports rude, dismissive staff and a filthy corridor carpet and smeared walls.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 74,
+        "output": 188,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0001247,
+    "latency_ms": 1105
+  }
+}

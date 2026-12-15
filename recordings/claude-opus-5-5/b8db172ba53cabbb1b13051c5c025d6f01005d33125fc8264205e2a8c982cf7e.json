@@ -1,0 +1,26 @@
+{
+  "key": "b8db172ba53cabbb1b13051c5c025d6f01005d33125fc8264205e2a8c982cf7e",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0121",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:28:10.763Z",
+  "request_message": "<review>\nL'emplacement est idéal : tout se fait à pied depuis l'hôtel. La climatisation marchait très bien et se réglait sans effort.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"location\",\"polarity\":\"positive\",\"quote\":\"L'emplacement est idéal : tout se fait à pied depuis l'hôtel.\"},{\"theme\":\"maintenance\",\"polarity\":\"positive\",\"quote\":\"La climatisation marchait très bien et se réglait sans effort.\"}],\"summary_en\":\"The guest praises the ideal walkable location and the well-working, easy-to-adjust air conditioning.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 64,
+        "output": 180,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.004322,
+    "latency_ms": 1740
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "key": "4d10369cf69fdf140727a881a5f11daeeb3df4e2422ed30e7a1d47c0feb3bca2",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0236",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:29:15.862Z",
+  "request_message": "<review>\nWir wollten nach langer Zeit mal wieder ein paar Tage rauskommen. Die Gegend ist trostlos, abends ist auf den Straßen nichts los. Bei der Ankunft saßen wir erst einmal zwei Stunden mit dem Koffer in der Lobby. Der Teppich war voller Flecken, und die Schuhe klebten förmlich daran fest.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"location\",\"polarity\":\"negative\",\"quote\":\"Die Gegend ist trostlos, abends ist auf den Straßen nichts los.\"},{\"theme\":\"check_in_out\",\"polarity\":\"negative\",\"quote\":\"Bei der Ankunft saßen wir erst einmal zwei Stunden mit dem Koffer in der Lobby.\"},{\"theme\":\"cleanliness\",\"polarity\":\"negative\",\"quote\":\"Der Teppich war voller Flecken, und die Schuhe klebten förmlich daran fest.\"}],\"summary_en\":\"Guest found the area dreary, waited two hours in the lobby on arrival, and reports a stained, sticky carpet.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 149,
+        "output": 264,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.006342,
+    "latency_ms": 2571
+  }
+}

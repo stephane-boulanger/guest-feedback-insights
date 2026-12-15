@@ -1,0 +1,26 @@
+{
+  "key": "44217522b17ad5941e2d4600fb0d11e24344d251d1a5348b68f745e0978b4b9b",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0339",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:30:11.744Z",
+  "request_message": "<review>\nDie App zum Öffnen der Tür hat bei uns kein einziges Mal funktioniert. Die Handtücher hatten gelbliche Flecken und rochen nach Moder. Ich würde das Haus nicht weiterempfehlen.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"connectivity\",\"polarity\":\"negative\",\"quote\":\"Die App zum Öffnen der Tür hat bei uns kein einziges Mal funktioniert.\"},{\"theme\":\"cleanliness\",\"polarity\":\"negative\",\"quote\":\"Die Handtücher hatten gelbliche Flecken und rochen nach Moder.\"}],\"summary_en\":\"The guest reports the door-opening app never worked and the towels had yellowish stains and a musty smell, and would not recommend the hotel.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 98,
+        "output": 206,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.004978,
+    "latency_ms": 2840
+  }
+}

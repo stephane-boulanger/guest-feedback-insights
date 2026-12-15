@@ -1,0 +1,26 @@
+{
+  "key": "39c52e87bcfce7bf325da225ba0fd26ad9d03cb1d680287ee9ea0d70ea346d73",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "hld-39",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:26:53.480Z",
+  "request_message": "<review>\nZweimal um die Ecke und schon steht man am Bahnsteig. Für meine frühen Züge war das einfach ideal.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"location\",\"polarity\":\"positive\",\"quote\":\"Zweimal um die Ecke und schon steht man am Bahnsteig.\"}],\"summary_en\":\"The guest found the hotel ideally located, with the train platform just around the corner for early departures.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 59,
+        "output": 126,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.001611,
+    "latency_ms": 1235
+  }
+}

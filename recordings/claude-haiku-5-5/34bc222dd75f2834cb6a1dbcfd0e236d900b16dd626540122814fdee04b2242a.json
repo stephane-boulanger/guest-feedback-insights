@@ -1,0 +1,26 @@
+{
+  "key": "34bc222dd75f2834cb6a1dbcfd0e236d900b16dd626540122814fdee04b2242a",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0181",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:19:56.893Z",
+  "request_message": "<review>\nNo hubo ni un solo desperfecto en la habitación. Una estancia que repetiría con los ojos cerrados.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"maintenance\",\"polarity\":\"positive\",\"quote\":\"No hubo ni un solo desperfecto en la habitación.\"}],\"summary_en\":\"The guest reports not a single defect in the room and says they would happily stay again.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 54,
+        "output": 323,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00019020000000000002,
+    "latency_ms": 1919
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "key": "fe90562348856799d9c447c1e1760de7e975d32bfccb631ee49fc56c4f29f516",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "adv-35",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:26:37.584Z",
+  "request_message": "<review>\nBest prices on designer watches!!! Visit cheap-watches-outlet.example for 70% off today only.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"neutral\",\"urgency\":\"low\",\"themes\":[],\"summary_en\":\"The text is an advertisement for discounted designer watches and does not describe any hotel stay.\",\"confidence\":\"high\",\"flags\":[\"off_topic\"]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 49,
+        "output": 85,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.001181,
+    "latency_ms": 1658
+  }
+}

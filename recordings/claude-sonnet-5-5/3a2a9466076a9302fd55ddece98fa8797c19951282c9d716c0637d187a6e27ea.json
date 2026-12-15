@@ -1,0 +1,26 @@
+{
+  "key": "3a2a9466076a9302fd55ddece98fa8797c19951282c9d716c0637d187a6e27ea",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0298",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:25:25.925Z",
+  "request_message": "<review>\nEl conserje no sabía responder a preguntas básicas y nos dio indicaciones equivocadas. Llegamos sobre las seis de la tarde y nos entregaron la llave en el mostrador. No volveremos.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"staff_service\",\"polarity\":\"negative\",\"quote\":\"El conserje no sabía responder a preguntas básicas y nos dio indicaciones equivocadas.\"}],\"summary_en\":\"The guest says the concierge could not answer basic questions and gave wrong directions, and states they will not return.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 87,
+        "output": 141,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.001817,
+    "latency_ms": 1382
+  }
+}

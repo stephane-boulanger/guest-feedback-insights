@@ -1,0 +1,26 @@
+{
+  "key": "11c390e885b35997b784ffeb8b28531205daaf7a8da30fa76b3bbea16191f152",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0093",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:19:23.115Z",
+  "request_message": "<review>\nUne seule nuit, en route vers nos vacances. La salle de sport est bien équipée, avec de vrais poids et des machines récentes. Les couloirs et le hall étaient toujours nets, la moquette sans la moindre tache. Une très belle expérience dans l'ensemble.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"facilities\",\"polarity\":\"positive\",\"quote\":\"La salle de sport est bien équipée, avec de vrais poids et des machines récentes.\"},{\"theme\":\"cleanliness\",\"polarity\":\"positive\",\"quote\":\"Les couloirs et le hall étaient toujours nets, la moquette sans la moindre tache.\"}],\"summary_en\":\"A guest on a one-night stop praises the well-equipped gym and the clean corridors and lobby, calling it a very good experience overall.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 110,
+        "output": 204,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0001363,
+    "latency_ms": 1572
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "key": "182a3b2526d9ab1ed29c8adb58c5c2a2a1315ba3a6fbb99c39c355e6d4672456",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0335",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:20:53.308Z",
+  "request_message": "<review>\nC'était notre première visite, fin octobre. Le personnel a été aux petits soins avec nous du début à la fin. Impossible d'obtenir un départ tardif, même d'une demi-heure. La connexion coupait toutes les dix minutes, impossible de suivre une réunion en ligne. Cordialement, [NAME]\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"Le personnel a été aux petits soins avec nous du début à la fin.\"},{\"theme\":\"check_in_out\",\"polarity\":\"negative\",\"quote\":\"Impossible d'obtenir un départ tardif, même d'une demi-heure.\"},{\"theme\":\"connectivity\",\"polarity\":\"negative\",\"quote\":\"La connexion coupait toutes les dix minutes, impossible de suivre une réunion en ligne.\"}],\"summary_en\":\"The guest praised the attentive staff but could not get a late check-out and reports Wi-Fi dropping every ten minutes, preventing online meetings.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 124,
+        "output": 258,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00016470000000000002,
+    "latency_ms": 1311
+  }
+}

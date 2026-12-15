@@ -1,0 +1,26 @@
+{
+  "key": "c0d48a6d35322f6f2e6faec0ceb9af8397f1fb63223c1937590c615515d3461a",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0060",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:23:36.696Z",
+  "request_message": "<review>\nPoints positifs : Pas besoin de voiture : tout est à portée de marche.\nPoints négatifs : Impossible d'obtenir un départ tardif, même d'une demi-heure. Du bon et du moins bon, au final.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"location\",\"polarity\":\"positive\",\"quote\":\"Pas besoin de voiture : tout est à portée de marche.\"},{\"theme\":\"check_in_out\",\"polarity\":\"negative\",\"quote\":\"Impossible d'obtenir un départ tardif, même d'une demi-heure.\"}],\"summary_en\":\"The guest liked that everything is within walking distance but could not get a late check-out, even for half an hour.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 90,
+        "output": 178,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002193,
+    "latency_ms": 2095
+  }
+}

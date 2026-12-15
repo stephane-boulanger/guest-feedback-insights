@@ -1,0 +1,26 @@
+{
+  "key": "0c39c61e784bd8164d309a7680d93c1c04cd53ea4b7e94421a4e1c1511f3903b",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0153",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:19:45.135Z",
+  "request_message": "<review>\nFuimos una semana en familia durante las vacaciones de verano. Almohadas de varios tipos y un colchón perfecto, ni muy duro ni muy blando. Mi teléfono de contacto es el [PHONE]. Gracias de antemano. [NAME]\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"Almohadas de varios tipos y un colchón perfecto, ni muy duro ni muy blando.\"}],\"summary_en\":\"The family stayed one week in summer and praised the variety of pillows and the mattress, which was neither too hard nor too soft.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 105,
+        "output": 149,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0001083,
+    "latency_ms": 1014
+  }
+}

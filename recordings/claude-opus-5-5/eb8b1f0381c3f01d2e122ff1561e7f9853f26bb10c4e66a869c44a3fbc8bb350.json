@@ -1,0 +1,26 @@
+{
+  "key": "eb8b1f0381c3f01d2e122ff1561e7f9853f26bb10c4e66a869c44a3fbc8bb350",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0308",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:29:54.459Z",
+  "request_message": "<review>\nThis was a long weekend away with my partner. Pros: Polite, professional and quick to respond whenever we called for help.\nCons: The curtains let in the streetlight, so it was never properly dark. Asked to leave our bags for a few hours after departure, we were refused and had to haul them around all day.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"Polite, professional and quick to respond whenever we called for help.\"},{\"theme\":\"room_comfort\",\"polarity\":\"negative\",\"quote\":\"The curtains let in the streetlight, so it was never properly dark.\"},{\"theme\":\"check_in_out\",\"polarity\":\"negative\",\"quote\":\"Asked to leave our bags for a few hours after departure, we were refused and had to haul them around all day.\"}],\"summary_en\":\"Guest praised polite, responsive staff but complained curtains let in streetlight and the hotel refused to store luggage after check-out.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 109,
+        "output": 241,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.005722,
+    "latency_ms": 2846
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "key": "fa8e07e37baa87ceb0959cb25532b9325ef9d7ac1844a471a7b998e52704be1d",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0129",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:19:38.457Z",
+  "request_message": "<review>\nDas Geld war hier gut angelegt. Während unseres Aufenthalts ist uns nichts abhandengekommen. Für eine Rückmeldung nutzen Sie bitte [EMAIL].\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"value_billing\",\"polarity\":\"positive\",\"quote\":\"Das Geld war hier gut angelegt.\"},{\"theme\":\"safety\",\"polarity\":\"positive\",\"quote\":\"ist uns nichts abhandengekommen.\"}],\"summary_en\":\"The guest felt the money was well spent and reports that nothing was lost or stolen during the stay.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 84,
+        "output": 353,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00020820000000000002,
+    "latency_ms": 1919
+  }
+}

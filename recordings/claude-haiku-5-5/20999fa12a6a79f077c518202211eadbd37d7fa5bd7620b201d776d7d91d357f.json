@@ -1,0 +1,26 @@
+{
+  "key": "20999fa12a6a79f077c518202211eadbd37d7fa5bd7620b201d776d7d91d357f",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0164",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:19:48.912Z",
+  "request_message": "<review>\nI felt completely safe, even when returning late at night. Check-in was painfully slow, with a long line and only one counter open.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"safety\",\"polarity\":\"positive\",\"quote\":\"I felt completely safe, even when returning late at night.\"},{\"theme\":\"check_in_out\",\"polarity\":\"negative\",\"quote\":\"Check-in was painfully slow, with a long line and only one counter open.\"}],\"summary_en\":\"Guest felt completely safe returning late at night but found check-in very slow due to a long line and one open counter.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 52,
+        "output": 170,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0001135,
+    "latency_ms": 1239
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "key": "45349c41c2ccdff081a601bcb368b0c8d5373e9fbf7f068e0f98d72c8e17809e",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0061",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:23:36.259Z",
+  "request_message": "<review>\nWir waren zu viert, zwei Erwachsene und zwei Teenager. Die Auswahl an der Bar war beeindruckend, die Cocktails fantastisch.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"food_beverage\",\"polarity\":\"positive\",\"quote\":\"Die Auswahl an der Bar war beeindruckend, die Cocktails fantastisch.\"}],\"summary_en\":\"The guest praises the impressive selection at the bar and the fantastic cocktails.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 74,
+        "output": 134,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.001721,
+    "latency_ms": 1467
+  }
+}

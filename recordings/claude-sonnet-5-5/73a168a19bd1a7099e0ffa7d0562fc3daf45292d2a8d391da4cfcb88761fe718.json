@@ -1,0 +1,26 @@
+{
+  "key": "73a168a19bd1a7099e0ffa7d0562fc3daf45292d2a8d391da4cfcb88761fe718",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "hld-24",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:26:48.120Z",
+  "request_message": "<review>\nLa cama era comodísima, aunque para que nos dieran la llave hicimos casi una hora de cola. Lo peor fue que de madrugada un desconocido entró en nuestra habitación sin permiso.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"mixed\",\"urgency\":\"high\",\"themes\":[{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"La cama era comodísima\"},{\"theme\":\"check_in_out\",\"polarity\":\"negative\",\"quote\":\"para que nos dieran la llave hicimos casi una hora de cola\"},{\"theme\":\"safety\",\"polarity\":\"negative\",\"quote\":\"de madrugada un desconocido entró en nuestra habitación sin permiso\"}],\"summary_en\":\"The guest found the bed very comfortable but queued almost an hour for the key and reported a stranger entering their room without permission in the early morning.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 83,
+        "output": 225,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002649,
+    "latency_ms": 1649
+  }
+}

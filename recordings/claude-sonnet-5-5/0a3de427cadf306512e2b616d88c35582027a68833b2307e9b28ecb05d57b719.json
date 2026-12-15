@@ -1,0 +1,26 @@
+{
+  "key": "0a3de427cadf306512e2b616d88c35582027a68833b2307e9b28ecb05d57b719",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0395",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:26:10.013Z",
+  "request_message": "<review>\nNous avons passé trois nuits ici à l'occasion d'un week-end entre amis. Le couloir n'avait manifestement pas été aspiré depuis des jours : miettes et emballages au sol. De grandes fenêtres, beaucoup de place pour poser les valises et un balcon où l'on respire. Le salon du rez-de-chaussée est un endroit où l'on a envie de traîner avec un livre.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"cleanliness\",\"polarity\":\"negative\",\"quote\":\"Le couloir n'avait manifestement pas été aspiré depuis des jours : miettes et emballages au sol.\"},{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"De grandes fenêtres, beaucoup de place pour poser les valises et un balcon où l'on respire.\"},{\"theme\":\"facilities\",\"polarity\":\"positive\",\"quote\":\"Le salon du rez-de-chaussée est un endroit où l'on a envie de traîner avec un livre.\"}],\"summary_en\":\"The guest found the corridor dirty with crumbs and wrappers, but liked the spacious room with large windows and balcony, and the pleasant ground-floor lounge.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 155,
+        "output": 290,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.003443,
+    "latency_ms": 1876
+  }
+}

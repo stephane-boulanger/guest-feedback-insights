@@ -1,0 +1,26 @@
+{
+  "key": "4b68788c260fddc1e7d5be1f2f403b72e744d04063e0562875dd8cc0a5def1b2",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0010",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:27:09.840Z",
+  "request_message": "<review>\nCéntrico, sí, si el centro está en otra ciudad.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"location\",\"polarity\":\"negative\",\"quote\":\"Céntrico, sí, si el centro está en otra ciudad.\"}],\"summary_en\":\"The guest sarcastically says the hotel is far from the city centre, despite being described as central.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 36,
+        "output": 122,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00305,
+    "latency_ms": 1497
+  }
+}

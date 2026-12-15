@@ -1,0 +1,26 @@
+{
+  "key": "806cc1acf0f4ef61f303e52320e1aeaabfca893f9fdb748b18226129a37485ea",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0375",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:30:32.001Z",
+  "request_message": "<review>\nC'était notre première visite, fin octobre. Pas une once d'amabilité de la part de l'équipe, jamais un sourire. Il est possible de commander un plateau-repas en chambre jusqu'à 22 h. Je ne reviendrai pas.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"staff_service\",\"polarity\":\"negative\",\"quote\":\"Pas une once d'amabilité de la part de l'équipe, jamais un sourire.\"},{\"theme\":\"food_beverage\",\"polarity\":\"neutral\",\"quote\":\"Il est possible de commander un plateau-repas en chambre jusqu'à 22 h.\"}],\"summary_en\":\"First-time guests found the staff unfriendly and never smiling, noted room service trays are available until 10 pm, and will not return.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 100,
+        "output": 201,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.004886,
+    "latency_ms": 1849
+  }
+}

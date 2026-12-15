@@ -1,0 +1,26 @@
+{
+  "key": "3e0eabb2eabd4d57ad050e19ccb77aac8f53e8d585388f2f3a0fa88c3fb57ab9",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "hld-52",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:26:59.669Z",
+  "request_message": "<review>\nHay un ascensor junto a la escalera. Me vino genial poder salir dos horas más tarde de lo habitual y me pareció excelente la relación calidad-precio.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"facilities\",\"polarity\":\"neutral\",\"quote\":\"Hay un ascensor junto a la escalera.\"},{\"theme\":\"check_in_out\",\"polarity\":\"positive\",\"quote\":\"Me vino genial poder salir dos horas más tarde de lo habitual\"},{\"theme\":\"value_billing\",\"polarity\":\"positive\",\"quote\":\"me pareció excelente la relación calidad-precio\"}],\"summary_en\":\"The guest enjoyed being able to check out two hours later than usual and found the value for money excellent; a lift next to the stairs is mentioned.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 72,
+        "output": 227,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002647,
+    "latency_ms": 2389
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "key": "8ed35c2609d309b2f165d09254031aada017897fac48c8b249df5337422ac7d8",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0016",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:18:54.870Z",
+  "request_message": "<review>\nI was travelling on business for a two-day conference. Check-in was painfully slow, with a long line and only one counter open. The gym was cramped, with two treadmills and no free weights. I could work all afternoon on my laptop without a hiccup. Overall an average stay, with good moments and less good ones.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"check_in_out\",\"polarity\":\"negative\",\"quote\":\"Check-in was painfully slow, with a long line and only one counter open.\"},{\"theme\":\"facilities\",\"polarity\":\"negative\",\"quote\":\"The gym was cramped, with two treadmills and no free weights.\"},{\"theme\":\"connectivity\",\"polarity\":\"positive\",\"quote\":\"I could work all afternoon on my laptop without a hiccup.\"}],\"summary_en\":\"Business guest found check-in slow with one counter open and the gym cramped, but the Wi-Fi worked well for laptop work; overall average.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 109,
+        "output": 231,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0001497,
+    "latency_ms": 1248
+  }
+}

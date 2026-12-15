@@ -1,0 +1,26 @@
+{
+  "key": "154879e4337956e12668e315f032aeb153566445ad5caca5503d6d211c2fb3f6",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0170",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:24:25.909Z",
+  "request_message": "<review>\nNous avons réservé ce séjour à la dernière minute, pour un mariage chez des amis. Nous avons fini nos assiettes sans en laisser une miette. Une nuit sans le moindre bruit et à la bonne température : exactement ce qu'il me fallait. Je recommande vivement.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"food_beverage\",\"polarity\":\"positive\",\"quote\":\"Nous avons fini nos assiettes sans en laisser une miette.\"},{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"Une nuit sans le moindre bruit et à la bonne température : exactement ce qu'il me fallait.\"}],\"summary_en\":\"The guest enjoyed the meal, had a quiet night at a comfortable temperature, and highly recommends the hotel.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 115,
+        "output": 200,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002463,
+    "latency_ms": 1827
+  }
+}

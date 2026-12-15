@@ -1,0 +1,26 @@
+{
+  "key": "3dc7e08ae9d497addc4b3fb5af0aa57a25f296a897e875d968ac6b3591ac5710",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0045",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:23:30.314Z",
+  "request_message": "<review>\nFue nuestra primera visita y nos quedamos cuatro noches. Dejé mis cosas sin miedo: nunca echamos nada en falta. No había forma de que el radiador diera calor.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"safety\",\"polarity\":\"positive\",\"quote\":\"Dejé mis cosas sin miedo: nunca echamos nada en falta.\"},{\"theme\":\"maintenance\",\"polarity\":\"negative\",\"quote\":\"No había forma de que el radiador diera calor.\"}],\"summary_en\":\"Guest felt their belongings were safe during a four-night stay, but the radiator would not heat the room.\",\"confidence\":\"low\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 81,
+        "output": 172,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002115,
+    "latency_ms": 2079
+  }
+}

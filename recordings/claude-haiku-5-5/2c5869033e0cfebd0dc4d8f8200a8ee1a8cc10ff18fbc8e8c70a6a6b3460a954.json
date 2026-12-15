@@ -1,0 +1,26 @@
+{
+  "key": "2c5869033e0cfebd0dc4d8f8200a8ee1a8cc10ff18fbc8e8c70a6a6b3460a954",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0019",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:18:56.010Z",
+  "request_message": "<review>\nUna tarifa honrada y transparente, sin costes escondidos. No tuve ni un solo corte de conexión en toda la semana trabajando desde el cuarto. Cenamos en el restaurante del hotel y la comida estaba deliciosa. Para ser una doble, había mucho espacio para movernos con las maletas abiertas. Una estancia que repetiría con los ojos cerrados.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"value_billing\",\"polarity\":\"positive\",\"quote\":\"Una tarifa honrada y transparente, sin costes escondidos.\"},{\"theme\":\"connectivity\",\"polarity\":\"positive\",\"quote\":\"No tuve ni un solo corte de conexión en toda la semana trabajando desde el cuarto.\"},{\"theme\":\"food_beverage\",\"polarity\":\"positive\",\"quote\":\"la comida estaba deliciosa.\"},{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"Para ser una doble, había mucho espacio para movernos con las maletas abiertas.\"}],\"summary_en\":\"Guest found the rate transparent, Wi-Fi reliable all week, the restaurant meal delicious and the double room spacious; would return.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 147,
+        "output": 291,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0001835,
+    "latency_ms": 1464
+  }
+}

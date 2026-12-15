@@ -1,0 +1,26 @@
+{
+  "key": "c5b6957022f040767fdc4a6126165b758360bf94dff8f5f7660b7a9d0fac9bde",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0086",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:19:22.348Z",
+  "request_message": "<review>\nIch reise beruflich viel und bin meistens allein unterwegs. Ich bin morgens ausgeruht aufgewacht, ohne Rückenschmerzen. Super organisiert: Nach acht Stunden Reise durften wir zur Belohnung noch eine Stunde auf das Zimmer warten.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"Ich bin morgens ausgeruht aufgewacht, ohne Rückenschmerzen.\"},{\"theme\":\"check_in_out\",\"polarity\":\"negative\",\"quote\":\"Nach acht Stunden Reise durften wir zur Belohnung noch eine Stunde auf das Zimmer warten.\"}],\"summary_en\":\"The guest woke up rested without back pain, but after an eight-hour journey had to wait an hour for the room, which they sarcastically called a reward.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 122,
+        "output": 693,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.000382,
+    "latency_ms": 3812
+  }
+}

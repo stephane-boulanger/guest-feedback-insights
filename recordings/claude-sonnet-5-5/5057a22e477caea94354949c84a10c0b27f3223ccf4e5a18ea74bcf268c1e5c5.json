@@ -1,0 +1,26 @@
+{
+  "key": "5057a22e477caea94354949c84a10c0b27f3223ccf4e5a18ea74bcf268c1e5c5",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0155",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:24:19.171Z",
+  "request_message": "<review>\nEl desayuno era escaso y repetitivo: siempre lo mismo. Me fui con mal sabor de boca.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"food_beverage\",\"polarity\":\"negative\",\"quote\":\"El desayuno era escaso y repetitivo: siempre lo mismo.\"}],\"summary_en\":\"The guest found the breakfast meagre and repetitive, with the same items every day, and left disappointed.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 53,
+        "output": 133,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.001669,
+    "latency_ms": 1150
+  }
+}

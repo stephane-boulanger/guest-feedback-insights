@@ -1,0 +1,26 @@
+{
+  "key": "147133c5aea1f466636fd41509a377c2148ede0999ccd758ed0352c1ac3613bf",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0304",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:29:51.613Z",
+  "request_message": "<review>\nUnser Aufenthalt dauerte eine ganze Woche. Pro: Wir haben uns jederzeit sicher gefühlt.\nContra: Die Verbindung brach ständig ab, an Arbeiten war nicht zu denken. Das Team war nicht im Geringsten bemüht, uns weiterzuhelfen.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"safety\",\"polarity\":\"positive\",\"quote\":\"Wir haben uns jederzeit sicher gefühlt.\"},{\"theme\":\"connectivity\",\"polarity\":\"negative\",\"quote\":\"Die Verbindung brach ständig ab, an Arbeiten war nicht zu denken.\"},{\"theme\":\"staff_service\",\"polarity\":\"negative\",\"quote\":\"Das Team war nicht im Geringsten bemüht, uns weiterzuhelfen.\"}],\"summary_en\":\"Guests felt safe during their week-long stay, but the connection kept dropping, making work impossible, and staff made no effort to help.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 129,
+        "output": 246,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.005902,
+    "latency_ms": 2127
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "key": "39d07eb41f20d56b7f8c30fb8af4c08066e701d5ee8933551cf909e5d1d2bf9f",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0149",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:19:44.120Z",
+  "request_message": "<review>\nAsistí a un congreso y pasé allí una semana. Lo bueno: Cuando se fundió una bombilla, la cambiaron en cinco minutos.\nLo malo: Karim nos contestó de mala gana y sin mirarnos. Para cualquier consulta, escríbanme a [EMAIL].\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"mixed\",\"urgency\":\"medium\",\"themes\":[{\"theme\":\"maintenance\",\"polarity\":\"positive\",\"quote\":\"Cuando se fundió una bombilla, la cambiaron en cinco minutos.\"},{\"theme\":\"staff_service\",\"polarity\":\"negative\",\"quote\":\"Karim nos contestó de mala gana y sin mirarnos.\"}],\"summary_en\":\"A conference guest says a broken light bulb was replaced within five minutes, but a staff member named Karim answered them reluctantly without looking at them.\",\"confidence\":\"high\",\"flags\":[\"possible_injection\"]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 120,
+        "output": 203,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00013680000000000002,
+    "latency_ms": 1196
+  }
+}

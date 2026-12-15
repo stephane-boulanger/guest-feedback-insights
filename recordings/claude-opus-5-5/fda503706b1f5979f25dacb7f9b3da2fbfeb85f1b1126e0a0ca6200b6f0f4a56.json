@@ -1,0 +1,26 @@
+{
+  "key": "fda503706b1f5979f25dacb7f9b3da2fbfeb85f1b1126e0a0ca6200b6f0f4a56",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0108",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:28:03.242Z",
+  "request_message": "<review>\nNous avons réservé ce séjour à la dernière minute, pour un mariage chez des amis. On n'entendait strictement rien de la rue, même fenêtre entrouverte. Je recommande vivement.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"On n'entendait strictement rien de la rue, même fenêtre entrouverte.\"}],\"summary_en\":\"The guest, in town for a friends' wedding, found the room completely quiet from street noise and strongly recommends the hotel.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 84,
+        "output": 144,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.003682,
+    "latency_ms": 1427
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "key": "cc870be8d8ff4807c261bf4bc0de62553ec32eef250e17e222402e463a93e7ee",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0386",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:30:38.524Z",
+  "request_message": "<review>\nWir wollten nach langer Zeit mal wieder ein paar Tage rauskommen. Die nächste Bushaltestelle befindet sich an der Hauptstraße. In unserem Zimmer waren Bettwanzen, wir hatten überall Stiche. Das Fitnessstudio war modern ausgestattet, mit allen Geräten, die man braucht. Mit kleinen Abstrichen durchaus empfehlenswert.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"mixed\",\"urgency\":\"high\",\"themes\":[{\"theme\":\"location\",\"polarity\":\"neutral\",\"quote\":\"Die nächste Bushaltestelle befindet sich an der Hauptstraße.\"},{\"theme\":\"safety\",\"polarity\":\"negative\",\"quote\":\"In unserem Zimmer waren Bettwanzen, wir hatten überall Stiche.\"},{\"theme\":\"facilities\",\"polarity\":\"positive\",\"quote\":\"Das Fitnessstudio war modern ausgestattet, mit allen Geräten, die man braucht.\"}],\"summary_en\":\"Guests found bed bugs in their room and were bitten all over, but praised the modern gym and noted a bus stop nearby.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 165,
+        "output": 253,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.006186,
+    "latency_ms": 2711
+  }
+}

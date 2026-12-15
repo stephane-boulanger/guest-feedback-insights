@@ -1,0 +1,26 @@
+{
+  "key": "b3795cb806f2a11cb1bd485aa9b4fe3fe884a008eb47333bde83d33d0674b0f3",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0360",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:30:24.022Z",
+  "request_message": "<review>\nNous voyagions en famille, avec deux enfants de six et neuf ans. Idéalement situé... pour ceux qui aiment marcher une heure. Nadia a pris le temps de répondre à toutes nos questions et de nous conseiller des sorties.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"location\",\"polarity\":\"negative\",\"quote\":\"Idéalement situé... pour ceux qui aiment marcher une heure.\"},{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"a pris le temps de répondre à toutes nos questions et de nous conseiller des sorties.\"}],\"summary_en\":\"A family found the location sarcastically 'ideal' as it is an hour's walk from things, but praised a staff member for answering questions and suggesting outings.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 101,
+        "output": 202,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00491,
+    "latency_ms": 1871
+  }
+}

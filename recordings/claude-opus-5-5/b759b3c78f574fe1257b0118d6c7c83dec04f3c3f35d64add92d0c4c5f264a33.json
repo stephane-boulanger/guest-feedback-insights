@@ -1,0 +1,26 @@
+{
+  "key": "b759b3c78f574fe1257b0118d6c7c83dec04f3c3f35d64add92d0c4c5f264a33",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0424",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:30:58.122Z",
+  "request_message": "<review>\nLes oreillers étaient moelleux, avec le choix entre plusieurs fermetés. Tout s'est bien passé, nous sommes ravis.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"Les oreillers étaient moelleux, avec le choix entre plusieurs fermetés.\"}],\"summary_en\":\"Guests were delighted with their stay, praising soft pillows with a choice of firmness levels.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 65,
+        "output": 138,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.003486,
+    "latency_ms": 1813
+  }
+}

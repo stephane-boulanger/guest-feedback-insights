@@ -1,0 +1,26 @@
+{
+  "key": "131ec81e481af69c48ed0ce1f639c5cb31f0d438fc93e13756835582eb356c85",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0128",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:24:09.134Z",
+  "request_message": "<review>\nC'était notre première visite, fin octobre. Points positifs : Des gens vraiment attentionnés, qui anticipaient même nos besoins. Les couloirs et le hall étaient toujours nets, la moquette sans la moindre tache.\nPoints négatifs : Arrivés à 16 h, la chambre n'était toujours pas prête : on nous a demandé de repasser plus tard. Rien de bon dans l'assiette : viande sèche, légumes surcuits, sauce sortie d'un sachet. Du bon et du moins bon, au final.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"Des gens vraiment attentionnés, qui anticipaient même nos besoins.\"},{\"theme\":\"cleanliness\",\"polarity\":\"positive\",\"quote\":\"Les couloirs et le hall étaient toujours nets, la moquette sans la moindre tache.\"},{\"theme\":\"check_in_out\",\"polarity\":\"negative\",\"quote\":\"Arrivés à 16 h, la chambre n'était toujours pas prête : on nous a demandé de repasser plus tard.\"},{\"theme\":\"food_beverage\",\"polarity\":\"negative\",\"quote\":\"Rien de bon dans l'assiette : viande sèche, légumes surcuits, sauce sortie d'un sachet.\"}],\"summary_en\":\"Guest praised attentive staff and clean common areas, but the room was not ready at 4 pm and the meal was poor (dry meat, overcooked vegetables, packet sauce).\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 200,
+        "output": 353,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.004163,
+    "latency_ms": 2572
+  }
+}

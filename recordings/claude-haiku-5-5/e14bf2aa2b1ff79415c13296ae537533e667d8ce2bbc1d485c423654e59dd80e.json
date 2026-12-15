@@ -1,0 +1,26 @@
+{
+  "key": "e14bf2aa2b1ff79415c13296ae537533e667d8ce2bbc1d485c423654e59dd80e",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0157",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:19:47.037Z",
+  "request_message": "<review>\nWir sind im Winter für vier Nächte angereist. Wir konnten unser Gepäck nach dem Auschecken problemlos bis zum Abend unterstellen. Das Bad glänzte jeden Tag, als wäre es frisch eröffnet. Rundum eine Empfehlung!\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"check_in_out\",\"polarity\":\"positive\",\"quote\":\"Wir konnten unser Gepäck nach dem Auschecken problemlos bis zum Abend unterstellen.\"},{\"theme\":\"cleanliness\",\"polarity\":\"positive\",\"quote\":\"Das Bad glänzte jeden Tag, als wäre es frisch eröffnet.\"}],\"summary_en\":\"The guest stayed four nights in winter, left luggage easily after checkout, praised the consistently gleaming bathroom, and recommends the hotel.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 116,
+        "output": 218,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0001439,
+    "latency_ms": 1224
+  }
+}

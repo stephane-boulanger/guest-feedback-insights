@@ -1,0 +1,26 @@
+{
+  "key": "1e51d80af5456fae08c7437c8131fe91248df5a4c4668dc48e3d734ead23f011",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0047",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:19:07.385Z",
+  "request_message": "<review>\nUne seule nuit, en route vers nos vacances. Points positifs : Les œufs étaient cuits à la demande et le café vraiment très bon.\nPoints négatifs : Le « jardin » vanté sur le site est un bout de gazon avec deux chaises en plastique, très zen.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"food_beverage\",\"polarity\":\"positive\",\"quote\":\"Les œufs étaient cuits à la demande et le café vraiment très bon.\"},{\"theme\":\"facilities\",\"polarity\":\"negative\",\"quote\":\"Le « jardin » vanté sur le site est un bout de gazon avec deux chaises en plastique, très zen.\"}],\"summary_en\":\"The guest stayed one night en route to holiday, praising the made-to-order eggs and coffee but finding the advertised garden just a small lawn with two plastic chairs.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 110,
+        "output": 219,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0001438,
+    "latency_ms": 1681
+  }
+}

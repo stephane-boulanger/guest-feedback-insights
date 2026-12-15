@@ -1,0 +1,26 @@
+{
+  "key": "8dac520aaf3e617e28d5e144abece5f0bf791940095afdf7f6c077081ee46946",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0263",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:29:28.842Z",
+  "request_message": "<review>\nRoom service is available in the evenings. A well-equipped gym with plenty of free weights.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"food_beverage\",\"polarity\":\"neutral\",\"quote\":\"Room service is available in the evenings.\"},{\"theme\":\"facilities\",\"polarity\":\"positive\",\"quote\":\"A well-equipped gym with plenty of free weights.\"}],\"summary_en\":\"Guest notes that room service is available in the evenings and praises the well-equipped gym with plenty of free weights.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 42,
+        "output": 163,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.003894,
+    "latency_ms": 1654
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "key": "33afed3323e045a8b875e4194dd874efc0bd1f13a48c0a3dcf470270e872a0d7",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0190",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:19:59.479Z",
+  "request_message": "<review>\nWir wollten nach langer Zeit mal wieder ein paar Tage rauskommen. Die Handtücher hatten gelbliche Flecken und rochen nach Moder. Von einer Buchung kann ich nur abraten. Gebucht hatte ich unter der Nummer [BOOKING_REF]. Beste Grüße, [NAME]\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"cleanliness\",\"polarity\":\"negative\",\"quote\":\"Die Handtücher hatten gelbliche Flecken und rochen nach Moder.\"}],\"summary_en\":\"The guest found the towels stained and smelling musty, and advises against booking.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 134,
+        "output": 128,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00010070000000000001,
+    "latency_ms": 835
+  }
+}

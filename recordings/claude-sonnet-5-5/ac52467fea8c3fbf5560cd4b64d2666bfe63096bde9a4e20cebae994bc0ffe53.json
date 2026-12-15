@@ -1,0 +1,26 @@
+{
+  "key": "ac52467fea8c3fbf5560cd4b64d2666bfe63096bde9a4e20cebae994bc0ffe53",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0050",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:23:32.377Z",
+  "request_message": "<review>\nSéjour professionnel de deux nuits en milieu de semaine. Le concierge a réglé en dix minutes un problème que je pensais insoluble. Dossier [BOOKING_REF], séjour de la semaine dernière.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"Le concierge a réglé en dix minutes un problème que je pensais insoluble.\"}],\"summary_en\":\"A business guest praises the concierge for resolving a seemingly impossible problem within ten minutes during a two-night stay.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 91,
+        "output": 142,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.001835,
+    "latency_ms": 2062
+  }
+}

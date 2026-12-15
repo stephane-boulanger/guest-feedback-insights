@@ -1,0 +1,26 @@
+{
+  "key": "f39f7b7ced7d0cf235d403547f57b74781e9f450e8685dd077983cb2eb8fa9c8",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0042",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:27:29.031Z",
+  "request_message": "<review>\nNous avons réservé ce séjour à la dernière minute, pour un mariage chez des amis. Rien n'était cassé ni usé dans la chambre : tout fonctionnait comme au premier jour. Un séjour réussi, merci à tous.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"maintenance\",\"polarity\":\"positive\",\"quote\":\"Rien n'était cassé ni usé dans la chambre : tout fonctionnait comme au premier jour.\"}],\"summary_en\":\"Guest attending a friends' wedding found everything in the room in perfect working order and enjoyed a successful stay.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 98,
+        "output": 148,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.003818,
+    "latency_ms": 2519
+  }
+}

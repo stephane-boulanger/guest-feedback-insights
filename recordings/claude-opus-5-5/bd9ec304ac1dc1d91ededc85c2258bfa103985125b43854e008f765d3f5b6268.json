@@ -1,0 +1,26 @@
+{
+  "key": "bd9ec304ac1dc1d91ededc85c2258bfa103985125b43854e008f765d3f5b6268",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0165",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:28:36.893Z",
+  "request_message": "<review>\nMe llamo [NAME] y me alojé con mi familia. El hotel está a diez minutos a pie de la estación. Se oía todo el ruido de la calle hasta las tres de la madrugada. Gracias de antemano. [NAME]\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"location\",\"polarity\":\"neutral\",\"quote\":\"El hotel está a diez minutos a pie de la estación.\"},{\"theme\":\"room_comfort\",\"polarity\":\"negative\",\"quote\":\"Se oía todo el ruido de la calle hasta las tres de la madrugada.\"}],\"summary_en\":\"Guest staying with family notes the hotel is a ten-minute walk from the station and complains of street noise audible until 3 a.m.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 95,
+        "output": 186,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.004566,
+    "latency_ms": 1931
+  }
+}

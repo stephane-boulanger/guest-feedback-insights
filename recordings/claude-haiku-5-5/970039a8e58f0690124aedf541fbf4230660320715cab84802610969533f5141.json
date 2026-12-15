@@ -1,0 +1,26 @@
+{
+  "key": "970039a8e58f0690124aedf541fbf4230660320715cab84802610969533f5141",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0074",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:19:16.113Z",
+  "request_message": "<review>\nLa llave digital del móvil no abría la puerta ni a la tercera y la aplicación se colgaba.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"connectivity\",\"polarity\":\"negative\",\"quote\":\"La llave digital del móvil no abría la puerta ni a la tercera y la aplicación se colgaba.\"}],\"summary_en\":\"The guest reports the mobile digital key failed to open the door on repeated tries and the app froze.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 49,
+        "output": 140,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0000982,
+    "latency_ms": 948
+  }
+}

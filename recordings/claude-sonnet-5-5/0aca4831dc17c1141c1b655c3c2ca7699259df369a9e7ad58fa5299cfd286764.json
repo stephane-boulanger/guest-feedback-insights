@@ -1,0 +1,26 @@
+{
+  "key": "0aca4831dc17c1141c1b655c3c2ca7699259df369a9e7ad58fa5299cfd286764",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0419",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:26:19.606Z",
+  "request_message": "<review>\nQuatre nuits avec mes parents, pour l'anniversaire de mariage de ces derniers. Les verres de la salle de bains avaient encore des traces de rouge à lèvres. Une déception, globalement.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"cleanliness\",\"polarity\":\"negative\",\"quote\":\"Les verres de la salle de bains avaient encore des traces de rouge à lèvres.\"}],\"summary_en\":\"The guest was disappointed overall, noting that the bathroom glasses still had lipstick marks during a four-night family stay.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 86,
+        "output": 145,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.001855,
+    "latency_ms": 1460
+  }
+}

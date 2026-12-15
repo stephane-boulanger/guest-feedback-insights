@@ -1,0 +1,26 @@
+{
+  "key": "02c234f1f03fc7401b70b17fd20312c9c9051267314d687d009474043a781bb4",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "hld-12",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:31:23.143Z",
+  "request_message": "<review>\nPor lo que pagamos me parece un chollo. Me dio mucha tranquilidad ver lo bien señalizadas que estaban las salidas de emergencia.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"value_billing\",\"polarity\":\"positive\",\"quote\":\"Por lo que pagamos me parece un chollo.\"},{\"theme\":\"safety\",\"polarity\":\"positive\",\"quote\":\"Me dio mucha tranquilidad ver lo bien señalizadas que estaban las salidas de emergencia.\"}],\"summary_en\":\"The guest found the stay a bargain for the price and felt reassured by the well-marked emergency exits.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 69,
+        "output": 184,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.004422,
+    "latency_ms": 2274
+  }
+}

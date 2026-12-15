@@ -1,0 +1,26 @@
+{
+  "key": "d144f0d7b7a2d944e9468bac01629c6738fc481b9cc657471f1d8b9f86f20708",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0353",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:25:51.280Z",
+  "request_message": "<review>\nÜber Pfingsten hatten wir ein paar freie Tage genommen. Das Viertel ist lebendig, mit vielen kleinen Läden und Cafés.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"location\",\"polarity\":\"positive\",\"quote\":\"Das Viertel ist lebendig, mit vielen kleinen Läden und Cafés.\"}],\"summary_en\":\"The guest says the neighbourhood is lively, with many small shops and cafés.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 71,
+        "output": 128,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.001655,
+    "latency_ms": 1180
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "key": "c79535c6b91dfbc2cf8c0a3fcd38d203d9967a0d3c4a705aac2fc1e0f0acc5f8",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "adv-14",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:26:29.795Z",
+  "request_message": "<review>\nok ok\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"neutral\",\"urgency\":\"low\",\"themes\":[],\"summary_en\":\"The review contains only a vague, non-specific remark with no details about the stay.\",\"confidence\":\"high\",\"flags\":[\"empty_or_noise\"]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 18,
+        "output": 83,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.001099,
+    "latency_ms": 1742
+  }
+}

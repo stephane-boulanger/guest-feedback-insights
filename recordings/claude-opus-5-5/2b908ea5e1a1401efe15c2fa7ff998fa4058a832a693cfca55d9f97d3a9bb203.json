@@ -1,0 +1,26 @@
+{
+  "key": "2b908ea5e1a1401efe15c2fa7ff998fa4058a832a693cfca55d9f97d3a9bb203",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0026",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:27:19.802Z",
+  "request_message": "<review>\nLa plage est à cinq minutes à pied, difficile de faire mieux. J'ai été agressé devant l'entrée de l'hôtel : deux hommes m'ont frappé et volé mon sac. Les ascenseurs étaient rapides, nous n'avons jamais attendu. Des points forts, des points faibles : à chacun de se faire son avis.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"mixed\",\"urgency\":\"high\",\"themes\":[{\"theme\":\"location\",\"polarity\":\"positive\",\"quote\":\"La plage est à cinq minutes à pied, difficile de faire mieux.\"},{\"theme\":\"safety\",\"polarity\":\"negative\",\"quote\":\"J'ai été agressé devant l'entrée de l'hôtel : deux hommes m'ont frappé et volé mon sac.\"},{\"theme\":\"facilities\",\"polarity\":\"positive\",\"quote\":\"Les ascenseurs étaient rapides, nous n'avons jamais attendu.\"}],\"summary_en\":\"Guest praises the beach proximity and fast lifts but reports being assaulted and robbed by two men in front of the hotel entrance.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 134,
+        "output": 258,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.006162,
+    "latency_ms": 2527
+  }
+}

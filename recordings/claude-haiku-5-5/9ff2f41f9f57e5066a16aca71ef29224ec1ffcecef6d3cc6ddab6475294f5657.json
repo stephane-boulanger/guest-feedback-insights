@@ -1,0 +1,26 @@
+{
+  "key": "9ff2f41f9f57e5066a16aca71ef29224ec1ffcecef6d3cc6ddab6475294f5657",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0092",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:19:22.144Z",
+  "request_message": "<review>\nRien de bon dans l'assiette : viande sèche, légumes surcuits, sauce sortie d'un sachet.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"food_beverage\",\"polarity\":\"negative\",\"quote\":\"viande sèche, légumes surcuits, sauce sortie d'un sachet\"}],\"summary_en\":\"The guest found the food poor: dry meat, overcooked vegetables and a sauce that tasted like it came from a sachet.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 55,
+        "output": 144,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0001008,
+    "latency_ms": 1311
+  }
+}

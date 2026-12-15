@@ -1,0 +1,26 @@
+{
+  "key": "8889041601bfc52fc9758e23ebd95a2dc4fb7180636cc0b086839f39973f0373",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0002",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:18:50.084Z",
+  "request_message": "<review>\nNous voyagions en famille, avec deux enfants de six et neuf ans. Points positifs : J'ai pu travailler toute la semaine sans une seule déconnexion.\nPoints négatifs : La note comportait une erreur de calcul, corrigée sur place, mais ça agace. Réservation n° [BOOKING_REF]. Cordialement, [NAME]\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"connectivity\",\"polarity\":\"positive\",\"quote\":\"J'ai pu travailler toute la semaine sans une seule déconnexion.\"},{\"theme\":\"value_billing\",\"polarity\":\"negative\",\"quote\":\"La note comportait une erreur de calcul, corrigée sur place, mais ça agace.\"}],\"summary_en\":\"Guest travelling with children praises the reliable internet all week but was annoyed by a calculation error on the bill, corrected on site.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 138,
+        "output": 197,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0001356,
+    "latency_ms": 2026
+  }
+}

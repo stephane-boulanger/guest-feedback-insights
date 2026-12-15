@@ -1,0 +1,26 @@
+{
+  "key": "cf90736e48fc2f326a663d3d1953f945a821aee68345532f6e5044f822e2b535",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "hld-26",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:26:48.383Z",
+  "request_message": "<review>\nL’équipe a été adorable avec nous. Dommage que le dernier bus pour venir ici passe si tôt et qu’il n’y ait qu’une seule prise pour recharger deux téléphones. Mon tél. si besoin : [PHONE].\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"L’équipe a été adorable avec nous.\"},{\"theme\":\"location\",\"polarity\":\"negative\",\"quote\":\"Dommage que le dernier bus pour venir ici passe si tôt\"},{\"theme\":\"connectivity\",\"polarity\":\"negative\",\"quote\":\"il n’y ait qu’une seule prise pour recharger deux téléphones\"}],\"summary_en\":\"The guest found the staff lovely but regretted the early last bus to the hotel and having only one socket to charge two phones.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 99,
+        "output": 224,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002671,
+    "latency_ms": 1717
+  }
+}

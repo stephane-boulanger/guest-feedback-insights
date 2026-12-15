@@ -1,0 +1,26 @@
+{
+  "key": "20dc484e2b82d4cfa2d854924632152c680613a470bf590491e1f05206335e5a",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0336",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:25:43.938Z",
+  "request_message": "<review>\nNous voyagions en famille, avec deux enfants de six et neuf ans. Karim m'a répondu d'un ton franchement désagréable alors que je posais une simple question. Plus de quarante minutes de file d'attente pour récupérer nos clés. Le chauffage est resté en panne pendant les quatre nuits malgré nos demandes répétées.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"negative\",\"urgency\":\"medium\",\"themes\":[{\"theme\":\"staff_service\",\"polarity\":\"negative\",\"quote\":\"Karim m'a répondu d'un ton franchement désagréable alors que je posais une simple question.\"},{\"theme\":\"check_in_out\",\"polarity\":\"negative\",\"quote\":\"Plus de quarante minutes de file d'attente pour récupérer nos clés.\"},{\"theme\":\"maintenance\",\"polarity\":\"negative\",\"quote\":\"Le chauffage est resté en panne pendant les quatre nuits malgré nos demandes répétées.\"}],\"summary_en\":\"A family reports a rude staff reply, a 40-minute queue to get keys, and heating that stayed broken for four nights despite repeated requests.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 134,
+        "output": 265,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.003151,
+    "latency_ms": 1721
+  }
+}

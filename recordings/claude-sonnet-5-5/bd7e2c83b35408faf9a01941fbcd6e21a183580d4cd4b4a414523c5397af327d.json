@@ -1,0 +1,26 @@
+{
+  "key": "bd7e2c83b35408faf9a01941fbcd6e21a183580d4cd4b4a414523c5397af327d",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "hld-07",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:26:40.290Z",
+  "request_message": "<review>\nLob für die Dusche! Der Thermostat hat die eingestellte Wassertemperatur aufs Grad genau gehalten.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"maintenance\",\"polarity\":\"positive\",\"quote\":\"Der Thermostat hat die eingestellte Wassertemperatur aufs Grad genau gehalten.\"}],\"summary_en\":\"The guest praises the shower, whose thermostat held the set water temperature precisely.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 60,
+        "output": 137,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.001723,
+    "latency_ms": 1144
+  }
+}

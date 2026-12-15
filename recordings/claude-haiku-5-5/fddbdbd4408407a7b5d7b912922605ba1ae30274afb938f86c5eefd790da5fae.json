@@ -1,0 +1,26 @@
+{
+  "key": "fddbdbd4408407a7b5d7b912922605ba1ae30274afb938f86c5eefd790da5fae",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0323",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:20:48.777Z",
+  "request_message": "<review>\nLa salle de sport est bien équipée, avec de vrais poids et des machines récentes.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"facilities\",\"polarity\":\"positive\",\"quote\":\"La salle de sport est bien équipée, avec de vrais poids et des machines récentes.\"}],\"summary_en\":\"The guest reports that the gym is well equipped, with real weights and recent machines.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 43,
+        "output": 129,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00009209999999999999,
+    "latency_ms": 897
+  }
+}

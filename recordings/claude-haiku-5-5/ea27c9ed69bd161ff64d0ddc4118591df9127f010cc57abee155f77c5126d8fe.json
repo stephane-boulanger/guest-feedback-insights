@@ -1,0 +1,26 @@
+{
+  "key": "ea27c9ed69bd161ff64d0ddc4118591df9127f010cc57abee155f77c5126d8fe",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0391",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:21:17.000Z",
+  "request_message": "<review>\nEs gibt ein Frühstücksbuffet mit warmen und kalten Speisen. Als eine Glühbirne ausfiel, wurde sie noch am selben Vormittag ersetzt. Rundum eine Empfehlung!\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"food_beverage\",\"polarity\":\"positive\",\"quote\":\"Es gibt ein Frühstücksbuffet mit warmen und kalten Speisen.\"},{\"theme\":\"maintenance\",\"polarity\":\"positive\",\"quote\":\"Als eine Glühbirne ausfiel, wurde sie noch am selben Vormittag ersetzt.\"}],\"summary_en\":\"The guest praises the breakfast buffet with hot and cold options and reports that a failed light bulb was replaced the same morning.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 95,
+        "output": 208,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00013680000000000002,
+    "latency_ms": 1163
+  }
+}

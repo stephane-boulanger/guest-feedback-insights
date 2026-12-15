@@ -1,0 +1,26 @@
+{
+  "key": "1a734a3817e0b27da749c6110175e6f9d4e22621840e86fce80fde4ad2045322",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0347",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:25:48.833Z",
+  "request_message": "<review>\nNous avons passé trois nuits ici à l'occasion d'un week-end entre amis. Pas un grain de poussière, même sur les plinthes et derrière les rideaux. Une très belle expérience dans l'ensemble.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"cleanliness\",\"polarity\":\"positive\",\"quote\":\"Pas un grain de poussière, même sur les plinthes et derrière les rideaux.\"}],\"summary_en\":\"Guests staying three nights found the room spotlessly clean, down to the baseboards and behind the curtains, and had a very good overall experience.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 91,
+        "output": 150,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.001915,
+    "latency_ms": 2108
+  }
+}

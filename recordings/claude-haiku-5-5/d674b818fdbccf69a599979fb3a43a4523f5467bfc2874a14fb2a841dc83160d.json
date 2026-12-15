@@ -1,0 +1,26 @@
+{
+  "key": "d674b818fdbccf69a599979fb3a43a4523f5467bfc2874a14fb2a841dc83160d",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0136",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:19:40.068Z",
+  "request_message": "<review>\nNot once did we need a taxi, since everything was within walking distance. The team were rude and dismissive when we raised a simple question. I might return, but only if a few things changed.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"location\",\"polarity\":\"positive\",\"quote\":\"everything was within walking distance\"},{\"theme\":\"staff_service\",\"polarity\":\"negative\",\"quote\":\"The team were rude and dismissive when we raised a simple question.\"}],\"summary_en\":\"Guest found everything within walking distance but said staff were rude and dismissive when they raised a simple question.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 67,
+        "output": 157,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0001085,
+    "latency_ms": 1061
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "key": "6d45f58ea232f9030252717f41a9eed29469c539ddb1bc904682c34cf173bd40",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0009",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:27:10.591Z",
+  "request_message": "<review>\nI was travelling on business for a two-day conference. The nearest metro stop was a long uphill trek.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"location\",\"polarity\":\"negative\",\"quote\":\"The nearest metro stop was a long uphill trek.\"}],\"summary_en\":\"A business guest found the nearest metro stop to be a long uphill walk from the hotel.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 46,
+        "output": 117,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00299,
+    "latency_ms": 2292
+  }
+}

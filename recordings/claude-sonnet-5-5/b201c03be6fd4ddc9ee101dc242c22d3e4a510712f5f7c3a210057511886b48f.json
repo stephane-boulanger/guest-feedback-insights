@@ -1,0 +1,26 @@
+{
+  "key": "b201c03be6fd4ddc9ee101dc242c22d3e4a510712f5f7c3a210057511886b48f",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0139",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:24:13.588Z",
+  "request_message": "<review>\nNadia remembered our names and asked after our daughter each morning. The air-con broke on day one; we reported it twice and it was still not fixed when we left. Breakfast had a great spread: fresh pastries, fruit and eggs cooked to order.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"mixed\",\"urgency\":\"medium\",\"themes\":[{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"Nadia remembered our names and asked after our daughter each morning.\"},{\"theme\":\"maintenance\",\"polarity\":\"negative\",\"quote\":\"The air-con broke on day one; we reported it twice and it was still not fixed when we left.\"},{\"theme\":\"food_beverage\",\"polarity\":\"positive\",\"quote\":\"Breakfast had a great spread: fresh pastries, fruit and eggs cooked to order.\"}],\"summary_en\":\"Staff were warmly attentive and breakfast was excellent, but the air-con broke on day one and was never fixed despite two reports.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 94,
+        "output": 248,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002901,
+    "latency_ms": 1724
+  }
+}

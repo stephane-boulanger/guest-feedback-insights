@@ -1,0 +1,26 @@
+{
+  "key": "2758e817465b5bb6dde4ebe21b5b8f0ee7be520fdf6197f7ae5285c66a007694",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0251",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:29:23.513Z",
+  "request_message": "<review>\nQuatre nuits avec mes parents, pour l'anniversaire de mariage de ces derniers. Il y avait des cheveux qui n'étaient pas les miens sur l'oreiller. La chambre est minuscule : impossible d'ouvrir deux valises en même temps.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"cleanliness\",\"polarity\":\"negative\",\"quote\":\"Il y avait des cheveux qui n'étaient pas les miens sur l'oreiller.\"},{\"theme\":\"room_comfort\",\"polarity\":\"negative\",\"quote\":\"La chambre est minuscule : impossible d'ouvrir deux valises en même temps.\"}],\"summary_en\":\"Guest found someone else's hair on the pillow and says the room was too small to open two suitcases at once.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 108,
+        "output": 194,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.004778,
+    "latency_ms": 2706
+  }
+}

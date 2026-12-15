@@ -1,0 +1,26 @@
+{
+  "key": "ad84a3d89f099f1853d0f4e5a565812bd26ff12084385f69b1a14866c25adfb9",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0178",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:28:45.156Z",
+  "request_message": "<review>\nUne seule nuit, en route vers nos vacances. La note comportait une erreur de calcul, corrigée sur place, mais ça agace. L'enregistrement n'en finissait pas, formulaire sur formulaire pour une simple nuit.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"value_billing\",\"polarity\":\"negative\",\"quote\":\"La note comportait une erreur de calcul, corrigée sur place, mais ça agace.\"},{\"theme\":\"check_in_out\",\"polarity\":\"negative\",\"quote\":\"L'enregistrement n'en finissait pas, formulaire sur formulaire pour une simple nuit.\"}],\"summary_en\":\"One-night guest was annoyed by a billing calculation error, corrected on site, and a lengthy check-in with many forms.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 96,
+        "output": 204,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00493,
+    "latency_ms": 2023
+  }
+}

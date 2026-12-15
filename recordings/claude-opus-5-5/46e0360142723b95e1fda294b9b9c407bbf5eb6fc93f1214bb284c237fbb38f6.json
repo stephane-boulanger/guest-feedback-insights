@@ -1,0 +1,26 @@
+{
+  "key": "46e0360142723b95e1fda294b9b9c407bbf5eb6fc93f1214bb284c237fbb38f6",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0214",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:29:03.095Z",
+  "request_message": "<review>\nPoints positifs : L'emplacement est idéal : tout se fait à pied depuis l'hôtel. Une nuit sans le moindre bruit et à la bonne température : exactement ce qu'il me fallait.\nPoints négatifs : Le buffet était quasiment vide à 9 h 30 et plus rien n'était réapprovisionné. Un séjour en demi-teinte.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"location\",\"polarity\":\"positive\",\"quote\":\"L'emplacement est idéal : tout se fait à pied depuis l'hôtel.\"},{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"Une nuit sans le moindre bruit et à la bonne température\"},{\"theme\":\"food_beverage\",\"polarity\":\"negative\",\"quote\":\"Le buffet était quasiment vide à 9 h 30 et plus rien n'était réapprovisionné.\"}],\"summary_en\":\"Guest praised the walkable location and a quiet, comfortable night, but the breakfast buffet was nearly empty at 9:30 and not restocked.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 142,
+        "output": 260,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.006234,
+    "latency_ms": 2329
+  }
+}

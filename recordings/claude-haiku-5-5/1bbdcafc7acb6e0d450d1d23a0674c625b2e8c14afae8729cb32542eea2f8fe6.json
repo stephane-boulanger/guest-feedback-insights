@@ -1,0 +1,26 @@
+{
+  "key": "1bbdcafc7acb6e0d450d1d23a0674c625b2e8c14afae8729cb32542eea2f8fe6",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0011",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:18:53.263Z",
+  "request_message": "<review>\nI have stayed here twice this year. Immaculate throughout, right down to the corridors and the lobby floor. We left with a smile and will recommend it to friends.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"cleanliness\",\"polarity\":\"positive\",\"quote\":\"Immaculate throughout, right down to the corridors and the lobby floor.\"}],\"summary_en\":\"Guest stayed twice this year, found the hotel immaculate throughout including corridors and lobby, and will recommend it.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 65,
+        "output": 139,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0000993,
+    "latency_ms": 1031
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "key": "5d67bd9c60a46239cf94d18742e15ba9575b215e9e9870365787ed82444f3e31",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0043",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:19:04.671Z",
+  "request_message": "<review>\nMein Mann und ich haben hier unseren Hochzeitstag gefeiert. Rui vom Service war ein echter Glücksfall: aufmerksam, humorvoll, professionell. Wir haben uns insgesamt sehr wohlgefühlt.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"Rui vom Service war ein echter Glücksfall: aufmerksam, humorvoll, professionell.\"}],\"summary_en\":\"A couple celebrated their wedding anniversary at the hotel and praised staff member Rui as attentive, humorous and professional, feeling very comfortable overall.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 104,
+        "output": 163,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00011520000000000001,
+    "latency_ms": 1264
+  }
+}

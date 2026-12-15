@@ -1,0 +1,26 @@
+{
+  "key": "d336bff8b0bc48b79caf76962f8627c1519b0c42e955942938d52c5b5176377a",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "hld-30",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:21:52.643Z",
+  "request_message": "<review>\nÀ ce tarif-là j’ai rarement eu autant pour mon argent. Très bonne affaire !\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"value_billing\",\"polarity\":\"positive\",\"quote\":\"À ce tarif-là j’ai rarement eu autant pour mon argent. Très bonne affaire !\"}],\"summary_en\":\"The guest says they rarely got so much value for money at this price and considers it a very good deal.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 49,
+        "output": 139,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0000977,
+    "latency_ms": 999
+  }
+}

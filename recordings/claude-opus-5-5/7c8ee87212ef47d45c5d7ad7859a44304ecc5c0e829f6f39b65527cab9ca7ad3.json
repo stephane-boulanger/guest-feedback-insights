@@ -1,0 +1,26 @@
+{
+  "key": "7c8ee87212ef47d45c5d7ad7859a44304ecc5c0e829f6f39b65527cab9ca7ad3",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0191",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:28:51.586Z",
+  "request_message": "<review>\nWir konnten unser Gepäck nach dem Auschecken problemlos bis zum Abend unterstellen. Das Restaurant hat abends ab 18 Uhr geöffnet.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"check_in_out\",\"polarity\":\"positive\",\"quote\":\"Wir konnten unser Gepäck nach dem Auschecken problemlos bis zum Abend unterstellen.\"},{\"theme\":\"food_beverage\",\"polarity\":\"neutral\",\"quote\":\"Das Restaurant hat abends ab 18 Uhr geöffnet.\"}],\"summary_en\":\"The guest could store luggage after check-out until the evening without trouble and notes the restaurant opens at 6 pm.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 79,
+        "output": 204,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.004862,
+    "latency_ms": 1938
+  }
+}

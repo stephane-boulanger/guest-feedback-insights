@@ -1,0 +1,26 @@
+{
+  "key": "bbcbc6831d121daefc5f0ae4bf6d5a66bbc111e82ec1dce8506769a6e911f45b",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0235",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:20:15.562Z",
+  "request_message": "<review>\nLa conexión iba lentísima, tardaba un mundo en cargar un correo. Salir fue igual de fácil: dejé la tarjeta, firmé y listo en un minuto. Pagar 240 € la noche por esto es un abuso.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"connectivity\",\"polarity\":\"negative\",\"quote\":\"La conexión iba lentísima, tardaba un mundo en cargar un correo.\"},{\"theme\":\"check_in_out\",\"polarity\":\"positive\",\"quote\":\"Salir fue igual de fácil: dejé la tarjeta, firmé y listo en un minuto.\"},{\"theme\":\"value_billing\",\"polarity\":\"negative\",\"quote\":\"Pagar 240 € la noche por esto es un abuso.\"}],\"summary_en\":\"The guest found the Wi-Fi very slow, checkout took one minute, and they felt the 240 euro nightly rate was an abuse.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 95,
+        "output": 250,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00015780000000000001,
+    "latency_ms": 1332
+  }
+}

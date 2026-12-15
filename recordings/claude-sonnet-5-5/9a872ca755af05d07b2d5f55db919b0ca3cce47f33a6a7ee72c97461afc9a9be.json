@@ -1,0 +1,26 @@
+{
+  "key": "9a872ca755af05d07b2d5f55db919b0ca3cce47f33a6a7ee72c97461afc9a9be",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0231",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:24:54.991Z",
+  "request_message": "<review>\nViajé por trabajo y me quedé tres noches. La factura coincidía exactamente con lo reservado, sin sorpresas ni cargos extra. Llegamos a las ocho de la mañana y el cuarto ya estaba listo. No hubo manera de que alguien se ocupara de nuestra petición. Una estancia con luces y sombras.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"value_billing\",\"polarity\":\"positive\",\"quote\":\"La factura coincidía exactamente con lo reservado, sin sorpresas ni cargos extra.\"},{\"theme\":\"check_in_out\",\"polarity\":\"positive\",\"quote\":\"Llegamos a las ocho de la mañana y el cuarto ya estaba listo.\"},{\"theme\":\"staff_service\",\"polarity\":\"negative\",\"quote\":\"No hubo manera de que alguien se ocupara de nuestra petición.\"}],\"summary_en\":\"A business guest found the bill accurate and the room ready on early arrival, but staff did not handle their request.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 132,
+        "output": 243,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002927,
+    "latency_ms": 1805
+  }
+}

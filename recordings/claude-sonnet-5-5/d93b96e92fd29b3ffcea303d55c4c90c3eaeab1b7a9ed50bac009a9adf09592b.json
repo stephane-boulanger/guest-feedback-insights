@@ -1,0 +1,26 @@
+{
+  "key": "d93b96e92fd29b3ffcea303d55c4c90c3eaeab1b7a9ed50bac009a9adf09592b",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0169",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:24:25.340Z",
+  "request_message": "<review>\nI was travelling on business for a two-day conference. The pool is open from 8 a.m. to 8 p.m. Big windows, lovely natural light and thick curtains that blocked it all out when needed. Overall, a thoroughly enjoyable stay.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"Big windows, lovely natural light and thick curtains that blocked it all out when needed.\"}],\"summary_en\":\"A business guest enjoyed the stay, praising the large windows, natural light and thick curtains that blocked out light.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 96,
+        "output": 140,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.001825,
+    "latency_ms": 1986
+  }
+}

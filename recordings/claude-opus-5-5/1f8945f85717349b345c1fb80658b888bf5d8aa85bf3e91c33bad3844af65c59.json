@@ -1,0 +1,26 @@
+{
+  "key": "1f8945f85717349b345c1fb80658b888bf5d8aa85bf3e91c33bad3844af65c59",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "hld-18",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:31:27.037Z",
+  "request_message": "<review>\nTrois heures de visio sans la moindre coupure du wifi. Mention spéciale à la personne de l’accueil qui s’est démenée pour retrouver mon parapluie.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"connectivity\",\"polarity\":\"positive\",\"quote\":\"Trois heures de visio sans la moindre coupure du wifi.\"},{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"Mention spéciale à la personne de l’accueil qui s’est démenée pour retrouver mon parapluie.\"}],\"summary_en\":\"Guest praises reliable Wi-Fi during a three-hour video call and a front desk staff member who worked hard to find their umbrella.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 74,
+        "output": 204,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.004842,
+    "latency_ms": 2280
+  }
+}

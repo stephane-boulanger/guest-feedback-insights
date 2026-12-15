@@ -1,0 +1,26 @@
+{
+  "key": "a35cbdb46518c111e099a21eb85ff0bd77dd188d219c56e12de65276d1240453",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0344",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:25:47.482Z",
+  "request_message": "<review>\nWir sind im Winter für vier Nächte angereist. Kein Fleck auf dem Teppich, kein Staub auf den Regalen: Hier wird gründlich geputzt. Wir haben uns jederzeit sicher gefühlt.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"cleanliness\",\"polarity\":\"positive\",\"quote\":\"Kein Fleck auf dem Teppich, kein Staub auf den Regalen: Hier wird gründlich geputzt.\"},{\"theme\":\"safety\",\"polarity\":\"positive\",\"quote\":\"Wir haben uns jederzeit sicher gefühlt.\"}],\"summary_en\":\"Guests staying four nights in winter praised the thorough cleaning and said they felt safe at all times.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 98,
+        "output": 194,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002369,
+    "latency_ms": 1447
+  }
+}

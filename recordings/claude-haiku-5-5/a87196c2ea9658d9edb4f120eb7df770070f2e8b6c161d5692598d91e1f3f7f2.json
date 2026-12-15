@@ -1,0 +1,26 @@
+{
+  "key": "a87196c2ea9658d9edb4f120eb7df770070f2e8b6c161d5692598d91e1f3f7f2",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0360",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:21:04.826Z",
+  "request_message": "<review>\nNous voyagions en famille, avec deux enfants de six et neuf ans. Idéalement situé... pour ceux qui aiment marcher une heure. Nadia a pris le temps de répondre à toutes nos questions et de nous conseiller des sorties.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"location\",\"polarity\":\"negative\",\"quote\":\"Idéalement situé... pour ceux qui aiment marcher une heure.\"},{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"Nadia a pris le temps de répondre à toutes nos questions et de nous conseiller des sorties.\"}],\"summary_en\":\"A family with two children found the hotel far to walk from sights, but praised Nadia, the staff member who answered questions and recommended outings.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 101,
+        "output": 200,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00013340000000000002,
+    "latency_ms": 1231
+  }
+}

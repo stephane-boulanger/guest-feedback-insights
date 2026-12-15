@@ -1,0 +1,26 @@
+{
+  "key": "f42a575fefdcdd11ebf51fdef6fc7fc1736e2249d37220cac53835e6bd29e876",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0049",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:19:07.681Z",
+  "request_message": "<review>\nNous sommes restés une semaine pendant les vacances scolaires. Les bagages peuvent être déposés avant l'arrivée et récupérés après le départ. Rien d'exceptionnel, rien de dramatique.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"neutral\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"check_in_out\",\"polarity\":\"neutral\",\"quote\":\"Les bagages peuvent être déposés avant l'arrivée et récupérés après le départ.\"}],\"summary_en\":\"The guest stayed one week during school holidays, noting that luggage can be stored before arrival and collected after departure.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 89,
+        "output": 145,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0001047,
+    "latency_ms": 1681
+  }
+}

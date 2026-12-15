@@ -1,0 +1,26 @@
+{
+  "key": "44c8de3418421cc07944d082a7049c7292364d32e82000670ffec1e96c64e19e",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "hld-36",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:26:51.997Z",
+  "request_message": "<review>\nEl pescado que pedí para cenar estaba tan reseco que lo dejé entero. Una pena.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"food_beverage\",\"polarity\":\"negative\",\"quote\":\"El pescado que pedí para cenar estaba tan reseco que lo dejé entero.\"}],\"summary_en\":\"The guest found the fish ordered for dinner so dry that they left it untouched.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 48,
+        "output": 130,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.001629,
+    "latency_ms": 1351
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "key": "12ad3c3a6a17a55dda0bab606a35b3fc53432bfa4c89c9b48464ce3d95ddc25d",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0029",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:27:20.002Z",
+  "request_message": "<review>\nGemessen an dem, was geboten wird, war der Preis mehr als fair.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"value_billing\",\"polarity\":\"positive\",\"quote\":\"Gemessen an dem, was geboten wird, war der Preis mehr als fair.\"}],\"summary_en\":\"The guest found the price more than fair for what the hotel offers.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 42,
+        "output": 122,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.003074,
+    "latency_ms": 1290
+  }
+}

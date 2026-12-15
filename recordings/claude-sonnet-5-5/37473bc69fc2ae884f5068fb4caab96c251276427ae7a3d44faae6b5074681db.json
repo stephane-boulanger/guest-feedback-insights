@@ -1,0 +1,26 @@
+{
+  "key": "37473bc69fc2ae884f5068fb4caab96c251276427ae7a3d44faae6b5074681db",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0073",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:23:42.559Z",
+  "request_message": "<review>\nNos alojamos cinco noches con dos niños pequeños. Lo bueno: Nadie nos hizo sentir como una molestia; todos se desvivieron por nosotros.\nLo malo: Una bienvenida de lujo: una hora de pie en el vestíbulo para recibir una llave.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"Nadie nos hizo sentir como una molestia; todos se desvivieron por nosotros.\"},{\"theme\":\"check_in_out\",\"polarity\":\"negative\",\"quote\":\"Una bienvenida de lujo: una hora de pie en el vestíbulo para recibir una llave.\"}],\"summary_en\":\"Guests with young children found the staff extremely welcoming but waited an hour in the lobby to get their room key at arrival.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 116,
+        "output": 205,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002515,
+    "latency_ms": 1681
+  }
+}

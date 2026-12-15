@@ -1,0 +1,26 @@
+{
+  "key": "02e0366773b21d80f660e97193d0a948e6faeef64baf6bc39471700afa7f545f",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0265",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:25:11.166Z",
+  "request_message": "<review>\nWe were on a road trip and stopped for two nights. Breakfast was cold, greasy and repetitive. Fire exits were clearly marked and there was a working smoke alarm in the room. I might return, but only if a few things changed.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"food_beverage\",\"polarity\":\"negative\",\"quote\":\"Breakfast was cold, greasy and repetitive.\"},{\"theme\":\"safety\",\"polarity\":\"positive\",\"quote\":\"Fire exits were clearly marked and there was a working smoke alarm in the room.\"}],\"summary_en\":\"Guest found breakfast cold, greasy and repetitive, but noted clearly marked fire exits and a working smoke alarm; might return if things improve.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 87,
+        "output": 192,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002327,
+    "latency_ms": 2302
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "key": "1a9b1c4bec40ed4e86233fe11d048bd1ad21b5a52fe32a0651263f74bc7c15aa",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0238",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:20:16.591Z",
+  "request_message": "<review>\nÀ deux pas de la gare, très pratique pour les trajets en train. Aucune mauvaise surprise sur la facture : tout était conforme à la réservation.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"location\",\"polarity\":\"positive\",\"quote\":\"À deux pas de la gare, très pratique pour les trajets en train.\"},{\"theme\":\"value_billing\",\"polarity\":\"positive\",\"quote\":\"Aucune mauvaise surprise sur la facture : tout était conforme à la réservation.\"}],\"summary_en\":\"The guest found the hotel very convenient near the train station and reports the bill matched the booking with no surprises.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 67,
+        "output": 183,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0001215,
+    "latency_ms": 1029
+  }
+}

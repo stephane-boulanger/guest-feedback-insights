@@ -1,0 +1,26 @@
+{
+  "key": "93e923ab4bbe0e70376ff0891b96ed82654666340e522329fc404df13aa2a50a",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "hld-19",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:26:46.020Z",
+  "request_message": "<review>\nSo herzlich bin ich schon lange nicht mehr begrüßt worden. Und auf dem flachen Kissen hab ich geschlafen wie ein Stein.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"So herzlich bin ich schon lange nicht mehr begrüßt worden.\"},{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"Und auf dem flachen Kissen hab ich geschlafen wie ein Stein.\"}],\"summary_en\":\"The guest was welcomed very warmly and slept very well, even on a flat pillow.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 71,
+        "output": 184,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002215,
+    "latency_ms": 1406
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "key": "2979ead9b2f8965bcb2e671135d811ad0e6fc6df8fc4aa8c18ecd99b767a5f73",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "hld-11",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:31:22.761Z",
+  "request_message": "<review>\nDie Kaffeeränder auf dem Nachttisch fand ich eklig. Dafür war die Dame am Empfang ausgesprochen herzlich. Die Balkontür ist prima eingestellt, die geht mit einem Finger auf und zu.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"cleanliness\",\"polarity\":\"negative\",\"quote\":\"Die Kaffeeränder auf dem Nachttisch fand ich eklig.\"},{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"Dafür war die Dame am Empfang ausgesprochen herzlich.\"},{\"theme\":\"maintenance\",\"polarity\":\"positive\",\"quote\":\"Die Balkontür ist prima eingestellt, die geht mit einem Finger auf und zu.\"}],\"summary_en\":\"Guest found coffee stains on the nightstand disgusting but praised the very warm receptionist and the well-adjusted balcony door.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 101,
+        "output": 255,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00597,
+    "latency_ms": 2142
+  }
+}

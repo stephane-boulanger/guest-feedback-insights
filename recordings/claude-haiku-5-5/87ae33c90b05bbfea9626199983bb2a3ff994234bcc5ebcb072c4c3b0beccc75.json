@@ -1,0 +1,26 @@
+{
+  "key": "87ae33c90b05bbfea9626199983bb2a3ff994234bcc5ebcb072c4c3b0beccc75",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0422",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:21:27.678Z",
+  "request_message": "<review>\nNos alojamos cinco noches con dos niños pequeños. Pedimos ayuda tres veces y nadie volvió a aparecer. Las paredes son de papel: oíamos hasta las conversaciones del vecino. No lo recomiendo.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"staff_service\",\"polarity\":\"negative\",\"quote\":\"Pedimos ayuda tres veces y nadie volvió a aparecer.\"},{\"theme\":\"room_comfort\",\"polarity\":\"negative\",\"quote\":\"Las paredes son de papel: oíamos hasta las conversaciones del vecino.\"}],\"summary_en\":\"The guest stayed five nights with two young children, got no response after asking for help three times, and heard neighbours through very thin walls.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 99,
+        "output": 193,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0001297,
+    "latency_ms": 1356
+  }
+}

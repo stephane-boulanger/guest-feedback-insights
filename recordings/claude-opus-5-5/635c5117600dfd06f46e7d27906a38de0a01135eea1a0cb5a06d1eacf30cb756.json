@@ -1,0 +1,26 @@
+{
+  "key": "635c5117600dfd06f46e7d27906a38de0a01135eea1a0cb5a06d1eacf30cb756",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0160",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:28:34.176Z",
+  "request_message": "<review>\nIt was a one-night stopover on the way to a family visit. A well-equipped gym with plenty of free weights.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"facilities\",\"polarity\":\"positive\",\"quote\":\"A well-equipped gym with plenty of free weights.\"}],\"summary_en\":\"The guest on a one-night stopover praises the well-equipped gym with plenty of free weights.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 49,
+        "output": 121,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.003082,
+    "latency_ms": 1842
+  }
+}

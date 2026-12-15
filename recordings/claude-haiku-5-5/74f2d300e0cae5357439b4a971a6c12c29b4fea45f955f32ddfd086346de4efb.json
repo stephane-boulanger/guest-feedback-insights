@@ -1,0 +1,26 @@
+{
+  "key": "74f2d300e0cae5357439b4a971a6c12c29b4fea45f955f32ddfd086346de4efb",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0228",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:20:15.369Z",
+  "request_message": "<review>\nMi pareja y yo teníamos ganas de escaparnos unos días. Se encuentra en una calle lateral cerca del puerto. Había caja fuerte y un cierre de seguridad adicional en la puerta. Las zonas comunes son amplias y acogedoras, con rincones para leer. Se nota que repasan cada rincón: hasta los zócalos estaban relucientes. Volveremos sin duda.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"cleanliness\",\"polarity\":\"positive\",\"quote\":\"Se nota que repasan cada rincón: hasta los zócalos estaban relucientes.\"},{\"theme\":\"facilities\",\"polarity\":\"positive\",\"quote\":\"Las zonas comunes son amplias y acogedoras, con rincones para leer.\"},{\"theme\":\"safety\",\"polarity\":\"positive\",\"quote\":\"Había caja fuerte y un cierre de seguridad adicional en la puerta.\"},{\"theme\":\"location\",\"polarity\":\"neutral\",\"quote\":\"Se encuentra en una calle lateral cerca del puerto.\"}],\"summary_en\":\"A couple enjoyed a short getaway, praising the spacious common areas, very thorough cleaning, in-room safe and extra door lock, and plan to return.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 155,
+        "output": 769,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0004233,
+    "latency_ms": 3665
+  }
+}

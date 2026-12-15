@@ -1,0 +1,26 @@
+{
+  "key": "3bd366bb3e4089f5275f51699c82d41a20836f2b0fbf1d7ef0ae5316bc6b73dd",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0055",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:19:08.878Z",
+  "request_message": "<review>\nAlles im Zimmer funktionierte, von der Heizung bis zum Safe. Wir kommen sehr gerne wieder.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"maintenance\",\"polarity\":\"positive\",\"quote\":\"Alles im Zimmer funktionierte, von der Heizung bis zum Safe.\"}],\"summary_en\":\"The guest says everything in the room worked, from the heating to the safe, and they would happily return.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 59,
+        "output": 132,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0000952,
+    "latency_ms": 935
+  }
+}

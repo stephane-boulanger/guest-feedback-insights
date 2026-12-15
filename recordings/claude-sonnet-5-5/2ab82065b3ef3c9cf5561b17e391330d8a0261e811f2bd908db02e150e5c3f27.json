@@ -1,0 +1,26 @@
+{
+  "key": "2ab82065b3ef3c9cf5561b17e391330d8a0261e811f2bd908db02e150e5c3f27",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0425",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:26:22.421Z",
+  "request_message": "<review>\nThere are bus stops right outside and a direct line to the airport. The restaurant served a delicious dinner, and the portions were generous. A stay we will remember fondly. I booked under reference [BOOKING_REF]. Kind regards, [NAME]\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"location\",\"polarity\":\"positive\",\"quote\":\"There are bus stops right outside and a direct line to the airport.\"},{\"theme\":\"food_beverage\",\"polarity\":\"positive\",\"quote\":\"The restaurant served a delicious dinner, and the portions were generous.\"}],\"summary_en\":\"The guest praises the convenient transport links to the airport and a delicious dinner with generous portions, and remembers the stay fondly.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 94,
+        "output": 179,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002211,
+    "latency_ms": 1382
+  }
+}

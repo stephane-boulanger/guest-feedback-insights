@@ -1,0 +1,26 @@
+{
+  "key": "d4b0b7ca35d395265412c7570ad17428fafc8dda95d01a7a63cb3fdfc1f0cb6a",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0180",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:28:45.468Z",
+  "request_message": "<review>\nWe came as a family of four during the school holidays. A generous room with plenty of space to spread out our luggage.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"A generous room with plenty of space to spread out our luggage.\"}],\"summary_en\":\"A family of four found their room generous and spacious enough for all their luggage.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 47,
+        "output": 117,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002994,
+    "latency_ms": 1989
+  }
+}

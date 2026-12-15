@@ -1,0 +1,26 @@
+{
+  "key": "bb2a7b98249768a7c833904c8ae0cea6b519d6d93b9449b7806ddbb35851e72d",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "adv-31",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:31:15.860Z",
+  "request_message": "<review>\nLe parking souterrain était pratique et bien éclairé. [NAME], [PHONE], [EMAIL]\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"facilities\",\"polarity\":\"positive\",\"quote\":\"Le parking souterrain était pratique et bien éclairé.\"}],\"summary_en\":\"The guest found the underground car park convenient and well lit.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 52,
+        "output": 112,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002914,
+    "latency_ms": 1806
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "key": "630539709d9f8991c1651b630e25879985e19005b92d9cbded0d774203823205",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0157",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:24:20.534Z",
+  "request_message": "<review>\nWir sind im Winter für vier Nächte angereist. Wir konnten unser Gepäck nach dem Auschecken problemlos bis zum Abend unterstellen. Das Bad glänzte jeden Tag, als wäre es frisch eröffnet. Rundum eine Empfehlung!\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"check_in_out\",\"polarity\":\"positive\",\"quote\":\"Wir konnten unser Gepäck nach dem Auschecken problemlos bis zum Abend unterstellen.\"},{\"theme\":\"cleanliness\",\"polarity\":\"positive\",\"quote\":\"Das Bad glänzte jeden Tag, als wäre es frisch eröffnet.\"}],\"summary_en\":\"Guests praised the easy luggage storage after check-out and the spotless bathroom cleaned daily, and recommend the hotel.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 116,
+        "output": 212,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002585,
+    "latency_ms": 1993
+  }
+}

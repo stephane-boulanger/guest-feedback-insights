@@ -1,0 +1,26 @@
+{
+  "key": "f43b3bb60fd5261a6249ffc5478bd7a380e440f7ab17a24364e8f05c8b074f58",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0246",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:20:19.737Z",
+  "request_message": "<review>\nThe hotel is not on the seafront; it sits one street behind.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"neutral\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"location\",\"polarity\":\"neutral\",\"quote\":\"The hotel is not on the seafront; it sits one street behind.\"}],\"summary_en\":\"The guest notes that the hotel is located one street behind the seafront rather than on it.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 34,
+        "output": 120,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0000867,
+    "latency_ms": 972
+  }
+}

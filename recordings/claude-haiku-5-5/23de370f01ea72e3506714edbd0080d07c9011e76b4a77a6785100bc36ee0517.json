@@ -1,0 +1,26 @@
+{
+  "key": "23de370f01ea72e3506714edbd0080d07c9011e76b4a77a6785100bc36ee0517",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0137",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:19:41.112Z",
+  "request_message": "<review>\nDust lay thick on the bedside tables and the bin still had the last guest's rubbish in it. Not exactly welcoming: a cold, indifferent attitude from everyone we met.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"cleanliness\",\"polarity\":\"negative\",\"quote\":\"Dust lay thick on the bedside tables and the bin still had the last guest's rubbish in it.\"},{\"theme\":\"staff_service\",\"polarity\":\"negative\",\"quote\":\"a cold, indifferent attitude from everyone we met.\"}],\"summary_en\":\"The guest found dusty bedside tables and a bin still holding the previous guest's rubbish, and felt the staff were cold and indifferent.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 74,
+        "output": 195,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00012820000000000003,
+    "latency_ms": 1585
+  }
+}

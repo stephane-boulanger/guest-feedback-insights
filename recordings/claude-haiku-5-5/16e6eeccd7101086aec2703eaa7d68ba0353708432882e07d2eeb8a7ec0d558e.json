@@ -1,0 +1,26 @@
+{
+  "key": "16e6eeccd7101086aec2703eaa7d68ba0353708432882e07d2eeb8a7ec0d558e",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0226",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:20:12.275Z",
+  "request_message": "<review>\nWeek-end prolongé avec ma sœur pour son anniversaire. Nos bagages ont été gardés toute la journée après le départ, c'était très pratique. La climatisation est tombée en panne le premier soir, signalée deux fois, jamais réparée avant notre départ. Un séjour en demi-teinte.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"mixed\",\"urgency\":\"medium\",\"themes\":[{\"theme\":\"check_in_out\",\"polarity\":\"positive\",\"quote\":\"Nos bagages ont été gardés toute la journée après le départ, c'était très pratique.\"},{\"theme\":\"maintenance\",\"polarity\":\"negative\",\"quote\":\"La climatisation est tombée en panne le premier soir, signalée deux fois, jamais réparée avant notre départ.\"}],\"summary_en\":\"The guest enjoyed luggage storage after checkout, but the air conditioning broke on the first evening, was reported twice, and was never repaired.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 120,
+        "output": 395,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00023280000000000002,
+    "latency_ms": 1973
+  }
+}

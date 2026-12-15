@@ -1,0 +1,26 @@
+{
+  "key": "34996884aa62dbbb566e2aa77f7b94a777fc47b197b8bf10e6c99e8a0bfb739c",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0153",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:24:18.374Z",
+  "request_message": "<review>\nFuimos una semana en familia durante las vacaciones de verano. Almohadas de varios tipos y un colchón perfecto, ni muy duro ni muy blando. Mi teléfono de contacto es el [PHONE]. Gracias de antemano. [NAME]\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"Almohadas de varios tipos y un colchón perfecto, ni muy duro ni muy blando.\"}],\"summary_en\":\"A family staying a week praised the choice of pillows and the perfect mattress firmness.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 105,
+        "output": 137,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.001813,
+    "latency_ms": 1262
+  }
+}

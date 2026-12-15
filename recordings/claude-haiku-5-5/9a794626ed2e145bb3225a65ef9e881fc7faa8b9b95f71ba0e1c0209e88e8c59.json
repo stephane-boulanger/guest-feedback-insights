@@ -1,0 +1,26 @@
+{
+  "key": "9a794626ed2e145bb3225a65ef9e881fc7faa8b9b95f71ba0e1c0209e88e8c59",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "hld-10",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:21:45.901Z",
+  "request_message": "<review>\nDépart tardif obtenu sans souci ! Le nouveau pommeau de douche marche à merveille. Petit bémol pour les traces de doigts sur le miroir.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"check_in_out\",\"polarity\":\"positive\",\"quote\":\"Départ tardif obtenu sans souci !\"},{\"theme\":\"maintenance\",\"polarity\":\"positive\",\"quote\":\"Le nouveau pommeau de douche marche à merveille.\"},{\"theme\":\"cleanliness\",\"polarity\":\"negative\",\"quote\":\"Petit bémol pour les traces de doigts sur le miroir.\"}],\"summary_en\":\"Guest got a late check-out without trouble and praises the new shower head, but noticed fingerprint marks on the mirror.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 72,
+        "output": 224,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0001425,
+    "latency_ms": 1343
+  }
+}

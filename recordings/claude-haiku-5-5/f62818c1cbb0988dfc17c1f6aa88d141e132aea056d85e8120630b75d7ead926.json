@@ -1,0 +1,26 @@
+{
+  "key": "f62818c1cbb0988dfc17c1f6aa88d141e132aea056d85e8120630b75d7ead926",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0208",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:20:05.291Z",
+  "request_message": "<review>\nWe were celebrating our anniversary with a short break. Waking up to a view over the rooftops with the morning sun pouring in was a treat. Aurélie went out of their way to help us and was always smiling. We would happily come back.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"Waking up to a view over the rooftops with the morning sun pouring in was a treat.\"},{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"Aurélie went out of their way to help us and was always smiling.\"}],\"summary_en\":\"Guests celebrating an anniversary enjoyed a rooftop view with morning sun and were helped warmly by a staff member named Aurélie; they would return.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 85,
+        "output": 199,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00013130000000000002,
+    "latency_ms": 1269
+  }
+}

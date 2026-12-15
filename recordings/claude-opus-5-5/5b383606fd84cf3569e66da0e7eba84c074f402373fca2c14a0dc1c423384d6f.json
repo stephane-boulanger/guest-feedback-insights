@@ -1,0 +1,26 @@
+{
+  "key": "5b383606fd84cf3569e66da0e7eba84c074f402373fca2c14a0dc1c423384d6f",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0402",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:30:46.100Z",
+  "request_message": "<review>\nIch war mit meiner Mutter unterwegs. Das Personal war durchweg freundlich und hilfsbereit. Das Bad glänzte jeden Tag, als wäre es frisch eröffnet. Wir haben uns insgesamt sehr wohlgefühlt.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"Das Personal war durchweg freundlich und hilfsbereit.\"},{\"theme\":\"cleanliness\",\"polarity\":\"positive\",\"quote\":\"Das Bad glänzte jeden Tag, als wäre es frisch eröffnet.\"}],\"summary_en\":\"The guest praises consistently friendly, helpful staff and a spotless bathroom, and felt very comfortable overall.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 110,
+        "output": 191,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.004726,
+    "latency_ms": 1718
+  }
+}

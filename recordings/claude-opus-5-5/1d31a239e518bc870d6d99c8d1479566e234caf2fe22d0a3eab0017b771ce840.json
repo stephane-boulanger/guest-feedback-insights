@@ -1,0 +1,26 @@
+{
+  "key": "1d31a239e518bc870d6d99c8d1479566e234caf2fe22d0a3eab0017b771ce840",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0044",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:27:29.928Z",
+  "request_message": "<review>\nLo bueno: El barrio es tranquilo y con mucha vida por la noche.\nLo malo: ¡Qué amabilidad la del personal! Ni un saludo en cuatro días. Menudo festín de desayuno: dos lonchas de jamón triste y un café aguado. Una de cal y otra de arena.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"location\",\"polarity\":\"positive\",\"quote\":\"El barrio es tranquilo y con mucha vida por la noche.\"},{\"theme\":\"staff_service\",\"polarity\":\"negative\",\"quote\":\"¡Qué amabilidad la del personal! Ni un saludo en cuatro días.\"},{\"theme\":\"food_beverage\",\"polarity\":\"negative\",\"quote\":\"Menudo festín de desayuno: dos lonchas de jamón triste y un café aguado.\"}],\"summary_en\":\"Guest liked the quiet yet lively neighbourhood but sarcastically criticises unfriendly staff who never greeted them and a meagre breakfast with watery coffee.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 123,
+        "output": 261,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.006178,
+    "latency_ms": 2367
+  }
+}

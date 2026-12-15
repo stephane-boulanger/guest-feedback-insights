@@ -1,0 +1,26 @@
+{
+  "key": "816f1668484f6b8b1f76dd2eb59e95ae4fd4f9e0dfe27869e9c41a269727a1c9",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0177",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:24:28.253Z",
+  "request_message": "<review>\nNous étions un groupe de six collègues réunis pour un séminaire. De grandes fenêtres, beaucoup de place pour poser les valises et un balcon où l'on respire. Un séjour réussi, merci à tous.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"De grandes fenêtres, beaucoup de place pour poser les valises et un balcon où l'on respire.\"}],\"summary_en\":\"A group of colleagues on a seminar enjoyed a successful stay in a spacious room with large windows and a balcony.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 90,
+        "output": 151,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.001923,
+    "latency_ms": 1287
+  }
+}

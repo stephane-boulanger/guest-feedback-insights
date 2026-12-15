@@ -1,0 +1,26 @@
+{
+  "key": "75c2bf6b9b7e3a452b69bee34106ad4b4eca6eae71b841d8d853193074dc4f34",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0151",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:19:46.785Z",
+  "request_message": "<review>\nC'était notre première visite, fin octobre. Il est possible de commander un plateau-repas en chambre jusqu'à 22 h. Le chauffage se règle facilement et chauffe vite. Le spa est décevant : un sauna minuscule et bondé, un hammam à peine tiède. Bien à vous, [NAME]\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"food_beverage\",\"polarity\":\"neutral\",\"quote\":\"Il est possible de commander un plateau-repas en chambre jusqu'à 22 h.\"},{\"theme\":\"maintenance\",\"polarity\":\"positive\",\"quote\":\"Le chauffage se règle facilement et chauffe vite.\"},{\"theme\":\"facilities\",\"polarity\":\"negative\",\"quote\":\"Le spa est décevant : un sauna minuscule et bondé, un hammam à peine tiède.\"}],\"summary_en\":\"First-time guest in late October found the heating easy to control, noted late room service until 22h, and was disappointed by the spa's tiny crowded sauna and lukewarm hammam.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 124,
+        "output": 741,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0004062,
+    "latency_ms": 3578
+  }
+}

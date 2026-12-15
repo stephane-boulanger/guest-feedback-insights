@@ -1,0 +1,26 @@
+{
+  "key": "221a5a5e63a8afb07afa8e313d5cdd5b80718efcff109a0bd08ec10274ef6188",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0039",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:27:27.865Z",
+  "request_message": "<review>\nLa piscine était chauffée et presque toujours déserte, un vrai bonheur. Les transports en commun sont rares : un bus toutes les quarante minutes. L'application de l'hôtel a marché du premier coup et la clé mobile m'a ouvert la porte sans histoire. Super, la douche était encore « décorée » des cheveux des précédents occupants, quelle belle attention.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"facilities\",\"polarity\":\"positive\",\"quote\":\"La piscine était chauffée et presque toujours déserte, un vrai bonheur.\"},{\"theme\":\"location\",\"polarity\":\"negative\",\"quote\":\"Les transports en commun sont rares : un bus toutes les quarante minutes.\"},{\"theme\":\"connectivity\",\"polarity\":\"positive\",\"quote\":\"L'application de l'hôtel a marché du premier coup et la clé mobile m'a ouvert la porte sans histoire.\"},{\"theme\":\"cleanliness\",\"polarity\":\"negative\",\"quote\":\"la douche était encore « décorée » des cheveux des précédents occupants, quelle belle attention\"}],\"summary_en\":\"Guest enjoyed the heated, quiet pool and the working app and mobile key, but found public transport infrequent and hair from previous guests in the shower.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 144,
+        "output": 322,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.007482,
+    "latency_ms": 3250
+  }
+}

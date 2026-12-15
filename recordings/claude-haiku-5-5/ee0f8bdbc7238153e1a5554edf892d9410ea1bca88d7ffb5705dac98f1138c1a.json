@@ -1,0 +1,26 @@
+{
+  "key": "ee0f8bdbc7238153e1a5554edf892d9410ea1bca88d7ffb5705dac98f1138c1a",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0166",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:19:50.158Z",
+  "request_message": "<review>\nNot once were we disturbed by noise, and the room stayed pleasantly cool in the evening. Plenty of options for vegetarians and for those avoiding gluten, all clearly labelled. The nearest metro stop was a long uphill trek. A stay with real ups and downs.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"Not once were we disturbed by noise, and the room stayed pleasantly cool in the evening.\"},{\"theme\":\"food_beverage\",\"polarity\":\"positive\",\"quote\":\"Plenty of options for vegetarians and for those avoiding gluten, all clearly labelled.\"},{\"theme\":\"location\",\"polarity\":\"negative\",\"quote\":\"The nearest metro stop was a long uphill trek.\"}],\"summary_en\":\"Guest praised the quiet, cool room and the labelled vegetarian and gluten-free options, but found the nearest metro stop a long uphill walk.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 104,
+        "output": 251,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00015920000000000002,
+    "latency_ms": 1350
+  }
+}

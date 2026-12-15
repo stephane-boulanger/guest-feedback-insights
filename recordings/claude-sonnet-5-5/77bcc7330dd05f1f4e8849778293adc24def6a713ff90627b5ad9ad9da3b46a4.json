@@ -1,0 +1,26 @@
+{
+  "key": "77bcc7330dd05f1f4e8849778293adc24def6a713ff90627b5ad9ad9da3b46a4",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0371",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:26:00.603Z",
+  "request_message": "<review>\nNous voyagions en famille, avec deux enfants de six et neuf ans. Un coin calme, mais relié au reste de la ville par un tramway très fréquent. La climatisation était hors service dans la pièce. Le petit-déjeuner est servi de 7 h à 10 h 30.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"location\",\"polarity\":\"positive\",\"quote\":\"Un coin calme, mais relié au reste de la ville par un tramway très fréquent.\"},{\"theme\":\"maintenance\",\"polarity\":\"negative\",\"quote\":\"La climatisation était hors service dans la pièce.\"},{\"theme\":\"food_beverage\",\"polarity\":\"neutral\",\"quote\":\"Le petit-déjeuner est servi de 7 h à 10 h 30.\"}],\"summary_en\":\"A family found the area quiet and well connected by a frequent tram, but the air conditioning in the room was out of order; breakfast is served 7:00 to 10:30.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 112,
+        "output": 247,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002927,
+    "latency_ms": 2433
+  }
+}

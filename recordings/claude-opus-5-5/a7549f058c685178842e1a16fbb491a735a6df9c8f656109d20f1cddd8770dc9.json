@@ -1,0 +1,26 @@
+{
+  "key": "a7549f058c685178842e1a16fbb491a735a6df9c8f656109d20f1cddd8770dc9",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0210",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:29:01.812Z",
+  "request_message": "<review>\nPro: Auch die Flure und der Eingangsbereich waren stets blitzblank.\nContra: Die Matratze war durchgelegen, am Morgen tat mir der Rücken weh.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"cleanliness\",\"polarity\":\"positive\",\"quote\":\"Auch die Flure und der Eingangsbereich waren stets blitzblank.\"},{\"theme\":\"room_comfort\",\"polarity\":\"negative\",\"quote\":\"Die Matratze war durchgelegen, am Morgen tat mir der Rücken weh.\"}],\"summary_en\":\"Guest praises spotless corridors and entrance area but complains of a sagging mattress that caused back pain.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 81,
+        "output": 194,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00467,
+    "latency_ms": 2709
+  }
+}

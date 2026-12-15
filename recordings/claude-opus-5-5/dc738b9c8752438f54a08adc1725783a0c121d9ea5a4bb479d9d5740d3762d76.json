@@ -1,0 +1,26 @@
+{
+  "key": "dc738b9c8752438f54a08adc1725783a0c121d9ea5a4bb479d9d5740d3762d76",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0255",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:29:25.002Z",
+  "request_message": "<review>\nJ'étais de passage pour un congrès qui durait toute la semaine. Le restaurant propose un menu du jour et une carte courte.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"neutral\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"food_beverage\",\"polarity\":\"neutral\",\"quote\":\"Le restaurant propose un menu du jour et une carte courte.\"}],\"summary_en\":\"Guest attending a week-long conference notes the restaurant offers a daily menu and a short à la carte selection.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 59,
+        "output": 135,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.003402,
+    "latency_ms": 1488
+  }
+}

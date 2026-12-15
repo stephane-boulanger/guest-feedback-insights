@@ -1,0 +1,26 @@
+{
+  "key": "07a02116efde1f65c6bd8f255ce0ac2e285da49e24325a88a8a3a73c3d3b0509",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0426",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:30:59.909Z",
+  "request_message": "<review>\nUne seule nuit, en route vers nos vacances. Greta nous a spontanément proposé de l'aide avec les poussettes. Pour 155 £ la nuit, on en a largement pour son argent. Le spa se trouve au sous-sol et se réserve à l'avance.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"Greta nous a spontanément proposé de l'aide avec les poussettes.\"},{\"theme\":\"value_billing\",\"polarity\":\"positive\",\"quote\":\"Pour 155 £ la nuit, on en a largement pour son argent.\"},{\"theme\":\"facilities\",\"polarity\":\"neutral\",\"quote\":\"Le spa se trouve au sous-sol et se réserve à l'avance.\"}],\"summary_en\":\"One-night stopover where a staff member spontaneously helped with strollers; good value for the price, and the basement spa requires advance booking.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 107,
+        "output": 241,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.005714,
+    "latency_ms": 2293
+  }
+}

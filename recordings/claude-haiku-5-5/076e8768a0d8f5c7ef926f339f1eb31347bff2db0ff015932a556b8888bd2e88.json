@@ -1,0 +1,26 @@
+{
+  "key": "076e8768a0d8f5c7ef926f339f1eb31347bff2db0ff015932a556b8888bd2e88",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0022",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:18:57.270Z",
+  "request_message": "<review>\nPages took minutes to load; I might as well have been on dial-up. Not a single hold-up from arrival to departure. I ran a finger along the skirting boards and the shelves and came away with nothing on it. Too far from everything, so we needed a taxi every time we went out.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"connectivity\",\"polarity\":\"negative\",\"quote\":\"Pages took minutes to load; I might as well have been on dial-up.\"},{\"theme\":\"check_in_out\",\"polarity\":\"positive\",\"quote\":\"Not a single hold-up from arrival to departure.\"},{\"theme\":\"cleanliness\",\"polarity\":\"positive\",\"quote\":\"I ran a finger along the skirting boards and the shelves and came away with nothing on it.\"},{\"theme\":\"location\",\"polarity\":\"negative\",\"quote\":\"Too far from everything, so we needed a taxi every time we went out.\"}],\"summary_en\":\"Guest found Wi-Fi very slow, but praised quick check-in and out and clean surfaces; said the hotel was too far from everything, requiring taxis.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 101,
+        "output": 286,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0001764,
+    "latency_ms": 1494
+  }
+}

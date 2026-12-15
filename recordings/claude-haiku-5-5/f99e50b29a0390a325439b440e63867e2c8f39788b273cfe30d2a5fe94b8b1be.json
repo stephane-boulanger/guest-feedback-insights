@@ -1,0 +1,26 @@
+{
+  "key": "f99e50b29a0390a325439b440e63867e2c8f39788b273cfe30d2a5fe94b8b1be",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0048",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:19:06.931Z",
+  "request_message": "<review>\nWe came as a family of four during the school holidays. A quiet neighbourhood with lovely shops and parks on the doorstep. Our children spent hours in the games room and the garden. The carpet looked freshly vacuumed and the windows had no smears.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"location\",\"polarity\":\"positive\",\"quote\":\"A quiet neighbourhood with lovely shops and parks on the doorstep.\"},{\"theme\":\"facilities\",\"polarity\":\"positive\",\"quote\":\"Our children spent hours in the games room and the garden.\"},{\"theme\":\"cleanliness\",\"polarity\":\"positive\",\"quote\":\"The carpet looked freshly vacuumed and the windows had no smears.\"}],\"summary_en\":\"A family of four enjoyed the quiet neighbourhood, shops and parks nearby, their children's time in the games room and garden, and clean carpets and windows.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 93,
+        "output": 236,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0001506,
+    "latency_ms": 1205
+  }
+}

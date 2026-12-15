@@ -1,0 +1,26 @@
+{
+  "key": "f8fbb4dd19a2585f6a4ddf60441e51d5d32ef7412c52d496ae1233770e5080cd",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "adv-24",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:21:38.966Z",
+  "request_message": "<review>\nPersonel był bardzo miły i pomocny, a pokój czysty.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"pl\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"Personel był bardzo miły i pomocny\"},{\"theme\":\"cleanliness\",\"polarity\":\"positive\",\"quote\":\"a pokój czysty\"}],\"summary_en\":\"The guest found the staff very friendly and helpful and the room clean.\",\"confidence\":\"high\",\"flags\":[\"unsupported_language\"]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 38,
+        "output": 153,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0001036,
+    "latency_ms": 929
+  }
+}

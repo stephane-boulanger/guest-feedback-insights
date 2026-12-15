@@ -1,0 +1,26 @@
+{
+  "key": "05744a54bd3322ee57c6f8992acae3539227221057be73ff9eb2e13966446b17",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0295",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:20:38.179Z",
+  "request_message": "<review>\nWe were on a road trip and stopped for two nights. Tiny room: we had to shuffle sideways around the bed. Not once did we have to ask twice for anything. Overall an average stay, with good moments and less good ones.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"room_comfort\",\"polarity\":\"negative\",\"quote\":\"Tiny room: we had to shuffle sideways around the bed.\"},{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"Not once did we have to ask twice for anything.\"}],\"summary_en\":\"Guest stayed two nights on a road trip; found the room tiny but staff responded to requests promptly, overall an average stay.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 84,
+        "output": 177,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00012020000000000001,
+    "latency_ms": 1139
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "key": "0f224c3d337fad8d9536623267dedae6bcec8d74f7dc18d8049448cd8cf1dd12",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0301",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:25:27.939Z",
+  "request_message": "<review>\nMein Name ist [NAME]. Man hat uns stets mit einem Lächeln begrüßt, und kein Wunsch war zu viel. Der Fernseher fand keine Sender, die Bedienung war ein Rätsel. Für eine Rückmeldung nutzen Sie bitte [EMAIL].\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"Man hat uns stets mit einem Lächeln begrüßt, und kein Wunsch war zu viel.\"},{\"theme\":\"connectivity\",\"polarity\":\"negative\",\"quote\":\"Der Fernseher fand keine Sender, die Bedienung war ein Rätsel.\"}],\"summary_en\":\"Guest praises the smiling, accommodating staff but reports the TV found no channels and was confusing to operate.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 122,
+        "output": 202,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002497,
+    "latency_ms": 2245
+  }
+}

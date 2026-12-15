@@ -1,0 +1,26 @@
+{
+  "key": "cf3697d382d064a96731d8c74dede4647e37fd63c99127c4a5a0fbc284eb4d25",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0021",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:27:16.756Z",
+  "request_message": "<review>\nWe were celebrating our anniversary with a short break. Waking up to a view over the rooftops with the morning sun pouring in was a treat. We would happily come back.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"Waking up to a view over the rooftops with the morning sun pouring in was a treat.\"}],\"summary_en\":\"Guests celebrating an anniversary loved the rooftop view and morning sunlight from their room and would happily return.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 65,
+        "output": 140,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.003526,
+    "latency_ms": 2132
+  }
+}

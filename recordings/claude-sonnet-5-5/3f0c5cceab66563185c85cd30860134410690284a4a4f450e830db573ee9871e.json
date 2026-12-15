@@ -1,0 +1,26 @@
+{
+  "key": "3f0c5cceab66563185c85cd30860134410690284a4a4f450e830db573ee9871e",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "hld-37",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:26:53.805Z",
+  "request_message": "<review>\nI'd happily wake up to that view over the water again. Less keen on the sarcastic replies I got from the concierge.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"I'd happily wake up to that view over the water again.\"},{\"theme\":\"staff_service\",\"polarity\":\"negative\",\"quote\":\"Less keen on the sarcastic replies I got from the concierge.\"}],\"summary_en\":\"The guest loved the water view from the room but disliked the sarcastic replies from the concierge.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 51,
+        "output": 167,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002005,
+    "latency_ms": 2691
+  }
+}

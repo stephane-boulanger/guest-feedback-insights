@@ -1,0 +1,26 @@
+{
+  "key": "f24b948498eb22fe8f6c3a00194bff1774a5ce337ccab942abc3bf18e4093666",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0282",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:20:33.591Z",
+  "request_message": "<review>\nA group of us came for a weekend reunion. The corridor carpet was filthy and the walls were smeared with who knows what. Not once were we disturbed by noise, and the room stayed pleasantly cool in the evening. Polite, professional and quick to respond whenever we called for help.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"cleanliness\",\"polarity\":\"negative\",\"quote\":\"The corridor carpet was filthy and the walls were smeared with who knows what.\"},{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"Not once were we disturbed by noise, and the room stayed pleasantly cool in the evening.\"},{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"Polite, professional and quick to respond whenever we called for help.\"}],\"summary_en\":\"A group on a weekend reunion found the corridor dirty but reported quiet, comfortably cool rooms and polite, responsive staff.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 104,
+        "output": 246,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00015670000000000001,
+    "latency_ms": 1269
+  }
+}

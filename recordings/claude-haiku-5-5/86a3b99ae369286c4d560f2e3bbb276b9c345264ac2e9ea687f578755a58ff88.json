@@ -1,0 +1,26 @@
+{
+  "key": "86a3b99ae369286c4d560f2e3bbb276b9c345264ac2e9ea687f578755a58ff88",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0009",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:18:52.230Z",
+  "request_message": "<review>\nI was travelling on business for a two-day conference. The nearest metro stop was a long uphill trek.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"location\",\"polarity\":\"negative\",\"quote\":\"The nearest metro stop was a long uphill trek.\"}],\"summary_en\":\"The guest travelled for a two-day business conference and found the nearest metro stop a long uphill walk away.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 46,
+        "output": 122,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00008889999999999999,
+    "latency_ms": 949
+  }
+}

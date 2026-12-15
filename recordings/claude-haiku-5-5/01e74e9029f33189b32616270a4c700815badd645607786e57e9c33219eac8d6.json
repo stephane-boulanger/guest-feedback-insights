@@ -1,0 +1,26 @@
+{
+  "key": "01e74e9029f33189b32616270a4c700815badd645607786e57e9c33219eac8d6",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0237",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:20:17.642Z",
+  "request_message": "<review>\nNos alojamos cinco noches con dos niños pequeños. La factura coincidía exactamente con lo reservado, sin sorpresas ni cargos extra. Para ser una doble, había mucho espacio para movernos con las maletas abiertas.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"value_billing\",\"polarity\":\"positive\",\"quote\":\"La factura coincidía exactamente con lo reservado, sin sorpresas ni cargos extra.\"},{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"Para ser una doble, había mucho espacio para movernos con las maletas abiertas.\"}],\"summary_en\":\"A family with two young children stayed five nights; the invoice matched the booking with no extra charges, and the double room had ample space.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 98,
+        "output": 428,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00024710000000000004,
+    "latency_ms": 2192
+  }
+}

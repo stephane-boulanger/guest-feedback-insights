@@ -1,0 +1,26 @@
+{
+  "key": "66fd6d5721eff3367ec7555667b9661ea55c459fca5c43deb1831f389f4460cf",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0199",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:28:55.941Z",
+  "request_message": "<review>\nDas Bett war ein Traum, ich habe so gut geschlafen wie schon lange nicht mehr. Wenn wir etwas brauchten, war es innerhalb weniger Minuten erledigt.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"Das Bett war ein Traum, ich habe so gut geschlafen wie schon lange nicht mehr.\"},{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"Wenn wir etwas brauchten, war es innerhalb weniger Minuten erledigt.\"}],\"summary_en\":\"The guest praises a very comfortable bed and fast handling of every request.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 84,
+        "output": 192,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.004642,
+    "latency_ms": 2003
+  }
+}

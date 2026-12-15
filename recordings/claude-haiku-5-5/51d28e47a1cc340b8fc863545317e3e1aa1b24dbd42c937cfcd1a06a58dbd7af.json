@@ -1,0 +1,26 @@
+{
+  "key": "51d28e47a1cc340b8fc863545317e3e1aa1b24dbd42c937cfcd1a06a58dbd7af",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0144",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:19:42.331Z",
+  "request_message": "<review>\nWe stayed for three nights at the end of September. The air conditioning rattled and blew warm air. The spa is on the first floor.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"negative\",\"urgency\":\"medium\",\"themes\":[{\"theme\":\"maintenance\",\"polarity\":\"negative\",\"quote\":\"The air conditioning rattled and blew warm air.\"}],\"summary_en\":\"Guest stayed three nights in late September and reports the air conditioning rattled and blew warm air.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 54,
+        "output": 123,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0000902,
+    "latency_ms": 1066
+  }
+}

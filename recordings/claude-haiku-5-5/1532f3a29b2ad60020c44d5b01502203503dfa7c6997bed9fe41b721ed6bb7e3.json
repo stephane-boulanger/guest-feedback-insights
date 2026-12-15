@@ -1,0 +1,26 @@
+{
+  "key": "1532f3a29b2ad60020c44d5b01502203503dfa7c6997bed9fe41b721ed6bb7e3",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0317",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:20:47.576Z",
+  "request_message": "<review>\nThe signal was so weak that I had to work from the corridor. The heating came on quickly and kept the room cosy. The team were rude and dismissive when we raised a simple question. Our meal was a work of art, if you admire soggy chips and rubbery fish. I might return, but only if a few things changed.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"connectivity\",\"polarity\":\"negative\",\"quote\":\"The signal was so weak that I had to work from the corridor.\"},{\"theme\":\"maintenance\",\"polarity\":\"positive\",\"quote\":\"The heating came on quickly and kept the room cosy.\"},{\"theme\":\"staff_service\",\"polarity\":\"negative\",\"quote\":\"The team were rude and dismissive when we raised a simple question.\"},{\"theme\":\"food_beverage\",\"polarity\":\"negative\",\"quote\":\"Our meal was a work of art, if you admire soggy chips and rubbery fish.\"}],\"summary_en\":\"Guest reports weak Wi-Fi signal, quick heating, rude staff when raising a question, and a poor meal with soggy chips and rubbery fish.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 108,
+        "output": 282,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00017510000000000003,
+    "latency_ms": 1579
+  }
+}

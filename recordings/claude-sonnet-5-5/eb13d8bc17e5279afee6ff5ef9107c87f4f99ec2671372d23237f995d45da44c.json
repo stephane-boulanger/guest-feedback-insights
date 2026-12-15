@@ -1,0 +1,26 @@
+{
+  "key": "eb13d8bc17e5279afee6ff5ef9107c87f4f99ec2671372d23237f995d45da44c",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0377",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:26:01.861Z",
+  "request_message": "<review>\nA well-equipped gym with plenty of free weights. Not once were we disturbed by noise, and the room stayed pleasantly cool in the evening.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"facilities\",\"polarity\":\"positive\",\"quote\":\"A well-equipped gym with plenty of free weights.\"},{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"Not once were we disturbed by noise, and the room stayed pleasantly cool in the evening.\"}],\"summary_en\":\"The guest praises the well-equipped gym and a quiet, pleasantly cool room.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 62,
+        "output": 175,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002107,
+    "latency_ms": 1258
+  }
+}

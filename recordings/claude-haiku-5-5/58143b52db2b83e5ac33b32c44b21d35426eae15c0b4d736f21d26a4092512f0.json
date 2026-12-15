@@ -1,0 +1,26 @@
+{
+  "key": "58143b52db2b83e5ac33b32c44b21d35426eae15c0b4d736f21d26a4092512f0",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0052",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:19:07.943Z",
+  "request_message": "<review>\nI have stayed here twice this year. There are bus stops right outside and a direct line to the airport. We recommend it without hesitation.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"location\",\"polarity\":\"positive\",\"quote\":\"There are bus stops right outside and a direct line to the airport.\"}],\"summary_en\":\"The guest has stayed twice and praises the hotel's transport links, with bus stops outside and a direct airport line.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 55,
+        "output": 127,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0000923,
+    "latency_ms": 1012
+  }
+}

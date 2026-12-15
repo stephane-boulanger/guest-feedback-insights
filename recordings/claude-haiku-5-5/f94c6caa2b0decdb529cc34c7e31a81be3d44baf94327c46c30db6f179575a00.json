@@ -1,0 +1,26 @@
+{
+  "key": "f94c6caa2b0decdb529cc34c7e31a81be3d44baf94327c46c30db6f179575a00",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0079",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:19:18.399Z",
+  "request_message": "<review>\nOur room was not ready at three in the afternoon, so we sat with our suitcases in the lobby. The service was a masterclass in indifference, as no one ever looked up from their phone.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"check_in_out\",\"polarity\":\"negative\",\"quote\":\"Our room was not ready at three in the afternoon, so we sat with our suitcases in the lobby.\"},{\"theme\":\"staff_service\",\"polarity\":\"negative\",\"quote\":\"The service was a masterclass in indifference, as no one ever looked up from their phone.\"}],\"summary_en\":\"The guest's room was not ready at 3pm so they waited in the lobby with their luggage, and found the staff indifferent.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 72,
+        "output": 197,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.000129,
+    "latency_ms": 1913
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "key": "bf14b82d23d7733bb2ade01cefe5171fc17da99960ddb65d17d2baf1a62cbb30",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0367",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:25:58.169Z",
+  "request_message": "<review>\nNous étions un groupe de six collègues réunis pour un séminaire. Moi, c'est [NAME], et voici mon avis sur mon dernier séjour. Le petit-déjeuner est servi de 7 h à 10 h 30. Le personnel a été aux petits soins avec nous du début à la fin. Un chargeur universel était fourni à côté du bureau, une attention bien pensée.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"Le personnel a été aux petits soins avec nous du début à la fin.\"},{\"theme\":\"connectivity\",\"polarity\":\"positive\",\"quote\":\"Un chargeur universel était fourni à côté du bureau, une attention bien pensée.\"},{\"theme\":\"food_beverage\",\"polarity\":\"neutral\",\"quote\":\"Le petit-déjeuner est servi de 7 h à 10 h 30.\"}],\"summary_en\":\"A guest on a group work seminar praises the attentive staff and the thoughtful universal charger provided by the desk, and notes the breakfast hours.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 148,
+        "output": 252,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.003049,
+    "latency_ms": 1835
+  }
+}

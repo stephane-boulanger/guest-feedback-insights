@@ -1,0 +1,26 @@
+{
+  "key": "470d0ba008d47be0de60604269a9e3b6fbc9bd57f0eebf63f7c6c64b0895701c",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0158",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:24:19.864Z",
+  "request_message": "<review>\nNous étions un groupe de six collègues réunis pour un séminaire. Rien de fluide à l'arrivée : une file interminable et une heure perdue avant d'obtenir la chambre.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"check_in_out\",\"polarity\":\"negative\",\"quote\":\"une file interminable et une heure perdue avant d'obtenir la chambre\"}],\"summary_en\":\"A group arriving for a seminar faced a very long queue and waited an hour before getting their room.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 79,
+        "output": 131,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.001701,
+    "latency_ms": 1193
+  }
+}

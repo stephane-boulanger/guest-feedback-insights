@@ -1,0 +1,26 @@
+{
+  "key": "f67ff41b8f82eae2dd3c5054332c494117454f1bf71fe381ea251a8f32894688",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "hld-26",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:21:51.826Z",
+  "request_message": "<review>\nL’équipe a été adorable avec nous. Dommage que le dernier bus pour venir ici passe si tôt et qu’il n’y ait qu’une seule prise pour recharger deux téléphones. Mon tél. si besoin : [PHONE].\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"L’équipe a été adorable avec nous.\"},{\"theme\":\"location\",\"polarity\":\"negative\",\"quote\":\"le dernier bus pour venir ici passe si tôt\"},{\"theme\":\"connectivity\",\"polarity\":\"negative\",\"quote\":\"il n’y ait qu’une seule prise pour recharger deux téléphones\"}],\"summary_en\":\"The guest praised the friendly staff but found the last evening bus too early and only one socket for charging two phones.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 99,
+        "output": 215,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0001407,
+    "latency_ms": 1280
+  }
+}

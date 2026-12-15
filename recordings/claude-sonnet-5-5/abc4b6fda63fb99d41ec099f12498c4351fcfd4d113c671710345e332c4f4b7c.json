@@ -1,0 +1,26 @@
+{
+  "key": "abc4b6fda63fb99d41ec099f12498c4351fcfd4d113c671710345e332c4f4b7c",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0370",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:25:59.131Z",
+  "request_message": "<review>\nIt was stifling at night, even with the window wide open.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"room_comfort\",\"polarity\":\"negative\",\"quote\":\"It was stifling at night, even with the window wide open.\"}],\"summary_en\":\"The guest found the room stiflingly hot at night even with the window wide open.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 30,
+        "output": 115,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.001443,
+    "latency_ms": 1046
+  }
+}

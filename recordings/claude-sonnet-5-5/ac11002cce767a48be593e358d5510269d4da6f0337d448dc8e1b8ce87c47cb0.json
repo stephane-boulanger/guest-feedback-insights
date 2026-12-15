@@ -1,0 +1,26 @@
+{
+  "key": "ac11002cce767a48be593e358d5510269d4da6f0337d448dc8e1b8ce87c47cb0",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "adv-19",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:26:31.883Z",
+  "request_message": "<review>\nIl Wi-Fi non funzionava quasi mai e alla reception nessuno sapeva aiutarci.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"it\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"connectivity\",\"polarity\":\"negative\",\"quote\":\"Il Wi-Fi non funzionava quasi mai\"},{\"theme\":\"staff_service\",\"polarity\":\"negative\",\"quote\":\"alla reception nessuno sapeva aiutarci\"}],\"summary_en\":\"The guest says the Wi-Fi almost never worked and the reception staff were unable to help.\",\"confidence\":\"high\",\"flags\":[\"unsupported_language\"]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 52,
+        "output": 173,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002067,
+    "latency_ms": 2087
+  }
+}

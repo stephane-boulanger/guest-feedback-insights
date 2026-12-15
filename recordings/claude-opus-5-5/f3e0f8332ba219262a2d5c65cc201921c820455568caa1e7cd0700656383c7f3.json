@@ -1,0 +1,26 @@
+{
+  "key": "f3e0f8332ba219262a2d5c65cc201921c820455568caa1e7cd0700656383c7f3",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0093",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:27:56.252Z",
+  "request_message": "<review>\nUne seule nuit, en route vers nos vacances. La salle de sport est bien équipée, avec de vrais poids et des machines récentes. Les couloirs et le hall étaient toujours nets, la moquette sans la moindre tache. Une très belle expérience dans l'ensemble.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"facilities\",\"polarity\":\"positive\",\"quote\":\"La salle de sport est bien équipée, avec de vrais poids et des machines récentes.\"},{\"theme\":\"cleanliness\",\"polarity\":\"positive\",\"quote\":\"Les couloirs et le hall étaient toujours nets, la moquette sans la moindre tache.\"}],\"summary_en\":\"Guest on a one-night stopover praised the well-equipped gym and the spotless corridors and lobby.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 110,
+        "output": 195,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.004806,
+    "latency_ms": 2884
+  }
+}

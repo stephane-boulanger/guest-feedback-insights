@@ -1,0 +1,26 @@
+{
+  "key": "917dc5fcaea95de6c811a6543a031bdffff7938f6165f3d686db72f843f9e85e",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0325",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:30:03.016Z",
+  "request_message": "<review>\nThe heating came on quickly and kept the room cosy. The restaurant served a delicious dinner, and the portions were generous. A stay we will remember fondly.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"maintenance\",\"polarity\":\"positive\",\"quote\":\"The heating came on quickly and kept the room cosy.\"},{\"theme\":\"food_beverage\",\"polarity\":\"positive\",\"quote\":\"The restaurant served a delicious dinner, and the portions were generous.\"}],\"summary_en\":\"Guest praises the quick, effective heating and a delicious, generous restaurant dinner, and will remember the stay fondly.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 64,
+        "output": 179,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.004302,
+    "latency_ms": 2081
+  }
+}

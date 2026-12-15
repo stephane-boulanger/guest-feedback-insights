@@ -1,0 +1,26 @@
+{
+  "key": "9a2d3401d273b85903cd7e26b67c970663f56731c67ea1d8de6dd686d16fd3ed",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0004",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:23:10.543Z",
+  "request_message": "<review>\nDie Auswahl an der Bar war beeindruckend, die Cocktails fantastisch.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"food_beverage\",\"polarity\":\"positive\",\"quote\":\"Die Auswahl an der Bar war beeindruckend, die Cocktails fantastisch.\"}],\"summary_en\":\"The guest praises the impressive selection at the bar and the fantastic cocktails.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 46,
+        "output": 134,
+        "cache_read": 0,
+        "cache_write": 2330
+      }
+    },
+    "cost_usd": 0.007257,
+    "latency_ms": 1443
+  }
+}

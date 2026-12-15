@@ -1,0 +1,26 @@
+{
+  "key": "f558c017a510c997609043fd5708eaa6271da8e5271a5293d49d2c76056942cf",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0217",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:29:04.933Z",
+  "request_message": "<review>\nDas Personal war durchweg freundlich und hilfsbereit. Kein Fleck auf dem Teppich, kein Staub auf den Regalen: Hier wird gründlich geputzt.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"Das Personal war durchweg freundlich und hilfsbereit.\"},{\"theme\":\"cleanliness\",\"polarity\":\"positive\",\"quote\":\"Kein Fleck auf dem Teppich, kein Staub auf den Regalen: Hier wird gründlich geputzt.\"}],\"summary_en\":\"The guest praises consistently friendly, helpful staff and a thoroughly clean room with no stains or dust.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 80,
+        "output": 201,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.004806,
+    "latency_ms": 3120
+  }
+}

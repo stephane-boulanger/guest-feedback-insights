@@ -1,0 +1,26 @@
+{
+  "key": "f456dc7bc85006613997abffadb711933344c011a38795ec27f85da2bbd1f247",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0058",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:27:35.950Z",
+  "request_message": "<review>\nSéjour professionnel de deux nuits en milieu de semaine. La salle de sport se résume à deux vieux tapis de course et quelques haltères.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"facilities\",\"polarity\":\"negative\",\"quote\":\"La salle de sport se résume à deux vieux tapis de course et quelques haltères.\"}],\"summary_en\":\"Business guest on a two-night midweek stay found the gym limited to two old treadmills and a few dumbbells.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 65,
+        "output": 139,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.003506,
+    "latency_ms": 1472
+  }
+}

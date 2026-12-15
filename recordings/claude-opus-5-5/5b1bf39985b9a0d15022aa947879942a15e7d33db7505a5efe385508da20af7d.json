@@ -1,0 +1,26 @@
+{
+  "key": "5b1bf39985b9a0d15022aa947879942a15e7d33db7505a5efe385508da20af7d",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0388",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:30:39.633Z",
+  "request_message": "<review>\nIt was a one-night stopover on the way to a family visit. Not a single hold-up from arrival to departure.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"check_in_out\",\"polarity\":\"positive\",\"quote\":\"Not a single hold-up from arrival to departure.\"}],\"summary_en\":\"The guest had a smooth one-night stopover with no delays from arrival to departure.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 48,
+        "output": 176,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.004178,
+    "latency_ms": 1894
+  }
+}

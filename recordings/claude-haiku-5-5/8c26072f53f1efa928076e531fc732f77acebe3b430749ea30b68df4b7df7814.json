@@ -1,0 +1,26 @@
+{
+  "key": "8c26072f53f1efa928076e531fc732f77acebe3b430749ea30b68df4b7df7814",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0241",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:20:18.760Z",
+  "request_message": "<review>\nFui sola, un fin de semana para desconectar. Me llamo [NAME] y me alojé con mi familia. El personal fue antipático y parecía que les molestaba que preguntáramos algo. La tele tenía todos los canales y se podía conectar el móvil sin problema. La factura coincidía exactamente con lo reservado, sin sorpresas ni cargos extra. Pueden llamarme al [PHONE] o escribirme a [EMAIL].\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"staff_service\",\"polarity\":\"negative\",\"quote\":\"El personal fue antipático y parecía que les molestaba que preguntáramos algo.\"},{\"theme\":\"connectivity\",\"polarity\":\"positive\",\"quote\":\"La tele tenía todos los canales y se podía conectar el móvil sin problema.\"},{\"theme\":\"value_billing\",\"polarity\":\"positive\",\"quote\":\"La factura coincidía exactamente con lo reservado, sin sorpresas ni cargos extra.\"}],\"summary_en\":\"The guest reports rude staff who seemed bothered by questions, while the TV, phone connection and invoice matched the booking.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 169,
+        "output": 251,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00016570000000000002,
+    "latency_ms": 1278
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "key": "ddb9a5c0659edb80585e9ec0cc4fa83ba8616e4cf0e4b1e0b844c4b087adcf0b",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0114",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:19:30.817Z",
+  "request_message": "<review>\nPedí un favor a última hora y lo resolvieron en cinco minutos, con una sonrisa. No se oía absolutamente nada de la calle, un silencio total. Nos fuimos encantados.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"Pedí un favor a última hora y lo resolvieron en cinco minutos, con una sonrisa.\"},{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"No se oía absolutamente nada de la calle, un silencio total.\"}],\"summary_en\":\"The guest's last-minute request was resolved within five minutes with a smile, and the room was completely quiet from street noise.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 82,
+        "output": 194,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0001285,
+    "latency_ms": 1220
+  }
+}

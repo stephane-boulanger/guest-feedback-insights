@@ -1,0 +1,26 @@
+{
+  "key": "79c6e226ed5e8ed9a649cf40117da9c9cf30cfd4cc8da2d1a07b7c71ed7db74d",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "adv-24",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:26:33.157Z",
+  "request_message": "<review>\nPersonel był bardzo miły i pomocny, a pokój czysty.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"pl\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"Personel był bardzo miły i pomocny\"},{\"theme\":\"cleanliness\",\"polarity\":\"positive\",\"quote\":\"pokój czysty\"}],\"summary_en\":\"The guest found the staff very friendly and helpful and the room clean.\",\"confidence\":\"high\",\"flags\":[\"unsupported_language\"]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 38,
+        "output": 152,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.001829,
+    "latency_ms": 1117
+  }
+}

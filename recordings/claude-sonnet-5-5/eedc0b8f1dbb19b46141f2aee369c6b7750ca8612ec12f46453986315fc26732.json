@@ -1,0 +1,26 @@
+{
+  "key": "eedc0b8f1dbb19b46141f2aee369c6b7750ca8612ec12f46453986315fc26732",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0315",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:25:34.093Z",
+  "request_message": "<review>\nAsistí a un congreso y pasé allí una semana. Les escribe [NAME], que estuvo alojado la semana pasada. Carísimo para lo que es; no vale lo que cuesta. Salir fue igual de fácil: dejé la tarjeta, firmé y listo en un minuto. Una estancia con luces y sombras. Gracias de antemano. [NAME]\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"value_billing\",\"polarity\":\"negative\",\"quote\":\"Carísimo para lo que es; no vale lo que cuesta.\"},{\"theme\":\"check_in_out\",\"polarity\":\"positive\",\"quote\":\"Salir fue igual de fácil: dejé la tarjeta, firmé y listo en un minuto.\"}],\"summary_en\":\"The guest found the stay overpriced for what it offered, but check-out was quick and easy.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 141,
+        "output": 185,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002365,
+    "latency_ms": 1507
+  }
+}

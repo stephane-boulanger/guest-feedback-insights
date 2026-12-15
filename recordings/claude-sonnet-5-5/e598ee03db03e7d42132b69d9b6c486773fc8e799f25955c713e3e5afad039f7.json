@@ -1,0 +1,26 @@
+{
+  "key": "e598ee03db03e7d42132b69d9b6c486773fc8e799f25955c713e3e5afad039f7",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0229",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:24:53.186Z",
+  "request_message": "<review>\nI was travelling on business for a two-day conference. Not a single hidden fee; the invoice matched the quote exactly. We left with a smile and will recommend it to friends.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"value_billing\",\"polarity\":\"positive\",\"quote\":\"Not a single hidden fee; the invoice matched the quote exactly.\"}],\"summary_en\":\"A business traveller praises the transparent billing, with no hidden fees and an invoice matching the quote, and would recommend the hotel.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 68,
+        "output": 140,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.001769,
+    "latency_ms": 1210
+  }
+}

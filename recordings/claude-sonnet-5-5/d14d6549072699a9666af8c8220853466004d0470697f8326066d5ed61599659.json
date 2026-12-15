@@ -1,0 +1,26 @@
+{
+  "key": "d14d6549072699a9666af8c8220853466004d0470697f8326066d5ed61599659",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0053",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:23:32.905Z",
+  "request_message": "<review>\nBeim Frühstück gab es nichts, was man vermisst hätte. Der Blick vom Balkon über die Dächer war ein echtes Highlight. Reibungslos war bei der Ankunft wirklich nichts. An der Sauberkeit gab es nichts, aber auch gar nichts auszusetzen. Alles in allem ein gemischtes Bild. Herzliche Grüße aus dem Urlaub, [NAME]\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"food_beverage\",\"polarity\":\"positive\",\"quote\":\"Beim Frühstück gab es nichts, was man vermisst hätte.\"},{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"Der Blick vom Balkon über die Dächer war ein echtes Highlight.\"},{\"theme\":\"check_in_out\",\"polarity\":\"negative\",\"quote\":\"Reibungslos war bei der Ankunft wirklich nichts.\"},{\"theme\":\"cleanliness\",\"polarity\":\"positive\",\"quote\":\"An der Sauberkeit gab es nichts, aber auch gar nichts auszusetzen.\"}],\"summary_en\":\"Guest enjoyed the breakfast, the balcony view and the cleanliness, but found the arrival process far from smooth.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 163,
+        "output": 300,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.003559,
+    "latency_ms": 1885
+  }
+}

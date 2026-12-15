@@ -1,0 +1,26 @@
+{
+  "key": "5efc1c3448a5e841f96aa28ed6f79b98352d797c97aab4f95e6236b602568177",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0285",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:20:34.417Z",
+  "request_message": "<review>\nIch habe im Oktober mit einer Freundin hier übernachtet. Als eine Glühbirne ausfiel, wurde sie noch am selben Vormittag ersetzt.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"maintenance\",\"polarity\":\"positive\",\"quote\":\"Als eine Glühbirne ausfiel, wurde sie noch am selben Vormittag ersetzt.\"}],\"summary_en\":\"A guest stayed with a friend in October; a burnt-out light bulb was replaced the same morning.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 77,
+        "output": 144,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.000103,
+    "latency_ms": 1155
+  }
+}

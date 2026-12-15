@@ -1,0 +1,26 @@
+{
+  "key": "49a9f90acbe5a9bae8cd2487b8fa487a741ee9bce7a2b9d6800b887736f64652",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0316",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:25:34.399Z",
+  "request_message": "<review>\nA group of us came for a weekend reunion. The concierge sorted a taxi and tickets for a show in minutes without any fuss. Too far from everything, so we needed a taxi every time we went out.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"The concierge sorted a taxi and tickets for a show in minutes without any fuss.\"},{\"theme\":\"location\",\"polarity\":\"negative\",\"quote\":\"Too far from everything, so we needed a taxi every time we went out.\"}],\"summary_en\":\"The concierge quickly arranged a taxi and show tickets, but the hotel was too far from everything, requiring taxis for every outing.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 77,
+        "output": 189,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002277,
+    "latency_ms": 1360
+  }
+}

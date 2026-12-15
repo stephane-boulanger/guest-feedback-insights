@@ -1,0 +1,26 @@
+{
+  "key": "e726d5e0339c88f25aa74e31b1fa45aab89a484e743cb5d4d4044ac84b4b28d1",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0381",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:21:13.447Z",
+  "request_message": "<review>\nEs war unser erster gemeinsamer Urlaub zu zweit. Für 105 € pro Nacht hatten wir deutlich mehr erwartet. Parken war kein Problem, die Tiefgarage hatte immer einen freien Platz.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"value_billing\",\"polarity\":\"negative\",\"quote\":\"Für 105 € pro Nacht hatten wir deutlich mehr erwartet.\"},{\"theme\":\"facilities\",\"polarity\":\"positive\",\"quote\":\"Parken war kein Problem, die Tiefgarage hatte immer einen freien Platz.\"}],\"summary_en\":\"The guest found the 105 euro nightly rate worse than expected, but reports that parking in the underground garage was never a problem.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 99,
+        "output": 388,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00022720000000000002,
+    "latency_ms": 1915
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "key": "a69f39dcc7b6b2930f2ee4daa3da49069a0cb4633054cc3ad46618fcd866015d",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0276",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:29:35.418Z",
+  "request_message": "<review>\nUne seule nuit, en route vers nos vacances. Il y avait des prises à portée de main de chaque côté du lit, et même des ports USB. Nous reviendrons sans hésiter.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"connectivity\",\"polarity\":\"positive\",\"quote\":\"Il y avait des prises à portée de main de chaque côté du lit, et même des ports USB.\"}],\"summary_en\":\"One-night stopover guest appreciated the sockets and USB ports on both sides of the bed and would happily return.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 78,
+        "output": 142,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.003618,
+    "latency_ms": 1504
+  }
+}

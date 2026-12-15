@@ -1,0 +1,26 @@
+{
+  "key": "8aab191cf58e7b38301f80bc2a1aa5e0b29eb47bd304beebdac168af36f6812c",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0289",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:25:21.563Z",
+  "request_message": "<review>\nLes œufs étaient cuits à la demande et le café vraiment très bon.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"food_beverage\",\"polarity\":\"positive\",\"quote\":\"Les œufs étaient cuits à la demande et le café vraiment très bon.\"}],\"summary_en\":\"The guest praises the eggs cooked to order and the very good coffee.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 40,
+        "output": 125,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.001563,
+    "latency_ms": 1086
+  }
+}

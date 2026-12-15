@@ -1,0 +1,26 @@
+{
+  "key": "930d14968cbfe1416b738b9a8b258af59bf91901265e2702735d05f7dbc73638",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0192",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:20:00.492Z",
+  "request_message": "<review>\nPetite escapade en amoureux pour fêter nos dix ans de mariage. Pour 115 € la nuit, on en a largement pour son argent. Les oreillers étaient plats comme des crêpes. Connexion irréprochable dans toute la chambre, aucune coupure.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"value_billing\",\"polarity\":\"positive\",\"quote\":\"Pour 115 € la nuit, on en a largement pour son argent.\"},{\"theme\":\"room_comfort\",\"polarity\":\"negative\",\"quote\":\"Les oreillers étaient plats comme des crêpes.\"},{\"theme\":\"connectivity\",\"polarity\":\"positive\",\"quote\":\"Connexion irréprochable dans toute la chambre, aucune coupure.\"}],\"summary_en\":\"A couple on an anniversary stay found the room good value at 115 euros a night and the Wi-Fi flawless, but the pillows were flat.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 108,
+        "output": 239,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00015360000000000002,
+    "latency_ms": 1280
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "key": "5ea27256ceb9490d1f3a822bc0cb20b4709b7f6d824ee8a6f8c68769924e1b4c",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "hld-47",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:26:57.750Z",
+  "request_message": "<review>\nIn zwei Minuten war die Abreise erledigt. Und das WLAN hat selbst beim Hochladen meiner riesigen Dateien super mitgespielt.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"check_in_out\",\"polarity\":\"positive\",\"quote\":\"In zwei Minuten war die Abreise erledigt.\"},{\"theme\":\"connectivity\",\"polarity\":\"positive\",\"quote\":\"Und das WLAN hat selbst beim Hochladen meiner riesigen Dateien super mitgespielt.\"}],\"summary_en\":\"The guest had a very quick check-out and found the Wi-Fi excellent, even for uploading large files.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 71,
+        "output": 190,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002275,
+    "latency_ms": 2172
+  }
+}

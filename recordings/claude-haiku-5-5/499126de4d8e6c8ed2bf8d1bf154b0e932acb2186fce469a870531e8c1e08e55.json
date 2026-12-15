@@ -1,0 +1,26 @@
+{
+  "key": "499126de4d8e6c8ed2bf8d1bf154b0e932acb2186fce469a870531e8c1e08e55",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0427",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:21:28.842Z",
+  "request_message": "<review>\nI was travelling on business for a two-day conference. Our questions were answered with real knowledge and warmth. Room service arrived hot and quickly, and the burger was the best I had had in ages. We recommend it without hesitation.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"Our questions were answered with real knowledge and warmth.\"},{\"theme\":\"food_beverage\",\"polarity\":\"positive\",\"quote\":\"Room service arrived hot and quickly, and the burger was the best I had had in ages.\"}],\"summary_en\":\"Business guest praises the staff's knowledgeable, warm help and fast, hot room service with a very good burger.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 85,
+        "output": 180,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00012179999999999999,
+    "latency_ms": 1164
+  }
+}

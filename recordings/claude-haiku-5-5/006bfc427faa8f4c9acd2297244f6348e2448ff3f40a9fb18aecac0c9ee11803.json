@@ -1,0 +1,26 @@
+{
+  "key": "006bfc427faa8f4c9acd2297244f6348e2448ff3f40a9fb18aecac0c9ee11803",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0103",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:19:27.366Z",
+  "request_message": "<review>\nWe loved the rooftop terrace and the cosy lounge area downstairs. Not one thing was broken: lights, lock and taps were all fine.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"facilities\",\"polarity\":\"positive\",\"quote\":\"We loved the rooftop terrace and the cosy lounge area downstairs.\"},{\"theme\":\"maintenance\",\"polarity\":\"positive\",\"quote\":\"Not one thing was broken: lights, lock and taps were all fine.\"}],\"summary_en\":\"The guest loved the rooftop terrace and downstairs lounge and reports that lights, lock and taps all worked fine.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 61,
+        "output": 184,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0001214,
+    "latency_ms": 1320
+  }
+}

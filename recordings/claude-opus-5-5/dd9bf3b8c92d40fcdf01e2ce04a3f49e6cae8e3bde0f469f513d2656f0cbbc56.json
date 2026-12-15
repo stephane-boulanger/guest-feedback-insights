@@ -1,0 +1,26 @@
+{
+  "key": "dd9bf3b8c92d40fcdf01e2ce04a3f49e6cae8e3bde0f469f513d2656f0cbbc56",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "hld-17",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:31:26.980Z",
+  "request_message": "<review>\nThe bed was so comfy I nearly missed breakfast. Wouldn't have missed much, the eggs were rubbery. Found a clump of hair behind the bathroom door too.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"The bed was so comfy I nearly missed breakfast.\"},{\"theme\":\"food_beverage\",\"polarity\":\"negative\",\"quote\":\"Wouldn't have missed much, the eggs were rubbery.\"},{\"theme\":\"cleanliness\",\"polarity\":\"negative\",\"quote\":\"Found a clump of hair behind the bathroom door too.\"}],\"summary_en\":\"Guest found the bed very comfortable but the breakfast eggs rubbery, and found hair behind the bathroom door.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 72,
+        "output": 224,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.005234,
+    "latency_ms": 2641
+  }
+}

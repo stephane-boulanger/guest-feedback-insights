@@ -1,0 +1,26 @@
+{
+  "key": "23325d872ce14031f8d9cd2d1b9c1f1dc8a09d2d628761cc4f0b123681a879d5",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "adv-33",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:26:36.903Z",
+  "request_message": "<review>\nI'm [NAME]. The hotel charged my card [CARD] a 40 € fee nobody had told us about. [EMAIL]\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"value_billing\",\"polarity\":\"negative\",\"quote\":\"The hotel charged my card [CARD] a 40 € fee nobody had told us about.\"}],\"summary_en\":\"The guest reports being charged an undisclosed 40 euro fee on their card.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 58,
+        "output": 128,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.001629,
+    "latency_ms": 1525
+  }
+}

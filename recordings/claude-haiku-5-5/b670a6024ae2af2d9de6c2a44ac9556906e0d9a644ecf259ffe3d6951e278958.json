@@ -1,0 +1,26 @@
+{
+  "key": "b670a6024ae2af2d9de6c2a44ac9556906e0d9a644ecf259ffe3d6951e278958",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0138",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:19:41.000Z",
+  "request_message": "<review>\nWe were on a road trip and stopped for two nights. Getting to the old town took forty minutes by bus. The dinner was bland and the pasta overcooked. I cannot recommend it.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"location\",\"polarity\":\"negative\",\"quote\":\"Getting to the old town took forty minutes by bus.\"},{\"theme\":\"food_beverage\",\"polarity\":\"negative\",\"quote\":\"The dinner was bland and the pasta overcooked.\"}],\"summary_en\":\"The guest stayed two nights on a road trip, found the old town 40 minutes away by bus, and disliked the bland, overcooked dinner.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 73,
+        "output": 177,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0001191,
+    "latency_ms": 1081
+  }
+}

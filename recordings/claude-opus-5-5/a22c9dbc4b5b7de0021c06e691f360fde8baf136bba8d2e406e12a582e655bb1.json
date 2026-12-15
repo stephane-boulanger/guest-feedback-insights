@@ -1,0 +1,26 @@
+{
+  "key": "a22c9dbc4b5b7de0021c06e691f360fde8baf136bba8d2e406e12a582e655bb1",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0014",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:27:12.069Z",
+  "request_message": "<review>\nThis was a long weekend away with my partner. Everyone we dealt with was friendly, attentive and genuinely helpful. A stay we will remember fondly.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"Everyone we dealt with was friendly, attentive and genuinely helpful.\"}],\"summary_en\":\"The guest enjoyed a long weekend stay and praised the friendly, attentive and helpful staff.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 64,
+        "output": 134,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.003402,
+    "latency_ms": 1477
+  }
+}

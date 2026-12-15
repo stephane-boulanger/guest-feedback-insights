@@ -1,0 +1,26 @@
+{
+  "key": "8422d5e5ff028edabce88976cbc35c1f395659f89ae9c51be750ad83b67b8245",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0258",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:25:07.344Z",
+  "request_message": "<review>\nI have stayed here twice this year. Hi, I'm [NAME] and this is my honest review. Room service arrived hot and quickly, and the burger was the best I had had in ages. Highly recommended.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"food_beverage\",\"polarity\":\"positive\",\"quote\":\"Room service arrived hot and quickly, and the burger was the best I had had in ages.\"}],\"summary_en\":\"A repeat guest praises room service for arriving hot and fast, and calls the burger the best in ages.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 79,
+        "output": 135,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.001741,
+    "latency_ms": 1279
+  }
+}

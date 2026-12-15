@@ -1,0 +1,26 @@
+{
+  "key": "0d16681f926294ff769fc2014d8671b9371a00e87d9ccfc9537447e24d544ed9",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "adv-18",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:21:36.190Z",
+  "request_message": "<review>\nLa camera era pulitissima e il letto comodissimo. Torneremo sicuramente.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"it\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"cleanliness\",\"polarity\":\"positive\",\"quote\":\"La camera era pulitissima\"},{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"il letto comodissimo\"}],\"summary_en\":\"The guest found the room very clean and the bed very comfortable and says they will return.\",\"confidence\":\"high\",\"flags\":[\"unsupported_language\"]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 44,
+        "output": 151,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0001032,
+    "latency_ms": 948
+  }
+}

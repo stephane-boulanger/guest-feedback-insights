@@ -1,0 +1,26 @@
+{
+  "key": "602716c6e7c6e5563af99804c047a3d4ad0503fb3b39cfd6e657b1b50c3c9374",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0261",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:29:28.012Z",
+  "request_message": "<review>\nWe came as a family of four during the school holidays. Plenty of options for vegetarians and for those avoiding gluten, all clearly labelled. Every footstep from the room above came straight through the ceiling. It could have been better, but it could also have been a lot worse.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"food_beverage\",\"polarity\":\"positive\",\"quote\":\"Plenty of options for vegetarians and for those avoiding gluten, all clearly labelled.\"},{\"theme\":\"room_comfort\",\"polarity\":\"negative\",\"quote\":\"Every footstep from the room above came straight through the ceiling.\"}],\"summary_en\":\"A family praised the clearly labelled vegetarian and gluten-free food options but complained about noise from the room above.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 96,
+        "output": 187,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00459,
+    "latency_ms": 1782
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "key": "b96e6c44f0f395dbe704d556e4dc169e9af6f475113e3462d21fa6f3987dbd39",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0117",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:28:09.023Z",
+  "request_message": "<review>\nI made this trip for a friend's wedding. The concierge had no idea about anything and just shrugged at every question. The coffee tasted like dishwater and the juice was watery. Keys are collected at the front desk on arrival.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"staff_service\",\"polarity\":\"negative\",\"quote\":\"The concierge had no idea about anything and just shrugged at every question.\"},{\"theme\":\"food_beverage\",\"polarity\":\"negative\",\"quote\":\"The coffee tasted like dishwater and the juice was watery.\"},{\"theme\":\"check_in_out\",\"polarity\":\"neutral\",\"quote\":\"Keys are collected at the front desk on arrival.\"}],\"summary_en\":\"Guest found the concierge unhelpful and the coffee and juice poor quality, and noted that keys are collected at the front desk on arrival.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 85,
+        "output": 228,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.005366,
+    "latency_ms": 2061
+  }
+}
