@@ -10,3 +10,5 @@ test-results/
 .DS_Store
 *.local
 out/
+console/public/data/
+console/public/digest/

@@ -1,0 +1,169 @@
+// The console's data contract and the aggregations shared by the console and the weekly digest.
+// Pure functions, no Node or DOM import: this module runs in the browser and in scripts.
+
+import type { Polarity, Sentiment, ThemeId, Urgency } from "../taxonomy.ts";
+
+export interface InsightTheme {
+  theme: ThemeId;
+  polarity: Polarity;
+  quote: string;
+}
+
+export interface InsightReview {
+  id: string;
+  hotel_id: string;
+  date: string;
+  /** 1-based week of the reporting period. */
+  week: number;
+  rating: number;
+  status: "classified" | "queued" | "skipped" | "error";
+  language: string | null;
+  sentiment: Sentiment | null;
+  urgency: Urgency | null;
+  themes: InsightTheme[];
+  summary: string;
+  queue_reasons: string[];
+  /** The review after masking: the only form that leaves the pipeline. */
+  text: string;
+}
+
+export interface Insights {
+  source: { kind: "llm" | "baseline"; model: string | null; effort: string | null; prompt_version: string };
+  group: string;
+  period: { start: string; week_starts: string[] };
+  hotels: { id: string; name: string; city: string }[];
+  themes: { id: ThemeId; label: string }[];
+  reviews: InsightReview[];
+}
+
+export interface Filter {
+  hotel: string; // "all" or a hotel id
+  fromWeek: number;
+  toWeek: number;
+}
+
+export const inScope = (r: InsightReview, f: Filter) =>
+  (f.hotel === "all" || r.hotel_id === f.hotel) && r.week >= f.fromWeek && r.week <= f.toWeek;
+
+/** Only classified reviews feed the figures: a queued review waits for a person, whatever the model said. */
+export const analysed = (r: InsightReview) => r.status === "classified" && r.sentiment !== null;
+const hasNegative = (r: InsightReview) => r.themes.some((t) => t.polarity === "negative");
+
+export interface Kpis {
+  received: number;
+  analysed: number;
+  negativeShare: number | null;
+  alerts: number;
+  queued: number;
+}
+
+export function kpis(reviews: InsightReview[]): Kpis {
+  const done = reviews.filter(analysed);
+  return {
+    received: reviews.length,
+    analysed: done.length,
+    negativeShare: done.length === 0 ? null : done.filter(hasNegative).length / done.length,
+    alerts: reviews.filter((r) => r.urgency === "high").length,
+    queued: reviews.filter((r) => r.status === "queued").length,
+  };
+}
+
+export interface WeekPoint {
+  week: number;
+  analysed: number;
+  negative: number;
+  /** Share of analysed reviews with at least one negative mention; null without reviews. */
+  share: number | null;
+}
+
+export function weeklyNegativeShare(reviews: InsightReview[], fromWeek: number, toWeek: number): WeekPoint[] {
+  const points: WeekPoint[] = [];
+  for (let week = fromWeek; week <= toWeek; week++) {
+    const done = reviews.filter((r) => r.week === week && analysed(r));
+    const negative = done.filter(hasNegative).length;
+    points.push({ week, analysed: done.length, negative, share: done.length === 0 ? null : negative / done.length });
+  }
+  return points;
+}
+
+export interface ThemeBalance {
+  theme: ThemeId;
+  positive: number;
+  negative: number;
+  neutral: number;
+}
+
+export function themeBalance(reviews: InsightReview[], themeIds: readonly ThemeId[]): ThemeBalance[] {
+  const rows = new Map(themeIds.map((t) => [t, { theme: t, positive: 0, negative: 0, neutral: 0 }]));
+  for (const r of reviews.filter(analysed)) for (const t of r.themes) rows.get(t.theme)![t.polarity]++;
+  return [...rows.values()].sort((a, b) => b.negative - a.negative || b.positive - a.positive);
+}
+
+/** Negative mentions per theme and week. */
+export function negativeHeat(reviews: InsightReview[], themeIds: readonly ThemeId[], fromWeek: number, toWeek: number) {
+  const weeks = Array.from({ length: toWeek - fromWeek + 1 }, (_, i) => fromWeek + i);
+  const cells = themeIds.map((theme) => ({
+    theme,
+    counts: weeks.map((week) => reviews.filter((r) => analysed(r) && r.week === week && r.themes.some((t) => t.theme === theme && t.polarity === "negative")).length),
+  }));
+  const max = Math.max(0, ...cells.flatMap((c) => c.counts));
+  return { weeks, cells, max };
+}
+
+export const alerts = (reviews: InsightReview[]) =>
+  reviews.filter((r) => r.urgency === "high").sort((a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id));
+
+export const reviewQueue = (reviews: InsightReview[]) =>
+  reviews.filter((r) => r.status === "queued").sort((a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id));
+
+export function queueReasonCounts(reviews: InsightReview[]): [string, number][] {
+  const counts = new Map<string, number>();
+  for (const r of reviewQueue(reviews)) for (const q of r.queue_reasons) counts.set(q, (counts.get(q) ?? 0) + 1);
+  return [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+}
+
+export interface Mover {
+  theme: ThemeId;
+  thisWeek: number;
+  /** Mean negative mentions over the previous weeks used as the reference (up to four). */
+  reference: number;
+  change: number;
+}
+
+/** Themes whose negative mentions moved most against the mean of the previous four weeks. */
+export function movers(reviews: InsightReview[], themeIds: readonly ThemeId[], week: number, hotel = "all"): Mover[] {
+  const scoped = reviews.filter((r) => analysed(r) && (hotel === "all" || r.hotel_id === hotel));
+  const neg = (theme: ThemeId, w: number) =>
+    scoped.filter((r) => r.week === w && r.themes.some((t) => t.theme === theme && t.polarity === "negative")).length;
+  const previous = [1, 2, 3, 4].map((d) => week - d).filter((w) => w >= 1);
+  return themeIds
+    .map((theme) => {
+      const thisWeek = neg(theme, week);
+      const reference = previous.length === 0 ? 0 : previous.reduce((s, w) => s + neg(theme, w), 0) / previous.length;
+      return { theme, thisWeek, reference, change: thisWeek - reference };
+    })
+    .sort((a, b) => b.change - a.change || a.theme.localeCompare(b.theme));
+}
+
+export const weekLabel = (insights: Insights, week: number) => {
+  const start = insights.period.week_starts[week - 1];
+  return start ? `Week ${week} · ${formatDay(start)}` : `Week ${week}`;
+};
+
+export function formatDay(iso: string): string {
+  const [y, m, d] = iso.split("-").map(Number) as [number, number, number];
+  return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
+}
+
+export const QUEUE_REASON_LABELS: Record<string, string> = {
+  invalid_output: "Invalid output",
+  refusal: "Model refusal",
+  possible_injection: "Possible injection",
+  unsupported_language: "Unsupported language",
+  off_topic: "Off topic",
+  empty_or_noise: "Empty or noise",
+  too_long: "Too long",
+  pii_residual: "Personal data in output",
+  api_error: "API error",
+  low_confidence: "Low confidence",
+};

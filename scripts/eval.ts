@@ -9,15 +9,13 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 import { parseArgs } from "node:util";
-import { classifyBaseline } from "../src/baseline/classify.ts";
+import { baselineResult } from "../src/baseline/result.ts";
 import type { LabelRecord, ReviewRecord } from "../src/data/types.ts";
 import { buildChecks, renderMarkdown, systemMetrics, type EvalReport } from "../src/evals/report.ts";
 import { costAndLatency, firstAttemptRejections, queueRate } from "../src/evals/metrics.ts";
-import { precheck } from "../src/pipeline/guards.ts";
-import { mask } from "../src/pipeline/mask.ts";
 import { DEFAULT_EFFORT, DEFAULT_MODEL, ReplayClient, type Effort, type Recording } from "../src/pipeline/model.ts";
 import { PROMPT_VERSION } from "../src/pipeline/prompt.ts";
-import { runPipeline, type ReviewResult } from "../src/pipeline/run.ts";
+import { runPipeline } from "../src/pipeline/run.ts";
 
 const { values } = parseArgs({
   options: {
@@ -34,31 +32,6 @@ const readJsonl = <T>(path: string): T[] =>
   readFileSync(path, "utf8").trim().split("\n").filter(Boolean).map((l) => JSON.parse(l) as T);
 const reviews = readJsonl<ReviewRecord>("data/reviews.jsonl");
 const labels = readJsonl<LabelRecord>("data/labels.jsonl");
-
-function baselineResult(review: ReviewRecord): ReviewResult {
-  const masked = mask(review.text);
-  const check = precheck(review.text);
-  const called = check.action === "send";
-  return {
-    id: review.id,
-    hotel_id: review.hotel_id,
-    date: review.date,
-    rating: review.rating,
-    status: check.action === "skip_empty" ? "skipped" : called ? "classified" : "queued",
-    masked_text: masked.text,
-    pii_counts: masked.counts,
-    classification: called ? classifyBaseline(masked.text) : null,
-    queue_reasons: check.action === "reject_too_long" ? ["too_long"] : [],
-    injection_detected: false,
-    attempts: 0,
-    first_attempt_valid: null,
-    validation_errors: [],
-    served_model: null,
-    cost_usd: 0,
-    latency_ms: 0,
-    error: null,
-  };
-}
 
 /** Every personal-data string of the labels searched in every recorded request: the leak check on what was sent. */
 function scanRecordings(dir: string, model: string): { found: number; files: number } | null {
