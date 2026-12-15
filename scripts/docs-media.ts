@@ -1,6 +1,6 @@
 // Media for the README and the Pages site, rebuilt from the console build and the rendered video.
 //
-//   npm run console:build && (cd video && npm run render) && npm run docs:media
+//   npm run console:build && npm run video:assets && (cd video && npm ci && npm run render) && npm run docs:media
 //
 // Writes console/public/media/explainer.mp4 (served by Pages), docs/media/explainer.png and two console captures.
 
@@ -12,7 +12,7 @@ import { preview } from "vite";
 const VIDEO = "video/out/guest-feedback-insights.mp4";
 for (const [path, how] of [
   ["dist/index.html", "npm run console:build"],
-  [VIDEO, "cd video && npm run render"],
+  [VIDEO, "npm run video:assets, then cd video && npm ci && npm run render"],
 ] as const) {
   if (!existsSync(path)) {
     console.error(`Missing ${path}: run ${how} first.`);

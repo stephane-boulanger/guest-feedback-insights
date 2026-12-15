@@ -14,6 +14,7 @@
   * { box-sizing: border-box; }
   html { scroll-snap-type: y mandatory; }
   body { margin: 0; }
+  .slide:focus { outline: none; }
   .slide {
     min-height: 100vh; scroll-snap-align: start; padding: 7vh 8vw; display: flex; flex-direction: column;
     justify-content: center; gap: 2.2vh; border-bottom: 1px solid var(--line);
@@ -55,14 +56,14 @@
 <body>
 <main>
 
-<section class="slide" aria-labelledby="s1">
+<section class="slide" tabindex="-1" aria-labelledby="s1">
   <p class="step">Guest Feedback Insights</p>
   <h1 id="s1">From guest reviews in eight languages to figures a hotel team can act on</h1>
-  <p class="lead">A pipeline that masks personal data, classifies each review with Claude, checks every output in code,
+  <p class="lead">A pipeline that masks personal data, classifies the reviews with Claude, checks every output in code,
     and sends to a person what a model should not decide alone. Every hotel, guest and review shown is invented.</p>
 </section>
 
-<section class="slide" aria-labelledby="s2">
+<section class="slide" tabindex="-1" aria-labelledby="s2">
   <p class="step">1 · The problem</p>
   <h2 id="s2">Reviews pile up in many languages; the team needs a short list of what to fix</h2>
   <div class="cols">
@@ -85,7 +86,7 @@
   </div>
 </section>
 
-<section class="slide" aria-labelledby="s3">
+<section class="slide" tabindex="-1" aria-labelledby="s3">
   <p class="step">2 · From 2024 to 2026</p>
   <h2 id="s3">A first version in 2024, rebuilt from scratch and taken further</h2>
   <div class="cols">
@@ -107,29 +108,30 @@
   <p class="note">Independent rebuild: no code, data, template, taxonomy or figure from the 2024 project.</p>
 </section>
 
-<section class="slide" aria-labelledby="s4">
+<section class="slide" tabindex="-1" aria-labelledby="s4">
   <p class="step">3 · Architecture</p>
-  <h2 id="s4">One call per review, between checks that run in code</h2>
+  <h2 id="s4">One request per review, one retry if invalid, between checks that run in code</h2>
   <div class="flow" role="list" aria-label="Pipeline steps">
-    <span role="listitem">Pre-check <b>· no text, over 8,000 chars</b></span>→
-    <span role="listitem">Mask <b>· email, phone, card, IBAN, booking ref, name</b></span>→
+    <span role="listitem">Mask <b>· email, phone, card, IBAN, booking ref, cued name</b></span>→
+    <span role="listitem">Pre-check on the raw text <b>· no text, over 8,000 chars</b></span>→
     <span role="listitem">Injection tripwire</span>→
     <span role="listitem" class="model">Claude Haiku 5.5 <b>· schema-constrained</b></span>→
     <span role="listitem">Validate <b>· quotes found, no personal data</b></span>→
-    <span role="listitem">SQLite → console · weekly e-mail</span>
+    <span role="listitem">SQLite <b>· every result</b></span>
+    <span role="listitem">Console · weekly e-mail <b>· replayed from the recordings</b></span>
   </div>
   <div class="flow" role="list" aria-label="Review queue">
     <span role="listitem" class="queue">Review queue <b>· possible injection, unexpected language, off-topic, low confidence, refusal, invalid twice, too long</b></span>
   </div>
   <ul>
-    <li>Responses are recorded once, then replayed: tests, evals, console and CI run with no key and no network.</li>
+    <li>Responses are recorded once, then replayed: tests, evals, console and CI run with no API key and no model call.</li>
     <li>A budget reserves the worst-case cost before each call: a run stops before it can cross its cap.</li>
   </ul>
 </section>
 
-<section class="slide" aria-labelledby="s5">
+<section class="slide" tabindex="-1" aria-labelledby="s5">
   <p class="step">4 · Evals</p>
-  <h2 id="s5">Three models, the same 528 reviews, one rule written before the runs</h2>
+  <h2 id="s5">Three models, the same 524 reviews, one rule written before the runs</h2>
   <div class="table-wrap" role="region" aria-label="Models compared, as a table" tabindex="0">
   <table>
     <caption class="note" style="text-align:left;caption-side:bottom;padding-top:1vh">Keep the cheapest model that passes every threshold. Opus 5.5 misses calibration: its four theme-set errors all came with high confidence.</caption>
@@ -145,24 +147,24 @@
     high-urgency recall 39 of 39 vs 0.538. The three runs cost $3.83.</p>
 </section>
 
-<section class="slide" aria-labelledby="s6">
+<section class="slide" tabindex="-1" aria-labelledby="s6">
   <p class="step">5 · Guardrails</p>
-  <h2 id="s6">What keeps a wrong output out of the figures</h2>
+  <h2 id="s6">What keeps a wrong output out of the trends</h2>
   <div class="cols">
     <ul>
-      <li><strong>Privacy:</strong> 1,575 recorded requests scanned for the 143 labelled personal values; none found.</li>
+      <li><strong>Privacy:</strong> 1,575 recorded requests scanned for the 143 labelled personal values; none found. A name with no cue is not masked.</li>
       <li><strong>Injection:</strong> 16 labelled injections, 0 hijacked, 16 sent to a person; the model flagged all 16 itself.</li>
     </ul>
     <ul>
       <li><strong>Grounding:</strong> 1,025 of 1,025 accepted quotes found word for word in their review.</li>
-      <li><strong>Queue:</strong> 2.8 % of standard reviews sent to a person, never counted.</li>
+      <li><strong>Queue:</strong> 2.8 % of standard reviews sent to a person, left out of the trends; an urgent one still shows in the alerts.</li>
     </ul>
   </div>
   <p class="note">Honest limit: a keyword tripwire caught 0 of 10 new injection phrasings on a second blind set. It is
     a cheap filter for known phrasings; the model's flag, the schema and the quote check carry the defence.</p>
 </section>
 
-<section class="slide" aria-labelledby="s7">
+<section class="slide" tabindex="-1" aria-labelledby="s7">
   <p class="step">6 · Deploying it for a client</p>
   <h2 id="s7">What changes between a demo and a production run</h2>
   <div class="cols">
@@ -186,7 +188,7 @@
   <p class="note">Before go-live: label a sample of the client's own reviews, and measure on it.</p>
 </section>
 
-<section class="slide" aria-labelledby="s8">
+<section class="slide" tabindex="-1" aria-labelledby="s8">
   <p class="step">7 · Limits</p>
   <h2 id="s8">What this does not show yet</h2>
   <ul>
@@ -206,9 +208,20 @@
   addEventListener("keydown", (e) => {
     const dir = { ArrowRight: 1, ArrowLeft: -1, PageDown: 1, PageUp: -1 }[e.key];
     if (!dir) return;
+    // A focused table wider than the screen scrolls first; the arrow moves the slide once its edge is reached.
+    const wrap = e.target instanceof Element ? e.target.closest(".table-wrap") : null;
+    if (wrap && e.key.startsWith("Arrow")) {
+      const room = dir > 0 ? wrap.scrollWidth - wrap.clientWidth - wrap.scrollLeft : wrap.scrollLeft;
+      if (room > 1) return;
+    }
     e.preventDefault();
-    const now = slides.findIndex((s) => s.getBoundingClientRect().top > -innerHeight / 2);
-    slides[Math.min(Math.max(now + dir, 0), slides.length - 1)].scrollIntoView();
+    // The slide that holds the focus, else the one on screen.
+    const own = e.target instanceof Element ? e.target.closest(".slide") : null;
+    const now = own ? slides.indexOf(own) : slides.findIndex((s) => s.getBoundingClientRect().top > -innerHeight / 2);
+    const next = slides[Math.min(Math.max(now + dir, 0), slides.length - 1)];
+    next.scrollIntoView();
+    // The focus moves with the slide, so it never stays on a slide off screen.
+    next.focus({ preventScroll: true });
   });
 </script>
 </body>

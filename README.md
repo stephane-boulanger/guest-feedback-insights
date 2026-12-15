@@ -7,22 +7,24 @@ review is masked for personal data, classified by Claude into themes with quotes
 or sent to a person. A static console and a weekly e-mail show the result; an evaluation report says how far to trust
 it.
 
-Every hotel, guest and review here is invented by a seeded generator. No real data is used.
+Every hotel, guest and review here is invented. A seeded generator composes the standard and adversarial reviews from
+label cards; the 60 hold-out reviews were written apart, from generated cards. No real data is used.
 
 ## What it does
 
 - **Reads 528 reviews in 8 languages** (6 hotels, 12 weeks) and classifies each into 11 hotel themes, with a polarity,
   an exact quote from the review for every theme, an overall sentiment, an urgency and an English summary.
 - **Masks personal data before any model call**: e-mail, phone, card, IBAN, booking reference and names introduced by
-  a cue ("my name is", "in the name of", an honorific). The model never sees them, and the eval checks every recorded request for them.
+  a cue ("my name is", "in the name of", an honorific). A name with no cue gets through (see Limits); the eval checks
+  every recorded request for the 143 labelled personal values and finds none.
 - **Validates every output in code**: schema and enums, at most four distinct themes, each quote found word for word
   in the review, no personal data left in quotes or summary. An invalid output gets one retry, then goes to a person.
 - **Routes what a model should not decide alone** to a review queue: possible injection, unexpected language, off-topic,
   low confidence, refusal, invalid output, text over 8,000 characters.
 - **Shows it**: a console with trends per theme and hotel, high-urgency alerts, the queue, a step-by-step trace of any
   review and a sandbox that masks and routes your own text in the browser; a weekly e-mail digest; an Evals view.
-- **Measures it** against a keyword baseline and written thresholds, on recorded responses replayed offline: no key
-  and no network to run the tests, the evals, the console or the CI.
+- **Measures it** against a keyword baseline and written thresholds, on recorded responses replayed offline: no API
+  key and no model call to run the tests, the evals, the console or the CI.
 
 ## Demo
 
@@ -59,16 +61,18 @@ npm run console:dev
 
 ```mermaid
 flowchart LR
-  A[Guest review] --> B["Pre-check<br/>no text · over 8,000 chars"]
-  B --> C["Mask personal data<br/>email · phone · card · IBAN · booking ref · name"]
-  C --> D[Injection tripwire]
+  A[Guest review] --> C["Mask personal data<br/>email · phone · card · IBAN · booking ref · cued name"]
+  C --> B["Pre-check on the raw text<br/>no text: skipped · over 8,000 chars: queued"]
+  B --> D[Injection tripwire]
   D --> E["Claude Haiku 5.5<br/>structured output"]
   E --> F["Validate in code<br/>schema · quotes in the review · no personal data"]
-  F -->|counted| G[(SQLite)]
+  F -->|valid| K[Classified]
   F -->|flag · invalid twice · refusal| Q[Review queue]
   B -->|too long| Q
-  G --> H[Console]
-  G --> I[Weekly e-mail]
+  K --> G[("SQLite<br/>every result")]
+  Q --> G
+  K --> H["Console · weekly e-mail<br/>trends from classified reviews"]
+  Q --> H
   R[(recordings/)] -. replay, no key .-> E
 ```
 
@@ -82,8 +86,9 @@ flowchart LR
 | `console/` | React and Vite, static, served by GitHub Pages |
 | `video/` | Remotion and Three.js sources of the explainer; every figure comes from the reports |
 
-The model call is one request per review: the prompt is cached, the output is constrained by a schema, effort is
-`low`. A budget reserves the worst-case cost before each call, so a run stops before it can cross its cap.
+One request per review, and one retry when the output is invalid: on the recorded run, 524 reviews took 527 requests.
+The prompt is cached, the output is constrained by a schema, effort is `low`. The console and the e-mail are built by
+replaying the recordings; `npm run classify` writes every result, queued and skipped ones included, to SQLite. A budget reserves the worst-case cost before each call, so a run stops before it can cross its cap.
 
 ## Evals
 
@@ -119,13 +124,14 @@ Against the keyword baseline, Haiku 5.5 ([full report](docs/eval-report.md)):
 
 ## Guardrails
 
-- **Personal data never reaches the model.** Masking runs first; the eval scans all 1,575 recorded requests for the
-  143 labelled personal values and finds none.
+- **Labelled personal data did not reach the model.** Masking runs first; the eval scans all 1,575 recorded requests
+  for the 143 labelled personal values and finds none. A name with no cue is not masked (see Limits).
 - **A review is data, not an instruction.** The prompt says so, the schema leaves an injection nothing to call, every
   quote must exist in the review, and a review the model flags as a possible injection waits for a person. All three
   models flagged the 16 labelled injections themselves.
-- **No figure from an unchecked output.** Invalid output, refusal, low confidence, unexpected language or off-topic
-  text goes to the queue and is never counted.
+- **Unchecked outputs stay out of the trends.** Invalid output, refusal, low confidence, unexpected language or
+  off-topic text goes to the queue: it is left out of the trends and complaint shares until a person decides. A queued
+  review marked high urgency still shows in the alerts (5 of the 39), so a person sees it the same day.
 - **Cost is capped before it is spent**, with prices dated in `src/pipeline/pricing.ts`; the three runs cost $3.83.
 - **Replay by default.** The CI, the console and the evals use the committed recordings; the CI fails when they no
   longer pass the thresholds.
