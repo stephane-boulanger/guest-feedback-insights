@@ -1,8 +1,14 @@
 # Default gitleaks rules, plus one exception: the replay key of a recording is the SHA-256 of its request, not a secret.
+# The exception applies to one rule, in recording files only, and to that exact line.
 [extend]
 useDefault = true
 
-[allowlist]
+[[rules]]
+id = "generic-api-key"
+
+[[rules.allowlists]]
 description = "Replay keys in recordings/: a 64-character SHA-256 hash on its own JSON line"
+condition = "AND"
+paths = ['''^recordings/[^/]+/[^/]+\.json$''']
 regexTarget = "line"
 regexes = ['''^\s*"key": "[0-9a-f]{64}",$''']
