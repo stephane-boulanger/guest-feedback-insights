@@ -2,7 +2,7 @@
 //
 //   npm run console:build && npm run video:assets && (cd video && npm ci && npm run render) && npm run docs:media
 //
-// Writes console/public/media/explainer.mp4 (served by Pages), docs/media/explainer.png and two console captures.
+// Writes console/public/media/explainer.mp4 (served by Pages), docs/media/explainer.png and three console captures.
 
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync } from "node:fs";
@@ -37,6 +37,8 @@ await page.locator(".card", { hasText: "Trace a review" }).screenshot({ path: "d
 await page.goto("http://localhost:4178/#evals");
 await page.waitForSelector(".choice-table");
 await page.locator(".card", { hasText: "models, one rule" }).screenshot({ path: "docs/media/models.png" });
+await page.goto("http://localhost:4178/#ask");
+await page.locator("ol.ask-trace").screenshot({ path: "docs/media/ask.png" });
 await browser.close();
 server.httpServer.close();
-console.log("Media: console/public/media/explainer.mp4, docs/media/{explainer,trace,models}.png");
+console.log("Media: console/public/media/explainer.mp4, docs/media/{explainer,trace,models,ask}.png");

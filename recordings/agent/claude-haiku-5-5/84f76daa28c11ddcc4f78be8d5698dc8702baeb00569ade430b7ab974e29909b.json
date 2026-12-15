@@ -1,0 +1,35 @@
+{
+  "key": "84f76daa28c11ddcc4f78be8d5698dc8702baeb00569ade430b7ab974e29909b",
+  "prompt_version": "a2",
+  "question_id": "q-top-complaint",
+  "recorded_at": "2026-12-15T21:00:10.839Z",
+  "response": {
+    "stop_reason": "tool_use",
+    "refusal_category": null,
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_01VgoWzcMuPe8NNfkHWjJi52",
+        "name": "answer",
+        "input": {
+          "status": "answered",
+          "answer": "Room comfort draws the most complaints by volume: across all six hotels in weeks 1 to 12 it has 52 negative mentions out of 123 (42.3% negative). Staff & service has 54 negative mentions, the highest count, but from 134 mentions (40.3% negative), so the sorted list puts it first by negatives. Food & beverage follows with 48 negatives (40% of 120). By negative share, Safety & health is the worst at 63.6% (21 of 33), and Wi-Fi & tech is next at 48.3% (29 of 60), though both are smaller groups. Counts cover classified reviews only; reviews waiting for a person are excluded."
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 857,
+        "output": 285,
+        "cache_read": 3692,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00026512,
+    "latency_ms": 2035
+  }
+}

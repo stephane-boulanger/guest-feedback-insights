@@ -29,6 +29,7 @@ jobs:
       # Fails when a committed recording is missing or a written threshold is missed.
       - name: Evaluation (offline replay)
         run: npm run eval -- --strict --report out/eval-report.md
+      # Also replays the agent's 12 recorded questions and fails when one of its written thresholds is missed.
       - run: npm run console:build
       - run: npx playwright install --with-deps chromium
       - run: npm run e2e

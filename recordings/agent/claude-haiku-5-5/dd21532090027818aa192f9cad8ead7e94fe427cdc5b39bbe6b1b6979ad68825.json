@@ -1,0 +1,35 @@
+{
+  "key": "dd21532090027818aa192f9cad8ead7e94fe427cdc5b39bbe6b1b6979ad68825",
+  "prompt_version": "a2",
+  "question_id": "q-queue",
+  "recorded_at": "2026-12-15T21:00:29.518Z",
+  "response": {
+    "stop_reason": "tool_use",
+    "refusal_category": null,
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_01UTrustkU992U9DpCKQtUjF",
+        "name": "answer",
+        "input": {
+          "status": "answered",
+          "answer": "40 reviews are waiting for a person and are not counted in the figures. By reason: possible injection 17, low confidence 12, unsupported language 8, off topic 3, empty or noise 1, too long 1. The reason counts listed do not add up to the 40 total, so some reviews may carry more than one reason.\n\nSeveral queued reviews describe urgent issues and need a human read: bed bugs [adv-21], cockroaches [adv-01], an unrefunded double charge [adv-09], and an air conditioner not fixed after two reports [adv-25]."
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 2340,
+        "output": 246,
+        "cache_read": 3692,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00039392,
+    "latency_ms": 1239
+  }
+}

@@ -90,7 +90,7 @@ function piiSummary(pii: Partial<Record<PiiKind, number>>): string {
   return parts.length === 0 ? "No personal data found" : `Masked: ${parts.join(", ")}`;
 }
 
-function Check({ state, children }: { state: CheckState; children: ReactNode }) {
+export function Check({ state, children }: { state: CheckState; children: ReactNode }) {
   const icon = { pass: "✓", warn: "⚠", stop: "■", info: "•" }[state];
   const word = { pass: "Passed", warn: "Flagged", stop: "Stopped", info: "Note" }[state];
   return (

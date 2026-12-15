@@ -1,0 +1,35 @@
+{
+  "key": "a9fc9146e3673020ce54b88fe668a3fb9285a1cf34f26b5a88e92e26ba8df5b1",
+  "prompt_version": "a2",
+  "question_id": "q-breakfast-lyon",
+  "recorded_at": "2026-12-15T21:00:58.661Z",
+  "response": {
+    "stop_reason": "tool_use",
+    "refusal_category": null,
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_0186xJ9MeVdQMaeWbMHiVHLx",
+        "name": "answer",
+        "input": {
+          "status": "answered",
+          "answer": "Better. Food & beverage (the theme that covers breakfast) at Lyon was mostly negative early on: weeks 1–5 had 2, 2, 3, 3 and 3 negative mentions. From week 6 negatives dropped to 0 and stayed at 0 through week 11. Week 12 had 1 negative and 3 positive mentions. The improvement therefore dates from week 6 (starting 2026-10-26). Caveat: the data is by theme, not breakfast alone, and the weekly counts are small."
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 807,
+        "output": 238,
+        "cache_read": 3692,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0043632,
+    "latency_ms": 2173
+  }
+}

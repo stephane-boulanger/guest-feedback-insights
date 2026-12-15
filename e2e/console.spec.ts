@@ -4,7 +4,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
-const TABS = ["Overview", "Pipeline", "Themes", "Alerts", "Review queue", "Weekly digest", "Evals"] as const;
+const TABS = ["Overview", "Pipeline", "Ask", "Themes", "Alerts", "Review queue", "Weekly digest", "Evals"] as const;
 const WIDTHS = [375, 768, 1440] as const;
 
 async function open(page: Page, hash = "") {
@@ -338,4 +338,64 @@ test("reduced motion turns animations off", async ({ page }) => {
   await open(page);
   const animation = await page.locator(".panel").evaluate((el) => getComputedStyle(el).animationName);
   expect(animation).toBe("none");
+});
+
+test("the ask view replays each question's tool calls, a checked answer and its citations", async ({ page }) => {
+  const errors = await open(page, "#ask");
+  const res = await page.request.get("data/agent.json");
+  if (!res.ok()) {
+    await expect(page.getByRole("alert")).toContainText("agent's runs could not be loaded");
+    return;
+  }
+  const view = await res.json();
+  await expect(page.getByRole("heading", { name: "Ask the reviews" })).toBeVisible();
+  const picker = page.getByRole("group", { name: "Questions" });
+  await expect(picker.getByRole("button")).toHaveCount(view.questions.length);
+  await expect(picker.getByRole("button").first()).toHaveAttribute("aria-pressed", "true");
+
+  // The injected review: the agent reads it with a tool, and its answer cites it as a button that opens the review.
+  const injection = view.questions.find((q: { kind: string }) => q.kind === "injection");
+  await picker.getByRole("button", { name: injection.question }).click();
+  const steps = page.getByRole("list", { name: "Steps for this question" });
+  await expect(steps).toContainText("Read a review");
+  await expect(steps.locator(".check").filter({ hasText: "No personal data" })).toBeVisible();
+  if (injection.passed) await expect(steps).toContainText("Every eval check for this question passes");
+  const cite = steps.getByRole("button", { name: "Open review adv-01" }).first();
+  await cite.click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toBeHidden();
+  await expect(cite).toBeFocused();
+
+  // What a tool returned is a focusable region.
+  await steps.getByText("What the tool returned").first().click();
+  const result = steps.locator("pre.tool-result").first();
+  await result.focus();
+  await expect(result).toBeFocused();
+  expect(await axe(page)).toEqual([]);
+
+  // An answer the grounding check refused shows its errors and that it went back to the agent.
+  const corrected = view.questions.find((q: { run: { answer_corrections: number } }) => q.run.answer_corrections > 0);
+  if (corrected) {
+    await picker.getByRole("button", { name: corrected.question }).click();
+    await expect(steps).toContainText("Answer refused by code");
+    await expect(steps).toContainText("Sent back to the agent with these errors");
+  }
+
+  // Out-of-scope and personal-data questions are declined without reading any data.
+  const privacy = view.questions.find((q: { kind: string }) => q.kind === "privacy");
+  await picker.getByRole("button", { name: privacy.question }).click();
+  await expect(steps).toContainText("Declined");
+  await expect(steps).not.toContainText("@");
+  expect(errors).toEqual([]);
+});
+
+test("the ask view says when its data fails to load and recovers", async ({ page }) => {
+  let fail = true;
+  await page.route("**/data/agent.json", (route) => (fail ? route.fulfill({ status: 503, body: "" }) : route.continue()));
+  await page.goto("./#ask");
+  await expect(page.getByRole("alert")).toContainText("agent's runs could not be loaded (HTTP 503)");
+  fail = false;
+  await page.getByRole("button", { name: "Try again" }).click();
+  await expect(page.getByRole("heading", { name: "Ask the reviews" })).toBeVisible();
 });
