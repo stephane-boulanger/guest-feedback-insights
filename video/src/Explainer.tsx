@@ -186,9 +186,12 @@ const Dot = ({ color }: { color: string }) => (
 const Classification = () => {
   const f = useCurrentFrame();
   const u = DATA.urgent;
+  // Three themes fit above the footer with their quotes in full; any further theme is counted, not hidden.
+  const shown = u.themes.slice(0, 3);
+  const more = u.themes.length - shown.length;
   return (
     <Scene len={T.sort - T.classify}>
-      <Header step="3 · Classification" title="Each review becomes validated, structured data" />
+      <Header step="3 · Classification" title="One review, as validated structured data" />
       <Panel style={{ position: "absolute", left: 120, top: 300, width: 680, font: `400 32px/1.6 ${FONT}`, ...rise(f, 8) }}>{u.text}</Panel>
       <div style={{ position: "absolute", left: 880, right: 120, top: 300 }}>
         <Field label="Language" at={30}>
@@ -203,15 +206,22 @@ const Classification = () => {
             {u.urgency === "high" ? "⚠ High" : capital(u.urgency ?? "unknown")}
           </span>
         </Field>
-        {u.themes.map((t, i) => (
+        {shown.map((t, i) => (
           <Field key={i} label={i === 0 ? "Themes" : ""} at={58 + i * 10}>
             <Dot color={polarityColor(t.polarity)} />
             {DATA.themeLabels[DATA.themeIds.indexOf(t.theme)]} · {t.polarity}
-            <div style={{ font: `italic 400 22px/1.4 ${FONT}`, color: C.ink2, marginTop: 2, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+            <div style={{ font: `italic 400 22px/1.4 ${FONT}`, color: C.ink2, marginTop: 2 }}>
               “{t.quote}”
             </div>
           </Field>
         ))}
+        {more > 0 && (
+          <Field label="" at={58 + shown.length * 10}>
+            <span style={{ font: `400 24px ${FONT}`, color: C.ink2 }}>
+              +{more} more theme{more === 1 ? "" : "s"}, in the console
+            </span>
+          </Field>
+        )}
       </div>
       <Footer at={110}>Every quote must be found in the review. An invalid answer is retried once, then sent to a person.</Footer>
     </Scene>
@@ -223,7 +233,7 @@ const Sorted = () => {
   const middle = (DATA.themeLabels.length - 1) / 2;
   return (
     <Scene len={T.console - T.sort}>
-      <Header step="3 · Classification" title="Every review, sorted by theme" />
+      <Header step="3 · Classification" title="Reviews grouped by theme" sub={`A sample of ${DATA.cards.length} of the ${DATA.classifiedWithThemes} classified reviews with a theme, each placed under its first theme.`} />
       <div style={{ position: "absolute", right: 120, top: 120, display: "flex", gap: 28, font: `500 26px ${FONT}`, ...rise(f, 20) }}>
         {[
           ["Praise", C.pos],
@@ -276,6 +286,10 @@ const Console = () => {
         if (local < -20 || local > each + 20) return null;
         const enter = interpolate(local, [-10, 14], [0, 1], { ...clamp, easing: ease });
         const leave = i === SHOTS.length - 1 ? 0 : interpolate(local, [each - 14, each + 10], [0, 1], { ...clamp, easing: ease });
+        // Captions never overlap: the outgoing one is gone before the incoming one appears.
+        const captionIn = i === 0 ? enter : interpolate(local, [10, 24], [0, 1], clamp);
+        const captionOut = i === SHOTS.length - 1 ? 0 : interpolate(local, [each - 24, each - 10], [0, 1], clamp);
+        const caption = Math.min(captionIn, 1 - captionOut);
         return (
           <div key={shot.file} style={{ position: "absolute", left: 0, right: 0, top: 250, perspective: 2400, display: "flex", justifyContent: "center" }}>
             <div
@@ -285,8 +299,18 @@ const Console = () => {
                 opacity: Math.min(enter, 1 - leave),
               }}
             >
-              <Img src={staticFile(shot.file)} style={{ width: 1120, borderRadius: 14, border: `1px solid ${C.hairline}`, boxShadow: "0 30px 80px rgba(0,0,0,0.55)" }} />
-              <div style={{ font: `400 26px/1.4 ${FONT}`, color: C.ink2, marginTop: 22, textAlign: "center" }}>{shot.caption}</div>
+              <Img
+                src={staticFile(shot.file)}
+                style={{
+                  width: 1120,
+                  borderRadius: 14,
+                  border: `1px solid ${C.hairline}`,
+                  boxShadow: "0 30px 80px rgba(0,0,0,0.55)",
+                  // The capture is a window on a longer page: it fades out at its lower edge instead of cutting a line.
+                  maskImage: "linear-gradient(to bottom, black 82%, transparent)",
+                }}
+              />
+              <div style={{ font: `400 26px/1.4 ${FONT}`, color: C.ink2, marginTop: 22, textAlign: "center", opacity: caption }}>{shot.caption}</div>
             </div>
           </div>
         );
@@ -314,14 +338,15 @@ const Bar = ({ value, color, at, label }: { value: number | null; color: string;
 const Evals = () => {
   const f = useCurrentFrame();
   const { baseline, llm, model } = DATA.evals;
+  const pop = DATA.evals.populations;
   const rows = [
-    ["Theme F1, hold-out", baseline?.themesHoldout ?? null, llm?.themesHoldout ?? null],
-    ["Sentiment accuracy", baseline?.sentiment ?? null, llm?.sentiment ?? null],
-    ["High-urgency recall", baseline?.urgencyRecall ?? null, llm?.urgencyRecall ?? null],
+    ["Theme F1", `${pop.holdout}-review hold-out, written apart`, baseline?.themesHoldout ?? null, llm?.themesHoldout ?? null],
+    ["Sentiment accuracy", `${pop.standard} standard reviews`, baseline?.sentiment ?? null, llm?.sentiment ?? null],
+    ["High-urgency recall", `${pop.urgent} urgent reviews, all sets`, baseline?.urgencyRecall ?? null, llm?.urgencyRecall ?? null],
   ] as const;
   return (
     <Scene len={T.outro - T.evals}>
-      <Header step="5 · Evaluation" title="Measured against a keyword baseline" sub="On a hold-out written from cards by an independent author, never used to tune the prompt." />
+      <Header step="5 · Evaluation" title="Measured against a keyword baseline" sub="Same labels for both systems; each line names the reviews it covers." />
       <div style={{ position: "absolute", left: 120, top: 400, display: "flex", gap: 32, font: `500 24px ${FONT}`, ...rise(f, 14) }}>
         <span>
           <Dot color={C.neutral} />
@@ -333,9 +358,12 @@ const Evals = () => {
         </span>
       </div>
       <div style={{ position: "absolute", left: 120, top: 470, right: 120 }}>
-        {rows.map(([label, base, ours], i) => (
+        {rows.map(([label, population, base, ours], i) => (
           <div key={label} style={{ display: "flex", alignItems: "center", padding: "18px 0", borderTop: `1px solid ${C.hairline}`, ...rise(f, 20 + i * 8) }}>
-            <div style={{ width: 380, flex: "none", font: `500 28px ${FONT}` }}>{label}</div>
+            <div style={{ width: 380, flex: "none", font: `500 28px ${FONT}` }}>
+              {label}
+              <div style={{ font: `400 20px/1.3 ${FONT}`, color: C.ink2, marginTop: 4 }}>{population}</div>
+            </div>
             <div style={{ display: "grid", gap: 8 }}>
               <Bar value={base} color={C.neutral} at={30 + i * 8} label="Baseline" />
               <Bar value={ours} color={C.pos} at={40 + i * 8} label={model ?? "Model"} />
