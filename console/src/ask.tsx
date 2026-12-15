@@ -89,8 +89,8 @@ function AskView({ v, data, onOpen }: { v: AgentView; data: Insights; onOpen: (r
         {q ? <Run key={q.id} q={q} data={data} onOpen={onOpen} /> : <p className="empty">No recorded question.</p>}
         <p className="meta ask-scope">
           What code checks: every cited review was returned by a tool; every figure appears in a tool result or the question
-          (week numbers only when named as such); every quote is found word for word in a guest&apos;s text, in the cited
-          review when one follows; no personal data that the masking rules detect. These are evidence checks, not proof that
+          (week numbers only when named as such); every quote is found word for word in a guest&apos;s text, and in the review
+          cited after it in the same sentence; no personal data that the masking rules detect. These are evidence checks, not proof that
           each sentence is right. Over the {v.questions.length} eval questions:
         </p>
         <div className="stats">

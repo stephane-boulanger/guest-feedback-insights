@@ -37,6 +37,9 @@ export interface VideoData {
     model: string;
     question: string;
     tools: { title: string; input: string }[];
+    /** The answer's key facts, read from its text: the hotel it names and the counts it gives by week. */
+    facts: { hotel: string; measure: string; weeks: { week: number; n: number }[] } | null;
+    /** The answer's first sentence, shown when its key facts cannot be read. */
     answer: string;
     checks: string[];
     correct: number;

@@ -101,10 +101,17 @@ function toolInput({ from_week, to_week, ...rest }: Record<string, unknown>): st
   if (from_week !== undefined) parts.push(`weeks ${String(from_week)}–${String(to_week)}`);
   return parts.join(" · ");
 }
-function excerpt(answer: string): string {
-  const sentences = answer.split(/\n+/)[0]!.split(/(?<=[.!?])\s+/);
-  const weekly = sentences.find((s) => /\d+ in week \d+/.test(s));
-  return weekly && weekly !== sentences[0] ? `${sentences[0]} … ${weekly}` : sentences[0]!;
+/**
+ * Six seconds hold a few facts, not two sentences: the hotel the answer names and the counts it gives by week, read from
+ * its text ("3 in week 9"). The console shows the whole answer.
+ */
+function keyFacts(answer: string): NonNullable<VideoData["agent"]>["facts"] {
+  const first = answer.split(/\n+/)[0]!;
+  const hotel = insights.hotels.map((h) => h.name).find((name) => first.includes(name));
+  const sentence = first.split(/(?<=[.!?])\s+/).find((s) => /\d+ in week \d+/.test(s));
+  if (!hotel || !sentence) return null;
+  const weeks = [...sentence.matchAll(/(\d+) in week (\d+)/g)].map((m) => ({ week: Number(m[2]), n: Number(m[1]) }));
+  return { hotel, measure: /negative mentions/i.test(sentence) ? "Negative mentions" : "Mentions", weeks };
 }
 const agent: VideoData["agent"] =
   agentView && firstQuestion?.run.answer && firstQuestion.run.grounding
@@ -117,8 +124,8 @@ const agent: VideoData["agent"] =
             title: TOOL_TITLES[s.tool] ?? s.tool,
             input: toolInput(s.input as Record<string, unknown>),
           })),
-        // Six seconds hold two sentences: the answer's first one, and the first that gives counts by week.
-        answer: excerpt(firstQuestion.run.answer.answer),
+        facts: keyFacts(firstQuestion.run.answer.answer),
+        answer: firstQuestion.run.answer.answer.split(/\n+/)[0]!.split(/(?<=[.!?])\s+/)[0]!,
         checks: [
           `${plural(firstQuestion.run.grounding.citations.length, "cited review")}, each returned by a tool`,
           describeFigures(

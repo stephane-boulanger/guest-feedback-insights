@@ -409,10 +409,12 @@ const Ask = () => {
             ))}
           </div>
           <div style={{ position: "absolute", left: 960, right: 120, top: 262 }}>
-            <div style={{ font: `500 21px ${FONT}`, color: C.ink2, marginBottom: 12, ...rise(f, 40) }}>Excerpt · evidence checks on the full answer, not fact-checking</div>
+            <div style={{ font: `500 21px ${FONT}`, color: C.ink2, marginBottom: 12, ...rise(f, 40) }}>
+              {a.facts ? "Key facts of the recorded answer" : "From the recorded answer"} · evidence checks on the full answer, not fact-checking
+            </div>
             <div
               style={{
-                font: `400 30px/1.45 ${FONT}`,
+                font: `400 30px/1.4 ${FONT}`,
                 padding: "22px 28px",
                 borderRadius: 16,
                 background: C.surface,
@@ -421,7 +423,22 @@ const Ask = () => {
                 ...rise(f, 40),
               }}
             >
-              {a.answer}
+              {a.facts ? (
+                <>
+                  <div style={{ font: `650 40px ${FONT}` }}>{a.facts.hotel}</div>
+                  <div style={{ font: `400 24px ${FONT}`, color: C.ink2, marginTop: 14 }}>{a.facts.measure}</div>
+                  <div style={{ display: "flex", gap: 44, marginTop: 6 }}>
+                    {a.facts.weeks.map((w) => (
+                      <div key={w.week} style={{ display: "flex", alignItems: "baseline", gap: 12 }}>
+                        <span style={{ font: `400 26px ${FONT}`, color: C.ink2 }}>Week {w.week}</span>
+                        <span style={{ font: `650 48px ${FONT}` }}>{w.n}</span>
+                      </div>
+                    ))}
+                  </div>
+                </>
+              ) : (
+                a.answer
+              )}
             </div>
             {a.checks.map((c, i) => (
               <div key={c} style={{ font: `500 25px ${FONT}`, marginTop: 14, display: "flex", gap: 14, ...rise(f, 64 + i * 7, 10) }}>
