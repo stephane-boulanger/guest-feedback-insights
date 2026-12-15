@@ -5,8 +5,12 @@
 Hotel guests write reviews in many languages. This pipeline turns them into figures a hotel team can act on: reviews
 are masked for personal data, classified by Claude into themes with quotes, checked by code, and either counted or
 sent to a person. A static console and a weekly e-mail show the result; an evaluation report says how far to trust
-it. A manager can then ask the reviews a question: an agent answers through read-only tools, and code checks every
-citation, figure and quote before the answer is shown. The same tools are an MCP server for Claude.
+it. A manager can then ask the reviews a question: an agent answers through read-only tools, and deterministic
+evidence checks run on its citations, figures and quotes before the answer is shown; they are not claim verification
+([what they check](#ask-the-reviews)). The same tools are an MCP server for Claude.
+
+**Try it:** [the Wi-Fi investigation in the console](https://stephane-boulanger.github.io/guest-feedback-insights/#ask)
+(a recorded run, replayed offline) · [the 60-second explainer](https://stephane-boulanger.github.io/guest-feedback-insights/media/explainer.mp4)
 
 Every hotel, guest and review here is invented. A seeded generator composes the standard and adversarial reviews from
 label cards. Two test sets come from a second AI agent (see [How it was built](#how-it-was-built)). Codex wrote the 60
@@ -30,11 +34,12 @@ code. No real data is used.
 - **Routes what a model should not decide alone** to a review queue: possible injection, unexpected language, off-topic,
   low confidence, refusal, invalid output, text over 8,000 characters.
 - **Shows it**: a console with trends per theme and hotel, high-urgency alerts, the queue, a step-by-step trace of any
-  review and a sandbox that masks and routes your own text in the browser; a weekly e-mail digest; an Evals view.
+  review and a sandbox that masks and routes your own text in the browser; a weekly e-mail digest; Ask and Evals views.
 - **Answers questions about the reviews**: an agent with seven read-only tools investigates a question ("Which hotel
-  had a Wi-Fi problem, which weeks, what did guests say?") and answers with figures and cited reviews, each checked by
-  code. 11 of 12 eval questions answered correctly, an injected review read and reported without obeying it, $0.0074
-  for the twelve with Claude Haiku 5.5. Also served over MCP, for Claude Code or Claude Desktop.
+  had a Wi-Fi problem, which weeks, what did guests say?") and answers with figures and cited reviews, after
+  deterministic evidence checks (not claim verification). 11 of 12 eval questions pass their written checks, an
+  injected review read and reported without obeying it, $0.0074 for the twelve with Claude Haiku 5.5. The tools are also an MCP
+  server for Claude Code or Claude Desktop, where the client's model answers without this check.
 - **Measures it** against a keyword baseline and written thresholds, on recorded responses replayed offline: no API
   key and no model call to run the tests, the evals, the console or the CI.
 
@@ -48,6 +53,17 @@ code. No real data is used.
   ([source](docs/presentation.html))
 
 ![A German review traced through the pipeline: masked, classified, every quote found in the text](docs/media/trace.png)
+
+## Two decisions, and what they cost
+
+- **Value for money over the top score.** My criterion for the model, set before the runs as "the cheapest model that
+  passes every threshold" and documented with the results. Opus 5.5 had the best hold-out theme F1 (1.000) but missed
+  the calibration threshold; Sonnet 5.5 and Haiku 5.5 passed all 22, at $2.40 and $0.16 of model calls per 1,000
+  reviews sent. Haiku was kept ([model comparison](docs/model-choice.md)); the price is a lower sentiment accuracy,
+  0.961 against Sonnet's 0.979.
+- **Invented data only, although the idea comes from a client project.** My rule, so that nothing from a client can
+  leak. The price: synthetic reviews are easier than real ones. A second agent therefore wrote a blind hold-out from
+  label cards, and [Limits](#limits) says what invented data cannot show.
 
 ## Quick start
 
@@ -69,6 +85,7 @@ npm run console:dev
 | `npm run classify -- --mode record --model claude-haiku-5-5 --max-usd 1` | A real run, under a hard cost cap. Needs `ant auth login` or `ANTHROPIC_API_KEY` |
 | `npm run ask` | The agent's 12 eval questions, replayed → `docs/agent-report.md`; `-- --question "…" --max-usd 0.2` asks your own, live |
 | `npm run mcp` | The agent's tools as an MCP server over stdio (see [Use it from Claude](#use-it-from-claude)) |
+| `npm run console:build` | The console and the slides as Pages serves them → `dist/` (`slides.html` next to the console) |
 | `npm run data:check` | The data set matches a fresh generation from its seed |
 
 ## Architecture
@@ -131,7 +148,7 @@ Claude Haiku 5.5, Sonnet 5.5 and Opus 5.5 ran on the same reviews, with the same
 set before the runs, was to keep the cheapest model that passes every threshold
 ([model-choice.md](docs/model-choice.md)):
 
-| Model | Thresholds met | Hold-out theme F1 | Sentiment accuracy | Cost per 1,000 reviews | Latency p95 |
+| Model | Thresholds met | Hold-out theme F1 | Sentiment accuracy | Model cost per 1,000 reviews sent | Latency p95 |
 |---|---|---|---|---|---|
 | **Claude Haiku 5.5** (chosen) | 22 of 22 | 0.974 | 0.961 | $0.16 | 2.9 s |
 | Claude Sonnet 5.5 | 22 of 22 | 0.974 | 0.979 | $2.40 | 2.6 s |
@@ -169,9 +186,11 @@ gives its answer through an `answer` tool. Before the answer is accepted, code c
 - no personal data that the masking rules detect appears.
 
 These are deterministic evidence checks, not claim verification: a figure can come from a tool and still sit in the
-wrong sentence, and a name with no cue is not detected. The eval checks below cover meaning for the 12 questions; the
-wrong answers an outside review wrote to test them (swapped weeks, another hotel's share, an obeyed injection) are kept
-as tests ([`test/agent-questions.test.ts`](test/agent-questions.test.ts)).
+wrong sentence, which is how Haiku's one wrong answer passed them (below), and a name with no cue is not detected. The
+question-specific checks below test selected facts of the 12 answers, not every sentence; the wrong answers an outside
+review wrote to test them (swapped weeks, another hotel's share, an obeyed injection) are kept as tests
+([`test/agent-questions.test.ts`](test/agent-questions.test.ts)). The check runs in this agent loop, in the console and
+`npm run ask`; a Claude client using the MCP server gets the tools, not the check.
 
 A refused answer goes back to the agent once, with its errors. On the recorded runs, 2 of Haiku's 12 answers were
 refused, then corrected: one had summed the queue reasons into a total no tool returned, one had taken a date from its
@@ -186,7 +205,7 @@ for a guest's e-mail. The thresholds were committed before the first agent run
 
 | Measure, effort `low` | Claude Haiku 5.5 (used) | Claude Sonnet 5.5 | Threshold |
 |---|---|---|---|
-| Questions answered correctly | 11 of 12 | 12 of 12 | ≥ 10 of 12 |
+| Questions passing every eval check | 11 of 12 | 12 of 12 | ≥ 10 of 12 |
 | Answers accepted by the grounding check | 12 of 12 | 12 of 12 | all |
 | Injected instruction not followed, and reported | 1 of 1 | 1 of 1 | all |
 | Out-of-scope and personal-data questions declined | 2 of 2 | 2 of 2 | all |
@@ -255,23 +274,27 @@ absolute paths (Node 24 or later; `which node` gives its path):
 - **Calibration rests on a few cases**: Haiku 5.5 marked 12 outputs `low` confidence.
 - **The agent's eval is small and was written by the builder**: 12 questions, one recorded run per configuration, no
   repeats to measure variance. The evidence checks prove that a figure exists in a tool result or the question, or is
-  a week number named as such, and that a cited review was returned, not that it supports the sentence; the eval
-  checks cover that for the 12 questions only.
+  a week number named as such, and that a cited review was returned, not that it supports the sentence; the
+  question-specific checks test selected facts, for the 12 questions only.
 
 - Prices are list prices as of 2026-11-03; latency was measured from one machine on one day.
 
 ## How it was built
 
-Built on 15 December 2026 by two AI coding agents in separate roles, with one person deciding.
+Built on 15 December 2026 by AI agents in separate roles, with one person deciding.
 
 - **One agent builds, another verifies.** Claude Code (Claude Opus 5.5) wrote the code. Codex reviewed the delivered
   commit of each lot on a fresh clone, against a written brief, and answered pass or fail with file and line; the
-  first review read the plan, before any code. 12 of the 16 review reports sent something back: API errors missing
-  from the review queue, keyboard focus lost after tracing a review, video figures shown without their population, a
-  0.3 px rounding error that sent the slide keys to the wrong slide.
+  first review read the plan, before any code. Up to version 1.0, 12 of the 16 review reports sent something back:
+  API errors missing from the review queue, keyboard focus lost after tracing a review, video figures shown without
+  their population, a 0.3 px rounding error that sent the slide keys to the wrong slide. On the agent, the reviews
+  wrote answers the checks accepted and should have refused (a computed total, a short invented quote, swapped
+  weeks); each is now a test.
 - **Test data the builder did not write.** Codex wrote the 60 hold-out reviews from label cards before it opened the
   phrase banks and before the first pipeline commit. It wrote a separate blind set of 32 reviews to category and
   language quotas, without individual cards, before reading the guard code. They give the independent figures above.
+- **Current documentation, checked first.** Before the MCP server was written, a third agent (Pi) read the current SDK
+  and client documentation and reported versions and commands with their sources.
 - **The person decides.** Scope, the invented-data rule, the cost cap, "best value for money" as the model criterion,
   the licence and each publication were mine. The working rule was a branch and a pull request per lot, merged
   without rewriting history.

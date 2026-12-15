@@ -11,6 +11,9 @@ import { preview } from "vite";
 import type { LabelRecord, ReviewRecord } from "../src/data/types.ts";
 import type { EvalReport } from "../src/evals/report.ts";
 import { QUEUE_REASON_LABELS, type Insights } from "../src/insights/aggregate.ts";
+import { describeFigures } from "../src/agent/ground.ts";
+import type { AgentView } from "../src/agent/report.ts";
+import { TOOL_TITLES } from "../src/agent/titles.ts";
 import { mask } from "../src/pipeline/mask.ts";
 import { THEME_IDS } from "../src/taxonomy.ts";
 import type { VideoData } from "../video/src/types.ts";
@@ -86,6 +89,59 @@ const m = (s: { themes: { standard: { micro: { f1: number | null } }; holdout: {
     urgencyRecall: s.urgencyHigh.recall.value,
   };
 
+// Scene 7: the agent's first eval question, step by step, from the recorded run the console replays.
+const agentView = existsSync("console/public/data/agent.json") ? (JSON.parse(readFileSync("console/public/data/agent.json", "utf8")) as AgentView) : null;
+const firstQuestion = agentView?.questions[0];
+const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+/** A tool call's input in a few words: "theme connectivity · hotel ber · weeks 1–12". */
+function toolInput({ from_week, to_week, ...rest }: Record<string, unknown>): string {
+  const parts = Object.entries(rest)
+    .filter(([k]) => k !== "limit")
+    .map(([k, v]) => `${k.replace(/_/g, " ")} ${String(v)}`);
+  if (from_week !== undefined) parts.push(`weeks ${String(from_week)}–${String(to_week)}`);
+  return parts.join(" · ");
+}
+/**
+ * Six seconds hold a few facts, not two sentences: the hotel the answer names and the counts it gives by week, read from
+ * its text ("3 in week 9"). The console shows the whole answer.
+ */
+function keyFacts(answer: string): NonNullable<VideoData["agent"]>["facts"] {
+  const first = answer.split(/\n+/)[0]!;
+  const hotel = insights.hotels.map((h) => h.name).find((name) => first.includes(name));
+  const sentence = first.split(/(?<=[.!?])\s+/).find((s) => /\d+ in week \d+/.test(s));
+  if (!hotel || !sentence) return null;
+  const weeks = [...sentence.matchAll(/(\d+) in week (\d+)/g)].map((m) => ({ week: Number(m[2]), n: Number(m[1]) }));
+  return { hotel, measure: /negative mentions/i.test(sentence) ? "Negative mentions" : "Mentions", weeks };
+}
+const agent: VideoData["agent"] =
+  agentView && firstQuestion?.run.answer && firstQuestion.run.grounding
+    ? {
+        model: agentView.chosen.model,
+        question: firstQuestion.question,
+        tools: firstQuestion.run.steps
+          .filter((s) => s.tool !== "answer")
+          .map((s) => ({
+            title: TOOL_TITLES[s.tool] ?? s.tool,
+            input: toolInput(s.input as Record<string, unknown>),
+          })),
+        facts: keyFacts(firstQuestion.run.answer.answer),
+        answer: firstQuestion.run.answer.answer.split(/\n+/)[0]!.split(/(?<=[.!?])\s+/)[0]!,
+        checks: [
+          `${plural(firstQuestion.run.grounding.citations.length, "cited review")}, each returned by a tool`,
+          describeFigures(
+            firstQuestion.run.grounding.figures,
+            firstQuestion.question,
+            firstQuestion.run.steps.filter((s) => s.tool !== "answer").map((s) => s.result),
+          ),
+          `${plural(firstQuestion.run.grounding.quotes.length, "quote")}, found word for word`,
+          "No personal data detected",
+        ],
+        correct: agentView.questions.filter((q) => q.passed).length,
+        total: agentView.questions.length,
+        costUsd: agentView.questions.reduce((s, q) => s + q.run.cost_usd, 0),
+      }
+    : null;
+
 const data: VideoData = {
   source: insights.source,
   totals: {
@@ -120,6 +176,7 @@ const data: VideoData = {
       urgent: report.baseline.urgencyHigh.recall.den,
     },
   },
+  agent,
   classifiedWithThemes: withThemes.length,
   themeIds: [...THEME_IDS],
   // Indexed like the cards' theme numbers.
@@ -140,7 +197,6 @@ mkdirSync("video/public/shots", { recursive: true });
 for (const [name, hash, scheme] of [
   ["overview", "overview", "light"],
   ["themes", "themes", "light"],
-  ["alerts", "alerts", "dark"],
   ["digest", "digest", "light"],
 ] as const) {
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2, colorScheme: scheme, reducedMotion: "reduce" });
@@ -152,4 +208,4 @@ for (const [name, hash, scheme] of [
 }
 await browser.close();
 server.httpServer.close();
-console.log(`Video data from ${data.source.kind === "llm" ? data.evals.model : "the keyword baseline"}; ${cards.length} cards; 4 captures.`);
+console.log(`Video data from ${data.source.kind === "llm" ? data.evals.model : "the keyword baseline"}; ${cards.length} cards; 3 captures; agent scene ${agent ? "from the recorded run" : "pending"}.`);

@@ -1,6 +1,6 @@
 // The Ask view: a manager's question, the agent's tool calls, and the answer with the checks code ran on it.
 
-import { Fragment, useCallback, useEffect, useState } from "react";
+import { Fragment, useCallback, useEffect, useId, useState } from "react";
 import { describeFigures } from "../../src/agent/ground.ts";
 import type { ToolStep } from "../../src/agent/loop.ts";
 import type { AgentView } from "../../src/agent/report.ts";
@@ -61,8 +61,9 @@ export function Ask({ data, onOpen }: { data: Insights; onOpen: (r: InsightRevie
 }
 
 function AskView({ v, data, onOpen }: { v: AgentView; data: Insights; onOpen: (r: InsightReview) => void }) {
-  const [selected, setSelected] = useState(v.questions[0]?.id ?? null);
+  const [selected, setSelected] = useState(v.questions[0]?.id ?? "");
   const q = v.questions.find((x) => x.id === selected) ?? null;
+  const pickerId = useId();
   const passed = v.questions.filter((x) => x.passed).length;
   const met = v.checks.filter((c) => c.pass).length;
   const cost = v.questions.reduce((s, x) => s + x.run.cost_usd, 0);
@@ -71,23 +72,33 @@ function AskView({ v, data, onOpen }: { v: AgentView; data: Insights; onOpen: (r
       <Card
         id="ask-title"
         title="Ask the reviews"
-        subtitle={`An agent answers a manager's question with seven read-only tools over the classified reviews. Before an answer is shown, code runs evidence checks on it: cited reviews were returned by a tool, figures appear in a tool result or the question (weeks by their wording), quotes are found word for word in the cited guest text, and no personal data is detected. Evidence checks, not proof that each sentence is right. Recorded runs of ${v.chosen.model}, effort ${v.chosen.effort}, replayed offline. Covers the whole data set: the filters above do not apply.`}
+        subtitle={`An agent answers with seven read-only tools; code checks the evidence of each answer before it is shown. Recorded runs of ${v.chosen.model}, replayed offline, over the whole data set.`}
       >
+        <div className="ask-select">
+          <label htmlFor={pickerId}>
+            Eval question {v.questions.findIndex((x) => x.id === selected) + 1} of {v.questions.length}
+          </label>
+          <select id={pickerId} value={selected} onChange={(e) => setSelected(e.target.value)}>
+            {v.questions.map((x) => (
+              <option key={x.id} value={x.id}>
+                {KIND_LABEL[x.kind]}: {x.question}
+              </option>
+            ))}
+          </select>
+        </div>
+        {q ? <Run key={q.id} q={q} data={data} onOpen={onOpen} /> : <p className="empty">No recorded question.</p>}
+        <p className="meta ask-scope">
+          What code checks: every cited review was returned by a tool; every figure appears in a tool result or the question
+          (week numbers only when named as such); every quoted passage is found word for word in a guest&apos;s text, and
+          in the first review cited after it when there is one; no personal data that the masking rules detect. These are
+          evidence checks, not proof that each sentence is right. Over the {v.questions.length} eval questions:
+        </p>
         <div className="stats">
-          <Stat label="Questions answered correctly" value={`${passed} of ${v.questions.length}`} />
+          <Stat label="Questions passing every eval check" value={`${passed} of ${v.questions.length}`} />
           <Stat label="Written thresholds met" value={`${met} of ${v.checks.length}`} />
           <Stat label="Median tool calls" value={v.checks.find((c) => c.name.startsWith("Median tool calls"))?.value ?? "–"} />
           <Stat label={`Cost of the ${v.questions.length} questions`} value={usd(cost)} />
         </div>
-        <div className="picker ask-picker" role="group" aria-label="Questions">
-          {v.questions.map((x) => (
-            <button key={x.id} type="button" aria-pressed={x.id === selected} onClick={() => setSelected(x.id)}>
-              <strong>{KIND_LABEL[x.kind]}</strong>
-              <span>{x.question}</span>
-            </button>
-          ))}
-        </div>
-        {q ? <Run key={q.id} q={q} data={data} onOpen={onOpen} /> : <p className="empty">No recorded question.</p>}
         <p className="meta ask-own">
           Ask your own from a clone: <code>npm run ask -- --question "…" --max-usd 0.2</code>, or connect the MCP server (<code>npm run mcp</code>) to Claude
           and ask there.

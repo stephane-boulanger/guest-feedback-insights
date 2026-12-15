@@ -159,7 +159,9 @@ fail, and each is now a test (`test/agent.test.ts`, `test/agent-questions.test.t
 The recorded runs were replayed under the new checks, with no new call: every final answer of both models still
 passes the evidence check, and the results are unchanged (Haiku 11 of 12, Sonnet 12 of 12). The thresholds are
 unchanged. A replayed run can only be checked, not run again, so a stricter check that refused a recorded answer would
-have counted it as refused. Two accepted answers stay looser than their checks; the README names them.
+have counted it as refused. Two accepted answers stay looser than their checks; the README names them. For that
+reason the first measure is reported as "Questions passing every eval check": the checks test selected facts of each
+answer, not every sentence.
 Change, after reading the first recorded answers: the two ranking questions now also require the answer to name the
 top item first. Claude Haiku 5.5 had named Room comfort as the theme with the most complaints, then given Staff &
 service the higher count; the earlier check, which only looked for the right theme somewhere in the answer, passed it.
@@ -216,7 +218,7 @@ answer with a decimal point.
   that passes every threshold above. It is written here with the results, and applied by code (`npm run compare`,
   [model-choice.md](model-choice.md)). Haiku 5.5 and Sonnet 5.5 pass all 22 checks; Opus 5.5 passes 21 and misses the
   calibration check (its 4 theme-set errors all came with `confidence: high`, none of its 11 `low` outputs was
-  wrong). Haiku 5.5 becomes the default model, at about $0.16 per 1,000 reviews against $2.40 for Sonnet 5.5. As it
+  wrong). Haiku 5.5 becomes the default model, at about $0.16 per 1,000 reviews sent, against $2.40 for Sonnet 5.5. As it
   passes the calibration check, `low_confidence` stays a queue reason. Haiku 5.5 has no server-side fallback: a
   refusal goes to the review queue, as before. The three runs cost $3.83 in all, under the $15 cap set for them.
 - 2026-12-15, after an outside review of the repository: the retry repeated the first request word for word, so the

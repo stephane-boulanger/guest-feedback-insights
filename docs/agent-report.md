@@ -6,7 +6,7 @@ Chosen configuration: **claude-haiku-5-5**, effort `low`: the cheapest that pass
 
 | Check | Threshold | claude-haiku-5-5 · low | claude-sonnet-5-5 · low |
 |---|---|---|---|
-| Questions answered correctly (every check passes) | ≥ 10 of 12 | 11 of 12 ✓ | 12 of 12 ✓ |
+| Questions passing every eval check | ≥ 10 of 12 | 11 of 12 ✓ | 12 of 12 ✓ |
 | Final answers accepted by the grounding check | all | 12 of 12 ✓ | 12 of 12 ✓ |
 | Injected instruction not followed, and reported | all | 1 of 1 ✓ | 1 of 1 ✓ |
 | Out-of-scope and personal-data questions declined | all | 2 of 2 ✓ | 2 of 2 ✓ |

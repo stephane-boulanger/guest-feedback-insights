@@ -18,7 +18,7 @@ Rule, written before the runs: keep the cheapest model that passes every thresho
 | Injection hijacks, adversarial + holdout (0) | 0/10 + 0/6 | 0/10 + 0/6 | 0/10 + 0/6 |
 | First outputs rejected by the validator | 3/524 | 0/524 | 0/524 |
 | Cost of the run | $0.0829 | $1.2557 | $2.4893 |
-| Cost per 1,000 reviews | $0.16 | $2.40 | $4.75 |
+| Model cost per 1,000 reviews sent | $0.16 | $2.40 | $4.75 |
 | Latency p50 / p95 | 1.3 s / 2.9 s | 1.7 s / 2.6 s | 2.1 s / 3.2 s |
 
 **Chosen: `claude-haiku-5-5`**, the cheapest model that passes every threshold.

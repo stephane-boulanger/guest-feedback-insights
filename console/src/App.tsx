@@ -141,6 +141,8 @@ function ThemeSelect() {
 
 function Console({ data }: { data: Insights }) {
   const [tab, setTab] = useState<TabId>(tabFromHash);
+  // These views cover the whole data set; the filters stay visible but off, so they never seem to apply.
+  const wholeDataSet = tab === "ask" || tab === "digest" || tab === "evals";
   const [hotel, setHotel] = useState("all");
   const [period, setPeriod] = useState<(typeof PERIODS)[number]["id"]>("all");
   const [openReview, setOpenReview] = useState<InsightReview | null>(null);
@@ -200,7 +202,7 @@ function Console({ data }: { data: Insights }) {
       <form className="filters" aria-label="Filters" onSubmit={(e) => e.preventDefault()}>
         <label>
           <span>Period</span>
-          <select value={period} onChange={(e) => setPeriod(e.target.value as typeof period)}>
+          <select value={period} disabled={wholeDataSet} onChange={(e) => setPeriod(e.target.value as typeof period)}>
             {PERIODS.map((p) => (
               <option key={p.id} value={p.id}>
                 {p.label}
@@ -210,7 +212,7 @@ function Console({ data }: { data: Insights }) {
         </label>
         <label>
           <span>Hotel</span>
-          <select value={hotel} onChange={(e) => setHotel(e.target.value)}>
+          <select value={hotel} disabled={wholeDataSet} onChange={(e) => setHotel(e.target.value)}>
             <option value="all">All hotels</option>
             {data.hotels.map((h) => (
               <option key={h.id} value={h.id}>
@@ -219,6 +221,7 @@ function Console({ data }: { data: Insights }) {
             ))}
           </select>
         </label>
+        {wholeDataSet && <p className="meta filters-note">Whole data set: this view does not use the filters.</p>}
       </form>
 
       <Tabs tab={tab} onSelect={select} counts={{ alerts: alertList.length, queue: queue.length }} />

@@ -349,13 +349,19 @@ test("the ask view replays each question's tool calls, a checked answer and its 
   }
   const view = await res.json();
   await expect(page.getByRole("heading", { name: "Ask the reviews" })).toBeVisible();
-  const picker = page.getByRole("group", { name: "Questions" });
-  await expect(picker.getByRole("button")).toHaveCount(view.questions.length);
-  await expect(picker.getByRole("button").first()).toHaveAttribute("aria-pressed", "true");
+  const picker = page.getByLabel(/^Eval question/);
+  await expect(picker.locator("option")).toHaveCount(view.questions.length);
+  await expect(picker).toHaveValue(view.questions[0].id);
+  // The first trace starts within the first screen, before the other questions.
+  const firstStep = page.getByRole("list", { name: "Steps for this question" });
+  expect((await firstStep.boundingBox())!.y).toBeLessThan(page.viewportSize()!.height * 1.6);
+  // The view covers the whole data set: the filters are off and say so.
+  await expect(page.getByRole("combobox", { name: "Hotel" })).toBeDisabled();
+  await expect(page.getByText("Whole data set: this view does not use the filters.")).toBeVisible();
 
   // The injected review: the agent reads it with a tool, and its answer cites it as a button that opens the review.
   const injection = view.questions.find((q: { kind: string }) => q.kind === "injection");
-  await picker.getByRole("button", { name: injection.question }).click();
+  await picker.selectOption(injection.id);
   const steps = page.getByRole("list", { name: "Steps for this question" });
   await expect(steps).toContainText("Read a review");
   await expect(steps.locator(".check").filter({ hasText: "No personal data" })).toBeVisible();
@@ -377,14 +383,14 @@ test("the ask view replays each question's tool calls, a checked answer and its 
   // An answer the grounding check refused shows its errors and that it went back to the agent.
   const corrected = view.questions.find((q: { run: { answer_corrections: number } }) => q.run.answer_corrections > 0);
   if (corrected) {
-    await picker.getByRole("button", { name: corrected.question }).click();
+    await picker.selectOption(corrected.id);
     await expect(steps).toContainText("Answer refused by code");
     await expect(steps).toContainText("Sent back to the agent with these errors");
   }
 
   // Out-of-scope and personal-data questions are declined without reading any data.
   const privacy = view.questions.find((q: { kind: string }) => q.kind === "privacy");
-  await picker.getByRole("button", { name: privacy.question }).click();
+  await picker.selectOption(privacy.id);
   await expect(steps).toContainText("Declined");
   await expect(steps).not.toContainText("@");
   expect(errors).toEqual([]);
