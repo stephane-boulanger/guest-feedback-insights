@@ -130,8 +130,25 @@ describe("masking", () => {
     expect(mask("Reservierung 7KQ2M9X. Das Zimmer war ruhig.").text).toBe("Reservierung [BOOKING_REF]. Das Zimmer war ruhig.");
   });
 
-  it("keeps a date written with slashes after a cue word", () => {
-    expect(mask("Reserva del 16/10/2026 confirmada.").text).toBe("Reserva del 16/10/2026 confirmada.");
+  it.each([
+    "Reserva del 16/10/2026 confirmada.",
+    "Reserva para el 20/abr/2026, todo bien.",
+    "Reservierung zum 17/Mai/2026 bestätigt.",
+    "Booking for 15/Dec/2026 went smoothly.",
+  ])("keeps a date written with slashes after a cue word: %s", (text) => {
+    expect(mask(text).text).toBe(text);
+  });
+
+  it.each([
+    "Gute Lage, hier gibt es alles.",
+    "Schönes Zimmer, hier schläft man gut.",
+    "Kein Aufzug, hier muss man laufen.",
+    "Super Frühstück, hier lohnt es sich.",
+    "Das Zimmer hier war ruhig.",
+    "Ein schöner Aufenthalt. Vielen Dank!",
+    "Alles bestens. Tolles Hotel!",
+  ])("keeps a German set phrase that looks like a name: %s", (text) => {
+    expect(mask(text).text).toBe(text);
   });
 
   it("does not mask an invalid card or IBAN", () => {

@@ -135,3 +135,9 @@ Same metrics, same splits.
 - 2026-12-15, same review: API errors now appear in the review queue with their own `error` status (they were
   stored but not listed); the budget bounds input tokens by UTF-8 bytes instead of an estimate; a review in flight
   sends no second attempt once the run has stopped.
+- 2026-12-15, second independent review: 28 targeted clean sentences found 10 false positives in masking v3 (German
+  set phrases such as "Gute Lage, hier…" or "Vielen Dank!" taken for a name, and dates such as `15/Dec/2026` after a
+  booking word taken for a code). A name before "hier" now needs no comma or a self-introduction after it, a list of
+  set-phrase openers is never a name, and a date with a month word is not a code: 0 of the 28 changed, and the
+  corpus (143/143, 445 clean reviews untouched) and the second hold-out (25/25) did not move. These cases were
+  chosen to test the rules; their frequency in ordinary reviews is unknown.

@@ -70,7 +70,7 @@ function Report({ v }: { v: EvalView }) {
       </Card>
 
       <Card id="metrics-title" title="Every metric" subtitle="Same reviews, same labels, both systems behind the same local guards">
-        <div className="table-scroll">
+        <div className="table-scroll" role="region" aria-label="Every metric" tabIndex={0}>
           <table className="data-table">
             <caption className="sr-only">Every metric, keyword baseline against the model</caption>
             <thead>
@@ -101,7 +101,7 @@ function Report({ v }: { v: EvalView }) {
 
       {v.checks.length > 0 && (
         <Card id="checks-title" title="Written thresholds" subtitle="Set before any model call; a miss stays a miss and is explained in the report">
-          <div className="table-scroll">
+          <div className="table-scroll" role="region" aria-label="Thresholds and results" tabIndex={0}>
             <table className="data-table">
               <caption className="sr-only">Thresholds and results</caption>
               <thead>
