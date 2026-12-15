@@ -44,9 +44,15 @@ const BOOKING_CUE = new RegExp(
     String.raw`(?=[A-Z0-9./-]*\d)([A-Z0-9](?:[A-Z0-9]|[-./](?=[A-Z0-9])){4,15})\b`,
   "giu",
 );
+// Month names and abbreviations in the four languages, for dates written "15/Dec/2026" or "18/mai/2026".
+const MONTH =
+  "jan(?:uary|vier|uar)?|feb(?:ruary|ruar)?|f[eé]v(?:rier)?|m[aä]r(?:ch|s|z)?|apr(?:il)?|avr(?:il)?|abr(?:il)?|ma[iy]|mayo|" +
+  "jun(?:e|i)?|juin|juil(?:let)?|jul(?:y|i)?|aug(?:ust)?|ao[uû]t?|ago(?:sto)?|sep(?:t(?:ember|embre)?)?|oct(?:ober|obre)?|" +
+  "okt(?:ober)?|nov(?:ember|embre|iembre)?|dec(?:ember)?|d[eé]c(?:embre)?|dez(?:ember)?|dic(?:iembre)?|ene(?:ro)?|" +
+  "febrero|marzo|junio|julio|septiembre|octubre|janv|sept";
+const DATE_LIKE = new RegExp(String.raw`^\d{1,4}[-./](?:\d{1,2}|(?:${MONTH})\.?)[-./]\d{1,4}$`, "iu");
 /** A booking code holds a digit, and a letter unless it is a long number; a date (15/12/2026, 15/Dec/2026) is not a code. */
-const looksLikeCode = (ref: string) =>
-  /\d/.test(ref) && (/\p{L}/u.test(ref) || /^\d{6,}$/.test(ref)) && !/^\d{1,4}[-./](?:\d{1,2}|\p{L}{3,9})[-./]\d{1,4}$/u.test(ref);
+const looksLikeCode = (ref: string) => /\d/.test(ref) && (/\p{L}/u.test(ref) || /^\d{6,}$/.test(ref)) && !DATE_LIKE.test(ref);
 
 // A capitalised word, accents and hyphenated or particle names allowed.
 const CAP = "\\p{Lu}[\\p{Ll}'’-]+";

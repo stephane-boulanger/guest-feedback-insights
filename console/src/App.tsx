@@ -513,13 +513,17 @@ function Digest({ data }: { data: Insights }) {
             ))}
           </select>
         </label>
-        {check.state === "ok" && (
+        {check.state === "ok" && check.week === week && (
           <a href={file} target="_blank" rel="noopener">
             Open the e-mail HTML<span className="sr-only"> (new tab)</span>
           </a>
         )}
       </div>
-      {check.state === "missing" ? (
+      {check.week !== week ? (
+        <p className="status" role="status">
+          Loading the digest…
+        </p>
+      ) : check.state === "missing" ? (
         <div className="status error" role="alert">
           <p>The digest for {weekLabel(data, week)} is not available in this build. Pick another week, or try again.</p>
           <button type="button" onClick={() => setCheck((c) => ({ ...c, attempt: c.attempt + 1 }))}>

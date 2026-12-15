@@ -226,6 +226,20 @@ for (const scheme of ["light", "dark"] as const) {
   });
 }
 
+test("the evals view names its landmarks once and scales its bars at 375px", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 900 });
+  await open(page, "#evals");
+  await expect(page.getByRole("heading", { name: "Evaluation report" })).toBeVisible();
+  const unique = await new AxeBuilder({ page }).withRules(["landmark-unique"]).analyze();
+  expect(unique.violations.map((v) => v.id)).toEqual([]);
+  // Distinct scores draw distinct lengths: the number sits outside the track.
+  const bars = await page.locator(".compare-track .bar").evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().width)));
+  const values = await page.locator(".compare-value").evaluateAll((els) => els.map((e) => e.textContent!.replace(/\D*$/, "").trim()));
+  const byValue = new Map<string, number>();
+  values.forEach((v, i) => byValue.set(v, bars[i]!));
+  expect(new Set(byValue.values()).size).toBe(byValue.size);
+});
+
 test("the theme choice overrides the system and persists", async ({ page }) => {
   await page.emulateMedia({ colorScheme: "light" });
   await open(page);
