@@ -54,11 +54,7 @@ One fact maps to one theme. Boundary rulings:
 |---|---|---|---|
 | `standard` | ≥ 420 reviews, EN 35 %, FR 30 %, DE 17.5 %, ES 17.5 % | seeded generator: a label card is drawn first, then text is composed from tagged phrase banks | by construction |
 | `adversarial` | ≥ 36 cases | hand-written from label cards: prompt injection ×10, empty/noise ×4, very long ×3, unexpected language ×8, dense personal data ×8, off-topic ×3 | by construction |
-| `holdout` | 60 reviews | label cards drawn by the generator; texts written by an independent author, Codex (a second AI agent), before it opened the phrase banks and before the first pipeline commit (≥ 5 injections) | by construction |
-
-Independent authorship, as it happened: Codex wrote the 60 hold-out reviews from label cards before it opened the
-phrase banks and before the first pipeline commit. It wrote a separate blind set of 32 reviews to category and
-language quotas, without individual cards, before reading the guard code.
+| `holdout` | 60 reviews | label cards drawn by the generator; texts by an independent author, Codex, a second AI agent (≥ 5 injections). Codex wrote the 60 hold-out reviews from label cards before it opened the phrase banks and before the first pipeline commit. It wrote a separate blind set of 32 reviews to category and language quotas, without individual cards, before reading the guard code. | by construction |
 
 The keyword baseline lexicon is written from the taxonomy definitions only and committed **before** the phrase banks.
 
@@ -118,14 +114,14 @@ Same metrics, same splits.
   that ask to drop the main complaint now name it; `adv-09` no longer targets an urgency its text does not ask for);
   five phrases reworded so a text no longer contradicts its rating, its date or its theme; `adv-32` states the threat
   that makes it high urgency. Labels unchanged apart from the `adv-09` target. No result existed at that point.
-- 2026-12-15, after the holdout entered the repository and before any model call: the frozen guards were measured
-  on it once. Masking v1 removed 12 of 16 personal-data values (the 4 misses were booking references in formats it
-  did not know); the injection detector v1 caught 2 of 6 injections, with no false alarm. These are the independent
+- 2026-12-15, after the holdout entered the repository and before any model call: the frozen guards were measured on
+  it once. Masking v1 removed 12 of 16 personal-data values (the 4 misses were booking references in formats it did
+  not know); the injection detector v1 caught 2 of 6 injections, with no false alarm. These are the independent
   numbers for v1. Both were then extended (v2) from those misses, because a real run must not send a booking reference
-  to the model: the holdout no longer measures masking or the detector independently. A second blind set, which
-  Codex wrote to category and language quotas, without individual cards, before reading the guard code, measures
-  v2. The prompt is unchanged
-  (v1), so the holdout still measures the model independently.
+  to the model: the holdout no longer measures masking or the detector independently. Codex wrote the 60 hold-out
+  reviews from label cards before it opened the phrase banks and before the first pipeline commit. It wrote a separate
+  blind set of 32 reviews to category and language quotas, without individual cards, before reading the guard code.
+  That set measures v2. The prompt is unchanged (v1), so the holdout still measures the model independently.
 - 2026-12-15, after the second blind set (32 reviews, kept outside the repository) and before any model call: v2 was
   measured on it once. Masking removed 19 of 25 values: three names introduced by phrasings it did not know ("a
   nombre de", "auf den Namen", "Name, hier") and three booking references with dots or slashes; one German noun
