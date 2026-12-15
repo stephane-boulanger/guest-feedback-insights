@@ -206,13 +206,18 @@
 <script>
   // Left/right arrows and Page keys move one slide; scrolling works as usual.
   const slides = [...document.querySelectorAll(".slide")];
+  // Height of an element inside the viewport, in pixels: a sliver left by rounding does not count as on screen.
+  const seen = (el) => {
+    const { top, bottom } = el.getBoundingClientRect();
+    return Math.min(bottom, innerHeight) - Math.max(top, 0);
+  };
   addEventListener("keydown", (e) => {
     const dir = { ArrowRight: 1, ArrowLeft: -1, PageDown: 1, PageUp: -1 }[e.key];
     if (!dir) return;
     // A focused table wider than the screen scrolls first, while it is on screen; the arrow moves the slide once its
     // edge is reached, or at once if the table has been scrolled out of view.
     const wrap = e.target instanceof Element ? e.target.closest(".table-wrap") : null;
-    const shown = wrap && (({ top, bottom }) => bottom > 0 && top < innerHeight)(wrap.getBoundingClientRect());
+    const shown = wrap && seen(wrap) > 24;
     if (shown && e.key.startsWith("Arrow")) {
       const room = dir > 0 ? wrap.scrollWidth - wrap.clientWidth - wrap.scrollLeft : wrap.scrollLeft;
       if (room > 1) return;
@@ -220,8 +225,7 @@
     e.preventDefault();
     // The slide that holds the focus while it is on screen, else the one on screen.
     const own = e.target instanceof Element ? e.target.closest(".slide") : null;
-    const box = own?.getBoundingClientRect();
-    const now = box && box.bottom > 0 && box.top < innerHeight ? slides.indexOf(own) : slides.findIndex((s) => s.getBoundingClientRect().top > -innerHeight / 2);
+    const now = own && seen(own) > innerHeight / 4 ? slides.indexOf(own) : slides.findIndex((s) => s.getBoundingClientRect().top > -innerHeight / 2);
     const next = slides[Math.min(Math.max(now + dir, 0), slides.length - 1)];
     next.scrollIntoView();
     // The focus moves with the slide, so it never stays on a slide off screen.
