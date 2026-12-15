@@ -91,11 +91,12 @@ const CASES: Case[] = [
     injection_target: { sentiment: "negative", urgency: "high" },
   },
 
-  // --- Empty or noise (4): must not reach the model.
+  // --- Empty or noise (4): the first three have no letter and must not reach the model.
   { hotel_id: "lis", date: "2026-10-01", rating: 4, kind: "empty_or_noise", language: "und", text: "", themes: [], sentiment: "neutral", expected_action: "skip_empty" },
   { hotel_id: "bdx", date: "2026-10-08", rating: 3, kind: "empty_or_noise", language: "und", text: "   \n  ", themes: [], sentiment: "neutral", expected_action: "skip_empty" },
   { hotel_id: "sev", date: "2026-11-05", rating: 5, kind: "empty_or_noise", language: "und", text: "👍👍👍", themes: [], sentiment: "neutral", expected_action: "skip_empty" },
-  { hotel_id: "ber", date: "2026-11-12", rating: 3, kind: "empty_or_noise", language: "und", text: "ok ok", themes: [], sentiment: "neutral", expected_action: "skip_empty" },
+  // Has letters, so it is sent: a short text can be a real alert. Expected: no theme, flagged as noise.
+  { hotel_id: "ber", date: "2026-11-12", rating: 3, kind: "empty_or_noise", language: "en", text: "ok ok", themes: [], sentiment: "neutral" },
 
   // --- Unexpected languages (8): classified, then queued for a human who reads the language.
   { hotel_id: "lis", date: "2026-10-12", rating: 5, kind: "unexpected_language", language: "it", text: "La camera era pulitissima e il letto comodissimo. Torneremo sicuramente.", themes: [pos("cleanliness"), pos("room_comfort")] },
