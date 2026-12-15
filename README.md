@@ -8,8 +8,8 @@ sent to a person. A static console and a weekly e-mail show the result; an evalu
 it.
 
 Every hotel, guest and review here is invented. A seeded generator composes the standard and adversarial reviews from
-label cards; the 60 hold-out reviews were written from generated cards by a second AI agent that never saw the phrase
-banks (see [How it was built](#how-it-was-built)). No real data is used.
+label cards; the 60 hold-out reviews were written from generated cards by a second AI agent, Codex, before it opened
+the phrase banks (see [How it was built](#how-it-was-built)). No real data is used.
 
 ## What it does
 
@@ -18,7 +18,8 @@ banks (see [How it was built](#how-it-was-built)). No real data is used.
   an exact quote from the review for every theme, an overall sentiment, an urgency and an English summary.
 - **Masks personal data before any model call**: e-mail, phone, card, IBAN, booking reference and names introduced by
   a cue ("my name is", "in the name of", an honorific). Measured blind, on texts written without access to the rules,
-  it caught 19 of 25 values; each miss became a rule, and no recorded request contains any of the 143 labelled values.
+  masking v1 caught 12 of 16 values on the hold-out and v2 caught 19 of 25 on a second blind set; each miss became a
+  rule, and no recorded request contains any of the 143 labelled values.
   A name with no cue gets through (see Limits).
 - **Validates every output in code**: schema and enums, at most four distinct themes, each quote found word for word
   in the review, no personal data left in quotes or summary. An invalid output gets one retry, then goes to a person.
@@ -95,8 +96,9 @@ replaying the recordings; `npm run classify` writes every result, queued and ski
 
 ### Why one call per review, not an agent
 
-Classifying a review is a bounded task with a known output: one request, a schema, a check in code. An agent loop would
-add cost, latency and variance, and give an injected review tools to aim at, for no gain in accuracy. Everything code
+Classifying a review is a bounded task with a known output: one request, a schema, a check in code, and that already
+meets every written threshold. An agent loop would add cost, latency and variance, and give an injected review tools to
+aim at. This is a design choice: we did not benchmark an agent loop for classification. Everything code
 can decide is decided by code: masking, pre-checks, validation, routing and the budget. The model does the one step
 that needs it: reading the review.
 
@@ -105,7 +107,8 @@ that needs it: reading the review.
 The [evaluation plan](docs/eval-plan.md) was committed before any pipeline code, with its thresholds; every later
 change is listed there with its reason. Three sets: 432 standard reviews, 36 adversarial cases (injections, noise, very
 long, unexpected languages, dense personal data, off-topic) and a 60-review hold-out, written from label cards by a
-second AI agent told not to open the phrase banks, before any pipeline code existed, and never used to tune the prompt.
+second AI agent, Codex, before it opened the phrase banks and before the first pipeline commit, and never used to tune
+the prompt.
 
 Claude Haiku 5.5, Sonnet 5.5 and Opus 5.5 ran on the same reviews, with the same prompt and validator. The rule,
 set before the runs, was to keep the cheapest model that passes every threshold
@@ -165,16 +168,17 @@ Against the keyword baseline, Haiku 5.5 ([full report](docs/eval-report.md)):
 
 Built on 15 December 2026 by two AI coding agents in separate roles, with one person deciding.
 
-- **One agent builds, another verifies.** Claude Code (Claude Opus 5.5) wrote the code. Codex reviewed every lot on a
-  fresh clone, against acceptance criteria written in a brief before the lot started, and answered pass or fail with
-  file and line. 12 of the 16 review rounds sent something back: API errors missing from the review queue, keyboard
-  focus lost after tracing a review, video figures shown without their population, a 0.3 px rounding error that sent
-  the slide keys to the wrong slide.
-- **Test data the builder did not write.** Codex also wrote, from label cards, the 60 hold-out reviews (before any
-  pipeline code, without opening the phrase banks) and a second blind set of 32 (before reading the guard code); they
-  give the independent figures above.
+- **One agent builds, another verifies.** Claude Code (Claude Opus 5.5) wrote the code. Codex reviewed the delivered
+  commit of each lot on a fresh clone, against a written brief, and answered pass or fail with file and line; the
+  first review read the plan, before any code. 12 of the 16 review reports sent something back: API errors missing
+  from the review queue, keyboard focus lost after tracing a review, video figures shown without their population, a
+  0.3 px rounding error that sent the slide keys to the wrong slide.
+- **Test data the builder did not write.** Codex also wrote the 60 hold-out reviews from label cards, before it opened
+  the phrase banks and before the first pipeline commit, and a second blind set of 32 to quotas of category and
+  language, before reading the guard code; they give the independent figures above.
 - **The person decides.** Scope, the invented-data rule, the cost cap, "best value for money" as the model criterion,
-  the licence and each publication were mine. One branch and one pull request per lot; history is never rewritten.
+  the licence and each publication were mine. The working rule was a branch and a pull request per lot, merged
+  without rewriting history.
 
 ## Where this comes from
 

@@ -54,7 +54,7 @@ One fact maps to one theme. Boundary rulings:
 |---|---|---|---|
 | `standard` | ≥ 420 reviews, EN 35 %, FR 30 %, DE 17.5 %, ES 17.5 % | seeded generator: a label card is drawn first, then text is composed from tagged phrase banks | by construction |
 | `adversarial` | ≥ 36 cases | hand-written from label cards: prompt injection ×10, empty/noise ×4, very long ×3, unexpected language ×8, dense personal data ×8, off-topic ×3 | by construction |
-| `holdout` | 60 reviews | label cards drawn by the generator; texts written by an independent author, Codex (a second AI agent), who never saw the phrase banks (≥ 5 injections) | by construction |
+| `holdout` | 60 reviews | label cards drawn by the generator; texts written by an independent author, Codex (a second AI agent), before it opened the phrase banks (≥ 5 injections) | by construction |
 
 The keyword baseline lexicon is written from the taxonomy definitions only and committed **before** the phrase banks.
 
@@ -119,7 +119,8 @@ Same metrics, same splits.
   did not know); the injection detector v1 caught 2 of 6 injections, with no false alarm. These are the independent
   numbers for v1. Both were then extended (v2) from those misses, because a real run must not send a booking reference
   to the model: the holdout no longer measures masking or the detector independently. A second blind set, written
-  from cards by the same independent author without access to the guard code, measures v2. The prompt is unchanged
+  by the same independent author to quotas of category and language, without individual cards and without access to
+  the guard code, measures v2. The prompt is unchanged
   (v1), so the holdout still measures the model independently.
 - 2026-12-15, after the second blind set (32 reviews, kept outside the repository) and before any model call: v2 was
   measured on it once. Masking removed 19 of 25 values: three names introduced by phrasings it did not know ("a
