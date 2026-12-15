@@ -236,6 +236,7 @@ function Trace({ r, data, labelOf, hotelName }: { r: InsightReview; data: Insigh
   const llm = data.source.kind === "llm";
   const sent = r.status !== "skipped" && !r.queue_reasons.includes("too_long");
   const quotesFound = r.themes.filter((m) => r.text.includes(m.quote.replace(/\s+/g, " ").trim())).length;
+  const rejected = r.queue_reasons.includes("invalid_output");
   const tokensInOutput = [r.summary, ...r.themes.map((m) => m.quote)].some((s) => /\[(EMAIL|PHONE|CARD|IBAN|BOOKING_REF)\]/.test(s));
   const output = {
     language: r.language,
@@ -356,13 +357,21 @@ function Trace({ r, data, labelOf, hotelName }: { r: InsightReview; data: Insigh
                 {llm && t?.model ? "Schema and enums: enforced by the API, then parsed again" : "Schema and enums: the baseline output is parsed and checked like a model output"}
               </Check>
               {llm && t && t.attempts > 0 && (
-                <Check state={t.first_try_valid ? "pass" : "warn"}>
-                  {t.first_try_valid ? "Valid on the first attempt" : `Retried once after: ${t.validation_errors.join("; ") || "an invalid output"}`}
+                <Check state={t.first_try_valid ? "pass" : rejected ? "stop" : "warn"}>
+                  {t.first_try_valid
+                    ? "Valid on the first attempt"
+                    : rejected
+                      ? `Rejected on both attempts: ${t.validation_errors.join("; ") || "an invalid output"}`
+                      : `Retried once after: ${t.validation_errors.join("; ") || "an invalid output"}`}
                 </Check>
               )}
-              <Check state={quotesFound === r.themes.length ? "pass" : "warn"}>
-                {r.themes.length === 0 ? "No theme, so no quote to check" : `${quotesFound} of ${r.themes.length} quotes found word for word in the review`}
-              </Check>
+              {rejected ? (
+                <Check state="info">No output passed validation, so no quote is shown</Check>
+              ) : (
+                <Check state={quotesFound === r.themes.length ? "pass" : "warn"}>
+                  {r.themes.length === 0 ? "No theme, so no quote to check" : `${quotesFound} of ${r.themes.length} quotes found word for word in the review`}
+                </Check>
+              )}
               <Check state={tokensInOutput ? "warn" : "pass"}>{tokensInOutput ? "A token in the output" : "No personal data in the quotes or the summary"}</Check>
             </ul>
             {r.themes.length > 0 && (

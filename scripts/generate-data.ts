@@ -19,7 +19,11 @@ interface HoldoutText {
   pii: string[];
 }
 
-/** Holdout texts are written by an independent author from the cards; labels come from the cards. */
+/**
+ * Codex, a second AI agent, wrote the holdout texts; labels come from the cards.
+ * Codex wrote the 60 hold-out reviews from label cards before it opened the phrase banks and before the first pipeline commit.
+ * It wrote a separate blind set of 32 reviews to category and language quotas, without individual cards, before reading the guard code. That set stays outside the repository.
+ */
 function mergeHoldout(cards: HoldoutCard[]): { reviews: ReviewRecord[]; labels: LabelRecord[] } {
   const path = file("holdout/reviews.jsonl");
   if (!existsSync(path)) return { reviews: [], labels: [] };

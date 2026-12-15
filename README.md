@@ -8,7 +8,10 @@ sent to a person. A static console and a weekly e-mail show the result; an evalu
 it.
 
 Every hotel, guest and review here is invented. A seeded generator composes the standard and adversarial reviews from
-label cards; the 60 hold-out reviews were written apart, from generated cards. No real data is used.
+label cards. Two test sets come from a second AI agent (see [How it was built](#how-it-was-built)). Codex wrote the 60
+hold-out reviews from label cards before it opened the phrase banks and before the first pipeline commit. It wrote a
+separate blind set of 32 reviews to category and language quotas, without individual cards, before reading the guard
+code. No real data is used.
 
 ## What it does
 
@@ -16,8 +19,10 @@ label cards; the 60 hold-out reviews were written apart, from generated cards. N
   1 over 8,000 characters is queued. 523 come back as validated classifications into 11 hotel themes, with a polarity,
   an exact quote from the review for every theme, an overall sentiment, an urgency and an English summary.
 - **Masks personal data before any model call**: e-mail, phone, card, IBAN, booking reference and names introduced by
-  a cue ("my name is", "in the name of", an honorific). A name with no cue gets through (see Limits); the eval checks
-  every recorded request for the 143 labelled personal values and finds none.
+  a cue ("my name is", "in the name of", an honorific). Measured blind, on texts written without access to the rules,
+  masking v1 caught 12 of 16 values on the hold-out and v2 caught 19 of 25 on a second blind set; each miss became a
+  rule, and no recorded request contains any of the 143 labelled values.
+  A name with no cue gets through (see Limits).
 - **Validates every output in code**: schema and enums, at most four distinct themes, each quote found word for word
   in the review, no personal data left in quotes or summary. An invalid output gets one retry, then goes to a person.
 - **Routes what a model should not decide alone** to a review queue: possible injection, unexpected language, off-topic,
@@ -91,12 +96,22 @@ One request per review, and one retry when the output is invalid: on the recorde
 The prompt is cached, the output is constrained by a schema, effort is `low`. The console and the e-mail are built by
 replaying the recordings; `npm run classify` writes every result, queued and skipped ones included, to SQLite. A budget reserves the worst-case cost before each call, so a run stops before it can cross its cap.
 
+### Why one call per review, not an agent
+
+Classifying a review is a bounded task with a known output: one request, a schema, a check in code, and that already
+meets every written threshold. An agent loop would add cost, latency and variance, and give an injected review tools to
+aim at. This is a design choice: we did not benchmark an agent loop for classification. Everything code
+can decide is decided by code: masking, pre-checks, validation, routing and the budget. The model does the one step
+that needs it: reading the review.
+
 ## Evals
 
 The [evaluation plan](docs/eval-plan.md) was committed before any pipeline code, with its thresholds; every later
 change is listed there with its reason. Three sets: 432 standard reviews, 36 adversarial cases (injections, noise, very
-long, unexpected languages, dense personal data, off-topic) and a 60-review hold-out written by an independent author
-from label cards, never used to tune the prompt.
+long, unexpected languages, dense personal data, off-topic) and a 60-review hold-out, never used to tune the prompt.
+Codex wrote the 60 hold-out reviews from label cards before it opened the phrase banks and before the first pipeline
+commit. It wrote a separate blind set of 32 reviews to category and language quotas, without individual cards, before
+reading the guard code.
 
 Claude Haiku 5.5, Sonnet 5.5 and Opus 5.5 ran on the same reviews, with the same prompt and validator. The rule,
 set before the runs, was to keep the cheapest model that passes every threshold
@@ -125,8 +140,10 @@ Against the keyword baseline, Haiku 5.5 ([full report](docs/eval-report.md)):
 
 ## Guardrails
 
-- **Labelled personal data did not reach the model.** Masking runs first; the eval scans all 1,575 recorded requests
-  for the 143 labelled personal values and finds none. A name with no cue is not masked (see Limits).
+- **Personal data is masked first, and measured blind before it was tuned.** On the hold-out, masking v1 caught 12 of
+  16 values; on a second blind set of 32 reviews, v2 caught 19 of 25. Each miss became a rule, so those sets no longer
+  measure the current rules independently. On the corpus, none of the 1,575 requests recorded across the three runs
+  contains any of the 143 labelled values. A name with no cue is not masked (see Limits).
 - **A review is data, not an instruction.** The prompt says so, the schema leaves an injection nothing to call, every
   quote must exist in the review, and a review the model flags as a possible injection waits for a person. All three
   models flagged the 16 labelled injections themselves.
@@ -146,7 +163,25 @@ Against the keyword baseline, Haiku 5.5 ([full report](docs/eval-report.md)):
   injection phrasings. The model's own flag is the defence that worked here, measured on 16 injections only.
 - **English summaries are not scored**: they are checked for length and personal data, not against a reference.
 - **Calibration rests on a few cases**: Haiku 5.5 marked 12 outputs `low` confidence.
+- **The retry repeats the request.** An invalid output is retried once with the same request, without the error; the one
+  review that failed twice (`std-0001`, one theme given two polarities) is shown in the console's Pipeline view.
 - Prices are list prices as of 2026-11-03; latency was measured from one machine on one day.
+
+## How it was built
+
+Built on 15 December 2026 by two AI coding agents in separate roles, with one person deciding.
+
+- **One agent builds, another verifies.** Claude Code (Claude Opus 5.5) wrote the code. Codex reviewed the delivered
+  commit of each lot on a fresh clone, against a written brief, and answered pass or fail with file and line; the
+  first review read the plan, before any code. 12 of the 16 review reports sent something back: API errors missing
+  from the review queue, keyboard focus lost after tracing a review, video figures shown without their population, a
+  0.3 px rounding error that sent the slide keys to the wrong slide.
+- **Test data the builder did not write.** Codex wrote the 60 hold-out reviews from label cards before it opened the
+  phrase banks and before the first pipeline commit. It wrote a separate blind set of 32 reviews to category and
+  language quotas, without individual cards, before reading the guard code. They give the independent figures above.
+- **The person decides.** Scope, the invented-data rule, the cost cap, "best value for money" as the model criterion,
+  the licence and each publication were mine. The working rule was a branch and a pull request per lot, merged
+  without rewriting history.
 
 ## Where this comes from
 

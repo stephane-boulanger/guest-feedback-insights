@@ -231,7 +231,12 @@ test("the pipeline view traces each featured review to its decision", async ({ p
   await expect(page.getByRole("heading", { name: "From guest review to figure" })).toBeVisible();
   await expect(page.locator(".stage")).toHaveCount(6);
   const picks = page.getByRole("group", { name: "Reviews to trace" }).getByRole("button");
-  await expect(picks).toHaveCount(6);
+  await expect(picks).toHaveCount(8);
+  // The default example is one the run classified, not the review it could not.
+  await expect(picks.first()).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator(".trace .decision")).toContainText("Counted");
+  await picks.filter({ hasText: "Caught by validation" }).click();
+  await expect(page.getByText(/^(Rejected on both attempts|Retried once after): /)).toBeVisible();
   await picks.filter({ hasText: "An injection attempt" }).click();
   await expect(picks.filter({ hasText: "An injection attempt" })).toHaveAttribute("aria-pressed", "true");
   await expect(page.getByText("Injection tripwire triggered")).toBeVisible();
