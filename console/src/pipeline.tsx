@@ -3,7 +3,7 @@
 
 import { useDeferredValue, useEffect, useId, useMemo, useState, type ReactNode } from "react";
 import { formatDay, funnel, QUEUE_REASON_LABELS, type InsightReview, type Insights } from "../../src/insights/aggregate.ts";
-import { evidenceSegments, MAX_REVIEW_CHARS, tokenSegments, traceLive, type Segment } from "../../src/insights/trace.ts";
+import { evidenceSegments, MAX_REVIEW_CHARS, tokenSegments, traceLive, validationChecks, type CheckState, type Segment } from "../../src/insights/trace.ts";
 import type { PiiKind } from "../../src/pipeline/mask.ts";
 import type { Polarity, ThemeId } from "../../src/taxonomy.ts";
 import { Card } from "./charts.tsx";
@@ -90,7 +90,6 @@ function piiSummary(pii: Partial<Record<PiiKind, number>>): string {
   return parts.length === 0 ? "No personal data found" : `Masked: ${parts.join(", ")}`;
 }
 
-type CheckState = "pass" | "warn" | "stop" | "info";
 function Check({ state, children }: { state: CheckState; children: ReactNode }) {
   const icon = { pass: "✓", warn: "⚠", stop: "■", info: "•" }[state];
   const word = { pass: "Passed", warn: "Flagged", stop: "Stopped", info: "Note" }[state];
@@ -235,9 +234,6 @@ function Trace({ r, data, labelOf, hotelName }: { r: InsightReview; data: Insigh
   const t = r.trace;
   const llm = data.source.kind === "llm";
   const sent = r.status !== "skipped" && !r.queue_reasons.includes("too_long");
-  const quotesFound = r.themes.filter((m) => r.text.includes(m.quote.replace(/\s+/g, " ").trim())).length;
-  const rejected = r.queue_reasons.includes("invalid_output");
-  const tokensInOutput = [r.summary, ...r.themes.map((m) => m.quote)].some((s) => /\[(EMAIL|PHONE|CARD|IBAN|BOOKING_REF)\]/.test(s));
   const output = {
     language: r.language,
     sentiment: r.sentiment,
@@ -353,26 +349,11 @@ function Trace({ r, data, labelOf, hotelName }: { r: InsightReview; data: Insigh
         ) : (
           <>
             <ul className="checks">
-              <Check state="pass">
-                {llm && t?.model ? "Schema and enums: enforced by the API, then parsed again" : "Schema and enums: the baseline output is parsed and checked like a model output"}
-              </Check>
-              {llm && t && t.attempts > 0 && (
-                <Check state={t.first_try_valid ? "pass" : rejected ? "stop" : "warn"}>
-                  {t.first_try_valid
-                    ? "Valid on the first attempt"
-                    : rejected
-                      ? `Rejected on both attempts: ${t.validation_errors.join("; ") || "an invalid output"}`
-                      : `Retried once after: ${t.validation_errors.join("; ") || "an invalid output"}`}
+              {validationChecks(r, llm).map((c) => (
+                <Check key={c.text} state={c.state}>
+                  {c.text}
                 </Check>
-              )}
-              {rejected ? (
-                <Check state="info">No output passed validation, so no quote is shown</Check>
-              ) : (
-                <Check state={quotesFound === r.themes.length ? "pass" : "warn"}>
-                  {r.themes.length === 0 ? "No theme, so no quote to check" : `${quotesFound} of ${r.themes.length} quotes found word for word in the review`}
-                </Check>
-              )}
-              <Check state={tokensInOutput ? "warn" : "pass"}>{tokensInOutput ? "A token in the output" : "No personal data in the quotes or the summary"}</Check>
+              ))}
             </ul>
             {r.themes.length > 0 && (
               <p className="trace-text">

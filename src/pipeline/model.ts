@@ -6,7 +6,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
 import type { MaskedText } from "./mask.ts";
 import { costOf, type TokenUsage } from "./pricing.ts";
-import { PROMPT_VERSION, reviewMessage, SYSTEM_PROMPT } from "./prompt.ts";
+import { PROMPT_VERSION, retryMessage, reviewMessage, SYSTEM_PROMPT } from "./prompt.ts";
 import { ClassificationSchema } from "./schema.ts";
 
 export type Effort = "low" | "medium" | "high";
@@ -26,7 +26,13 @@ export interface ModelRequest {
   text: MaskedText;
   /** 1 for the first call, 2 for the single retry after an invalid output. */
   attempt: number;
+  /** On the retry: the output the validator rejected and its errors, sent back to the model. */
+  retry?: { rejected: string; errors: string[] };
 }
+
+/** The user message exactly as sent: the review alone, or on a retry the review with the rejected output and errors. */
+export const requestMessage = (request: ModelRequest): string =>
+  request.retry ? retryMessage(request.text, request.retry.rejected, request.retry.errors) : reviewMessage(request.text);
 
 export interface ModelResponse {
   stop_reason: string | null;
@@ -45,6 +51,8 @@ export interface ModelClient {
   readonly model: string;
   readonly effort: Effort;
   call(request: ModelRequest): Promise<ModelResponse>;
+  /** False when the request will be replayed, so it costs nothing now. Absent means every call is live. */
+  isLive?(request: ModelRequest): boolean;
 }
 
 export interface Recording {
@@ -60,12 +68,16 @@ export interface Recording {
   response: ModelResponse;
 }
 
-/** The review id is part of the key: two reviews with the same text keep their own recording and measures. */
-export function replayKey(model: string, effort: Effort, reviewId: string, text: MaskedText, attempt: number): string {
-  return createHash("sha256")
-    .update(JSON.stringify([model, effort, PROMPT_VERSION, reviewId, attempt, reviewMessage(text)]))
-    .digest("hex");
+/**
+ * The review id is part of the key: two reviews with the same text keep their own recording and measures. The key
+ * hashes the message as sent, so a retry that carries the validator's errors never replays a plain retry.
+ */
+export function replayKey(model: string, effort: Effort, reviewId: string, message: string, attempt: number): string {
+  return createHash("sha256").update(JSON.stringify([model, effort, PROMPT_VERSION, reviewId, attempt, message])).digest("hex");
 }
+
+const keyOf = (client: { model: string; effort: Effort }, request: ModelRequest) =>
+  replayKey(client.model, client.effort, request.reviewId, requestMessage(request), request.attempt);
 
 export class ReplayMissingError extends Error {
   override name = "ReplayMissingError";
@@ -114,9 +126,13 @@ export class ReplayClient implements ModelClient {
   }
 
   async call(request: ModelRequest): Promise<ModelResponse> {
-    const path = recordingPath(this.dir, this.model, replayKey(this.model, this.effort, request.reviewId, request.text, request.attempt));
+    const path = recordingPath(this.dir, this.model, keyOf(this, request));
     if (!existsSync(path)) throw new ReplayMissingError(request.reviewId, path);
     return (JSON.parse(readFileSync(path, "utf8")) as Recording).response;
+  }
+
+  has(request: ModelRequest): boolean {
+    return existsSync(recordingPath(this.dir, this.model, keyOf(this, request)));
   }
 }
 
@@ -159,7 +175,7 @@ export class AnthropicClient implements ModelClient {
       model: this.model,
       max_tokens: MAX_OUTPUT_TOKENS,
       system: [{ type: "text", text: SYSTEM_PROMPT, cache_control: { type: "ephemeral" } }],
-      messages: [{ role: "user", content: reviewMessage(request.text) }],
+      messages: [{ role: "user", content: requestMessage(request) }],
       output_config: { effort: this.effort, format: betaZodOutputFormat(ClassificationSchema) },
       ...(withFallback ? { betas: [FALLBACK_BETA], fallbacks: "default" as const } : {}),
     });
@@ -200,7 +216,7 @@ export class RecordingClient implements ModelClient {
 
   async call(request: ModelRequest): Promise<ModelResponse> {
     const response = await this.inner.call(request);
-    const key = replayKey(this.model, this.effort, request.reviewId, request.text, request.attempt);
+    const key = keyOf(this, request);
     const path = recordingPath(this.dir, this.model, key);
     mkdirSync(`${this.dir}/${this.model}`, { recursive: true });
     const recording: Recording = {
@@ -211,10 +227,39 @@ export class RecordingClient implements ModelClient {
       review_id: request.reviewId,
       attempt: request.attempt,
       recorded_at: new Date().toISOString(),
-      request_message: reviewMessage(request.text),
+      request_message: requestMessage(request),
       response,
     };
     writeFileSync(path, JSON.stringify(recording, null, 2) + "\n");
     return response;
+  }
+}
+
+/**
+ * Resumes a run: replays what is recorded and calls the API only for what is missing, such as a retry whose message
+ * changed. `live` reports whether the last request went to the API, so only those count against the cap.
+ */
+export class FillClient implements ModelClient {
+  readonly model: string;
+  readonly effort: Effort;
+  private readonly replay: ReplayClient;
+  private readonly recording: ModelClient;
+  liveCalls = 0;
+
+  constructor(replay: ReplayClient, recording: ModelClient) {
+    this.replay = replay;
+    this.recording = recording;
+    this.model = recording.model;
+    this.effort = recording.effort;
+  }
+
+  isLive(request: ModelRequest): boolean {
+    return !this.replay.has(request);
+  }
+
+  async call(request: ModelRequest): Promise<ModelResponse> {
+    if (!this.isLive(request)) return this.replay.call(request);
+    this.liveCalls++;
+    return this.recording.call(request);
   }
 }

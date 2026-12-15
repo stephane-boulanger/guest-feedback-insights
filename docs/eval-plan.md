@@ -155,3 +155,10 @@ Same metrics, same splits.
   wrong). Haiku 5.5 becomes the default model, at about $0.16 per 1,000 reviews against $2.40 for Sonnet 5.5. As it
   passes the calibration check, `low_confidence` stays a queue reason. Haiku 5.5 has no server-side fallback: a
   refusal goes to the review queue, as before. The three runs cost $3.83 in all, under the $15 cap set for them.
+- 2026-12-15, after an outside review of the repository: the retry repeated the first request word for word, so the
+  one review rejected twice (`std-0001`, one theme given two polarities) repeated the same error. The retry now
+  sends the rejected output and the validator's errors with the review; the first attempt, the prompt (v1), the
+  validator and the thresholds are unchanged. Only the three retries of the Haiku 5.5 run were recorded again
+  (`npm run classify -- --mode fill`, $0.0015): all three were corrected, `std-0001` by dropping the second
+  `room_comfort` entry. On the standard set, sentiment accuracy moves from 0.958 to 0.961 and the review-queue rate
+  from 2.8 % to 2.5 %; every threshold still passes. Sonnet 5.5 and Opus 5.5 needed no retry.

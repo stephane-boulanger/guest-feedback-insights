@@ -1,0 +1,26 @@
+{
+  "key": "5f576adef772757b60817016d8709387016dd41148bb1f5afd61a44bd784cd25",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0276",
+  "attempt": 2,
+  "recorded_at": "2026-12-15T20:40:11.724Z",
+  "request_message": "<review>\nUne seule nuit, en route vers nos vacances. Il y avait des prises à portée de main de chaque côté du lit, et même des ports USB. Nous reviendrons sans hésiter.\n</review>\n\nYour previous output for this review was rejected by the validator:\n- connectivity: quote not found in the review\n\n<rejected_output>\n{\"language\":\"fr\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"connectivity\",\"polarity\":\"positive\",\"quote\":\"il y avait des prises à portée de main de chaque côté du lit, et même des ports USB\"}],\"summary_en\":\"Guest stayed one night on the way to holiday and praised the sockets and USB ports within reach on both sides of the bed; will return.\",\"confidence\":\"high\",\"flags\":[]}\n</rejected_output>\n\nReturn a corrected output for the same review. Fix what the errors name and keep every other field as it should be.",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"connectivity\",\"polarity\":\"positive\",\"quote\":\"Il y avait des prises à portée de main de chaque côté du lit, et même des ports USB\"}],\"summary_en\":\"Guest stayed one night on the way to holiday and praised the sockets and USB ports within reach on both sides of the bed; will return.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 305,
+        "output": 314,
+        "cache_read": 0,
+        "cache_write": 2330
+      }
+    },
+    "cost_usd": 0.00047875,
+    "latency_ms": 2309
+  }
+}

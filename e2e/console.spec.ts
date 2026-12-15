@@ -234,11 +234,15 @@ test("the pipeline view traces each featured review to its decision", async ({ p
   await expect(picks).toHaveCount(8);
   // The default example is one the run classified, not the review it could not.
   await expect(picks.first()).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator('.picker [aria-pressed="true"]')).toHaveCount(1);
   await expect(page.locator(".trace .decision")).toContainText("Counted");
   await picks.filter({ hasText: "Caught by validation" }).click();
-  await expect(page.getByText(/^(Rejected on both attempts|Retried once after): /)).toBeVisible();
+  await expect(page.locator(".trace .check", { hasText: /Attempt 1 rejected: / })).toBeVisible();
+  await expect(page.locator(".trace .check", { hasText: /Sent back with these errors/ })).toBeVisible();
   await picks.filter({ hasText: "An injection attempt" }).click();
   await expect(picks.filter({ hasText: "An injection attempt" })).toHaveAttribute("aria-pressed", "true");
+  // Each example is its own review: one button pressed at a time.
+  await expect(page.locator('.picker [aria-pressed="true"]')).toHaveCount(1);
   await expect(page.getByText("Injection tripwire triggered")).toBeVisible();
   await expect(page.locator(".trace .decision")).toContainText("Sent to a person");
   await picks.filter({ hasText: "Dense personal data" }).click();

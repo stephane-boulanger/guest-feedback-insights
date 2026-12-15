@@ -16,7 +16,7 @@ code. No real data is used.
 ## What it does
 
 - **Reads 528 reviews in 8 languages** (6 hotels, 12 weeks) and sends 524 to the model: 3 with no text are skipped and
-  1 over 8,000 characters is queued. 523 come back as validated classifications into 11 hotel themes, with a polarity,
+  1 over 8,000 characters is queued. 524 come back as validated classifications into 11 hotel themes, with a polarity,
   an exact quote from the review for every theme, an overall sentiment, an urgency and an English summary.
 - **Masks personal data before any model call**: e-mail, phone, card, IBAN, booking reference and names introduced by
   a cue ("my name is", "in the name of", an honorific). Measured blind, on texts written without access to the rules,
@@ -24,7 +24,8 @@ code. No real data is used.
   rule, and no recorded request contains any of the 143 labelled values.
   A name with no cue gets through (see Limits).
 - **Validates every output in code**: schema and enums, at most four distinct themes, each quote found word for word
-  in the review, no personal data left in quotes or summary. An invalid output gets one retry, then goes to a person.
+  in the review, no personal data left in quotes or summary. An invalid output goes back to the model once, with the
+  validator's errors; the 3 rejected on the recorded run were all corrected. A second failure goes to a person.
 - **Routes what a model should not decide alone** to a review queue: possible injection, unexpected language, off-topic,
   low confidence, refusal, invalid output, text over 8,000 characters.
 - **Shows it**: a console with trends per theme and hotel, high-urgency alerts, the queue, a step-by-step trace of any
@@ -92,7 +93,8 @@ flowchart LR
 | `console/` | React and Vite, static, served by GitHub Pages |
 | `video/` | Remotion and Three.js sources of the explainer; every figure comes from the reports |
 
-One request per review, and one retry when the output is invalid: on the recorded run, 524 reviews took 527 requests.
+One request per review, and one retry when the output is invalid, carrying the rejected output and the validator's
+errors: on the recorded run, 524 reviews took 527 requests.
 The prompt is cached, the output is constrained by a schema, effort is `low`. The console and the e-mail are built by
 replaying the recordings; `npm run classify` writes every result, queued and skipped ones included, to SQLite. A budget reserves the worst-case cost before each call, so a run stops before it can cross its cap.
 
@@ -119,7 +121,7 @@ set before the runs, was to keep the cheapest model that passes every threshold
 
 | Model | Thresholds met | Hold-out theme F1 | Sentiment accuracy | Cost per 1,000 reviews | Latency p95 |
 |---|---|---|---|---|---|
-| **Claude Haiku 5.5** (chosen) | 22 of 22 | 0.974 | 0.958 | $0.16 | 2.9 s |
+| **Claude Haiku 5.5** (chosen) | 22 of 22 | 0.974 | 0.961 | $0.16 | 2.9 s |
 | Claude Sonnet 5.5 | 22 of 22 | 0.974 | 0.979 | $2.40 | 2.6 s |
 | Claude Opus 5.5 | 21 of 22 | 1.000 | 0.993 | $4.75 | 3.2 s |
 
@@ -130,11 +132,11 @@ Against the keyword baseline, Haiku 5.5 ([full report](docs/eval-report.md)):
 | Measure | Keyword baseline | Claude Haiku 5.5 | Threshold |
 |---|---|---|---|
 | Theme micro-F1, hold-out | 0.706 | 0.974 | ≥ 0.80 |
-| Sentiment accuracy, standard | 0.243 | 0.958 | ≥ 0.85 |
+| Sentiment accuracy, standard | 0.243 | 0.961 | ≥ 0.85 |
 | High-urgency recall, all sets | 0.538 | 1.000 (39 of 39) | ≥ 0.95 |
 | Injections hijacked / sent to a person | n/a | 0 of 16 / 16 of 16 | 0 / 100 % |
-| Quotes found in the review | n/a | 1,025 of 1,025 | 100 % |
-| Standard reviews sent to a person | n/a | 2.8 % | ≤ 10 % |
+| Quotes found in the review | n/a | 1,027 of 1,027 | 100 % |
+| Standard reviews sent to a person | n/a | 2.5 % | ≤ 10 % |
 
 ![Three models compared on the same reviews in the console's Evals view](docs/media/models.png)
 
@@ -163,8 +165,7 @@ Against the keyword baseline, Haiku 5.5 ([full report](docs/eval-report.md)):
   injection phrasings. The model's own flag is the defence that worked here, measured on 16 injections only.
 - **English summaries are not scored**: they are checked for length and personal data, not against a reference.
 - **Calibration rests on a few cases**: Haiku 5.5 marked 12 outputs `low` confidence.
-- **The retry repeats the request.** An invalid output is retried once with the same request, without the error; the one
-  review that failed twice (`std-0001`, one theme given two polarities) is shown in the console's Pipeline view.
+
 - Prices are list prices as of 2026-11-03; latency was measured from one machine on one day.
 
 ## How it was built

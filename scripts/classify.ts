@@ -2,6 +2,7 @@
 //
 //   node scripts/classify.ts [--split standard,adversarial,holdout] [--model claude-opus-5-5] [--effort low]
 //   node scripts/classify.ts --mode record --max-usd 15      (needs ANTHROPIC_API_KEY or an `ant auth login` profile)
+//   node scripts/classify.ts --mode fill --max-usd 1         (replays what is recorded, calls the API for the rest)
 //
 // Exit codes: 0 done, 2 missing recordings in replay, 3 persistent API error, 4 budget cap reached, 1 other.
 
@@ -10,6 +11,7 @@ import { parseArgs } from "node:util";
 import type { LabelRecord, ReviewRecord, Split } from "../src/data/types.ts";
 import {
   AnthropicClient,
+  FillClient,
   DEFAULT_EFFORT,
   DEFAULT_MODEL,
   RecordingClient,
@@ -51,10 +53,10 @@ const model = values.model;
 const effort = values.effort as Effort;
 let client: ModelClient;
 let budget: Budget | undefined;
-if (values.mode === "record") {
+if (values.mode === "record" || values.mode === "fill") {
   const cap = Number(values["max-usd"]);
   if (!Number.isFinite(cap) || cap <= 0) {
-    console.error("Record mode calls the API and spends money: pass --max-usd <cap>.");
+    console.error(`${values.mode} mode calls the API and spends money: pass --max-usd <cap>.`);
     process.exit(1);
   }
   if (!PRICES[model]) {
@@ -62,12 +64,14 @@ if (values.mode === "record") {
     process.exit(1);
   }
   budget = new Budget(cap);
-  client = new RecordingClient(new AnthropicClient(model, effort), values.recordings);
-  console.log(`Record mode: ${reviews.length} reviews, ${model} effort ${effort}, cap $${cap}, prices as of ${PRICES_AS_OF}.`);
+  const recording = new RecordingClient(new AnthropicClient(model, effort), values.recordings);
+  // fill: replay what is recorded, call the API only for what is missing (an interrupted run, a changed retry).
+  client = values.mode === "fill" ? new FillClient(new ReplayClient(values.recordings, model, effort), recording) : recording;
+  console.log(`${values.mode} mode: ${reviews.length} reviews, ${model} effort ${effort}, cap $${cap}, prices as of ${PRICES_AS_OF}.`);
 } else if (values.mode === "replay") {
   client = new ReplayClient(values.recordings, model, effort);
 } else {
-  console.error(`Unknown mode ${values.mode}; use replay or record.`);
+  console.error(`Unknown mode ${values.mode}; use replay, record or fill.`);
   process.exit(1);
 }
 
@@ -82,7 +86,7 @@ saveRun(
   {
     id: runId,
     started_at: startedAt,
-    mode: values.mode as "replay" | "record",
+    mode: values.mode as "replay" | "record" | "fill",
     model,
     effort,
     prompt_version: PROMPT_VERSION,

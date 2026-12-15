@@ -30,6 +30,7 @@ export function baselineResult(review: ReviewRecord): ReviewResult {
     attempts: 0,
     first_attempt_valid: null,
     validation_errors: [],
+    retry_errors: [],
     served_model: null,
     cost_usd: 0,
     latency_ms: 0,

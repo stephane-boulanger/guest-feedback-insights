@@ -63,3 +63,33 @@ export function reviewMessage(masked: MaskedText): string {
   const safe = masked.replace(/<\s*\/?\s*review\s*>/gi, (tag) => tag.replace("<", "‹").replace(">", "›"));
   return `<review>\n${safe}\n</review>`;
 }
+
+/** Longest rejected output sent back on a retry, in characters with the ellipsis; its errors still say what to fix. */
+export const MAX_REJECTED_CHARS = 4000;
+
+/** Neither the review nor the rejected output can be closed early, from the output or from an error that quotes it. */
+const defang = (text: string) => text.replace(/<\s*\/?\s*(?:review|rejected_output)\s*>/gi, (tag) => tag.replace("<", "‹").replace(">", "›"));
+
+/** Cut by code point, so an emoji is never split. */
+function cut(text: string, max: number): string {
+  const points = Array.from(text);
+  return points.length > max ? `${points.slice(0, max - 1).join("")}…` : text;
+}
+
+/**
+ * The second attempt: the same review, the output the validator rejected and its errors, so the model corrects them
+ * instead of drawing the same answer again. Only the first attempt's message is in the cached prefix; this one follows.
+ */
+export function retryMessage(masked: MaskedText, rejected: string, errors: string[]): string {
+  const safe = defang(cut(rejected, MAX_REJECTED_CHARS));
+  return [
+    reviewMessage(masked),
+    "",
+    "Your previous output for this review was rejected by the validator:",
+    ...errors.map((e) => `- ${defang(e)}`),
+    "",
+    `<rejected_output>\n${safe}\n</rejected_output>`,
+    "",
+    "Return a corrected output for the same review. Fix what the errors name and keep every other field as it should be.",
+  ].join("\n");
+}

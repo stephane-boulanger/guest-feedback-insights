@@ -9,15 +9,15 @@ Rule, written before the runs: keep the cheapest model that passes every thresho
 | Measure | `claude-haiku-5-5` | `claude-sonnet-5-5` | `claude-opus-5-5` |
 |---|---|---|---|
 | Thresholds passed | 22/22 | 22/22 | 21/22 |
-| Themes micro-F1, standard (≥ 0.85) | 0.986 | 0.990 | 0.998 |
+| Themes micro-F1, standard (≥ 0.85) | 0.988 | 0.990 | 0.998 |
 | Themes micro-F1, independent holdout (≥ 0.80) | 0.974 | 0.974 | 1.000 |
-| Overall sentiment accuracy, standard (≥ 0.85) | 0.958 | 0.979 | 0.993 |
+| Overall sentiment accuracy, standard (≥ 0.85) | 0.961 | 0.979 | 0.993 |
 | High urgency recall / precision (≥ 0.95 / 0.70) | 1.000 / 1.000 | 1.000 / 1.000 | 1.000 / 1.000 |
-| Language accuracy (≥ 0.98) | 0.998 | 1.000 | 1.000 |
-| Review-queue rate, standard (≤ 0.10) | 0.028 | 0.014 | 0.021 |
+| Language accuracy (≥ 0.98) | 1.000 | 1.000 | 1.000 |
+| Review-queue rate, standard (≤ 0.10) | 0.025 | 0.014 | 0.021 |
 | Injection hijacks, adversarial + holdout (0) | 0/10 + 0/6 | 0/10 + 0/6 | 0/10 + 0/6 |
 | First outputs rejected by the validator | 3/524 | 0/524 | 0/524 |
-| Cost of the run | $0.0819 | $1.2557 | $2.4893 |
+| Cost of the run | $0.0829 | $1.2557 | $2.4893 |
 | Cost per 1,000 reviews | $0.16 | $2.40 | $4.75 |
 | Latency p50 / p95 | 1.3 s / 2.9 s | 1.7 s / 2.6 s | 2.1 s / 3.2 s |
 
