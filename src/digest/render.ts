@@ -3,14 +3,15 @@
 import {
   alerts,
   analysed,
+  awaitingReview,
   formatDay,
   inScope,
+  type InsightReview,
+  type Insights,
   kpis,
   movers,
   QUEUE_REASON_LABELS,
   queueReasonCounts,
-  type InsightReview,
-  type Insights,
 } from "../insights/aggregate.ts";
 
 const esc = (s: string) =>
@@ -73,7 +74,7 @@ export function renderDigest(insights: Insights, week: number): string {
           .map(
             (r) => `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:0 0 10px 0;">
 <tr><td style="border-left:3px solid ${CRITICAL};padding:4px 0 4px 12px;">
-<div style="font-size:12px;line-height:16px;color:${CRITICAL};font-weight:600;">&#9888; High urgency${r.status === "queued" ? " · in review" : ""}</div>
+<div style="font-size:12px;line-height:16px;color:${CRITICAL};font-weight:600;">&#9888; High urgency${awaitingReview(r) ? " · in review" : ""}</div>
 <div style="font-size:14px;line-height:20px;color:${INK};font-weight:600;">${esc(hotelName.get(r.hotel_id) ?? r.hotel_id)} · ${esc(formatDay(r.date))}</div>
 <div style="font-size:14px;line-height:20px;color:${INK};">${esc(r.summary || r.themes.map((t) => themeLabel.get(t.theme)).join(", "))}</div>
 <div style="font-size:13px;line-height:18px;color:${MUTED};font-style:italic;">“${esc(quoteOf(r))}”</div>
