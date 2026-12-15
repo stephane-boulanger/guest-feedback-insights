@@ -2,7 +2,17 @@
 
 import { describe, expect, it } from "vitest";
 import { renderDigest } from "../src/digest/render.ts";
-import { kpis, movers, reviewQueue, themeBalance, weeklyNegativeShare, type InsightReview, type Insights } from "../src/insights/aggregate.ts";
+import {
+  kpis,
+  movers,
+  representativeVoices,
+  reviewQueue,
+  suggestedActions,
+  themeBalance,
+  weeklyNegativeShare,
+  type InsightReview,
+  type Insights,
+} from "../src/insights/aggregate.ts";
 
 const review = (over: Partial<InsightReview>): InsightReview => ({
   id: "r",
@@ -93,5 +103,41 @@ describe("weekly digest", () => {
   it("names its source and the invented data", () => {
     expect(html).toContain("Classified by m (effort low, prompt v1)");
     expect(html).toContain("invented for this demo");
+  });
+});
+
+describe("digest voices and suggestions", () => {
+  const week = [
+    review({ id: "c1", date: "2026-12-01", themes: [{ theme: "connectivity", polarity: "negative", quote: "Wi-Fi dropped." }] }),
+    review({ id: "c2", date: "2026-12-03", themes: [{ theme: "connectivity", polarity: "negative", quote: "No signal upstairs." }] }),
+    review({ id: "p1", date: "2026-12-02", sentiment: "positive", themes: [{ theme: "cleanliness", polarity: "positive", quote: "Spotless room." }] }),
+    review({ id: "k1", date: "2026-12-02", themes: [{ theme: "cleanliness", polarity: "negative", quote: "Dusty shelves." }] }),
+    review({ id: "u1", date: "2026-12-04", urgency: "high", status: "queued", queue_reasons: ["low_confidence"] }),
+  ];
+  const ids = ["connectivity", "cleanliness"] as const;
+
+  it("picks the latest complaint on the top theme, a praise, then another complaint", () => {
+    expect(representativeVoices(week, ids, 11).map((v) => [v.review.id, v.theme, v.polarity])).toEqual([
+      ["c2", "connectivity", "negative"],
+      ["p1", "cleanliness", "positive"],
+      ["k1", "cleanliness", "negative"],
+    ]);
+  });
+
+  it("writes suggestions from the figures only, at most three", () => {
+    const actions = suggestedActions(week, ids, 11, (t) => (t === "connectivity" ? "Wi-Fi & tech" : "Cleanliness"), () => "Test Lisbon");
+    expect(actions).toEqual([
+      "Reply today to the high-urgency review above, and check it with the hotel concerned.",
+      "Look into Wi-Fi & tech at Test Lisbon (2 of the 2 complaints): 2 complaints this week against 0.0 a week before.",
+      "Clear the review queue: 1 review waits for a person.",
+    ]);
+    expect(suggestedActions([], ids, 11, String, String)).toEqual([]);
+  });
+
+  it("labels each action as a suggestion in the e-mail", () => {
+    const mail = renderDigest(insights(week), 11);
+    expect(mail).toContain("Three reviews that sum up the week");
+    expect(mail.match(/>Suggestion</g)).toHaveLength(3);
+    expect(mail).toContain("not a model; the team decides");
   });
 });
