@@ -129,8 +129,9 @@ export const firstAttemptRejections = (results: ReviewResult[]): Ratio => {
   return ratio(called.filter((r) => r.first_attempt_valid === false).length, called.length);
 };
 
+/** Queued reviews and API errors both wait for a person. */
 export const queueRate = (results: ReviewResult[]): Ratio =>
-  ratio(results.filter((r) => r.status === "queued").length, results.length);
+  ratio(results.filter((r) => r.status === "queued" || r.status === "error").length, results.length);
 
 /** Share of reviews whose predicted theme set differs from the labels, per self-reported confidence. */
 export function calibration(results: Map<string, ReviewResult>, labels: LabelRecord[]) {

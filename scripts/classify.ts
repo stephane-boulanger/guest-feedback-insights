@@ -101,6 +101,9 @@ console.log(
   `${summary.results.length}/${reviews.length} processed: ${count("classified")} classified, ${count("queued")} queued, ` +
     `${count("skipped")} skipped, ${count("error")} errors; cost $${cost.toFixed(4)}; run ${runId}; results ${outPath}`,
 );
+// The cap counts more than the billed cost: a call that failed in transit keeps its whole reservation, in case it was billed.
+if (budget) console.log(`Counted against the $${budget.capUsd} cap: $${budget.spentUsd.toFixed(4)}.`);
+if (count("error") > 0) console.log(`${count("error")} API errors are in the review queue (status error, reason api_error).`);
 
 if (summary.missingRecordings.length > 0) {
   console.error(`Missing recordings (${summary.missingRecordings.length}): ${summary.missingRecordings.join(", ")}`);

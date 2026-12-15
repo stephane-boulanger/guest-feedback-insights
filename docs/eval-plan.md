@@ -121,3 +121,17 @@ Same metrics, same splits.
   to the model: the holdout no longer measures masking or the detector independently. A second blind set, written
   from cards by the same independent author without access to the guard code, measures v2. The prompt is unchanged
   (v1), so the holdout still measures the model independently.
+- 2026-12-15, after the second blind set (32 reviews, kept outside the repository) and before any model call: v2 was
+  measured on it once. Masking removed 19 of 25 values: three names introduced by phrasings it did not know ("a
+  nombre de", "auf den Namen", "Name, hier") and three booking references with dots or slashes; one German noun
+  phrase was wrongly masked as a name. The injection detector caught 0 of 10 new paraphrases, with no false alarm on
+  22 reviews. These are the independent numbers for v2. Masking was extended (v3) from those misses, so the second
+  set no longer measures it independently (v3 on it: 25 of 25, and still 143 of 143 with no clean review changed on
+  the corpus). The injection detector was **not** extended: patterns fitted to paraphrases already seen would measure
+  nothing. Its result stands as the honest one: a keyword detector is a cheap tripwire for known phrasings, not a
+  defence against new ones. The defence is elsewhere: the prompt treats the review as data, the output schema leaves
+  an injection nothing to call, every quote must be found in the review, and the model's own `possible_injection`
+  flag sends the review to a person; the real run measures that flag on the 16 labelled injections.
+- 2026-12-15, same review: API errors now appear in the review queue with their own `error` status (they were
+  stored but not listed); the budget bounds input tokens by UTF-8 bytes instead of an estimate; a review in flight
+  sends no second attempt once the run has stopped.
