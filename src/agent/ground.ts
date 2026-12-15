@@ -1,8 +1,8 @@
 // The evidence check on the agent's final answer, run by code before the answer is accepted. Every cited review was
 // returned by a tool; every figure appears in the question or a tool result, or is a week number named as such; every
-// quoted passage is found word for word in a guest text a tool returned, and in the review cited after it in the same
-// sentence when there is one; no personal data the masking rules detect is written out. Deterministic evidence
-// checks, not claim verification.
+// quoted passage is found word for word in a guest text a tool returned, and in the first review cited after it, before
+// the next quote or blank line, when there is one; no personal data the masking rules detect is written out.
+// Deterministic evidence checks, not claim verification.
 
 import { mask } from "../pipeline/mask.ts";
 
@@ -26,10 +26,15 @@ const WEEK_LIST = /\b(?:weeks|wochen|semaines|semanas)\s+(?:\d{1,2}\s*(?:,|&|and
 const WEEK_AFTER = /^\s*(?:weeks?|wochen?|semaines?|semanas?)\b/i;
 /** ISO dates in tool results: their day, month and year may be written out ("23 November 2026"). */
 const ISO_DATE = /\b(\d{4})-(\d{2})-(\d{2})\b/g;
-/** A quoted passage, in straight, curly, German or French quotes; it may run over a line break, not a blank line. */
+/**
+ * A quoted passage, in double quotes (" ", “ ”, „ “, « ») or curly single quotes (‘ ’, an apostrophe inside a word does
+ * not close them); it may run over a line break, not a blank line. Straight single quotes are not read: they are
+ * apostrophes too often.
+ */
 const QUOTED = /["“„«]\s*((?:(?!\n\s*\n)[^"“”„«»])*?\p{L}(?:(?!\n\s*\n)[^"“”„«»])*?)\s*["”“»]/gu;
-/** What follows a quoted passage up to the next quote, line break or end of sentence: where its citation sits. */
-const AFTER_QUOTE = /^[^"“„«\n]*?(?=["“„«\n]|[.!?](?:\s|$)|$)/;
+const QUOTED_SINGLE = /‘\s*((?:(?!\n\s*\n)(?:[^‘’]|’(?=\p{L})))*?\p{L}(?:(?!\n\s*\n)(?:[^‘’]|’(?=\p{L})))*?)\s*’(?!\p{L})/gu;
+/** What follows a quoted passage up to the next quote or blank line: where its citation sits. */
+const AFTER_QUOTE = /^[\s\S]*?(?=["“„«‘]|\n\s*\n|$)/;
 /** Tool-result fields that hold a guest's own words. */
 const GUEST_TEXT_KEYS = new Set(["quote", "guest_text"]);
 
@@ -47,8 +52,19 @@ export interface Evidence {
 const norm = (s: string) => s.replace(/\s+/g, " ").trim();
 const toNumber = (token: string) => Number(/^\d+,\d{1,2}$/.test(token) ? token.replace(",", ".") : token.replace(/,/g, ""));
 
+/**
+ * The figures of a text, each with its sign: a minus right before the number, not inside a range ("9-10") or a date,
+ * makes it negative. The answer, the question and the tool results are read the same way, so "-2" is not 2.
+ */
+function signedFigures(text: string): { value: number; index: number; length: number }[] {
+  return [...text.matchAll(FIGURE)].map((m) => {
+    const signed = /(?:^|[^\w.])[-−]$/.test(text.slice(Math.max(0, m.index - 2), m.index));
+    return { value: signed ? -toNumber(m[0]) : toNumber(m[0]), index: m.index, length: m[0].length };
+  });
+}
+
 function figuresIn(text: string, into: Set<number>) {
-  for (const m of text.replace(REVIEW_ID, " ").matchAll(FIGURE)) into.add(toNumber(m[0]));
+  for (const f of signedFigures(text.replace(REVIEW_ID, " "))) into.add(f.value);
   for (const m of text.matchAll(ISO_DATE)) for (const part of m.slice(1)) into.add(Number(part));
 }
 
@@ -103,28 +119,25 @@ export function checkGrounding(answer: string, evidence: Evidence, weeks = 12): 
   const withoutIds = answer.replace(REVIEW_ID, " ").replace(/^(\s*)\d{1,2}[.)](?=\s)/gm, "$1");
   const figures: number[] = [];
   const unfound = new Set<number>();
-  for (const m of withoutIds.matchAll(FIGURE)) {
-    // A minus sign right before the number, not inside a range ("9-10") or a date, makes it negative: "-2" is not 2.
-    const signed = /(?:^|[^\w.])[-−]$/.test(withoutIds.slice(Math.max(0, m.index - 2), m.index));
-    const f = signed ? -toNumber(m[0]) : toNumber(m[0]);
+  for (const { value: f, index, length } of signedFigures(withoutIds)) {
     figures.push(f);
-    const before = withoutIds.slice(0, m.index);
-    const named = WEEK_SINGULAR.test(before) || WEEK_LIST.test(before) || WEEK_AFTER.test(withoutIds.slice(m.index + m[0].length));
+    const before = withoutIds.slice(0, index);
+    const named = WEEK_SINGULAR.test(before) || WEEK_LIST.test(before) || WEEK_AFTER.test(withoutIds.slice(index + length));
     const isWeek = Number.isInteger(f) && f >= 1 && f <= weeks && named;
     if (!isWeek && !evidence.figures.has(f)) unfound.add(f);
   }
   for (const f of unfound) errors.push(`the figure ${f} appears in no tool result: copy figures, do not compute them`);
 
-  // A quoted passage must be a guest's words, found word for word; when a citation follows it in the same sentence,
-  // whatever stands between them (a dash, a comment in brackets), in that review.
+  // A quoted passage must be a guest's words, found word for word; when a review is cited after it before the next
+  // quote or blank line, whatever stands between them (a dash, a comment, "[sic]", a line break), in the first one cited.
   const quotes: string[] = [];
-  for (const m of answer.matchAll(QUOTED)) {
+  const passages = [...answer.matchAll(QUOTED), ...answer.matchAll(QUOTED_SINGLE)].sort((a, b) => a.index - b.index);
+  for (const m of passages) {
     const q = norm(m[1]!);
     quotes.push(q);
     const bare = q.replace(/[.,;:!?…]+$/, "");
     const after = AFTER_QUOTE.exec(answer.slice(m.index + m[0].length))?.[0] ?? "";
-    const bracket = [...after.matchAll(CITATION)][0];
-    const cited = bracket === undefined ? [] : idsIn(bracket[1]!);
+    const cited = [...after.matchAll(CITATION)].map((b) => idsIn(b[1]!)).find((ids) => ids.length > 0) ?? [];
     const pool = cited.length > 0 ? cited.flatMap((id) => evidence.textsByReview.get(id) ?? []) : evidence.texts;
     if (!pool.some((t) => t.includes(bare))) {
       errors.push(cited.length > 0 ? `"${q}" is not found word for word in ${cited.join(", ")}` : `"${q}" is not found word for word in any guest text a tool returned`);

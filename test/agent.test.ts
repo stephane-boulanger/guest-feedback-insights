@@ -160,6 +160,11 @@ describe("grounding check, outside review probes", () => {
     '"Pages took minutes to load" — [std-0304].',
     '"Pages took minutes to load" (slow all week) [std-0304].',
     '"No hot\ntea" [std-0302].',
+    // Third round: an annotation or a sentence end before the citation, a line break before it, curly single quotes.
+    '"Pages took minutes to load" [sic] [std-0304].',
+    '"Pages took minutes to load" (approx. one guest). See [std-0304].',
+    '"Pages took minutes to load"\n[std-0304].',
+    "‘No hot tea’ [std-0302].",
   ];
   it.each(refused)("refuses %s", (answer) => expect(checkGrounding(answer, ev).ok).toBe(false));
 
@@ -169,8 +174,20 @@ describe("grounding check, outside review probes", () => {
     "See [STD-0302].",
     '"Pages took minutes to load" (a guest who worked remotely) [std-0302].',
     "Weeks 9-10, from 2026-12-02: 2 complaints.",
+    "The guest’s words: ‘Pages took minutes to load’ [std-0302].",
   ];
   it.each(accepted)("accepts %s", (answer) => expect(checkGrounding(answer, ev).errors).toEqual([]));
+});
+
+describe("grounding check reads signs the same way in the answer and the evidence", () => {
+  it("does not take 2 from a question or a tool text that says -2", () => {
+    const asked = collectEvidence(["Was the change -2 points?"], []);
+    expect(checkGrounding("The change was -2 points.", asked).ok).toBe(true);
+    expect(checkGrounding("The change was 2 points.", asked).ok).toBe(false);
+    const told = collectEvidence([], [{ note: "change: −2 points" }]);
+    expect(checkGrounding("The change was −2 points.", told).ok).toBe(true);
+    expect(checkGrounding("The change was 2 points.", told).ok).toBe(false);
+  });
 });
 
 describe("describeFigures", () => {
