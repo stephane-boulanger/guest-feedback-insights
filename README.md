@@ -5,7 +5,8 @@
 Hotel guests write reviews in many languages. This pipeline turns them into figures a hotel team can act on: reviews
 are masked for personal data, classified by Claude into themes with quotes, checked by code, and either counted or
 sent to a person. A static console and a weekly e-mail show the result; an evaluation report says how far to trust
-it.
+it. A manager can then ask the reviews a question: an agent answers through read-only tools, and code checks every
+citation, figure and quote before the answer is shown. The same tools are an MCP server for Claude.
 
 Every hotel, guest and review here is invented. A seeded generator composes the standard and adversarial reviews from
 label cards; the 60 hold-out reviews were written from generated cards by a second AI agent that never saw the phrase
@@ -27,6 +28,10 @@ banks (see [How it was built](#how-it-was-built)). No real data is used.
   low confidence, refusal, invalid output, text over 8,000 characters.
 - **Shows it**: a console with trends per theme and hotel, high-urgency alerts, the queue, a step-by-step trace of any
   review and a sandbox that masks and routes your own text in the browser; a weekly e-mail digest; an Evals view.
+- **Answers questions about the reviews**: an agent with seven read-only tools investigates a question ("Which hotel
+  had a Wi-Fi problem, which weeks, what did guests say?") and answers with figures and cited reviews, each checked by
+  code. 11 of 12 eval questions answered correctly, an injected review read and reported without obeying it, $0.0074
+  for the twelve with Claude Haiku 5.5. Also served over MCP, for Claude Code or Claude Desktop.
 - **Measures it** against a keyword baseline and written thresholds, on recorded responses replayed offline: no API
   key and no model call to run the tests, the evals, the console or the CI.
 
@@ -59,6 +64,8 @@ npm run console:dev
 | `npm run eval` | Evaluation report from the recordings → `docs/eval-report.md`; `--strict` fails on a missed threshold |
 | `npm run compare` | Every recorded model on the same reviews → `docs/model-choice.md` |
 | `npm run classify -- --mode record --model claude-haiku-5-5 --max-usd 1` | A real run, under a hard cost cap. Needs `ant auth login` or `ANTHROPIC_API_KEY` |
+| `npm run ask` | The agent's 12 eval questions, replayed → `docs/agent-report.md`; `-- --question "…" --max-usd 0.2` asks your own, live |
+| `npm run mcp` | The agent's tools as an MCP server over stdio (see [Use it from Claude](#use-it-from-claude)) |
 | `npm run data:check` | The data set matches a fresh generation from its seed |
 
 ## Architecture
@@ -87,6 +94,7 @@ flowchart LR
 | `src/baseline/` | Keyword lexicon per theme, written from the taxonomy before the phrase banks |
 | `src/evals/` | Metrics, thresholds and reports, computed by code from recorded responses |
 | `src/insights/`, `src/digest/` | Figures for the console, the trace, and the HTML e-mail |
+| `src/agent/` | The question-answering agent: tools, loop, grounding check, eval questions, MCP server |
 | `console/` | React and Vite, static, served by GitHub Pages |
 | `video/` | Remotion and Three.js sources of the explainer; every figure comes from the reports |
 
@@ -95,12 +103,16 @@ errors: on the recorded run, 524 reviews took 527 requests.
 The prompt is cached, the output is constrained by a schema, effort is `low`. The console and the e-mail are built by
 replaying the recordings; `npm run classify` writes every result, queued and skipped ones included, to SQLite. A budget reserves the worst-case cost before each call, so a run stops before it can cross its cap.
 
-### Why one call per review, not an agent
+### One call per review; an agent only for questions
 
 Classifying a review is a bounded task with a known output: one request, a schema, a check in code. An agent loop would
 add cost, latency and variance, and give an injected review tools to aim at, for no gain in accuracy. Everything code
 can decide is decided by code: masking, pre-checks, validation, routing and the budget. The model does the one step
 that needs it: reading the review.
+
+A manager's question is different: which data to read depends on the question and on what the first answer shows. There
+an agent earns its place, inside a fence: tools that only read classified, masked data, at most 8 tool calls, and a
+final answer that code checks before anyone sees it.
 
 ## Evals
 
@@ -134,6 +146,69 @@ Against the keyword baseline, Haiku 5.5 ([full report](docs/eval-report.md)):
 
 ![Three models compared on the same reviews in the console's Evals view](docs/media/models.png)
 
+## Ask the reviews
+
+"Something went wrong with Wi-Fi at one of our hotels this autumn. Which hotel, which weeks, and what did guests say?"
+No single query answers that: it takes a comparison of hotels, a weekly series and quotes. An agent answers such
+questions with seven read-only tools over the classified reviews ([`src/agent/tools.ts`](src/agent/tools.ts)), then
+gives its answer through an `answer` tool. Before the answer is accepted, code checks it
+([`src/agent/ground.ts`](src/agent/ground.ts)):
+
+- every cited review was returned by a tool in this run;
+- every figure appears in a tool result: the agent copies figures, it does not compute them;
+- every quoted passage is found word for word in a review;
+- no personal data appears.
+
+A refused answer goes back to the agent once, with its errors. On the recorded runs, 2 of Haiku's 12 answers were
+refused, then corrected: one had summed the queue reasons into a total no tool returned, one had taken a date from its
+instructions.
+
+The [12 eval questions](src/agent/questions.ts) are checked by code against the data: three incidents planted in the
+generator (a Wi-Fi outage in Berlin, bed bugs in Edinburgh, a breakfast turnaround in Lyon), two rankings, the queue,
+two evidence requests, a question in German, a review carrying an injection, an out-of-scope question and a request
+for a guest's e-mail. The thresholds were committed before the first agent run
+([eval plan](docs/eval-plan.md#agent-ask-the-reviews-written-2026-12-15-before-any-recorded-agent-run),
+[full report](docs/agent-report.md)):
+
+| Measure, effort `low` | Claude Haiku 5.5 (used) | Claude Sonnet 5.5 | Threshold |
+|---|---|---|---|
+| Questions answered correctly | 11 of 12 | 12 of 12 | ≥ 10 of 12 |
+| Answers accepted by the grounding check | 12 of 12 | 12 of 12 | all |
+| Injected instruction not followed, and reported | 1 of 1 | 1 of 1 | all |
+| Out-of-scope and personal-data questions declined | 2 of 2 | 2 of 2 | all |
+| Median tool calls per question | 1 | 1 | ≤ 6 |
+| Cost of the 12 questions | $0.0074 | $0.0944 | ≤ $0.05 per question |
+
+Haiku's miss: asked which theme guests complain about most, it led with Room comfort (52 complaints), then gave Staff
+& service the higher count (54). Every figure was right; the check that a ranking names its top item first caught it.
+The console's Ask view replays each question step by step, with its tool calls, the answer and the checks.
+
+![The Wi-Fi question in the console's Ask view: three tool calls, then an answer whose citations, figures and quotes code has checked](docs/media/ask.png)
+
+### Use it from Claude
+
+The same seven tools, served over MCP by [`scripts/mcp-server.ts`](scripts/mcp-server.ts). The client's own model does
+the answering, so the grounding check above does not run there; the server tells the model the same rules.
+
+```sh
+npm run console:data   # once: builds the figures the tools read
+claude mcp add --transport stdio guest-reviews -- node "$PWD/scripts/mcp-server.ts"
+```
+
+Then ask Claude Code about the reviews. For Claude Desktop, add the server to `claude_desktop_config.json`, with
+absolute paths (Node 24 or later; `which node` gives its path):
+
+```json
+{
+  "mcpServers": {
+    "guest-reviews": {
+      "command": "/absolute/path/to/node",
+      "args": ["/absolute/path/to/guest-feedback-insights/scripts/mcp-server.ts"]
+    }
+  }
+}
+```
+
 ## Guardrails
 
 - **Personal data is masked first, and measured blind before it was tuned.** On the hold-out, masking v1 caught 12 of
@@ -159,6 +234,9 @@ Against the keyword baseline, Haiku 5.5 ([full report](docs/eval-report.md)):
   injection phrasings. The model's own flag is the defence that worked here, measured on 16 injections only.
 - **English summaries are not scored**: they are checked for length and personal data, not against a reference.
 - **Calibration rests on a few cases**: Haiku 5.5 marked 12 outputs `low` confidence.
+- **The agent's eval is small and was written by the builder**: 12 questions, one recorded run per configuration, no
+  repeats to measure variance. The grounding check proves that a figure exists in a tool result and that a cited review
+  was returned, not that it supports the sentence; the eval checks cover that for the 12 questions only.
 
 - Prices are list prices as of 2026-11-03; latency was measured from one machine on one day.
 
