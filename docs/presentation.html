@@ -44,12 +44,14 @@
   .tag { display: inline-block; border: 1px solid var(--pos); border-radius: 999px; padding: 0 10px; font-size: .8em; margin-left: 8px; }
   code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .9em; }
   .pager { position: fixed; right: 20px; bottom: 16px; font-size: 13px; color: var(--ink-2); }
-  @media (max-width: 760px) { .cols { grid-template-columns: 1fr; } }
+  /* Touch screens scroll; the arrow hint would only cover text. */
+  @media (max-width: 760px) { .cols { grid-template-columns: 1fr; } .pager { display: none; } }
   @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
   @media print {
     html { scroll-snap-type: none; }
     .slide { min-height: auto; height: 100vh; page-break-after: always; border: 0; }
     .pager { display: none; }
+    .slide:focus-visible { outline: none; }
   }
   @page { size: 16in 9in; margin: 0; }
 </style>
