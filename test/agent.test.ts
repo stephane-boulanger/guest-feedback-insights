@@ -1,0 +1,196 @@
+import { mkdtempSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+import { checkGrounding, collectEvidence } from "../src/agent/ground.ts";
+import {
+  AgentRecordingClient,
+  AgentReplayClient,
+  AgentReplayMissingError,
+  agentTools,
+  askAgent,
+  MAX_TOOL_CALLS,
+  type AgentClient,
+  type Params,
+  type StepResponse,
+} from "../src/agent/loop.ts";
+import { runTool, toolContext, toolInputSchema, ToolInputError, TOOL_NAMES } from "../src/agent/tools.ts";
+import { Budget } from "../src/pipeline/pricing.ts";
+import { data } from "./agent-fixture.ts";
+
+describe("agent tools", () => {
+  const ctx = toolContext(data);
+
+  it("counts classified reviews only, and sorts themes by complaints", () => {
+    const r = runTool(ctx, "theme_summary", { hotel: "all", from_week: 1, to_week: 12 }) as { classified_reviews: number; themes: { theme: string; negative: number; mentions: number }[] };
+    expect(r.classified_reviews).toBe(3);
+    expect(r.themes[0]).toMatchObject({ theme: "connectivity", negative: 2, mentions: 3 });
+    expect(r.themes.some((t) => t.theme === "safety")).toBe(false);
+  });
+
+  it("returns quotes word for word, newest first, and never more than asked", () => {
+    const r = runTool(ctx, "find_quotes", { theme: "connectivity", hotel: "ber", polarity: "negative", from_week: 1, to_week: 12, limit: 1 }) as {
+      total_matches: number;
+      quotes: { review_id: string; quote: string }[];
+    };
+    expect(r.total_matches).toBe(2);
+    expect(r.quotes).toHaveLength(1);
+    expect(r.quotes[0]!.review_id).toBe("std-0002");
+    expect(data.reviews.find((x) => x.id === "std-0002")!.text).toContain(r.quotes[0]!.quote);
+  });
+
+  it("refuses input the data does not have, with a message the model can act on", () => {
+    expect(() => runTool(ctx, "theme_summary", { hotel: "xyz", from_week: 1, to_week: 12 })).toThrow(ToolInputError);
+    expect(() => runTool(ctx, "theme_summary", { hotel: "all", from_week: 5, to_week: 2 })).toThrow(/after/);
+    expect(() => runTool(ctx, "get_review", { review_id: "std-9999" })).toThrow(ToolInputError);
+    expect(() => runTool(ctx, "find_quotes", { theme: "connectivity" })).toThrow(ToolInputError);
+  });
+
+  it("lists urgent reviews waiting for a person, and the queue with its reasons", () => {
+    const a = runTool(ctx, "list_alerts", { hotel: "all", from_week: 1, to_week: 12 }) as { alerts: { review_id: string; waiting_for_a_person: boolean }[] };
+    expect(a.alerts).toEqual([expect.objectContaining({ review_id: "adv-01", waiting_for_a_person: true })]);
+    const q = runTool(ctx, "review_queue", { hotel: "all" }) as { total: number; by_reason: { reason: string; reviews: number }[] };
+    expect(q.total).toBe(1);
+    expect(q.by_reason[0]!.reviews).toBe(1);
+  });
+
+  it("publishes strict schemas: every field required, no other allowed", () => {
+    for (const name of TOOL_NAMES) {
+      const s = toolInputSchema(name) as { type: string; required: string[]; properties: object; additionalProperties: boolean };
+      expect(s.type).toBe("object");
+      expect(s.additionalProperties).toBe(false);
+      expect(new Set(s.required)).toEqual(new Set(Object.keys(s.properties)));
+    }
+    expect(agentTools().map((t) => t.name)).toEqual([...TOOL_NAMES, "answer"]);
+  });
+});
+
+describe("grounding check", () => {
+  const evidence = collectEvidence(["Since 2026-09-21?"], [
+    { quotes: [{ review_id: "std-0001", quote: "The Wi-Fi dropped every ten minutes.", week: 9 }], total_matches: 2 },
+  ]);
+
+  it("accepts an answer whose citations, figures and quotes all come from the tools", () => {
+    const g = checkGrounding('Berlin had 2 Wi-Fi complaints, from week 9: "dropped every ten minutes" [std-0001].', evidence);
+    expect(g).toMatchObject({ ok: true, citations: ["std-0001"] });
+  });
+
+  it("refuses a review no tool returned, a computed figure, an invented quote and personal data", () => {
+    const g = checkGrounding('There were 3 complaints [std-0002], "the router was on fire all week", write to jo@example.org.', evidence);
+    expect(g.ok).toBe(false);
+    expect(g.errors.join("\n")).toMatch(/std-0002 is cited but no tool returned it/);
+    expect(g.errors.join("\n")).toMatch(/the figure 3 appears in no tool result/);
+    expect(g.errors.join("\n")).toMatch(/not found word for word/);
+    expect(g.errors.join("\n")).toMatch(/personal data/);
+  });
+
+  it("does not read the digits of a review id as a figure", () => {
+    expect(checkGrounding("See [std-0001].", evidence).ok).toBe(true);
+  });
+
+  it("reads a decimal comma as the answer's language writes it", () => {
+    const pct = collectEvidence([], [{ negative_share_pct: 41.7, mentions: 1025 }]);
+    expect(checkGrounding("41,7 % negativ, 1,025 Erwähnungen.", pct).ok).toBe(true);
+    expect(checkGrounding("41.7 % negative of 1,025.", pct).ok).toBe(true);
+    expect(checkGrounding("41,8 % negativ.", pct).errors).toEqual(["the figure 41.8 appears in no tool result: copy figures, do not compute them"]);
+  });
+
+  it("accepts a week by its wording, not a count that happens to be small", () => {
+    expect(checkGrounding("It started in week 9 and lasted weeks 9 and 10, over the 12 weeks.", evidence).ok).toBe(true);
+    expect(checkGrounding("Woche 10 war die schlimmste.", evidence).ok).toBe(true);
+    expect(checkGrounding("There were 7 complaints.", evidence).errors).toEqual(["the figure 7 appears in no tool result: copy figures, do not compute them"]);
+    expect(checkGrounding("Since 21 September 2026.", evidence).ok).toBe(true);
+    expect(checkGrounding('Two quotes:\n1. "dropped every ten minutes" [std-0001]\n2) See [std-0001].', evidence).ok).toBe(true);
+  });
+});
+
+/** Plays a scripted conversation: each step returns the next blocks. */
+class ScriptedClient implements AgentClient {
+  readonly model = "claude-haiku-5-5";
+  readonly effort = "low" as const;
+  seen: Params[] = [];
+  private readonly script: ((params: Params) => StepResponse["content"])[];
+  constructor(script: ((params: Params) => StepResponse["content"])[]) {
+    this.script = script;
+  }
+  async call(_q: string, params: Params): Promise<StepResponse> {
+    this.seen.push(params);
+    const next = this.script[Math.min(this.seen.length - 1, this.script.length - 1)]!;
+    const content = next(params);
+    return {
+      stop_reason: content.some((b) => b.type === "tool_use") ? "tool_use" : "end_turn",
+      refusal_category: null,
+      content,
+      served_model: this.model,
+      usage: { [this.model]: { input: 1000, output: 100, cache_read: 0, cache_write: 0 } },
+      cost_usd: 0.0002,
+      latency_ms: 500,
+    };
+  }
+}
+
+let n = 0;
+const use = (name: string, input: unknown) => ({ type: "tool_use" as const, id: `toolu_${++n}`, name, input, caller: { type: "direct" as const } }) as StepResponse["content"][number];
+
+describe("agent loop", () => {
+  const quotes = () => use("find_quotes", { theme: "connectivity", hotel: "ber", polarity: "negative", from_week: 1, to_week: 12, limit: 2 });
+
+  it("sends grounding errors back once, then accepts the corrected answer", async () => {
+    const client = new ScriptedClient([
+      () => [quotes()],
+      () => [use("answer", { status: "answered", answer: "Berlin had 5 Wi-Fi complaints [std-0001]." })],
+      () => [use("answer", { status: "answered", answer: "Berlin had 2 Wi-Fi complaints [std-0001] [std-0002]." })],
+    ]);
+    const run = await askAgent(data, { id: "q", text: "Wi-Fi?" }, client);
+    expect(run).toMatchObject({ status: "answered", answer_corrections: 1, tool_calls: 1, model_calls: 3 });
+    const last = client.seen[2]!.messages.at(-1)!;
+    expect(JSON.stringify(last.content)).toContain("the figure 5 appears in no tool result");
+    expect(run.grounding?.citations).toEqual(["std-0001", "std-0002"]);
+  });
+
+  it("stops at the second refused answer", async () => {
+    const client = new ScriptedClient([() => [use("answer", { status: "answered", answer: "Berlin had 7 complaints." })]]);
+    const run = await askAgent(data, { id: "q", text: "Wi-Fi?" }, client);
+    expect(run.status).toBe("rejected");
+    expect(run.model_calls).toBe(2);
+  });
+
+  it("caps tool calls and tells the model to answer", async () => {
+    const client = new ScriptedClient([...Array.from({ length: MAX_TOOL_CALLS + 1 }, () => () => [quotes()]), () => [use("answer", { status: "cannot_answer", answer: "I ran out of tool calls." })]]);
+    const run = await askAgent(data, { id: "q", text: "Wi-Fi?" }, client);
+    expect(run.tool_calls).toBe(MAX_TOOL_CALLS);
+    expect(JSON.stringify(client.seen.at(-1)!.messages.at(-1)!.content)).toContain("Tool budget spent");
+    expect(run.status).toBe("cannot_answer");
+  });
+
+  it("returns a tool's input error to the model instead of failing", async () => {
+    const client = new ScriptedClient([() => [use("get_review", { review_id: "std-9999" })], () => [use("answer", { status: "cannot_answer", answer: "No such review." })]]);
+    const run = await askAgent(data, { id: "q", text: "?" }, client);
+    expect(run.steps[0]).toMatchObject({ tool: "get_review", is_error: true });
+    expect(run.status).toBe("cannot_answer");
+  });
+
+  it("records every step and replays the same run offline, counting only live calls against the cap", async () => {
+    const dir = mkdtempSync(join(tmpdir(), "gfi-agent-"));
+    const script = () => new ScriptedClient([() => [quotes()], () => [use("answer", { status: "answered", answer: "Two complaints [std-0001]." })]]);
+    n = 100;
+    const budget = new Budget(1);
+    const recorded = await askAgent(data, { id: "q", text: "Wi-Fi?" }, new AgentRecordingClient(script(), dir), budget);
+    expect(budget.spentUsd).toBeCloseTo(0.0004, 10);
+    const replay = new AgentReplayClient(dir, "claude-haiku-5-5", "low");
+    const replayed = await askAgent(data, { id: "q", text: "Wi-Fi?" }, replay);
+    expect(replayed).toEqual(recorded);
+    const fill = new AgentRecordingClient(script(), dir, replay);
+    const again = new Budget(1);
+    await askAgent(data, { id: "q", text: "Wi-Fi?" }, fill, again);
+    expect(fill.liveCalls).toBe(0);
+    expect(again.spentUsd).toBe(0);
+    await expect(askAgent(data, { id: "q", text: "Another question" }, replay)).rejects.toThrow(AgentReplayMissingError);
+  });
+
+  it("shows a queued review as waiting for a person, in its masked form", () => {
+    const r = runTool(toolContext(data), "get_review", { review_id: "adv-01" }) as { guest_text: string; status: string };
+    expect(r.status).toBe("waiting for a person");
+    expect(r.guest_text).toBe(data.reviews[3]!.text);
+  });
+});

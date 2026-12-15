@@ -19,12 +19,14 @@ import {
 } from "../../src/insights/aggregate.ts";
 import type { ThemeId } from "../../src/taxonomy.ts";
 import { Card, Heatmap, TableView, ThemeBars, WeeklyChart } from "./charts.tsx";
+import { Ask } from "./ask.tsx";
 import { Evals } from "./evals.tsx";
 import { Pipeline, RichText } from "./pipeline.tsx";
 
 const TABS = [
   { id: "overview", label: "Overview" },
   { id: "pipeline", label: "Pipeline" },
+  { id: "ask", label: "Ask" },
   { id: "themes", label: "Themes" },
   { id: "alerts", label: "Alerts" },
   { id: "queue", label: "Review queue" },
@@ -228,6 +230,7 @@ function Console({ data }: { data: Insights }) {
         {tab === "pipeline" && (
           <Pipeline data={data} scoped={scoped} traceId={traceId} focusTrace={traceFocus} onTraceFocused={clearTraceFocus} onTrace={setTraceId} labelOf={labelOf} hotelName={hotelName} alerts={alertList.length} />
         )}
+        {tab === "ask" && <Ask data={data} onOpen={setOpenReview} />}
         {tab === "themes" && <Themes data={data} scoped={scoped} filter={filter} labelOf={labelOf} weekName={weekName} hotelName={hotelName} onOpen={setOpenReview} />}
         {tab === "alerts" && <AlertList list={alertList} hotelName={hotelName} labelOf={labelOf} onOpen={setOpenReview} />}
         {tab === "queue" && <Queue scoped={scoped} queue={queue} hotelName={hotelName} onOpen={setOpenReview} />}

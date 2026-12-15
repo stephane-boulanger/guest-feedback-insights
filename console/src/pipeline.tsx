@@ -91,7 +91,7 @@ function piiSummary(pii: Partial<Record<PiiKind, number>>): string {
 }
 
 type CheckState = "pass" | "warn" | "stop" | "info";
-function Check({ state, children }: { state: CheckState; children: ReactNode }) {
+export function Check({ state, children }: { state: CheckState; children: ReactNode }) {
   const icon = { pass: "✓", warn: "⚠", stop: "■", info: "•" }[state];
   const word = { pass: "Passed", warn: "Flagged", stop: "Stopped", info: "Note" }[state];
   return (

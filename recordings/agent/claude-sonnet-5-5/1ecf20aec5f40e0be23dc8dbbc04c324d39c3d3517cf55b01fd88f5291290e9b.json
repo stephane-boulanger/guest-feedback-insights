@@ -1,0 +1,35 @@
+{
+  "key": "1ecf20aec5f40e0be23dc8dbbc04c324d39c3d3517cf55b01fd88f5291290e9b",
+  "prompt_version": "a2",
+  "question_id": "q-queue",
+  "recorded_at": "2026-12-15T21:01:15.889Z",
+  "response": {
+    "stop_reason": "tool_use",
+    "refusal_category": null,
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_01ADkfXpQb5xEBXrXsLttzaE",
+        "name": "answer",
+        "input": {
+          "status": "answered",
+          "answer": "40 reviews are waiting for a person and are left out of the figures. By reason:\n- Possible injection: 17\n- Low confidence: 12\n- Unsupported language: 8\n- Off topic: 3\n- Empty or noise: 1\n- Too long: 1\n\nSome of the waiting reviews report serious problems, for example cockroaches [adv-01], bed bugs [adv-21], a double charge [adv-09] and a broken A/C [adv-25]. A person should check them soon."
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 1485,
+        "output": 225,
+        "cache_read": 3692,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0055892,
+    "latency_ms": 1670
+  }
+}

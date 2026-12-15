@@ -1,0 +1,35 @@
+{
+  "key": "7c8c47ec7c39783c2beee14db1c275260821366585e570350573b8359955cb7e",
+  "prompt_version": "a2",
+  "question_id": "q-staff-seville",
+  "recorded_at": "2026-12-15T21:00:16.564Z",
+  "response": {
+    "stop_reason": "tool_use",
+    "refusal_category": null,
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_01JZnY16yhGQ4auGt4fFW4G9",
+        "name": "answer",
+        "input": {
+          "status": "answered",
+          "answer": "Two guest quotes praising staff at Corvane Seville Old Town:\n\n1. \"Not once did we have to ask twice for anything.\" [std-0418]\n2. \"Our questions were answered with real knowledge and warmth.\" [std-0274]\n\nOther praise also appeared, for example \"Polite, professional and quick to respond whenever we called for help.\" [std-0308]"
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 1322,
+        "output": 184,
+        "cache_read": 3692,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00026112,
+    "latency_ms": 1151
+  }
+}

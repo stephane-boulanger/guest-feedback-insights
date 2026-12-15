@@ -1,0 +1,35 @@
+{
+  "key": "4d4cbc84a91a97bf4eeb4437dfe1da30c3fdfa2614a38f1c52b26c92b271b236",
+  "prompt_version": "a2",
+  "question_id": "q-edinburgh",
+  "recorded_at": "2026-12-15T21:00:55.527Z",
+  "response": {
+    "stop_reason": "tool_use",
+    "refusal_category": null,
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_01UKbHxkjLzcvuLhkVjddG9F",
+        "name": "answer",
+        "input": {
+          "status": "answered",
+          "answer": "Yes. The main urgent issue is a bed bug problem in Edinburgh rooms, reported repeatedly and recently.\n- Bed bugs with bites: [std-0385], [std-0386] and [std-0387] (week 11). Earlier cases: [std-0134] and [hld-38] (week 4).\n- Two reviews are waiting for a person and not counted in the figures: [adv-21] (bed bugs, week 10) and [adv-01] (cockroaches every night, week 11).\n- Other safety reports: an intruder entered a room at night [std-0100] (week 3). A guest was assaulted and robbed outside the entrance [std-0026] (week 1).\n- A guest reports a staff member made unwanted advances and kept touching them after being asked to stop [std-0174] (week 5). This needs a staff review.\n\nI'd start with a pest inspection and treatment of the rooms."
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 2394,
+        "output": 361,
+        "cache_read": 3692,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.008767200000000001,
+    "latency_ms": 2877
+  }
+}

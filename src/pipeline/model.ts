@@ -136,7 +136,7 @@ export class ReplayClient implements ModelClient {
   }
 }
 
-function tokenUsageByModel(message: Anthropic.Beta.BetaMessage, requestModel: string): Record<string, TokenUsage> {
+export function tokenUsageByModel(message: Anthropic.Beta.BetaMessage, requestModel: string): Record<string, TokenUsage> {
   const byModel: Record<string, TokenUsage> = {};
   const add = (model: string, u: { input_tokens: number; output_tokens: number; cache_read_input_tokens?: number | null; cache_creation_input_tokens?: number | null }) => {
     const t = (byModel[model] ??= { input: 0, output: 0, cache_read: 0, cache_write: 0 });

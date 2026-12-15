@@ -131,6 +131,16 @@ Configurations are measured cheapest first: Claude Haiku 5.5 at effort `low`, th
 The console and the report use the first that passes every threshold. Recorded runs are replayed offline, like the
 classifier's; the cap for recording them is $5.
 
+Change, after the first recorded runs: the markers of a numbered list ("1. ", "2) ") are no longer read as figures. The
+check had refused a numbered list of two quotes from both models; the thresholds and questions are unchanged.
+Change, after reading the first recorded answers: the two ranking questions now also require the answer to name the
+top item first. Claude Haiku 5.5 had named Room comfort as the theme with the most complaints, then given Staff &
+service the higher count; the earlier check, which only looked for the right theme somewhere in the answer, passed it.
+Change, before the committed runs: the instructions no longer say a figure may come from them (only week numbers, by
+their wording), to match what the check accepts (prompt a2; the a1 runs were discarded, never committed). A decimal
+comma ("41,7 %") is read as the answer's language writes it: the check had made Claude Sonnet 5.5 rewrite a German
+answer with a decimal point.
+
 ## Changes
 
 - 2026-12-15, before any pipeline code, after an independent review of this plan: boundary rulings added; holdout
