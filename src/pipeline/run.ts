@@ -59,11 +59,21 @@ export interface ReviewResult {
 export interface PipelineOptions {
   client: ModelClient;
   budget?: Budget;
+  /** Set by runPipeline when the run stops: a review in flight sends no further attempt. */
+  halt?: { stopped: boolean };
 }
 
-// Rough input size for the budget reservation: system prompt plus the review, about 3 characters per token,
-// rounded up generously. The reservation only has to be an upper bound.
-const estimateInputTokens = (text: string) => Math.ceil((SYSTEM_PROMPT.length + text.length) / 3) + 200;
+/** A review abandoned because the run stopped; it gets no result line. */
+export class RunHaltedError extends Error {
+  override name = "RunHaltedError";
+}
+
+// Upper bound on input tokens for the budget reservation: a token is at least one UTF-8 byte, so the byte length of
+// the system prompt and the review bounds their token count; the margin covers the message wrapper and the output
+// schema the API adds.
+const SCHEMA_AND_WRAPPER_MARGIN = 2000;
+const SYSTEM_PROMPT_BYTES = new TextEncoder().encode(SYSTEM_PROMPT).length;
+export const maxInputTokens = (text: string) => SYSTEM_PROMPT_BYTES + new TextEncoder().encode(text).length + SCHEMA_AND_WRAPPER_MARGIN;
 
 function queueReasons(c: Classification, injection: boolean, piiResidual: boolean): QueueReason[] {
   const reasons = new Set<QueueReason>();
@@ -108,8 +118,10 @@ export async function processReview(review: ReviewRecord, options: PipelineOptio
   const { client, budget } = options;
 
   for (let attempt = 1; attempt <= 2; attempt++) {
+    // Once the run has stopped, a review in flight sends no further attempt.
+    if (options.halt?.stopped) throw new RunHaltedError();
     // Reserved before each attempt, refused attempt plus fallback included: a call that could cross the cap is never sent.
-    const reservation = maxRequestCost(client.model, usesServerFallback(client.model), estimateInputTokens(masked.text), MAX_OUTPUT_TOKENS);
+    const reservation = maxRequestCost(client.model, usesServerFallback(client.model), maxInputTokens(masked.text), MAX_OUTPUT_TOKENS);
     budget?.reserve(reservation);
     let response;
     try {
@@ -165,18 +177,21 @@ export async function runPipeline(reviews: ReviewRecord[], options: PipelineOpti
   const missing: string[] = [];
   let stopped: string | null = null;
   let next = 0;
+  const halt = { stopped: false };
 
   async function worker() {
     while (stopped === null && next < reviews.length) {
       const review = reviews[next++]!;
       try {
-        results.set(review.id, await processReview(review, options));
+        results.set(review.id, await processReview(review, { ...options, halt }));
       } catch (error) {
         if (error instanceof ReplayMissingError) {
           missing.push(error.reviewId);
           continue;
         }
+        if (error instanceof RunHaltedError) continue;
         stopped = error instanceof Error ? `${error.name}: ${error.message}` : String(error);
+        halt.stopped = true;
       }
     }
   }

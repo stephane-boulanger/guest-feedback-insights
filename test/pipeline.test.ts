@@ -21,7 +21,8 @@ import {
 } from "../src/pipeline/model.ts";
 import { Budget, BudgetExceededError, maxRequestCost, priceOf, PRICES } from "../src/pipeline/pricing.ts";
 import { reviewMessage } from "../src/pipeline/prompt.ts";
-import { processReview, runPipeline } from "../src/pipeline/run.ts";
+import { maxInputTokens, processReview, runPipeline } from "../src/pipeline/run.ts";
+import { SYSTEM_PROMPT } from "../src/pipeline/prompt.ts";
 import type { Classification } from "../src/pipeline/schema.ts";
 import { loadResults, openStore, reviewQueue, saveRun } from "../src/pipeline/store.ts";
 import { validateOutput } from "../src/pipeline/validate.ts";
@@ -111,8 +112,25 @@ describe("masking", () => {
     ["self-introduction", "Me llamo Carmen Vidal y viajé sola.", "[NAME]"],
     ["sign-off", "Great stay. Kind regards, Felix Brandt", "[NAME]"],
     ["name next to contact", "Noah Becker, [EMAIL]", "[NAME]"],
+    // v3, formats first seen in the second blind set (values invented here).
+    ["booking with dots", "Mi localizador es QT.552.18 y gracias.", "[BOOKING_REF]"],
+    ["booking with slashes after a filler word", "Meine Buchungsnummer lautet 41/8820/K.", "[BOOKING_REF]"],
+    ["booking after a long word", "Dossier de réservation n° KLM/25/00317.", "[BOOKING_REF]"],
+    ["name the account is in", "La cuenta está a nombre de Ilsa Marbeck.", "[NAME]"],
+    ["name the stay was under", "Die Buchung lief auf den Namen Odo Brennwald.", "[NAME]"],
+    ["name, comma, here", "Selma Dravik, hier meine Meinung zum Haus.", "[NAME]"],
   ])("masks %s", (_case, text, token) => {
-    expect(mask(text).text).toContain(token);
+    const out = mask(text).text;
+    expect(out).toContain(token);
+    expect(out).not.toMatch(/QT\.552|41\/8820|KLM\/25|Marbeck|Brennwald|Dravik/);
+  });
+
+  it("keeps a capitalised German noun after a masked code", () => {
+    expect(mask("Reservierung 7KQ2M9X. Das Zimmer war ruhig.").text).toBe("Reservierung [BOOKING_REF]. Das Zimmer war ruhig.");
+  });
+
+  it("keeps a date written with slashes after a cue word", () => {
+    expect(mask("Reserva del 16/10/2026 confirmada.").text).toBe("Reserva del 16/10/2026 confirmada.");
   });
 
   it("does not mask an invalid card or IBAN", () => {
@@ -300,6 +318,33 @@ describe("pipeline", () => {
     expect(budget.spentUsd).toBeGreaterThan(0);
   });
 
+  it("bounds the input tokens by the UTF-8 bytes of the prompt and the review, accents included", () => {
+    const bytes = (s: string) => new TextEncoder().encode(s).length;
+    for (const text of ["x".repeat(8000), "é".repeat(8000), "日".repeat(3000)]) {
+      expect(maxInputTokens(text)).toBeGreaterThanOrEqual(bytes(SYSTEM_PROMPT) + bytes(text));
+    }
+    // The independent review's case: 9,500 input tokens imposed on an 8,000-character review stay under the bound.
+    expect(maxInputTokens("x".repeat(8000))).toBeGreaterThan(9500);
+  });
+
+  it("sends no further attempt for a review in flight once the run has stopped", async () => {
+    let release!: () => void;
+    const gate = new Promise<void>((r) => (release = r));
+    const client = new FakeClient(async (req) => {
+      if (req.reviewId === "a") {
+        await new Promise((r) => setTimeout(r, 5));
+        release();
+        throw new Anthropic.AuthenticationError(401, {}, "bad key", new Headers());
+      }
+      await gate; // b's first answer comes back after a's 401
+      await new Promise((r) => setTimeout(r, 5));
+      return { ...okResponse({}), text: "not json" };
+    });
+    const summary = await runPipeline([review("Fine.", "a"), review("Fine.", "b"), review("Fine.", "c")], { client }, 2);
+    expect(summary.stopped).toMatch(/^PersistentApiError/);
+    expect(client.requests.map((r) => `${r.reviewId}${r.attempt}`)).toEqual(["a1", "b1"]);
+  });
+
   it("never sends a call that could exceed the budget cap", async () => {
     const client = new FakeClient();
     const budget = new Budget(0.2); // room for two worst-case reservations at most
@@ -396,12 +441,24 @@ describe("live client request shape (stubbed SDK, no network)", () => {
 });
 
 describe("storage", () => {
+  it("puts API errors in the review queue and keeps their status", async () => {
+    let calls = 0;
+    const client = new FakeClient((req) => {
+      if (++calls === 1) throw new Anthropic.APIConnectionError({ message: "network down" });
+      return okResponse(truthfulOutput(req.text));
+    });
+    const summary = await runPipeline([review("Fine.", "a"), review("Fine.", "b")], { client }, 1);
+    const db = openStore(":memory:");
+    saveRun(db, { id: "r2", started_at: "2026-12-15T00:00:00Z", mode: "replay", model: "m", effort: "low", prompt_version: "v1", reviews: 2, cost_usd: 0, stopped: null }, summary.results);
+    expect(reviewQueue(db, "r2")).toEqual([{ review_id: "a", status: "error", queue_reasons: "api_error" }]);
+  });
+
   it("round-trips a run and exposes the review queue", async () => {
     const summary = await runPipeline(local.slice(432, 446), { client: new FakeClient() });
     const db = openStore(":memory:");
     const run = { id: "r1", started_at: "2026-12-15T00:00:00Z", mode: "replay" as const, model: "m", effort: "low", prompt_version: "v1", reviews: summary.results.length, cost_usd: 0, stopped: null };
     saveRun(db, run, summary.results);
     expect(loadResults(db, "r1")).toHaveLength(summary.results.length);
-    expect(reviewQueue(db, "r1").length).toBe(summary.results.filter((r) => r.status === "queued").length);
+    expect(reviewQueue(db, "r1").length).toBe(summary.results.filter((r) => r.status === "queued" || r.status === "error").length);
   });
 });
