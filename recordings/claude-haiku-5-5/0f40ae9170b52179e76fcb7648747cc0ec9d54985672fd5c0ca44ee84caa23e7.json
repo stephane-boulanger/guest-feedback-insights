@@ -1,0 +1,26 @@
+{
+  "key": "0f40ae9170b52179e76fcb7648747cc0ec9d54985672fd5c0ca44ee84caa23e7",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0001",
+  "attempt": 2,
+  "recorded_at": "2026-12-15T20:40:13.078Z",
+  "request_message": "<review>\nI made this trip for a friend's wedding. The mattress sagged like a hammock and I woke up with a sore back. Check-in took two minutes and our room was ready on arrival. The heating came on quickly and kept the room cosy.\n</review>\n\nYour previous output for this review was rejected by the validator:\n- duplicate themes\n\n<rejected_output>\n{\"language\":\"en\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"room_comfort\",\"polarity\":\"negative\",\"quote\":\"The mattress sagged like a hammock and I woke up with a sore back.\"},{\"theme\":\"check_in_out\",\"polarity\":\"positive\",\"quote\":\"Check-in took two minutes and our room was ready on arrival.\"},{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"The heating came on quickly and kept the room cosy.\"}],\"summary_en\":\"Guest found the mattress sagging and woke with a sore back, but praised a quick check-in, a ready room and good heating.\",\"confidence\":\"high\",\"flags\":[]}\n</rejected_output>\n\nReturn a corrected output for the same review. Fix what the errors name and keep every other field as it should be.",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"room_comfort\",\"polarity\":\"negative\",\"quote\":\"The mattress sagged like a hammock and I woke up with a sore back.\"},{\"theme\":\"check_in_out\",\"polarity\":\"positive\",\"quote\":\"Check-in took two minutes and our room was ready on arrival.\"}],\"summary_en\":\"Guest found the mattress sagging and woke with a sore back, but praised a quick check-in, a ready room and cosy heating.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 387,
+        "output": 553,
+        "cache_read": 0,
+        "cache_write": 2330
+      }
+    },
+    "cost_usd": 0.00060645,
+    "latency_ms": 3777
+  }
+}

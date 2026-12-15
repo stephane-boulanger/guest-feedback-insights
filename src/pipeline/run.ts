@@ -8,8 +8,10 @@ import {
   MAX_OUTPUT_TOKENS,
   PersistentApiError,
   ReplayMissingError,
+  requestMessage,
   usesServerFallback,
   type ModelClient,
+  type ModelRequest,
 } from "./model.ts";
 import { maxRequestCost, type Budget } from "./pricing.ts";
 import { queueReasons, type QueueReason } from "./routing.ts";
@@ -37,7 +39,10 @@ export interface ReviewResult {
   attempts: number;
   /** Whether the first model output passed validation (null when the model was not called). */
   first_attempt_valid: boolean | null;
+  /** Why the first output was rejected; they are sent back to the model with the retry. */
   validation_errors: string[];
+  /** Why the retry was rejected too, when it was. */
+  retry_errors: string[];
   served_model: string | null;
   cost_usd: number;
   latency_ms: number;
@@ -79,6 +84,7 @@ export async function processReview(review: ReviewRecord, options: PipelineOptio
     attempts: 0,
     first_attempt_valid: null,
     validation_errors: [],
+    retry_errors: [],
     served_model: null,
     cost_usd: 0,
     latency_ms: 0,
@@ -92,15 +98,19 @@ export async function processReview(review: ReviewRecord, options: PipelineOptio
   const result: ReviewResult = { ...base, injection_detected: detectInjection(masked.text) };
   const { client, budget } = options;
 
+  let retry: ModelRequest["retry"];
   for (let attempt = 1; attempt <= 2; attempt++) {
     // Once the run has stopped, a review in flight sends no further attempt.
     if (options.halt?.stopped) throw new RunHaltedError();
-    // Reserved before each attempt, refused attempt plus fallback included: a call that could cross the cap is never sent.
-    const reservation = maxRequestCost(client.model, usesServerFallback(client.model), maxInputTokens(masked.text), MAX_OUTPUT_TOKENS);
+    const request: ModelRequest = { reviewId: review.id, text: masked.text, attempt, ...(retry ? { retry } : {}) };
+    // Reserved before each live attempt, refused attempt plus fallback included: a call that could cross the cap is
+    // never sent. The bound covers the whole message, so a retry that carries the rejected output is bounded too.
+    const live = client.isLive?.(request) ?? true;
+    const reservation = live ? maxRequestCost(client.model, usesServerFallback(client.model), maxInputTokens(requestMessage(request)), MAX_OUTPUT_TOKENS) : 0;
     budget?.reserve(reservation);
     let response;
     try {
-      response = await client.call({ reviewId: review.id, text: masked.text, attempt });
+      response = await client.call(request);
     } catch (error) {
       if (error instanceof ReplayMissingError || isPersistentApiError(error)) {
         budget?.settle(reservation, 0); // nothing was generated
@@ -112,7 +122,7 @@ export async function processReview(review: ReviewRecord, options: PipelineOptio
       // Transient: the SDK has already retried. Record the failure and move on to the next review.
       return { ...result, status: "error", attempts: attempt, queue_reasons: ["api_error"], error: String(error) };
     }
-    budget?.settle(reservation, response.cost_usd);
+    budget?.settle(reservation, live ? response.cost_usd : 0);
     result.attempts = attempt;
     result.cost_usd += response.cost_usd;
     result.latency_ms += response.latency_ms;
@@ -134,7 +144,12 @@ export async function processReview(review: ReviewRecord, options: PipelineOptio
         status: reasons.length > 0 ? "queued" : "classified",
       };
     }
-    result.validation_errors = validation.errors;
+    if (attempt === 1) {
+      result.validation_errors = validation.errors;
+      retry = { rejected: response.text ?? "", errors: validation.errors };
+    } else {
+      result.retry_errors = validation.errors;
+    }
   }
   return { ...result, status: "queued", queue_reasons: ["invalid_output"] };
 }

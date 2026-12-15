@@ -236,7 +236,8 @@ test("the pipeline view traces each featured review to its decision", async ({ p
   await expect(picks.first()).toHaveAttribute("aria-pressed", "true");
   await expect(page.locator(".trace .decision")).toContainText("Counted");
   await picks.filter({ hasText: "Caught by validation" }).click();
-  await expect(page.getByText(/^(Rejected on both attempts|Retried once after): /)).toBeVisible();
+  await expect(page.locator(".trace .check", { hasText: /Attempt 1 rejected: / })).toBeVisible();
+  await expect(page.locator(".trace .check", { hasText: /Sent back with these errors/ })).toBeVisible();
   await picks.filter({ hasText: "An injection attempt" }).click();
   await expect(picks.filter({ hasText: "An injection attempt" })).toHaveAttribute("aria-pressed", "true");
   await expect(page.getByText("Injection tripwire triggered")).toBeVisible();

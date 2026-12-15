@@ -223,7 +223,7 @@ const Classification = () => {
           </Field>
         )}
       </div>
-      <Footer at={110}>Every quote must be found in the review. An invalid answer is retried once, then sent to a person.</Footer>
+      <Footer at={110}>Every quote must be found in the review. An invalid answer goes back once with its errors, then to a person.</Footer>
     </Scene>
   );
 };

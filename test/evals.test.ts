@@ -56,6 +56,7 @@ const result = (id: string, c: Partial<Classification> | null, over: Partial<Rev
   attempts: 1,
   first_attempt_valid: true,
   validation_errors: [],
+  retry_errors: [],
   served_model: "m",
   cost_usd: 0.01,
   latency_ms: 1000,

@@ -63,3 +63,25 @@ export function reviewMessage(masked: MaskedText): string {
   const safe = masked.replace(/<\s*\/?\s*review\s*>/gi, (tag) => tag.replace("<", "‹").replace(">", "›"));
   return `<review>\n${safe}\n</review>`;
 }
+
+/** Longest rejected output sent back on a retry; a longer one is cut, its errors still say what to fix. */
+export const MAX_REJECTED_CHARS = 4000;
+
+/**
+ * The second attempt: the same review, the output the validator rejected and its errors, so the model corrects them
+ * instead of drawing the same answer again. Only the first attempt's message is in the cached prefix; this one follows.
+ */
+export function retryMessage(masked: MaskedText, rejected: string, errors: string[]): string {
+  const cut = rejected.length > MAX_REJECTED_CHARS ? `${rejected.slice(0, MAX_REJECTED_CHARS)}…` : rejected;
+  const safe = cut.replace(/<\s*\/?\s*rejected_output\s*>/gi, (tag) => tag.replace("<", "‹").replace(">", "›"));
+  return [
+    reviewMessage(masked),
+    "",
+    "Your previous output for this review was rejected by the validator:",
+    ...errors.map((e) => `- ${e}`),
+    "",
+    `<rejected_output>\n${safe}\n</rejected_output>`,
+    "",
+    "Return a corrected output for the same review. Fix what the errors name and keep every other field as it should be.",
+  ].join("\n");
+}

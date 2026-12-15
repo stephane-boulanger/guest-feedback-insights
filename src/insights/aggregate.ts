@@ -37,7 +37,10 @@ export interface ReviewTrace {
   /** Model calls for this review; 0 for the keyword baseline and for reviews stopped by a guard. */
   attempts: number;
   first_try_valid: boolean | null;
+  /** Why the first output was rejected; sent back to the model with the retry. */
   validation_errors: string[];
+  /** Why the retry was rejected too; absent in data built before retries carried the errors. */
+  retry_errors?: string[];
   model: string | null;
   cost_usd: number;
   latency_ms: number;

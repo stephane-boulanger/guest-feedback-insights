@@ -356,14 +356,16 @@ function Trace({ r, data, labelOf, hotelName }: { r: InsightReview; data: Insigh
               <Check state="pass">
                 {llm && t?.model ? "Schema and enums: enforced by the API, then parsed again" : "Schema and enums: the baseline output is parsed and checked like a model output"}
               </Check>
-              {llm && t && t.attempts > 0 && (
-                <Check state={t.first_try_valid ? "pass" : rejected ? "stop" : "warn"}>
-                  {t.first_try_valid
-                    ? "Valid on the first attempt"
-                    : rejected
-                      ? `Rejected on both attempts: ${t.validation_errors.join("; ") || "an invalid output"}`
-                      : `Retried once after: ${t.validation_errors.join("; ") || "an invalid output"}`}
-                </Check>
+              {llm && t && t.attempts > 0 && t.first_try_valid && <Check state="pass">Valid on the first attempt</Check>}
+              {llm && t && t.attempts > 1 && !t.first_try_valid && (
+                <>
+                  <Check state="warn">Attempt 1 rejected: {t.validation_errors.join("; ") || "an invalid output"}</Check>
+                  <Check state={rejected ? "stop" : "pass"}>
+                    {rejected
+                      ? `Sent back with these errors, rejected again: ${(t.retry_errors ?? []).join("; ") || "an invalid output"}`
+                      : "Sent back with these errors: valid on the retry"}
+                  </Check>
+                </>
               )}
               {rejected ? (
                 <Check state="info">No output passed validation, so no quote is shown</Check>
