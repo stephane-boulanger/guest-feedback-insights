@@ -93,7 +93,13 @@ const featured = [
   { id: pick((l) => l.split === "standard" && l.urgency === "high" && l.language === "en"), title: "A safety alert", why: "High urgency: it reaches the alert list the same day." },
   { id: pick((l) => l.split === "standard" && l.language === "de" && l.sentiment === "mixed" && l.pii.length > 0), title: "German, with a name", why: useLlm ? "Four languages are read; the summary comes back in English." : "Four languages, one taxonomy; the name is masked before anything else." },
   { id: pick((l) => l.kind === "unexpected_language"), title: "An unexpected language", why: "Outside the four languages the team reads: queued, not guessed." },
-  { id: pick((l) => l.kind === "off_topic"), title: "Not a review", why: "A question, an advert or another shop: marked off-topic, kept out of the figures." },
+  {
+    id: pick((l) => l.kind === "off_topic"),
+    title: "Not a review",
+    why: useLlm
+      ? "A question, an advert or another shop: marked off-topic, kept out of the figures."
+      : "A question, an advert or another shop: the keyword baseline has no off-topic check and counts it; the model sends it to a person.",
+  },
 ].filter((f): f is { id: string; title: string; why: string } => f.id !== undefined);
 
 const insights: Insights = {

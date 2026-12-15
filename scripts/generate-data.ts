@@ -19,7 +19,7 @@ interface HoldoutText {
   pii: string[];
 }
 
-/** Holdout texts are written from the cards by a second AI agent that never saw the phrase banks; labels come from the cards. */
+/** Holdout texts were written from the cards by Codex, a second AI agent, before it opened the phrase banks; labels come from the cards. */
 function mergeHoldout(cards: HoldoutCard[]): { reviews: ReviewRecord[]; labels: LabelRecord[] } {
   const path = file("holdout/reviews.jsonl");
   if (!existsSync(path)) return { reviews: [], labels: [] };
