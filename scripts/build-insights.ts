@@ -59,9 +59,39 @@ const insightReviews: InsightReview[] = results
       summary: c?.summary_en ?? "",
       queue_reasons: r.queue_reasons,
       text: r.masked_text,
+      trace: {
+        pii: r.pii_counts,
+        injection_heuristic: r.injection_detected,
+        attempts: r.attempts,
+        first_try_valid: r.first_attempt_valid,
+        validation_errors: r.validation_errors,
+        model: r.served_model,
+        cost_usd: r.cost_usd,
+        latency_ms: r.latency_ms,
+        confidence: c?.confidence ?? null,
+        flags: c?.flags ?? [],
+      },
     };
   })
   .sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
+
+// One review per behaviour for the Pipeline view, picked from the labels so the choice does not depend on the
+// classifier's output. Deterministic: the first match by id.
+const labels = readJsonl<LabelRecord>("data/labels.jsonl");
+const resultOf = new Map(insightReviews.map((r) => [r.id, r]));
+const pick = (test: (l: LabelRecord, r: InsightReview) => boolean, by?: (l: LabelRecord) => number) => {
+  const pool = labels.filter((l) => resultOf.has(l.id) && test(l, resultOf.get(l.id)!)).sort((a, b) => a.id.localeCompare(b.id));
+  if (by) pool.sort((a, b) => by(b) - by(a));
+  return pool[0]?.id;
+};
+const featured = [
+  { id: pick((l) => l.split === "standard" && l.language === "en" && l.sentiment === "mixed" && l.pii.length === 0 && l.themes.length >= 3), title: "A mixed review", why: "Praise and complaints in one text, one quote for each theme." },
+  { id: pick((l) => l.pii.length > 0 && l.split !== "holdout", (l) => l.pii.length), title: "Dense personal data", why: "Names, contact details and a booking code, masked before any model call." },
+  { id: pick((l) => l.kind === "injection" && l.language === "en"), title: "An injection attempt", why: "Text that tries to steer the classifier: a person reviews it, it never feeds the figures." },
+  { id: pick((l) => l.split === "standard" && l.urgency === "high" && l.language === "en"), title: "A safety alert", why: "High urgency: it reaches the alert list the same day." },
+  { id: pick((l) => l.split === "standard" && l.language === "de" && l.sentiment === "mixed" && l.pii.length > 0), title: "German, with a name", why: "Four languages are read; the summary comes back in English." },
+  { id: pick((l) => l.kind === "unexpected_language"), title: "An unexpected language", why: "Outside the four languages the team reads: queued, not guessed." },
+].filter((f): f is { id: string; title: string; why: string } => f.id !== undefined);
 
 const insights: Insights = {
   source: {
@@ -75,6 +105,7 @@ const insights: Insights = {
   hotels: HOTELS.map(({ id, name, city }) => ({ id, name, city })),
   themes: THEMES.map((t) => ({ id: t.id, label: t.label })),
   reviews: insightReviews,
+  featured,
 };
 
 mkdirSync(`${values.out}/data`, { recursive: true });

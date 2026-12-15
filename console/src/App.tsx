@@ -20,9 +20,11 @@ import {
 import type { ThemeId } from "../../src/taxonomy.ts";
 import { Card, Heatmap, TableView, ThemeBars, WeeklyChart } from "./charts.tsx";
 import { Evals } from "./evals.tsx";
+import { Pipeline, RichText } from "./pipeline.tsx";
 
 const TABS = [
   { id: "overview", label: "Overview" },
+  { id: "pipeline", label: "Pipeline" },
   { id: "themes", label: "Themes" },
   { id: "alerts", label: "Alerts" },
   { id: "queue", label: "Review queue" },
@@ -140,6 +142,7 @@ function Console({ data }: { data: Insights }) {
   const [hotel, setHotel] = useState("all");
   const [period, setPeriod] = useState<(typeof PERIODS)[number]["id"]>("all");
   const [openReview, setOpenReview] = useState<InsightReview | null>(null);
+  const [traceId, setTraceId] = useState<string | null>(null);
   const lastWeek = data.period.week_starts.length;
 
   useEffect(() => {
@@ -167,6 +170,11 @@ function Console({ data }: { data: Insights }) {
   const select = (id: TabId) => {
     setTab(id);
     history.replaceState(null, "", `#${id}`);
+  };
+  const trace = (id: string) => {
+    setOpenReview(null);
+    setTraceId(id);
+    select("pipeline");
   };
 
   return (
@@ -212,6 +220,9 @@ function Console({ data }: { data: Insights }) {
         {tab === "overview" && (
           <Overview k={k} kBefore={kBefore} span={span} scoped={scoped} filter={filter} weekName={weekName} alertList={alertList} hotelName={hotelName} onOpen={setOpenReview} onAll={() => select("alerts")} />
         )}
+        {tab === "pipeline" && (
+          <Pipeline data={data} scoped={scoped} traceId={traceId} onTrace={setTraceId} labelOf={labelOf} hotelName={hotelName} alerts={alertList.length} />
+        )}
         {tab === "themes" && <Themes data={data} scoped={scoped} filter={filter} labelOf={labelOf} weekName={weekName} hotelName={hotelName} onOpen={setOpenReview} />}
         {tab === "alerts" && <AlertList list={alertList} hotelName={hotelName} labelOf={labelOf} onOpen={setOpenReview} />}
         {tab === "queue" && <Queue scoped={scoped} queue={queue} hotelName={hotelName} onOpen={setOpenReview} />}
@@ -219,7 +230,7 @@ function Console({ data }: { data: Insights }) {
         {tab === "evals" && <Evals />}
       </div>
 
-      <ReviewDialog review={openReview} hotelName={hotelName} labelOf={labelOf} onClose={() => setOpenReview(null)} />
+      <ReviewDialog review={openReview} hotelName={hotelName} labelOf={labelOf} onClose={() => setOpenReview(null)} onTrace={trace} />
     </>
   );
 }
@@ -537,7 +548,19 @@ function Digest({ data }: { data: Insights }) {
   );
 }
 
-function ReviewDialog({ review, hotelName, labelOf, onClose }: { review: InsightReview | null; hotelName: (id: string) => string; labelOf: (t: ThemeId) => string; onClose: () => void }) {
+function ReviewDialog({
+  review,
+  hotelName,
+  labelOf,
+  onClose,
+  onTrace,
+}: {
+  review: InsightReview | null;
+  hotelName: (id: string) => string;
+  labelOf: (t: ThemeId) => string;
+  onClose: () => void;
+  onTrace: (id: string) => void;
+}) {
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const d = ref.current;
@@ -555,7 +578,12 @@ function ReviewDialog({ review, hotelName, labelOf, onClose }: { review: Insight
           <p className="meta">
             Rating {review.rating}/5 · language {review.language ?? "unknown"} · {awaitingReview(review) ? `in review (${review.queue_reasons.map((q) => QUEUE_REASON_LABELS[q] ?? q).join(", ")})` : review.status}
           </p>
-          <p className="review-text">{review.text || "(empty review)"}</p>
+          <p className="review-text">{review.text ? <RichText text={review.text} themes={review.themes} labelOf={labelOf} /> : "(empty review)"}</p>
+          {review.summary && review.language !== "en" && (
+            <p className="summary-en">
+              <span>In English</span> {review.summary}
+            </p>
+          )}
           {review.themes.length > 0 && (
             <ul className="theme-pills" aria-label="Themes">
               {review.themes.map((t) => (
@@ -565,9 +593,12 @@ function ReviewDialog({ review, hotelName, labelOf, onClose }: { review: Insight
               ))}
             </ul>
           )}
-          <form method="dialog">
+          <form method="dialog" className="dialog-actions">
             <button type="submit" autoFocus>
               Close
+            </button>
+            <button type="button" className="link" onClick={() => onTrace(review.id)}>
+              Trace it through the pipeline
             </button>
           </form>
         </>
