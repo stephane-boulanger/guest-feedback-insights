@@ -1,0 +1,365 @@
+{
+  "language": "en",
+  "openers": [
+    "We stayed for three nights at the end of September.",
+    "I was travelling on business for a two-day conference.",
+    "This was a long weekend away with my partner.",
+    "We came as a family of four during the school holidays.",
+    "I made this trip for a friend's wedding.",
+    "It was a one-night stopover on the way to a family visit.",
+    "A group of us came for a weekend reunion.",
+    "I was on my own for a week of work meetings.",
+    "We were celebrating our anniversary with a short break.",
+    "We travelled with our elderly parents for a week in the spring.",
+    "I stayed here twice this year, most recently in November.",
+    "We were on a road trip and stopped for two nights."
+  ],
+  "closers": {
+    "positive": [
+      "We would happily come back.",
+      "Overall, a thoroughly enjoyable stay.",
+      "We left with a smile and will recommend it to friends.",
+      "Five stars from us, without hesitation.",
+      "A stay we will remember fondly.",
+      "Highly recommended."
+    ],
+    "negative": [
+      "We won't be coming back.",
+      "Overall, a disappointing stay.",
+      "I cannot recommend it.",
+      "A stay I would rather forget.",
+      "Not what we had hoped for, and we will go elsewhere next time.",
+      "Two stars at best."
+    ],
+    "mixed": [
+      "A stay with real ups and downs.",
+      "Some things were good, others were not; I would think twice before returning.",
+      "Overall an average stay, with good moments and less good ones.",
+      "I might return, but only if a few things changed.",
+      "It could have been better, but it could also have been a lot worse."
+    ],
+    "neutral": [
+      "That is all I have to report.",
+      "It was a stay like any other.",
+      "Nothing more to add.",
+      "We stayed, we left, and that is about it.",
+      "Make of that what you will."
+    ]
+  },
+  "pros_label": "Pros:",
+  "cons_label": "Cons:",
+  "pii": {
+    "self_intro": [
+      "Hi, I'm {name} and this is my honest review.",
+      "My name is {name}, and I travel a fair amount for work.",
+      "{name} here, writing after a recent trip.",
+      "Hello from {name}; here are my thoughts on the visit."
+    ],
+    "signoff": [
+      "Kind regards, {name}",
+      "Thanks for reading, {name}",
+      "Best wishes, {name}",
+      "Cheers, {name}"
+    ],
+    "contact": [
+      "Feel free to contact me at {email} if you need more details.",
+      "You can reach me on {phone} or by e-mail at {email}.",
+      "Please call me on {phone} to discuss this.",
+      "My e-mail is {email} if the management wants to follow up."
+    ],
+    "booking": [
+      "My booking reference was {booking}.",
+      "Reservation number {booking}, in case you want to look it up.",
+      "For the record, the booking ID is {booking}.",
+      "I booked under reference {booking}."
+    ]
+  },
+  "themes": {
+    "cleanliness": {
+      "positive": [
+        "The bathroom was spotless, with not a trace of limescale anywhere.",
+        "Everything smelled fresh and the sheets were crisp.",
+        "I ran a finger along the skirting boards and the shelves and came away with nothing on it.",
+        "Not a single hair, stain or crumb to be found anywhere in the room.",
+        "The carpet looked freshly vacuumed and the windows had no smears.",
+        "The towels were bright white and smelled of fresh laundry.",
+        "Immaculate throughout, right down to the corridors and the lobby floor.",
+        "The bedding smelled freshly laundered and the shower glass was streak-free."
+      ],
+      "negative": [
+        "The bathroom was grubby, with black mould creeping along the shower seals.",
+        "There was someone else's hair on the pillowcase when I pulled back the covers.",
+        "Anything but spotless: sticky floor, dusty shelves and a stained carpet.",
+        "The room smelled of stale smoke and damp towels the whole time.",
+        "Dust lay thick on the bedside tables and the bin still had the last guest's rubbish in it.",
+        "Fingerprints on the mirror, crumbs between the sheets and a grey tide mark round the bath.",
+        "Oh lovely, a used tissue under the bed, such attention to detail.",
+        "The corridor carpet was filthy and the walls were smeared with who knows what."
+      ]
+    },
+    "room_comfort": {
+      "positive": [
+        "The bed was wonderfully comfortable and I slept like a log.",
+        "Whisper quiet at night; we didn't hear a thing from the street or the neighbours.",
+        "A generous room with plenty of space to spread out our luggage.",
+        "Waking up to a view over the rooftops with the morning sun pouring in was a treat.",
+        "The pillows were soft but supportive, and the mattress was just firm enough.",
+        "Not once were we disturbed by noise, and the room stayed pleasantly cool in the evening.",
+        "Big windows, lovely natural light and thick curtains that blocked it all out when needed."
+      ],
+      "negative": [
+        "The mattress sagged like a hammock and I woke up with a sore back.",
+        "Every footstep from the room above came straight through the ceiling.",
+        "Tiny room: we had to shuffle sideways around the bed.",
+        "It was stifling at night, even with the window wide open.",
+        "The curtains let in the streetlight, so it was never properly dark.",
+        "Not exactly restful: thin walls, a lumpy pillow and traffic noise until 3 a.m.",
+        "Our window looked straight onto a brick wall.",
+        "What a peaceful retreat, if you enjoy hearing your neighbours' every conversation until dawn."
+      ]
+    },
+    "staff_service": {
+      "positive": [
+        "{staff} went out of their way to help us and was always smiling.",
+        "Everyone we dealt with was friendly, attentive and genuinely helpful.",
+        "The concierge sorted a taxi and tickets for a show in minutes without any fuss.",
+        "Nothing was too much trouble; every request was handled with a smile.",
+        "{staff} remembered our names and asked after our daughter each morning.",
+        "Not once did we have to ask twice for anything.",
+        "Polite, professional and quick to respond whenever we called for help.",
+        "Our questions were answered with real knowledge and warmth."
+      ],
+      "negative": [
+        "The team were rude and dismissive when we raised a simple question.",
+        "Nobody seemed to know how to help; we were passed from one person to another.",
+        "{staff} sighed and rolled their eyes when we asked for a small favour.",
+        "Our requests were ignored and calls went unanswered for hours.",
+        "Not exactly welcoming: a cold, indifferent attitude from everyone we met.",
+        "The concierge had no idea about anything and just shrugged at every question.",
+        "The service was a masterclass in indifference, as no one ever looked up from their phone."
+      ],
+      "negative_high": [
+        "{staff} shouted at my wife in front of other guests and told her to get out.",
+        "One of the team made a racist remark to us and refused to serve us afterwards.",
+        "A member of staff made unwanted advances and kept touching my arm after I had asked them to stop.",
+        "I was treated with contempt because of my accent and my religion, and I will be reporting it.",
+        "Not once did the man apologise for threatening to throw me out by force and grabbing my bag."
+      ]
+    },
+    "check_in_out": {
+      "positive": [
+        "Check-in took two minutes and our room was ready on arrival.",
+        "We were handed our keys straight away with no queue at all.",
+        "Early arrival was no problem; our luggage was stored and we were called as soon as room {room} was ready.",
+        "Check-out was a breeze.",
+        "We were allowed a late departure without any fuss, which saved our day.",
+        "Not a single hold-up from arrival to departure.",
+        "We walked in at midnight and were upstairs within minutes."
+      ],
+      "negative": [
+        "We queued for forty minutes just to get our keys.",
+        "Our room was not ready at three in the afternoon, so we sat with our suitcases in the lobby.",
+        "Check-in was painfully slow, with a long line and only one counter open.",
+        "There was no key ready for us and we waited ages for one to be made up.",
+        "Asked to leave our bags for a few hours after departure, we were refused and had to haul them around all day.",
+        "We were told noon for check-out, yet were hassled at 10:30 to leave.",
+        "Not what I would call a smooth arrival: no key, no room and no explanation for over an hour."
+      ],
+      "neutral": [
+        "Check-in opens at 3 p.m. and check-out is at noon.",
+        "Luggage can be left in a storage room after check-out.",
+        "Keys are collected at the front desk on arrival.",
+        "There is no 24-hour check-in; arrivals after midnight must be arranged in advance.",
+        "Late check-out is available on request until 2 p.m."
+      ]
+    },
+    "food_beverage": {
+      "positive": [
+        "Breakfast had a great spread: fresh pastries, fruit and eggs cooked to order.",
+        "The restaurant served a delicious dinner, and the portions were generous.",
+        "The coffee in the morning was excellent.",
+        "Not once did I tire of the evening menu; everything was full of flavour.",
+        "The bar made a cracking cocktail and the snacks were tasty.",
+        "Room service arrived hot and quickly, and the burger was the best I had had in ages.",
+        "Plenty of options for vegetarians and for those avoiding gluten, all clearly labelled."
+      ],
+      "negative": [
+        "Breakfast was cold, greasy and repetitive.",
+        "The dinner was bland and the pasta overcooked.",
+        "They ran out of eggs and bread by 9:15, with the buffet still open until 10.",
+        "Not a single vegetarian option on the menu.",
+        "The coffee tasted like dishwater and the juice was watery.",
+        "Room service took over an hour and arrived lukewarm.",
+        "Our meal was a work of art, if you admire soggy chips and rubbery fish.",
+        "The bar closed at 9 p.m., so we had nowhere to get a drink in the evening."
+      ],
+      "neutral": [
+        "Breakfast is served from 7 to 10:30 in the ground-floor restaurant.",
+        "The bar is open until midnight.",
+        "There is a buffet breakfast and a set menu at dinner.",
+        "There is no restaurant at lunchtime; only the bar serves meals then.",
+        "Room service is available in the evenings."
+      ]
+    },
+    "facilities": {
+      "positive": [
+        "The pool was lovely and never overcrowded.",
+        "The spa was a real treat, with a sauna and a quiet relaxation room.",
+        "A well-equipped gym with plenty of free weights.",
+        "Secure private parking was easy to use and the lifts were fast and silent.",
+        "We loved the rooftop terrace and the cosy lounge area downstairs.",
+        "Not once did we wait for a lift, even at peak times.",
+        "Our children spent hours in the games room and the garden.",
+        "The sunbeds by the water were plentiful and comfy."
+      ],
+      "negative": [
+        "The pool was closed the whole week we were there.",
+        "Only one lift for six floors, so we waited ages every morning.",
+        "The gym was cramped, with two treadmills and no free weights.",
+        "Parking was a nightmare: far too few spaces and we circled for twenty minutes.",
+        "The spa was shut for refurbishment, and the lounge felt cramped and gloomy.",
+        "A pool the size of a paddling pad, how generous.",
+        "Not a single sunbed free by 8 a.m. and the terrace was always packed.",
+        "The lifts were so slow that we took the stairs with our suitcases."
+      ],
+      "neutral": [
+        "The pool is open from 8 a.m. to 8 p.m.",
+        "There is an underground car park.",
+        "The spa is on the first floor.",
+        "There is no pool, but there is a small gym open around the clock.",
+        "There are two lifts and a lounge on the ground floor."
+      ]
+    },
+    "connectivity": {
+      "positive": [
+        "The Wi-Fi was fast and stable, perfect for video calls.",
+        "Plenty of sockets next to the bed and USB ports in the wall.",
+        "Streaming on the big TV worked first time, with a huge choice of channels.",
+        "The app let us open the door with our phones, which was brilliant.",
+        "Not once did the connection drop during my whole stay.",
+        "I could work all afternoon on my laptop without a hiccup.",
+        "Charging cables were provided and our devices topped up overnight."
+      ],
+      "negative": [
+        "The Wi-Fi kept dropping and was unusable for video calls.",
+        "The signal was so weak that I had to work from the corridor.",
+        "The TV only showed three channels and the remote hardly responded.",
+        "Not a single socket within reach of the bed or the desk.",
+        "The app crashed every time I tried to unlock the door with my phone.",
+        "Pages took minutes to load; I might as well have been on dial-up.",
+        "Great Wi-Fi if you enjoy staring at a loading circle.",
+        "The network password never worked and I couldn't get online at all."
+      ]
+    },
+    "maintenance": {
+      "positive": [
+        "The shower had great pressure and plenty of hot water.",
+        "The air conditioning worked perfectly and was easy to adjust.",
+        "Everything in the room was in perfect working order.",
+        "Not one thing was broken: lights, lock and taps were all fine.",
+        "The heating came on quickly and kept the room cosy."
+      ],
+      "negative": [
+        "The shower was barely a trickle and the water never got properly hot.",
+        "The air conditioning rattled and blew warm air.",
+        "A leak under the sink left a puddle on the bathroom floor.",
+        "Two of the light bulbs had blown and the bedside lamp flickered.",
+        "The door lock jammed and took several tries to open.",
+        "The heating never came on, even after I fiddled with the dial.",
+        "The toilet kept running and the flush handle came off in my hand.",
+        "Brilliant, a wardrobe door hanging by one hinge."
+      ],
+      "negative_medium": [
+        "The air-con broke on day one; we reported it twice and it was still not fixed when we left.",
+        "A leaking tap in room {room} was logged three times and no one ever came to repair it.",
+        "A plumber was promised for the evening but the shower stayed broken until we checked out.",
+        "Not once in four days did anyone come to fix the heating we had reported.",
+        "The in-room safe was broken and the repair we were promised never happened."
+      ]
+    },
+    "value_billing": {
+      "positive": [
+        "Excellent value for money.",
+        "A very reasonable price and no surprises on the final bill.",
+        "Not a single hidden fee; the invoice matched the quote exactly.",
+        "We paid {price} per night and felt we got our money's worth.",
+        "A bargain compared with similar places we have tried.",
+        "The invoice was clear, itemised and spot on.",
+        "Booked through the direct offer and saved a good chunk of money."
+      ],
+      "negative": [
+        "Way too expensive for what you get.",
+        "A surprise resort fee appeared on the bill and was never mentioned when we booked.",
+        "There was a mistake on the invoice, corrected on the spot, but it was irritating all the same.",
+        "Not exactly cheap: {price} a night felt steep.",
+        "We were charged a deposit that seemed far too large.",
+        "Daylight robbery at {price} a night.",
+        "Such a bargain, if you don't mind paying double the going rate.",
+        "Local taxes and extras more than doubled the advertised rate."
+      ],
+      "negative_medium": [
+        "I was charged twice for the same stay and have not been refunded despite several e-mails.",
+        "The deposit has still not been returned, three weeks after we left.",
+        "A wrong amount of {price} appeared on my card and it has not been corrected yet.",
+        "No refund has arrived, even though I was promised a credit for the overcharge.",
+        "The bill included extras we never ordered; I asked for a corrected invoice and am still waiting."
+      ],
+      "negative_high": [
+        "I have disputed the charge with my bank and will be asking for a chargeback.",
+        "If this overcharge isn't refunded, my lawyer will be in touch.",
+        "I will not accept this charge and have asked my bank to reverse it.",
+        "I am reporting this unauthorised charge to the consumer authority and will take legal action.",
+        "I will take this to court if the double charge isn't repaid within the week."
+      ]
+    },
+    "location": {
+      "positive": [
+        "Perfect location, a short walk from the old town.",
+        "The station is five minutes away on foot, which made getting around easy.",
+        "A quiet neighbourhood with lovely shops and parks on the doorstep.",
+        "The beach was just across the road.",
+        "Not once did we need a taxi, since everything was within walking distance.",
+        "There are bus stops right outside and a direct line to the airport.",
+        "We could stroll to the harbour in the evening."
+      ],
+      "negative": [
+        "Too far from everything, so we needed a taxi every time we went out.",
+        "A dull neighbourhood with nothing worth walking to.",
+        "Getting to the old town took forty minutes by bus.",
+        "Not close to the station at all, contrary to what the listing implied.",
+        "The nearest metro stop was a long uphill trek.",
+        "A convenient spot if you enjoy trudging along a motorway verge to get anywhere.",
+        "Next to a busy ring road and nowhere near the sights."
+      ],
+      "neutral": [
+        "The hotel is about ten minutes from the station.",
+        "The beach is a short drive away.",
+        "There is a bus stop on the corner.",
+        "The hotel is not on the seafront; it sits one street behind.",
+        "It sits in a residential neighbourhood near a park."
+      ]
+    },
+    "safety": {
+      "positive": [
+        "I felt completely safe, even when returning late at night.",
+        "Fire exits were clearly marked and there was a working smoke alarm in the room.",
+        "There was a sturdy safe and I never worried about my belongings.",
+        "Not once did I feel uneasy; the entrances are well lit and monitored.",
+        "Not a sign of insects or pests anywhere."
+      ],
+      "negative_high": [
+        "We found bed bugs in the mattress and woke up covered in bites.",
+        "A mouse ran across the floor and we saw droppings behind the wardrobe.",
+        "My laptop and cash were stolen from the room while we were out.",
+        "An intruder walked into our room in the middle of the night.",
+        "The fire exit was chained shut and the extinguisher was empty.",
+        "I got food poisoning and spent two nights in the bathroom.",
+        "I was attacked outside the entrance late at night.",
+        "No smoke detector worked on our floor and the fire door was propped open.",
+        "I woke up with itchy red welts in a neat line along my arms and then found tiny dark spots on the sheets.",
+        "My bag was gone when we got back, and the door showed no sign of being forced.",
+        "Cockroaches crawled out of the drain every night."
+      ]
+    }
+  }
+}
