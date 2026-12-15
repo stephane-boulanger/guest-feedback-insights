@@ -19,6 +19,7 @@ import {
 } from "../../src/insights/aggregate.ts";
 import type { ThemeId } from "../../src/taxonomy.ts";
 import { Card, Heatmap, TableView, ThemeBars, WeeklyChart } from "./charts.tsx";
+import { Evals } from "./evals.tsx";
 
 const TABS = [
   { id: "overview", label: "Overview" },
@@ -26,6 +27,7 @@ const TABS = [
   { id: "alerts", label: "Alerts" },
   { id: "queue", label: "Review queue" },
   { id: "digest", label: "Weekly digest" },
+  { id: "evals", label: "Evals" },
 ] as const;
 type TabId = (typeof TABS)[number]["id"];
 
@@ -206,6 +208,7 @@ function Console({ data }: { data: Insights }) {
         {tab === "alerts" && <AlertList list={alertList} hotelName={hotelName} labelOf={labelOf} onOpen={setOpenReview} />}
         {tab === "queue" && <Queue scoped={scoped} queue={queue} hotelName={hotelName} onOpen={setOpenReview} />}
         {tab === "digest" && <Digest data={data} />}
+        {tab === "evals" && <Evals />}
       </div>
 
       <ReviewDialog review={openReview} hotelName={hotelName} labelOf={labelOf} onClose={() => setOpenReview(null)} />

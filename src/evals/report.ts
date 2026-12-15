@@ -40,7 +40,6 @@ export interface SystemMetrics {
 }
 
 export interface EvalReport {
-  generated_at: string;
   model: string | null;
   effort: string | null;
   prompt_version: string;
@@ -152,7 +151,7 @@ export function buildChecks(
 export function renderMarkdown(report: EvalReport): string {
   const lines: string[] = [];
   lines.push(`# Evaluation report`, "");
-  lines.push(`Generated ${report.generated_at} · prompt ${report.prompt_version} · ${report.llm_available ? `model \`${report.model}\`, effort \`${report.effort}\` (replayed from recordings)` : "**LLM results not available: no recordings yet**"}.`, "");
+  lines.push(`Prompt ${report.prompt_version} · ${report.llm_available ? `model \`${report.model}\`, effort \`${report.effort}\` (replayed from recordings)` : "**LLM results not available: no recordings yet**"}.`, "");
   if (report.llm_missing_recordings.length > 0) {
     lines.push(`Missing recordings: ${report.llm_missing_recordings.length} review(s).`, "");
   }

@@ -4,7 +4,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
-const TABS = ["Overview", "Themes", "Alerts", "Review queue", "Weekly digest"] as const;
+const TABS = ["Overview", "Themes", "Alerts", "Review queue", "Weekly digest", "Evals"] as const;
 const WIDTHS = [375, 768, 1440] as const;
 
 async function open(page: Page, hash = "") {
@@ -49,13 +49,13 @@ test("tabs follow the keyboard pattern and keep the URL", async ({ page }) => {
   await expect(page.getByRole("tab", { name: "Themes" })).toHaveAttribute("aria-selected", "true");
   await expect(page.getByRole("tab", { name: "Themes" })).toBeFocused();
   await page.keyboard.press("End");
-  await expect(page.getByRole("tab", { name: "Weekly digest" })).toBeFocused();
+  await expect(page.getByRole("tab", { name: "Evals" })).toBeFocused();
   await page.keyboard.press("ArrowRight");
   await expect(overview).toBeFocused();
   await page.keyboard.press("ArrowLeft");
-  await expect(page).toHaveURL(/#digest$/);
+  await expect(page).toHaveURL(/#evals$/);
   await page.reload();
-  await expect(page.getByRole("tab", { name: "Weekly digest" })).toHaveAttribute("aria-selected", "true");
+  await expect(page.getByRole("tab", { name: "Evals" })).toHaveAttribute("aria-selected", "true");
 });
 
 test("filters scope every figure", async ({ page }) => {
@@ -127,6 +127,21 @@ test("a failed data load says so and recovers", async ({ page }) => {
   fail = false;
   await page.getByRole("button", { name: "Try again" }).click();
   await expect(page.getByRole("tablist", { name: "Views" })).toBeVisible();
+});
+
+test("the evals view states its source and recovers from a failed load", async ({ page }) => {
+  let fail = true;
+  await page.route("**/data/evals.json", (route) => (fail ? route.fulfill({ status: 503, body: "" }) : route.continue()));
+  await page.goto("./#evals");
+  await expect(page.getByRole("alert")).toContainText("evaluation report could not be loaded (HTTP 503)");
+  fail = false;
+  await page.getByRole("button", { name: "Try again" }).click();
+  await expect(page.getByRole("heading", { name: "Evaluation report" })).toBeVisible();
+  const table = page.getByRole("table", { name: /Every metric/ });
+  await expect(table.getByRole("row")).toHaveCount(10);
+  // Without recordings the view says the model's figures are pending, never shows a model number.
+  const report = await (await page.request.get("data/evals.json")).json();
+  if (!report.llm_available) await expect(page.getByText(/Keyword baseline only/)).toBeVisible();
 });
 
 test("the theme choice overrides the system and persists", async ({ page }) => {
