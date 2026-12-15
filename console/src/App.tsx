@@ -63,7 +63,15 @@ export function App() {
 
   return (
     <>
-      <a className="skip" href="#main">
+      <a
+        className="skip"
+        href="#main"
+        onClick={(e) => {
+          // Move the focus without touching the URL: the hash names the active tab.
+          e.preventDefault();
+          document.getElementById("main")?.focus();
+        }}
+      >
         Skip to content
       </a>
       <header className="top">
@@ -71,7 +79,7 @@ export function App() {
           <span className="logo" aria-hidden="true" />
           <div>
             <p className="product">Guest Feedback Insights</p>
-            <p className="tagline">Multilingual reviews, classified by an LLM behind guardrails</p>
+            <p className="tagline">Multilingual guest reviews: masked, classified, checked</p>
           </div>
         </div>
         <ThemeSelect />
@@ -444,7 +452,7 @@ function Queue({ scoped, queue, hotelName, onOpen }: { scoped: InsightReview[]; 
       {queue.length === 0 ? (
         <p className="empty">The queue is empty.</p>
       ) : (
-        <div className="table-scroll">
+        <div className="table-scroll" role="region" aria-label="Reviews in the queue" tabIndex={0}>
           <table className="queue-table">
             <caption className="sr-only">Reviews in the queue</caption>
             <thead>
@@ -479,7 +487,19 @@ function Queue({ scoped, queue, hotelName, onOpen }: { scoped: InsightReview[]; 
 function Digest({ data }: { data: Insights }) {
   const weeks = data.period.week_starts.length;
   const [week, setWeek] = useState(weeks);
+  const [check, setCheck] = useState<{ week: number; state: "checking" | "ok" | "missing"; attempt: number }>({ week, state: "checking", attempt: 0 });
   const file = `digest/week-${String(week).padStart(2, "0")}.html`;
+  // The frame shows whatever the server returns, a 404 included: check the file first.
+  useEffect(() => {
+    let live = true;
+    setCheck((c) => ({ ...c, week, state: "checking" }));
+    fetch(file, { method: "HEAD", cache: "no-store" })
+      .then((r) => live && setCheck((c) => ({ ...c, state: r.ok ? "ok" : "missing" })))
+      .catch(() => live && setCheck((c) => ({ ...c, state: "missing" })));
+    return () => {
+      live = false;
+    };
+  }, [file, week, check.attempt]);
   return (
     <Card id="digest-title" title="Weekly digest" subtitle="The e-mail the guest-experience team receives every Monday, built from the same figures">
       <div className="digest-bar">
@@ -493,11 +513,26 @@ function Digest({ data }: { data: Insights }) {
             ))}
           </select>
         </label>
-        <a href={file} target="_blank" rel="noopener">
-          Open the e-mail HTML<span className="sr-only"> (new tab)</span>
-        </a>
+        {check.state === "ok" && (
+          <a href={file} target="_blank" rel="noopener">
+            Open the e-mail HTML<span className="sr-only"> (new tab)</span>
+          </a>
+        )}
       </div>
-      <iframe className="digest-frame" src={file} title={`Weekly digest preview, week ${week}`} sandbox="" loading="lazy" />
+      {check.state === "missing" ? (
+        <div className="status error" role="alert">
+          <p>The digest for {weekLabel(data, week)} is not available in this build. Pick another week, or try again.</p>
+          <button type="button" onClick={() => setCheck((c) => ({ ...c, attempt: c.attempt + 1 }))}>
+            Try again
+          </button>
+        </div>
+      ) : check.state === "ok" ? (
+        <iframe className="digest-frame" src={file} title={`Weekly digest preview, week ${week}`} sandbox="" loading="lazy" />
+      ) : (
+        <p className="status" role="status">
+          Loading the digest…
+        </p>
+      )}
     </Card>
   );
 }

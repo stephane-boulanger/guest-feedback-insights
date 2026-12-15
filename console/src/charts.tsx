@@ -25,11 +25,21 @@ interface Tip {
   label: string;
 }
 
-/** One tooltip per chart; values lead, labels follow. Decorative for assistive tech: marks carry their own names. */
-function Tooltip({ tip }: { tip: Tip | null }) {
+/**
+ * One tooltip per chart; values lead, labels follow. Decorative for assistive tech: marks carry their own names.
+ * Centred on its mark, then pushed back inside the chart's width so it never leaves a narrow screen.
+ */
+function Tooltip({ tip, bound }: { tip: Tip | null; bound: number }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el || !tip) return;
+    const w = el.offsetWidth;
+    el.style.left = `${Math.max(0, Math.min(tip.x - w / 2, bound - w))}px`;
+  }, [tip, bound]);
   if (!tip) return null;
   return (
-    <div className="tooltip" aria-hidden="true" style={{ left: tip.x, top: tip.y }}>
+    <div ref={ref} className="tooltip" aria-hidden="true" style={{ left: tip.x, top: tip.y }}>
       <strong>{tip.value}</strong>
       <span>{tip.label}</span>
     </div>
@@ -40,7 +50,7 @@ export function TableView({ caption, head, rows }: { caption: string; head: stri
   return (
     <details className="table-view">
       <summary>Show the data as a table</summary>
-      <div className="table-scroll">
+      <div className="table-scroll" role="region" aria-label={`${caption}, as a table`} tabIndex={0}>
         <table>
           <caption>{caption}</caption>
           <thead>
@@ -154,7 +164,7 @@ export function WeeklyChart({ points, weekName }: { points: WeekPoint[]; weekNam
           {average !== null && <line className="reference" aria-hidden="true" x1={m.left} x2={width - m.right} y1={y(average)} y2={y(average)} />}
         </svg>
       )}
-      <Tooltip tip={tip} />
+      <Tooltip tip={tip} bound={width} />
     </div>
   );
 }
@@ -244,6 +254,20 @@ export function ThemeBars({
 
 const RAMP_STEPS = 7;
 
+/** A long label on two lines, cut at the space that best balances them ("Check-in &" / "check-out"). */
+export function splitLabel(label: string, max = 12): string[] {
+  if (label.length <= max) return [label];
+  const words = label.split(" ");
+  let best = [label];
+  let score = Infinity;
+  for (let i = 1; i < words.length; i++) {
+    const lines = [words.slice(0, i).join(" "), words.slice(i).join(" ")];
+    const s = Math.max(...lines.map((l) => l.length));
+    if (s < score) [best, score] = [lines, s];
+  }
+  return best;
+}
+
 /** Negative mentions per theme and week on a one-hue ramp; zero stays a near-surface gray. */
 export function Heatmap({
   weeks,
@@ -260,10 +284,11 @@ export function Heatmap({
 }) {
   const [ref, width] = useWidth<HTMLDivElement>();
   const [tip, setTip] = useState<Tip | null>(null);
-  const labelW = width < 520 ? 96 : 140;
+  const narrow = width < 520;
+  const labelW = narrow ? 112 : 150;
   const top = 22;
   const cellW = weeks.length === 0 ? 0 : Math.max(0, (width - labelW) / weeks.length);
-  const cellH = 24;
+  const cellH = narrow ? 32 : 24;
   const height = top + cells.length * cellH;
   const step = (v: number) => (v === 0 || max === 0 ? 0 : 1 + Math.min(RAMP_STEPS - 1, Math.floor(((v - 1) / Math.max(1, max - 1)) * (RAMP_STEPS - 1))));
 
@@ -279,7 +304,15 @@ export function Heatmap({
           {cells.map((row, r) => (
             <g key={row.theme}>
               <text className="row-label" x={0} y={top + r * cellH + cellH / 2} dominantBaseline="middle">
-                {labelOf(row.theme)}
+                {narrow ? (
+                  splitLabel(labelOf(row.theme)).map((line, l, all) => (
+                    <tspan key={l} x={0} dy={l === 0 ? `${-(all.length - 1) * 0.55}em` : "1.1em"}>
+                      {line}
+                    </tspan>
+                  ))
+                ) : (
+                  labelOf(row.theme)
+                )}
               </text>
               {row.counts.map((v, i) => (
                 <rect
@@ -311,7 +344,7 @@ export function Heatmap({
         ))}
         <span>{max}</span>
       </div>
-      <Tooltip tip={tip} />
+      <Tooltip tip={tip} bound={width} />
     </div>
   );
 }
