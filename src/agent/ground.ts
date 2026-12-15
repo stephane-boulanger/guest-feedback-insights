@@ -1,35 +1,44 @@
-// The grounding check on the agent's final answer, run by code before the answer is accepted.
-// Every cited review was returned by a tool, every figure appears in the given data or a tool result, every quoted
-// passage is found word for word in a returned review, and no personal data is written out.
+// The evidence check on the agent's final answer, run by code before the answer is accepted. Every cited review was
+// returned by a tool; every figure appears in the question or a tool result, or is a week number named as such; every
+// quoted passage is found word for word in a guest text a tool returned, in the cited review when one follows it; no
+// personal data the masking rules detect is written out. Deterministic evidence checks, not claim verification.
 
 import { mask } from "../pipeline/mask.ts";
 
 export const MAX_ANSWER_CHARS = 1200;
 
-/** Review ids as the data spells them: std-0042, adv-07, hld-12. */
-const REVIEW_ID = /\b(?:std|adv|hld)-\d{2,4}\b/g;
+/** Review ids, in any case and inside emphasis marks: std-0042, adv-07, hld-12, _STD-0042_. */
+const REVIEW_ID = /(?<![A-Za-z0-9])(?:std|adv|hld)-\d{2,4}(?![0-9])/gi;
 /** A bracketed citation, one or more ids: [std-0042] or [std-0042, std-0107]. */
 const CITATION = /\[([^\]]*)\]/g;
 /**
  * A figure: 12, 3.5, 1,025, 40 %, and a decimal comma as German, French or Spanish write it (41,7). Digits inside a
  * review id or a masked token are not figures.
  */
-const FIGURE = /(?<![\w.,-])\d{1,3}(?:,\d{3})+(?:\.\d+)?(?![\w-])|(?<![\w.,-])\d+,\d{1,2}(?![\w,-])|(?<![\w.-])\d+(?:\.\d+)?(?![\w-])/g;
-/** Words that make a number a week of the period: "week 9", "weeks 9 and 10", "12 weeks", "Woche 9", "semaine 9". */
-const WEEK_BEFORE = /\b(?:weeks?|wochen?|semaines?|semanas?|kw)\b[^.;:]{0,18}$/i;
+const FIGURE = /(?<![\w.,])\d{1,3}(?:,\d{3})+(?:\.\d+)?(?!\w)|(?<![\w.,])\d+,\d{1,2}(?![\w,])|(?<![\w.])\d+(?:\.\d+)?(?!\w)/g;
+/**
+ * Words that make a number a week of the period: "week 9", "Woche 9", "weeks 9 and 10", "semaines 3 à 5", "12 weeks".
+ * A singular word names the number right after it; only a plural one carries a list.
+ */
+const WEEK_SINGULAR = /\b(?:week|woche|semaine|semana|kw)\s*$/i;
+const WEEK_LIST = /\b(?:weeks|wochen|semaines|semanas)\s+(?:\d{1,2}\s*(?:,|&|and|to|und|bis|et|à|au|y|a|hasta|-|–|—)\s*)*$/i;
 const WEEK_AFTER = /^\s*(?:weeks?|wochen?|semaines?|semanas?)\b/i;
 /** ISO dates in tool results: their day, month and year may be written out ("23 November 2026"). */
 const ISO_DATE = /\b(\d{4})-(\d{2})-(\d{2})\b/g;
-/** A quoted passage of three words or more, in straight or curly quotes. */
-const QUOTED = /["“„«]\s*([^"“”„«»]{12,}?)\s*["”»]/g;
+/** A quoted passage, in straight, curly, German or French quotes, and the citation that may follow it. */
+const QUOTED = /["“„«]\s*([^"“”„«»\n]*?\p{L}[^"“”„«»\n]*?)\s*["”“»](\s*[,.;:]?\s*\[([^\]]*)\])?/gu;
+/** Tool-result fields that hold a guest's own words. */
+const GUEST_TEXT_KEYS = new Set(["quote", "guest_text"]);
 
 export interface Evidence {
   /** Ids of the reviews the tools returned in this run. */
   reviewIds: Set<string>;
   /** Every number in the instructions, the question and the tool results. */
   figures: Set<number>;
-  /** Every string a tool returned (quotes, guest texts, summaries), whitespace normalised. */
+  /** Every guest text a tool returned (quotes and full reviews), whitespace normalised. */
   texts: string[];
+  /** The same guest texts by the review they belong to. */
+  textsByReview: Map<string, string[]>;
 }
 
 const norm = (s: string) => s.replace(/\s+/g, " ").trim();
@@ -45,16 +54,23 @@ function figuresIn(text: string, into: Set<number>) {
  * week numbers would let any small count through; weeks are checked by their wording instead.
  */
 export function collectEvidence(given: string[], toolResults: unknown[]): Evidence {
-  const evidence: Evidence = { reviewIds: new Set(), figures: new Set(), texts: [] };
+  const evidence: Evidence = { reviewIds: new Set(), figures: new Set(), texts: [], textsByReview: new Map() };
   for (const g of given) figuresIn(g, evidence.figures);
-  const walk = (v: unknown, key?: string) => {
+  const walk = (v: unknown, key?: string, review?: string) => {
     if (typeof v === "number") evidence.figures.add(v);
     else if (typeof v === "string") {
       if (key === "review_id") evidence.reviewIds.add(v);
       figuresIn(v, evidence.figures);
-      evidence.texts.push(norm(v));
-    } else if (Array.isArray(v)) v.forEach((x) => walk(x));
-    else if (v && typeof v === "object") for (const [k, x] of Object.entries(v)) walk(x, k);
+      if (key && GUEST_TEXT_KEYS.has(key)) {
+        evidence.texts.push(norm(v));
+        if (review) evidence.textsByReview.set(review, [...(evidence.textsByReview.get(review) ?? []), norm(v)]);
+      }
+    } else if (Array.isArray(v)) v.forEach((x) => walk(x, undefined, review));
+    else if (v && typeof v === "object") {
+      const own = (v as { review_id?: unknown }).review_id;
+      const id = typeof own === "string" ? own : review;
+      for (const [k, x] of Object.entries(v)) walk(x, k, id);
+    }
   };
   toolResults.forEach((r) => walk(r));
   return evidence;
@@ -73,8 +89,9 @@ export function checkGrounding(answer: string, evidence: Evidence, weeks = 12): 
   if (answer.trim() === "") errors.push("the answer is empty");
   if (answer.length > MAX_ANSWER_CHARS) errors.push(`the answer has ${answer.length} characters, over ${MAX_ANSWER_CHARS}`);
 
-  const citations = [...answer.matchAll(CITATION)].flatMap((m) => [...m[1]!.matchAll(REVIEW_ID)].map((x) => x[0]));
-  const uncited = [...answer.replace(CITATION, " ").matchAll(REVIEW_ID)].map((m) => m[0]);
+  const idsIn = (text: string) => [...text.matchAll(REVIEW_ID)].map((x) => x[0].toLowerCase());
+  const citations = [...answer.matchAll(CITATION)].flatMap((m) => idsIn(m[1]!));
+  const uncited = idsIn(answer.replace(CITATION, " "));
   for (const id of new Set([...citations, ...uncited])) {
     if (!evidence.reviewIds.has(id)) errors.push(`${id} is cited but no tool returned it`);
   }
@@ -86,15 +103,24 @@ export function checkGrounding(answer: string, evidence: Evidence, weeks = 12): 
   for (const m of withoutIds.matchAll(FIGURE)) {
     const f = toNumber(m[0]);
     figures.push(f);
-    const isWeek = Number.isInteger(f) && f >= 1 && f <= weeks && (WEEK_BEFORE.test(withoutIds.slice(0, m.index)) || WEEK_AFTER.test(withoutIds.slice(m.index + m[0].length)));
+    const before = withoutIds.slice(0, m.index);
+    const named = WEEK_SINGULAR.test(before) || WEEK_LIST.test(before) || WEEK_AFTER.test(withoutIds.slice(m.index + m[0].length));
+    const isWeek = Number.isInteger(f) && f >= 1 && f <= weeks && named;
     if (!isWeek && !evidence.figures.has(f)) unfound.add(f);
   }
   for (const f of unfound) errors.push(`the figure ${f} appears in no tool result: copy figures, do not compute them`);
 
-  const quotes = [...answer.matchAll(QUOTED)].map((m) => norm(m[1]!)).filter((q) => q.split(" ").length >= 3);
-  for (const q of quotes) {
+  // A quoted passage must be a guest's words, found word for word; when a citation follows it, in that review.
+  const quotes: string[] = [];
+  for (const m of answer.matchAll(QUOTED)) {
+    const q = norm(m[1]!);
+    quotes.push(q);
     const bare = q.replace(/[.,;:!?…]+$/, "");
-    if (!evidence.texts.some((t) => t.includes(bare))) errors.push(`"${q}" is not found word for word in any review a tool returned`);
+    const cited = m[3] === undefined ? [] : idsIn(m[3]);
+    const pool = cited.length > 0 ? cited.flatMap((id) => evidence.textsByReview.get(id) ?? []) : evidence.texts;
+    if (!pool.some((t) => t.includes(bare))) {
+      errors.push(cited.length > 0 ? `"${q}" is not found word for word in ${cited.join(", ")}` : `"${q}" is not found word for word in any guest text a tool returned`);
+    }
   }
 
   const leaked = mask(answer).counts;

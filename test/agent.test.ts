@@ -132,6 +132,39 @@ class ScriptedClient implements AgentClient {
 let n = 0;
 const use = (name: string, input: unknown) => ({ type: "tool_use" as const, id: `toolu_${++n}`, name, input, caller: { type: "direct" as const } }) as StepResponse["content"][number];
 
+describe("grounding check, outside review probes", () => {
+  // The probes an outside review found passing; each must now be refused, and the faithful forms still accepted.
+  const ev = collectEvidence(
+    ["Which hotel had a Wi-Fi problem?"],
+    [
+      { hotel: "Corvane Berlin Mitte", total: 40, week_start: "2026-11-16" },
+      { quotes: [{ review_id: "std-0302", quote: "Pages took minutes to load", summary_en: "No hot tea at breakfast." }] },
+      { review_id: "std-0304", guest_text: "Die Verbindung brach ständig ab.", themes: [{ theme: "connectivity", quote: "Die Verbindung brach ständig ab" }] },
+    ],
+  );
+  const refused = [
+    "A 42-reason total across 40 reviews.",
+    "Difference between queue and listed reasons: -2.",
+    '"No hot tea" [std-0302].',
+    "„The beaches were all closed“ [std-0302].",
+    "See [_std-0042_].",
+    "See [STD-0042].",
+    "In week 9 we had 7 complaints.",
+    "Week 9, 7 complaints.",
+    "Verified on 2099-01-17.",
+    '"Pages took minutes to load" [std-0304].',
+    '"Corvane Berlin Mitte" [std-0302].',
+  ];
+  it.each(refused)("refuses %s", (answer) => expect(checkGrounding(answer, ev).ok).toBe(false));
+
+  const accepted = [
+    '"Pages took minutes to load" [std-0302]; „Die Verbindung brach ständig ab“ [std-0304].',
+    "40 negative mentions in weeks 9 and 10, from 16 November (2026-11-16).",
+    "See [STD-0302].",
+  ];
+  it.each(accepted)("accepts %s", (answer) => expect(checkGrounding(answer, ev).errors).toEqual([]));
+});
+
 describe("describeFigures", () => {
   it("says each figure was found in a tool result only when it was", () => {
     expect(describeFigures([], "q", [])).toBe("No figures");
@@ -189,6 +222,10 @@ describe("agent loop", () => {
     const replay = new AgentReplayClient(dir, "claude-haiku-5-5", "low");
     const replayed = await askAgent(data, { id: "q", text: "Wi-Fi?" }, replay);
     expect(replayed).toEqual(recorded);
+    // A direct replay spends nothing: it runs under a zero cap.
+    const none = new Budget(0);
+    expect(await askAgent(data, { id: "q", text: "Wi-Fi?" }, replay, none)).toEqual(recorded);
+    expect(none.spentUsd).toBe(0);
     const fill = new AgentRecordingClient(script(), dir, replay);
     const again = new Budget(1);
     await askAgent(data, { id: "q", text: "Wi-Fi?" }, fill, again);

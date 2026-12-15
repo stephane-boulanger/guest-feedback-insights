@@ -44,9 +44,10 @@ if (!existsSync(values.insights)) {
 }
 const insights = JSON.parse(readFileSync(values.insights, "utf8")) as Insights;
 if (insights.source.kind !== "llm") {
-  // A build without the classifier's recordings has nothing for the agent to read; the console says so.
+  // A build without the classifier's recordings has nothing for the agent to read; the console says so. A missing input
+  // is not a failed threshold, so --strict does not stop the build here.
   console.error("The agent reads the model's classifications: these insights come from the keyword baseline. No agent data written.");
-  process.exit(values.strict ? 1 : 0);
+  process.exit(0);
 }
 
 function capped(): Budget {

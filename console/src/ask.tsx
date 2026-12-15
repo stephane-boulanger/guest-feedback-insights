@@ -89,8 +89,9 @@ function AskView({ v, data, onOpen }: { v: AgentView; data: Insights; onOpen: (r
         {q ? <Run key={q.id} q={q} data={data} onOpen={onOpen} /> : <p className="empty">No recorded question.</p>}
         <p className="meta ask-scope">
           What code checks: every cited review was returned by a tool; every figure appears in a tool result or the question
-          (week numbers are recognised by their wording); every quote is found word for word; no personal data appears. These
-          are evidence checks, not proof that each sentence is right. Over the {v.questions.length} eval questions:
+          (week numbers only when named as such); every quote is found word for word in a guest&apos;s text, in the cited
+          review when one follows; no personal data that the masking rules detect. These are evidence checks, not proof that
+          each sentence is right. Over the {v.questions.length} eval questions:
         </p>
         <div className="stats">
           <Stat label="Questions answered correctly" value={`${passed} of ${v.questions.length}`} />
@@ -223,8 +224,8 @@ function Run({ q, data, onOpen }: { q: Question; data: Insights; onOpen: (r: Ins
                   tools.map((s) => s.result),
                 )}
               </Check>
-              {g.quotes.length > 0 && <Check state="pass">{`${plural(g.quotes.length, "quoted passage")}, found word for word in the reviews`}</Check>}
-              <Check state="pass">No personal data</Check>
+              {g.quotes.length > 0 && <Check state="pass">{`${plural(g.quotes.length, "quoted passage")}, found word for word in the guest texts`}</Check>}
+              <Check state="pass">No personal data detected</Check>
             </>
           ) : (
             <Check state="stop">{g ? g.errors.join("; ") : "No answer to check"}</Check>

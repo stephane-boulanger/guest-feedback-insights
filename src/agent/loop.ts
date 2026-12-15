@@ -69,6 +69,10 @@ export class AgentReplayClient implements AgentClient {
   has(params: Params) {
     return existsSync(this.path(params));
   }
+  /** A replay reads a file: nothing to reserve against a budget. */
+  isLive() {
+    return false;
+  }
   async call(questionId: string, params: Params): Promise<StepResponse> {
     const path = this.path(params);
     if (!existsSync(path)) throw new AgentReplayMissingError(`No recording for ${questionId} (${path}). Run npm run ask -- --mode fill.`);

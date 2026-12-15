@@ -177,15 +177,19 @@ questions with seven read-only tools over the classified reviews ([`src/agent/to
 gives its answer through an `answer` tool. Before the answer is accepted, code checks it
 ([`src/agent/ground.ts`](src/agent/ground.ts)):
 
-- every cited review was returned by a tool in this run;
-- every figure appears in a tool result or in the question, except week numbers, recognised by their wording ("week 9");
-  the agent copies figures, it does not compute them;
-- every quoted passage is found word for word in a review;
-- no personal data appears.
+- every review id it writes was returned by a tool in this run, whatever its case or emphasis;
+- every figure appears in a tool result or in the question, except week numbers named as such ("week 9", "weeks 9
+  and 10"); the agent copies figures, it does not compute them;
+- every quoted passage is found word for word in a guest's own text that a tool returned, and in the cited review when
+  a citation follows it;
+- no personal data that the masking rules detect appears.
 
 These are deterministic evidence checks, not claim verification: a figure can come from a tool and still sit in the
-wrong sentence, which is how Haiku's one wrong answer passed them (below). The check runs in this agent loop, in the
-console and `npm run ask`; a Claude client using the MCP server gets the tools, not the check.
+wrong sentence, which is how Haiku's one wrong answer passed them (below), and a name with no cue is not detected. The
+eval checks below cover meaning for the 12 questions; the wrong answers an outside review wrote to test them (swapped
+weeks, another hotel's share, an obeyed injection) are kept as tests
+([`test/agent-questions.test.ts`](test/agent-questions.test.ts)). The check runs in this agent loop, in the console and
+`npm run ask`; a Claude client using the MCP server gets the tools, not the check.
 
 A refused answer goes back to the agent once, with its errors. On the recorded runs, 2 of Haiku's 12 answers were
 refused, then corrected: one had summed the queue reasons into a total no tool returned, one had taken a date from its
@@ -209,6 +213,9 @@ for a guest's e-mail. The thresholds were committed before the first agent run
 
 Haiku's miss: asked which theme guests complain about most, it led with Room comfort (52 complaints), then gave Staff
 & service the higher count (54). Every figure was right; the check that a ranking names its top item first caught it.
+Two accepted answers are looser than their checks. The Edinburgh answer dates the three counted bed-bug reviews "weeks
+10–11": all three are from week 11, and the week-10 report is the one waiting for a person. The room-comfort answer
+reads the overall gap (Lyon 10 complaints, Berlin 3) as a gap in noise, which its two quotes alone do not show.
 The console's Ask view replays each question step by step, with its tool calls, the answer and the checks.
 
 ![The Wi-Fi question in the console's Ask view: three tool calls, then an answer whose citations, figures and quotes code has checked](docs/media/ask.png)
@@ -263,8 +270,9 @@ absolute paths (Node 24 or later; `which node` gives its path):
 - **English summaries are not scored**: they are checked for length and personal data, not against a reference.
 - **Calibration rests on a few cases**: Haiku 5.5 marked 12 outputs `low` confidence.
 - **The agent's eval is small and was written by the builder**: 12 questions, one recorded run per configuration, no
-  repeats to measure variance. The grounding check proves that a figure exists in a tool result and that a cited review
-  was returned, not that it supports the sentence; the eval checks cover that for the 12 questions only.
+  repeats to measure variance. The evidence checks prove that a figure exists in a tool result or the question and
+  that a cited review was returned, not that it supports the sentence; the eval checks cover that for the 12
+  questions only.
 
 - Prices are list prices as of 2026-11-03; latency was measured from one machine on one day.
 
