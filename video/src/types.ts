@@ -29,6 +29,7 @@ export interface VideoData {
     checksPassed: number;
     checksTotal: number;
     meanCostUsd: number | null;
+    modelsCompared: number | null;
   };
   themeIds: string[];
   themeLabels: string[];

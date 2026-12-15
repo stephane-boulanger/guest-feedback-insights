@@ -4,6 +4,7 @@
 //
 // Writes video/src/data.generated.ts and video/public/shots/*.png (both rebuilt, never edited by hand).
 
+import type { ModelChoice } from "../src/insights/eval-view.ts";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { chromium } from "@playwright/test";
 import { preview } from "vite";
@@ -23,6 +24,7 @@ const need = (path: string, how: string) => {
 };
 const report = JSON.parse(need("out/eval-report.json", "npm run eval")) as EvalReport;
 const insights = JSON.parse(need("console/public/data/insights.json", "npm run console:build")) as Insights;
+const choice = existsSync("out/model-choice.json") ? (JSON.parse(readFileSync("out/model-choice.json", "utf8")) as ModelChoice) : null;
 need("dist/index.html", "npm run console:build");
 const readJsonl = <T>(path: string): T[] => readFileSync(path, "utf8").trim().split("\n").map((l) => JSON.parse(l) as T);
 const reviews = new Map(readJsonl<ReviewRecord>("data/reviews.jsonl").map((r) => [r.id, r]));
@@ -107,6 +109,8 @@ const data: VideoData = {
     checksPassed: report.checks.filter((c) => c.pass === true).length,
     checksTotal: report.checks.length,
     meanCostUsd: report.operations.cost?.meanUsd ?? null,
+    // How many models the default was chosen from (scripts/compare-models.ts), when it is the chosen one.
+    modelsCompared: choice && choice.chosen === report.model ? choice.models.length : null,
   },
   themeIds: [...THEME_IDS],
   // Indexed like the cards' theme numbers.
