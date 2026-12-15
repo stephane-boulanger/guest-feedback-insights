@@ -75,7 +75,7 @@ const SCHEMA_AND_WRAPPER_MARGIN = 2000;
 const SYSTEM_PROMPT_BYTES = new TextEncoder().encode(SYSTEM_PROMPT).length;
 export const maxInputTokens = (text: string) => SYSTEM_PROMPT_BYTES + new TextEncoder().encode(text).length + SCHEMA_AND_WRAPPER_MARGIN;
 
-function queueReasons(c: Classification, injection: boolean, piiResidual: boolean): QueueReason[] {
+export function queueReasons(c: Classification, injection: boolean, piiResidual: boolean): QueueReason[] {
   const reasons = new Set<QueueReason>();
   if (injection || c.flags.includes("possible_injection")) reasons.add("possible_injection");
   if (c.flags.includes("off_topic")) reasons.add("off_topic");

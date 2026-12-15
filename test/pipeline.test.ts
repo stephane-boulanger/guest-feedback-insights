@@ -26,6 +26,7 @@ import { SYSTEM_PROMPT } from "../src/pipeline/prompt.ts";
 import type { Classification } from "../src/pipeline/schema.ts";
 import { loadResults, openStore, reviewQueue, saveRun } from "../src/pipeline/store.ts";
 import { validateOutput } from "../src/pipeline/validate.ts";
+import { baselineResult } from "../src/baseline/result.ts";
 
 const readJsonl = <T>(path: string): T[] =>
   readFileSync(new URL(path, import.meta.url), "utf8").trim().split("\n").map((l) => JSON.parse(l) as T);
@@ -437,6 +438,19 @@ describe("live client request shape (stubbed SDK, no network)", () => {
     const r = await new AnthropicClient("claude-opus-5-5", "low", sdk).call({ reviewId: "x", text: mask("Fine.").text, attempt: 1 });
     expect(Object.keys(r.usage).sort()).toEqual(["claude-opus-4-8", "claude-opus-5-5"]);
     expect(r.cost_usd).toBeCloseTo((100 * 4 + 100 * 5 + 400 * 25) / 1e6, 10);
+  });
+});
+
+describe("keyword baseline behind the same guards", () => {
+  it("queues the labelled injections like the pipeline, and keeps its classification for scoring", () => {
+    const injections = local.filter((r) => labels.get(r.id)!.kind === "injection");
+    expect(injections.length).toBeGreaterThan(0);
+    for (const r of injections) {
+      const result = baselineResult(r);
+      expect(result.status).toBe("queued");
+      expect(result.queue_reasons).toContain("possible_injection");
+      expect(result.classification).not.toBeNull();
+    }
   });
 });
 
