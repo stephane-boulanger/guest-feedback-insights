@@ -4,8 +4,15 @@ import type { ReviewRecord } from "../data/types.ts";
 import { SUPPORTED_LANGUAGES } from "../taxonomy.ts";
 import { detectInjection, precheck } from "./guards.ts";
 import { mask, type MaskedText, type PiiKind } from "./mask.ts";
-import { isPersistentApiError, MAX_OUTPUT_TOKENS, PersistentApiError, ReplayMissingError, type ModelClient } from "./model.ts";
-import { maxCallCost, type Budget } from "./pricing.ts";
+import {
+  isPersistentApiError,
+  MAX_OUTPUT_TOKENS,
+  PersistentApiError,
+  ReplayMissingError,
+  usesServerFallback,
+  type ModelClient,
+} from "./model.ts";
+import { maxRequestCost, type Budget } from "./pricing.ts";
 import { SYSTEM_PROMPT } from "./prompt.ts";
 import type { Classification } from "./schema.ts";
 import { validateOutput } from "./validate.ts";
@@ -101,15 +108,20 @@ export async function processReview(review: ReviewRecord, options: PipelineOptio
   const { client, budget } = options;
 
   for (let attempt = 1; attempt <= 2; attempt++) {
-    const reservation = maxCallCost(client.model, estimateInputTokens(masked.text), MAX_OUTPUT_TOKENS);
+    // Reserved before each attempt, refused attempt plus fallback included: a call that could cross the cap is never sent.
+    const reservation = maxRequestCost(client.model, usesServerFallback(client.model), estimateInputTokens(masked.text), MAX_OUTPUT_TOKENS);
     budget?.reserve(reservation);
     let response;
     try {
       response = await client.call({ reviewId: review.id, text: masked.text, attempt });
     } catch (error) {
-      budget?.settle(reservation, 0);
-      if (error instanceof ReplayMissingError) throw error;
-      if (isPersistentApiError(error)) throw new PersistentApiError(String(error));
+      if (error instanceof ReplayMissingError || isPersistentApiError(error)) {
+        budget?.settle(reservation, 0); // nothing was generated
+        if (error instanceof ReplayMissingError) throw error;
+        throw new PersistentApiError(String(error));
+      }
+      // A timeout or a dropped connection may still be billed: keep the whole reservation as spent.
+      budget?.settle(reservation, reservation);
       // Transient: the SDK has already retried. Record the failure and move on to the next review.
       return { ...result, status: "error", attempts: attempt, queue_reasons: ["api_error"], error: String(error) };
     }
