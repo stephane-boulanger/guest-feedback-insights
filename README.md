@@ -282,9 +282,11 @@ Built on 15 December 2026 by AI agents in separate roles, with one person decidi
 
 - **One agent builds, another verifies.** Claude Code (Claude Opus 5.5) wrote the code. Codex reviewed the delivered
   commit of each lot on a fresh clone, against a written brief, and answered pass or fail with file and line; the
-  first review read the plan, before any code. 12 of the 16 review reports sent something back: API errors missing
-  from the review queue, keyboard focus lost after tracing a review, video figures shown without their population, a
-  0.3 px rounding error that sent the slide keys to the wrong slide.
+  first review read the plan, before any code. Up to version 1.0, 12 of the 16 review reports sent something back:
+  API errors missing from the review queue, keyboard focus lost after tracing a review, video figures shown without
+  their population, a 0.3 px rounding error that sent the slide keys to the wrong slide. On the agent, the reviews
+  wrote answers the checks accepted and should have refused (a computed total, a short invented quote, swapped
+  weeks); each is now a test.
 - **Test data the builder did not write.** Codex wrote the 60 hold-out reviews from label cards before it opened the
   phrase banks and before the first pipeline commit. It wrote a separate blind set of 32 reviews to category and
   language quotas, without individual cards, before reading the guard code. They give the independent figures above.

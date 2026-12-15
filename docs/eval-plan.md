@@ -206,7 +206,7 @@ answer with a decimal point.
   that passes every threshold above. It is written here with the results, and applied by code (`npm run compare`,
   [model-choice.md](model-choice.md)). Haiku 5.5 and Sonnet 5.5 pass all 22 checks; Opus 5.5 passes 21 and misses the
   calibration check (its 4 theme-set errors all came with `confidence: high`, none of its 11 `low` outputs was
-  wrong). Haiku 5.5 becomes the default model, at about $0.16 per 1,000 reviews against $2.40 for Sonnet 5.5. As it
+  wrong). Haiku 5.5 becomes the default model, at about $0.16 per 1,000 reviews sent, against $2.40 for Sonnet 5.5. As it
   passes the calibration check, `low_confidence` stays a queue reason. Haiku 5.5 has no server-side fallback: a
   refusal goes to the review queue, as before. The three runs cost $3.83 in all, under the $15 cap set for them.
 - 2026-12-15, after an outside review of the repository: the retry repeated the first request word for word, so the

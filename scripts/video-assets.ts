@@ -101,6 +101,11 @@ function toolInput({ from_week, to_week, ...rest }: Record<string, unknown>): st
   if (from_week !== undefined) parts.push(`weeks ${String(from_week)}–${String(to_week)}`);
   return parts.join(" · ");
 }
+function excerpt(answer: string): string {
+  const sentences = answer.split(/\n+/)[0]!.split(/(?<=[.!?])\s+/);
+  const weekly = sentences.find((s) => /\d+ in week \d+/.test(s));
+  return weekly && weekly !== sentences[0] ? `${sentences[0]} … ${weekly}` : sentences[0]!;
+}
 const agent: VideoData["agent"] =
   agentView && firstQuestion?.run.answer && firstQuestion.run.grounding
     ? {
@@ -112,8 +117,8 @@ const agent: VideoData["agent"] =
             title: TOOL_TITLES[s.tool] ?? s.tool,
             input: toolInput(s.input as Record<string, unknown>),
           })),
-        // The first paragraph: the answer itself, before the quotes.
-        answer: firstQuestion.run.answer.answer.split(/\n+/)[0]!,
+        // Six seconds hold two sentences: the answer's first one, and the first that gives counts by week.
+        answer: excerpt(firstQuestion.run.answer.answer),
         checks: [
           `${plural(firstQuestion.run.grounding.citations.length, "cited review")}, each returned by a tool`,
           describeFigures(
@@ -122,7 +127,7 @@ const agent: VideoData["agent"] =
             firstQuestion.run.steps.filter((s) => s.tool !== "answer").map((s) => s.result),
           ),
           `${plural(firstQuestion.run.grounding.quotes.length, "quote")}, found word for word`,
-          "No personal data",
+          "No personal data detected",
         ],
         correct: agentView.questions.filter((q) => q.passed).length,
         total: agentView.questions.length,

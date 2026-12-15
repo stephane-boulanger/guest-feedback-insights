@@ -399,7 +399,7 @@ const Ask = () => {
               {a.question}
             </div>
             {a.tools.map((t, i) => (
-              <div key={i} style={{ display: "flex", gap: 16, alignItems: "baseline", marginTop: 22, ...rise(f, 26 + i * 12, 12) }}>
+              <div key={i} style={{ display: "flex", gap: 16, alignItems: "baseline", marginTop: 22, ...rise(f, 20 + i * 8, 12) }}>
                 <span style={{ font: `600 26px ${MONO}`, color: C.accent }}>→</span>
                 <div>
                   <div style={{ font: `600 28px ${FONT}` }}>{t.title}</div>
@@ -408,28 +408,29 @@ const Ask = () => {
               </div>
             ))}
           </div>
-          <div style={{ position: "absolute", left: 960, right: 120, top: 300 }}>
+          <div style={{ position: "absolute", left: 960, right: 120, top: 262 }}>
+            <div style={{ font: `500 21px ${FONT}`, color: C.ink2, marginBottom: 12, ...rise(f, 40) }}>From the recorded answer; the checks cover all of it</div>
             <div
               style={{
-                font: `400 26px/1.45 ${FONT}`,
+                font: `400 30px/1.45 ${FONT}`,
                 padding: "22px 28px",
                 borderRadius: 16,
                 background: C.surface,
                 border: `1px solid ${C.hairline}`,
                 boxShadow: `inset 4px 0 0 ${C.accent}`,
-                ...rise(f, 70),
+                ...rise(f, 40),
               }}
             >
               {a.answer}
             </div>
             {a.checks.map((c, i) => (
-              <div key={c} style={{ font: `500 25px ${FONT}`, marginTop: 14, display: "flex", gap: 14, ...rise(f, 88 + i * 7, 10) }}>
+              <div key={c} style={{ font: `500 25px ${FONT}`, marginTop: 14, display: "flex", gap: 14, ...rise(f, 64 + i * 7, 10) }}>
                 <span style={{ color: C.pos }}>✓</span>
                 {c}
               </div>
             ))}
           </div>
-          <Footer at={110}>
+          <Footer at={96}>
             {`${a.total} eval questions: ${a.correct} answered correctly by ${a.model}, $${a.costUsd.toFixed(4)} for all ${a.total}. The same tools as an MCP server for Claude.`}
           </Footer>
         </>
