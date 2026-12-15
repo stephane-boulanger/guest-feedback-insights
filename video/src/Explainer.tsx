@@ -373,7 +373,7 @@ const Evals = () => {
       </div>
       <Footer at={60}>
         {DATA.evals.llmAvailable
-          ? `${DATA.evals.checksPassed} of ${DATA.evals.checksTotal} written thresholds met${DATA.evals.meanCostUsd === null ? "" : ` · $${(DATA.evals.meanCostUsd * 1000).toFixed(2)} per 1,000 reviews`}${DATA.evals.modelsCompared && DATA.evals.modelsCompared > 1 ? ` · chosen from ${DATA.evals.modelsCompared} models measured on the same reviews` : ""}. Full report in the repository.`
+          ? `${DATA.evals.checksPassed} of ${DATA.evals.checksTotal} written thresholds met${DATA.evals.meanCostUsd === null ? "" : ` · $${(DATA.evals.meanCostUsd * 1000).toFixed(2)} per 1,000 reviews sent to the model`}${DATA.evals.modelsCompared && DATA.evals.modelsCompared > 1 ? ` · chosen from ${DATA.evals.modelsCompared} models measured on the same reviews` : ""}. Full report in the repository.`
           : "Model figures appear after the recorded run; the report states every threshold and every miss."}
       </Footer>
     </Scene>

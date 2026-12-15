@@ -55,8 +55,8 @@ function Report({ v }: { v: EvalView }) {
         title="Evaluation report"
         subtitle={
           v.llm_available
-            ? `${v.model} · effort ${v.effort} · prompt ${v.prompt_version} · replayed from the committed recordings, no network. Covers the whole data set: the filters above do not apply.`
-            : `Keyword baseline only: the model's figures appear once its recorded run is committed (${v.missing_recordings} reviews have no recording yet). Covers the whole data set: the filters above do not apply.`
+            ? `${v.model} · effort ${v.effort} · prompt ${v.prompt_version} · replayed from the committed recordings, no network. Covers the whole data set.`
+            : `Keyword baseline only: the model's figures appear once its recorded run is committed (${v.missing_recordings} reviews have no recording yet). Covers the whole data set.`
         }
       >
         {v.llm_available && (
@@ -164,7 +164,7 @@ function Choice({ c }: { c: ModelChoice }) {
               <th scope="col" className="num">
                 Sentiment accuracy
               </th>
-              <th scope="col">Cost per 1,000 reviews</th>
+              <th scope="col">Model cost per 1,000 reviews sent</th>
               <th scope="col" className="num">
                 Latency p95
               </th>

@@ -5,8 +5,12 @@
 Hotel guests write reviews in many languages. This pipeline turns them into figures a hotel team can act on: reviews
 are masked for personal data, classified by Claude into themes with quotes, checked by code, and either counted or
 sent to a person. A static console and a weekly e-mail show the result; an evaluation report says how far to trust
-it. A manager can then ask the reviews a question: an agent answers through read-only tools, and code checks every
-citation, figure and quote before the answer is shown. The same tools are an MCP server for Claude.
+it. A manager can then ask the reviews a question: an agent answers through read-only tools, and code checks that
+every citation, figure and quote comes from what the tools returned before the answer is shown. The same tools are an
+MCP server for Claude.
+
+**Try it:** [the Wi-Fi investigation in the console](https://stephane-boulanger.github.io/guest-feedback-insights/#ask)
+(a recorded run, replayed offline) · [the 60-second explainer](https://stephane-boulanger.github.io/guest-feedback-insights/media/explainer.mp4)
 
 Every hotel, guest and review here is invented. A seeded generator composes the standard and adversarial reviews from
 label cards; the 60 hold-out reviews were written from generated cards by a second AI agent, Codex, before it opened
@@ -30,9 +34,10 @@ the phrase banks and before the first pipeline commit (see [How it was built](#h
 - **Shows it**: a console with trends per theme and hotel, high-urgency alerts, the queue, a step-by-step trace of any
   review and a sandbox that masks and routes your own text in the browser; a weekly e-mail digest; Ask and Evals views.
 - **Answers questions about the reviews**: an agent with seven read-only tools investigates a question ("Which hotel
-  had a Wi-Fi problem, which weeks, what did guests say?") and answers with figures and cited reviews, each checked by
-  code. 11 of 12 eval questions answered correctly, an injected review read and reported without obeying it, $0.0074
-  for the twelve with Claude Haiku 5.5. Also served over MCP, for Claude Code or Claude Desktop.
+  had a Wi-Fi problem, which weeks, what did guests say?") and answers with figures and cited reviews; code checks
+  that each came from a tool. 11 of 12 eval questions answered correctly, an injected review read and reported without
+  obeying it, $0.0074 for the twelve with Claude Haiku 5.5. The tools are also an MCP server for Claude Code or Claude
+  Desktop, where the client's model answers without this check.
 - **Measures it** against a keyword baseline and written thresholds, on recorded responses replayed offline: no API
   key and no model call to run the tests, the evals, the console or the CI.
 
@@ -46,6 +51,16 @@ the phrase banks and before the first pipeline commit (see [How it was built](#h
   ([source](docs/presentation.html))
 
 ![A German review traced through the pipeline: masked, classified, every quote found in the text](docs/media/trace.png)
+
+## Two decisions, and what they cost
+
+- **Value for money over the top score.** My criterion for the model, written before the runs as "the cheapest model
+  that passes every threshold". Opus 5.5 had the best hold-out theme F1 (1.000) but missed the calibration threshold;
+  Sonnet 5.5 and Haiku 5.5 passed all 22, at $2.40 and $0.16 of model calls per 1,000 reviews sent. Haiku was kept
+  ([model comparison](docs/model-choice.md)); the price is a lower sentiment accuracy, 0.961 against Sonnet's 0.979.
+- **Invented data only, although the idea comes from a client project.** My rule, so that nothing from a client can
+  leak. The price: synthetic reviews are easier than real ones. A second agent therefore wrote a blind hold-out from
+  label cards, and [Limits](#limits) says what invented data cannot show.
 
 ## Quick start
 
@@ -67,6 +82,7 @@ npm run console:dev
 | `npm run classify -- --mode record --model claude-haiku-5-5 --max-usd 1` | A real run, under a hard cost cap. Needs `ant auth login` or `ANTHROPIC_API_KEY` |
 | `npm run ask` | The agent's 12 eval questions, replayed → `docs/agent-report.md`; `-- --question "…" --max-usd 0.2` asks your own, live |
 | `npm run mcp` | The agent's tools as an MCP server over stdio (see [Use it from Claude](#use-it-from-claude)) |
+| `npm run console:build` | The console and the slides as Pages serves them → `dist/` (`slides.html` next to the console) |
 | `npm run data:check` | The data set matches a fresh generation from its seed |
 
 ## Architecture
@@ -129,7 +145,7 @@ Claude Haiku 5.5, Sonnet 5.5 and Opus 5.5 ran on the same reviews, with the same
 set before the runs, was to keep the cheapest model that passes every threshold
 ([model-choice.md](docs/model-choice.md)):
 
-| Model | Thresholds met | Hold-out theme F1 | Sentiment accuracy | Cost per 1,000 reviews | Latency p95 |
+| Model | Thresholds met | Hold-out theme F1 | Sentiment accuracy | Model cost per 1,000 reviews sent | Latency p95 |
 |---|---|---|---|---|---|
 | **Claude Haiku 5.5** (chosen) | 22 of 22 | 0.974 | 0.961 | $0.16 | 2.9 s |
 | Claude Sonnet 5.5 | 22 of 22 | 0.974 | 0.979 | $2.40 | 2.6 s |
@@ -159,9 +175,14 @@ gives its answer through an `answer` tool. Before the answer is accepted, code c
 ([`src/agent/ground.ts`](src/agent/ground.ts)):
 
 - every cited review was returned by a tool in this run;
-- every figure appears in a tool result: the agent copies figures, it does not compute them;
+- every figure appears in a tool result or in the question, except week numbers, recognised by their wording ("week 9");
+  the agent copies figures, it does not compute them;
 - every quoted passage is found word for word in a review;
 - no personal data appears.
+
+These are deterministic evidence checks, not claim verification: a figure can come from a tool and still sit in the
+wrong sentence, which is how Haiku's one wrong answer passed them (below). The check runs in this agent loop, in the
+console and `npm run ask`; a Claude client using the MCP server gets the tools, not the check.
 
 A refused answer goes back to the agent once, with its errors. On the recorded runs, 2 of Haiku's 12 answers were
 refused, then corrected: one had summed the queue reasons into a total no tool returned, one had taken a date from its

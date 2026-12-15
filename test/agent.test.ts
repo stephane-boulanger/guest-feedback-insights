@@ -2,7 +2,7 @@ import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { checkGrounding, collectEvidence } from "../src/agent/ground.ts";
+import { checkGrounding, collectEvidence, describeFigures } from "../src/agent/ground.ts";
 import {
   AgentRecordingClient,
   AgentReplayClient,
@@ -131,6 +131,15 @@ class ScriptedClient implements AgentClient {
 
 let n = 0;
 const use = (name: string, input: unknown) => ({ type: "tool_use" as const, id: `toolu_${++n}`, name, input, caller: { type: "direct" as const } }) as StepResponse["content"][number];
+
+describe("describeFigures", () => {
+  it("says each figure was found in a tool result only when it was", () => {
+    expect(describeFigures([], "q", [])).toBe("No figures");
+    expect(describeFigures([3, 41.7], "Which hotel?", [{ negative: 3, share: 41.7 }])).toBe("2 figures, each found in a tool result");
+    expect(describeFigures([1, 12], "Revenue last quarter?", [])).toBe("2 figures: 2 week numbers, recognised by wording");
+    expect(describeFigures([3, 5, 9], "Why 5 stars?", [{ n: 3 }])).toBe("3 figures: 1 found in a tool result, 1 in the question, 1 week number, recognised by wording");
+  });
+});
 
 describe("agent loop", () => {
   const quotes = () => use("find_quotes", { theme: "connectivity", hotel: "ber", polarity: "negative", from_week: 1, to_week: 12, limit: 2 });

@@ -63,7 +63,7 @@ const rows: [string, (r: EvalReport) => string][] = [
   ],
   ["First outputs rejected by the validator", (r) => (r.operations.first_attempt_rejections ? `${r.operations.first_attempt_rejections.num}/${r.operations.first_attempt_rejections.den}` : "n/a")],
   ["Cost of the run", (r) => usd(r.operations.cost?.totalUsd, 4)],
-  ["Cost per 1,000 reviews", (r) => usd(r.operations.cost?.meanUsd === null || r.operations.cost?.meanUsd === undefined ? null : r.operations.cost.meanUsd * 1000)],
+  ["Model cost per 1,000 reviews sent", (r) => usd(r.operations.cost?.meanUsd === null || r.operations.cost?.meanUsd === undefined ? null : r.operations.cost.meanUsd * 1000)],
   ["Latency p50 / p95", (r) => `${seconds(r.operations.cost?.p50Ms)} / ${seconds(r.operations.cost?.p95Ms)}`],
 ];
 

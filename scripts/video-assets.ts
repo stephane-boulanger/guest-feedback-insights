@@ -11,6 +11,7 @@ import { preview } from "vite";
 import type { LabelRecord, ReviewRecord } from "../src/data/types.ts";
 import type { EvalReport } from "../src/evals/report.ts";
 import { QUEUE_REASON_LABELS, type Insights } from "../src/insights/aggregate.ts";
+import { describeFigures } from "../src/agent/ground.ts";
 import type { AgentView } from "../src/agent/report.ts";
 import { TOOL_TITLES } from "../src/agent/titles.ts";
 import { mask } from "../src/pipeline/mask.ts";
@@ -115,7 +116,11 @@ const agent: VideoData["agent"] =
         answer: firstQuestion.run.answer.answer.split(/\n+/)[0]!,
         checks: [
           `${plural(firstQuestion.run.grounding.citations.length, "cited review")}, each returned by a tool`,
-          `${plural(firstQuestion.run.grounding.figures.length, "figure")}, each found in a tool result`,
+          describeFigures(
+            firstQuestion.run.grounding.figures,
+            firstQuestion.question,
+            firstQuestion.run.steps.filter((s) => s.tool !== "answer").map((s) => s.result),
+          ),
           `${plural(firstQuestion.run.grounding.quotes.length, "quote")}, found word for word`,
           "No personal data",
         ],

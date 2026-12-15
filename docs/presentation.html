@@ -64,7 +64,7 @@
   <h1 id="s1">From guest reviews in eight languages to figures a hotel team can act on</h1>
   <p class="lead">A pipeline that masks personal data, classifies the reviews with Claude, checks every output in code,
     and sends to a person what a model should not decide alone. Managers then ask questions in plain language: an agent
-    answers, and code checks every figure it gives. Every hotel, guest and review shown is invented.</p>
+    answers, and code checks where every figure it gives comes from. Every hotel, guest and review shown is invented.</p>
 </section>
 
 <section class="slide" tabindex="-1" aria-labelledby="s2">
@@ -120,7 +120,7 @@
   <div class="table-wrap" role="region" aria-label="Models compared, as a table" tabindex="0">
   <table>
     <caption class="note" style="text-align:left;caption-side:bottom;padding-top:1vh">Keep the cheapest model that passes every threshold. Opus 5.5 misses calibration: its four theme-set errors all came with high confidence.</caption>
-    <thead><tr><th>Model</th><th class="num">Thresholds met</th><th class="num">Hold-out theme F1</th><th class="num">Cost per 1,000 reviews</th><th class="num">Latency p95</th></tr></thead>
+    <thead><tr><th>Model</th><th class="num">Thresholds met</th><th class="num">Hold-out theme F1</th><th class="num">Model cost per 1,000 reviews sent</th><th class="num">Latency p95</th></tr></thead>
     <tbody>
       <tr class="chosen"><td>Claude Haiku 5.5 <span class="tag">chosen</span></td><td class="num">22 of 22</td><td class="num">0.974</td><td class="num">$0.16</td><td class="num">2.9 s</td></tr>
       <tr><td>Claude Sonnet 5.5</td><td class="num">22 of 22</td><td class="num">0.974</td><td class="num">$2.40</td><td class="num">2.6 s</td></tr>
@@ -157,7 +157,7 @@
       <h3>How it answers</h3>
       <ul>
         <li>Seven read-only tools over the classified, masked reviews; at most 8 calls</li>
-        <li>Before an answer is shown, code checks it: every cited review came from a tool, every figure is in a tool result, every quote is word for word, no personal data</li>
+        <li>Before an answer is shown, code checks its evidence: every cited review came from a tool, every figure is in a tool result or the question (weeks by their wording), every quote is word for word, no personal data. Evidence checks, not proof that each sentence is right</li>
         <li>A refused answer goes back once, with its errors</li>
         <li>The same tools as an MCP server, for Claude Code or Claude Desktop</li>
       </ul>
@@ -192,7 +192,7 @@
     <div class="box">
       <h3>Cost and governance</h3>
       <ul>
-        <li>About $16 per 100,000 reviews at list prices, with a hard cap per run</li>
+        <li>About $16 of model calls per 100,000 reviews sent, at list prices, with a hard cap per run; review time and hosting not included</li>
         <li>Thresholds as a release gate: a prompt, model or taxonomy change ships only if the evals still pass</li>
         <li>A named owner for the review queue; data retention agreed with the client</li>
       </ul>

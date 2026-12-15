@@ -103,3 +103,24 @@ export function checkGrounding(answer: string, evidence: Evidence, weeks = 12): 
 
   return { ok: errors.length === 0, errors, citations: [...new Set(citations)], figures, quotes };
 }
+
+/**
+ * Where the figures of an accepted answer were found: a tool result, the question, or a week number recognised by its
+ * wording. Presence only: the check does not prove that a figure supports its sentence.
+ */
+export function describeFigures(figures: number[], question: string, toolResults: unknown[]): string {
+  const n = figures.length;
+  if (n === 0) return "No figures";
+  const tools = collectEvidence([], toolResults).figures;
+  const asked = collectEvidence([question], []).figures;
+  const fromTools = figures.filter((f) => tools.has(f)).length;
+  if (fromTools === n) return n === 1 ? "1 figure, found in a tool result" : `${n} figures, each found in a tool result`;
+  const fromQuestion = figures.filter((f) => !tools.has(f) && asked.has(f)).length;
+  const weeks = n - fromTools - fromQuestion;
+  const parts = [
+    fromTools > 0 ? `${fromTools} found in a tool result` : "",
+    fromQuestion > 0 ? `${fromQuestion} in the question` : "",
+    weeks > 0 ? `${weeks} ${weeks === 1 ? "week number" : "week numbers"}, recognised by wording` : "",
+  ].filter(Boolean);
+  return `${n} ${n === 1 ? "figure" : "figures"}: ${parts.join(", ")}`;
+}
