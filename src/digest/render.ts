@@ -28,7 +28,7 @@ const pct = (v: number | null) => (v === null ? "n/a" : `${Math.round(v * 100)} 
 const signed = (v: number) => `${v > 0 ? "+" : v < 0 ? "−" : "±"}${Math.abs(v).toFixed(1)}`;
 
 function section(title: string, body: string): string {
-  return `<tr><td style="padding:24px 32px 0 32px;">
+  return `<tr><td style="padding:24px 20px 0 20px;">
 <h2 style="margin:0 0 12px 0;font-size:16px;line-height:22px;color:${INK};">${esc(title)}</h2>${body}</td></tr>`;
 }
 
@@ -53,18 +53,27 @@ export function renderDigest(insights: Insights, week: number): string {
       : "no earlier week to compare";
 
   const figures = `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">
-<tr>${[
-    ["Reviews analysed", String(k.analysed)],
-    ["With a complaint", pct(k.negativeShare)],
-    ["High-urgency alerts", String(k.alerts)],
-    ["Waiting for review", String(k.queued)],
+${[
+    [
+      ["Reviews analysed", String(k.analysed)],
+      ["With a complaint", pct(k.negativeShare)],
+    ],
+    [
+      ["High-urgency alerts", String(k.alerts)],
+      ["Waiting for review", String(k.queued)],
+    ],
   ]
     .map(
-      ([label, value]) => `<td style="padding:12px;border:1px solid ${LINE};width:25%;vertical-align:top;">
+      (row) =>
+        `<tr>${row
+          .map(
+            ([label, value]) => `<td style="padding:10px 12px;border:1px solid ${LINE};width:50%;vertical-align:top;">
 <div style="font-size:12px;line-height:16px;color:${MUTED};">${esc(label!)}</div>
 <div style="font-size:22px;line-height:28px;font-weight:600;color:${INK};">${esc(value!)}</div></td>`,
+          )
+          .join("")}</tr>`,
     )
-    .join("")}</tr></table>
+    .join("")}</table>
 <p style="margin:8px 0 0 0;font-size:13px;line-height:18px;color:${MUTED};">Share of analysed reviews with a complaint: ${esc(delta)}.</p>`;
 
   const urgent = alerts(thisWeek);
@@ -139,10 +148,11 @@ ${rising
 </head>
 <body style="margin:0;padding:0;background:${PAGE};font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;">
 <div style="display:none;max-height:0;overflow:hidden;">${esc(`${k.alerts} high-urgency alert${k.alerts === 1 ? "" : "s"}, ${pct(k.negativeShare)} of reviews with a complaint.`)}</div>
+<div role="main">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${PAGE};">
-<tr><td align="center" style="padding:24px 12px;">
+<tr><td align="center" style="padding:24px 8px;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:640px;background:#ffffff;border:1px solid ${LINE};border-collapse:collapse;">
-<tr><td style="padding:28px 32px 0 32px;">
+<tr><td style="padding:28px 20px 0 20px;">
 <div style="font-size:12px;line-height:16px;color:${MUTED};letter-spacing:0.04em;text-transform:uppercase;">Weekly guest feedback digest</div>
 <h1 style="margin:4px 0 0 0;font-size:22px;line-height:28px;color:${INK};">${esc(insights.group)} · week ${week}</h1>
 <p style="margin:4px 0 0 0;font-size:14px;line-height:20px;color:${MUTED};">${esc(range)} · ${insights.hotels.length} hotels · all figures computed from classified reviews</p>
@@ -153,12 +163,13 @@ ${section("Rising complaints", moverRows)}
 ${voices ? section("Three reviews that sum up the week", voices) : ""}
 ${section("Suggested actions", actionRows)}
 ${section("Review queue", `<p style="margin:0;font-size:14px;line-height:20px;color:${INK};">${esc(queueLine)}</p>`)}
-<tr><td style="padding:24px 32px 28px 32px;">
+<tr><td style="padding:24px 20px 28px 20px;">
 <p style="margin:0;font-size:12px;line-height:18px;color:${MUTED};border-top:1px solid ${LINE};padding-top:12px;">${esc(source)} Personal data is masked before any model call. All reviews, hotels and guests are invented for this demo.</p>
 </td></tr>
 </table>
 </td></tr>
 </table>
+</div>
 </body>
 </html>
 `;

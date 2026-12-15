@@ -144,6 +144,88 @@ test("the evals view states its source and recovers from a failed load", async (
   if (!report.llm_available) await expect(page.getByText(/Keyword baseline only/)).toBeVisible();
 });
 
+for (const width of [375, 768] as const) {
+  test(`tooltips stay on screen at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await open(page);
+    const fits = async () => {
+      const box = await page.locator(".tooltip").boundingBox();
+      expect(box).not.toBeNull();
+      expect(box!.x).toBeGreaterThanOrEqual(0);
+      expect(box!.x + box!.width).toBeLessThanOrEqual(width);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    };
+    for (const week of [1, 12]) {
+      await page.getByRole("img", { name: new RegExp(`^Week ${week} · `) }).focus();
+      await fits();
+    }
+    await page.goto("./#themes");
+    const cells = page.locator(".chart svg rect.cell");
+    await cells.last().hover();
+    await fits();
+    await cells.first().hover();
+    await fits();
+  });
+}
+
+test("heat map labels end before the first cell at 375px", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 900 });
+  await open(page, "#themes");
+  const gaps = await page.locator(".chart svg").first().evaluate((svg) => {
+    const first = svg.querySelector("rect.cell")!.getBoundingClientRect().left;
+    return [...svg.querySelectorAll("text.row-label")].map((t) => first - t.getBoundingClientRect().right);
+  });
+  expect(gaps.length).toBe(11);
+  for (const gap of gaps) expect(gap).toBeGreaterThanOrEqual(0);
+});
+
+test("an open table view is a focusable region that passes axe at 375px", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 900 });
+  await open(page, "#themes");
+  const heat = page.locator("details.table-view").filter({ has: page.locator("caption", { hasText: "Complaints per theme and week" }) });
+  await heat.locator("summary").click();
+  const region = page.getByRole("region", { name: "Complaints per theme and week, as a table" });
+  await region.focus();
+  await expect(region).toBeFocused();
+  expect(await axe(page)).toEqual([]);
+});
+
+for (const tab of ["themes", "alerts", "queue", "digest"] as const) {
+  test(`the skip link keeps the ${tab} view`, async ({ page }) => {
+    await open(page, `#${tab}`);
+    await page.keyboard.press("Tab");
+    await expect(page.getByRole("link", { name: "Skip to content" })).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(page.locator("#main")).toBeFocused();
+    await expect(page).toHaveURL(new RegExp(`#${tab}$`));
+    await expect(page.getByRole("tab", { selected: true })).toHaveAttribute("id", new RegExp(tab));
+  });
+}
+
+test("a missing weekly digest says so and offers a retry", async ({ page }) => {
+  await page.route("**/digest/week-11.html", (route) => route.fulfill({ status: 404, body: "" }));
+  await open(page, "#digest");
+  await page.getByRole("combobox", { name: "Week" }).selectOption({ index: 10 });
+  await expect(page.getByRole("alert")).toContainText("not available");
+  await expect(page.locator("iframe.digest-frame")).toHaveCount(0);
+  await expect(page.getByRole("link", { name: /Open the e-mail HTML/ })).toHaveCount(0);
+  await page.unroute("**/digest/week-11.html");
+  await page.getByRole("button", { name: "Try again" }).click();
+  await expect(page.frameLocator("iframe[title='Weekly digest preview, week 11']").getByRole("heading", { level: 1 })).toContainText("week 11");
+});
+
+for (const scheme of ["light", "dark"] as const) {
+  test(`the digest fits 375px in its frame and alone, ${scheme}`, async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 900 });
+    await page.emulateMedia({ colorScheme: scheme });
+    await page.goto("./digest/week-12.html");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
+    await open(page, "#digest");
+    const inner = await page.frameLocator("iframe.digest-frame").locator("html").evaluate((el) => [el.scrollWidth, el.clientWidth]);
+    expect(inner[0]).toBeLessThanOrEqual(inner[1]!);
+  });
+}
+
 test("the theme choice overrides the system and persists", async ({ page }) => {
   await page.emulateMedia({ colorScheme: "light" });
   await open(page);

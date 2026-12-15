@@ -44,9 +44,9 @@ const BOOKING_CUE = new RegExp(
     String.raw`(?=[A-Z0-9./-]*\d)([A-Z0-9](?:[A-Z0-9]|[-./](?=[A-Z0-9])){4,15})\b`,
   "giu",
 );
-/** A booking code holds a digit, and a letter unless it is a long number; a date is not a code. */
+/** A booking code holds a digit, and a letter unless it is a long number; a date (15/12/2026, 15/Dec/2026) is not a code. */
 const looksLikeCode = (ref: string) =>
-  /\d/.test(ref) && (/\p{L}/u.test(ref) || /^\d{6,}$/.test(ref)) && !/^\d{1,4}[-./]\d{1,2}[-./]\d{1,4}$/.test(ref);
+  /\d/.test(ref) && (/\p{L}/u.test(ref) || /^\d{6,}$/.test(ref)) && !/^\d{1,4}[-./](?:\d{1,2}|\p{L}{3,9})[-./]\d{1,4}$/u.test(ref);
 
 // A capitalised word, accents and hyphenated or particle names allowed.
 const CAP = "\\p{Lu}[\\p{Ll}'’-]+";
@@ -72,12 +72,21 @@ const NAME_CUES = [
 ];
 
 const CUE_PATTERN = new RegExp(`(^|[\\s(,.;:!?"«])((?i:${NAME_CUES.join("|")}))(\\s*)(${FULL_NAME})`, "gu");
-// Capitalised words that open a noun phrase, not a name: German nouns are capitalised ("Das Zimmer").
-const NOT_A_NAME = "(?!(?:The|Our|My|This|Le|La|Les|Notre|Mon|Ma|Der|Die|Das|Den|Dem|Des|Ein|Eine|Unser|Unsere|Mein|Meine|El|Los|Las|Un|Una|Nuestro|Nuestra|Mi)\\b)";
+// Capitalised words that open a noun phrase or a set phrase, not a name: German nouns are capitalised ("Das
+// Zimmer", "Gute Lage"), and reviews end on "Vielen Dank!" or "Tolles Hotel!".
+const NOT_A_NAME =
+  "(?!(?:The|Our|My|This|Great|Good|Nice|Lovely|Very|Bad|Poor|Many|Thanks|" +
+  "Le|La|Les|Notre|Mon|Ma|Très|Bon|Bonne|Belle|Super|Merci|Excellent|Excellente|" +
+  "Der|Die|Das|Den|Dem|Des|Ein|Eine|Unser|Unsere|Mein|Meine|Gute|Guter|Gutes|Schöne|Schöner|Schönes|Tolle|Toller|Tolles|Kein|Keine|Vielen|Sehr|Leider|Alles|" +
+  "El|Los|Las|Un|Una|Nuestro|Nuestra|Mi|Muy|Buen|Buena|Gran|Muchas)\\b)";
 // A full name signing off the review: "…, Marco Fischer" or "… de antemano. Jonas Keller" at the very end.
-const SIGNATURE_AT_END = new RegExp(`(?<=(?:^|[.!?,;:\\n])\\s*)(${FULL_NAME})(?=\\s*[.!]?\\s*$)`, "u");
-// A full name followed by "here", with or without a comma: "Chloé Castillo here, writing after…".
-const NAME_HERE = new RegExp(`${NOT_A_NAME}(${FULL_NAME})(?=\\s*,?\\s+(?:here|ici|hier|aquí)\\b)`, "gu");
+const SIGNATURE_AT_END = new RegExp(`(?<=(?:^|[.!?,;:\\n])\\s*)${NOT_A_NAME}(${FULL_NAME})(?=\\s*[.!]?\\s*$)`, "u");
+// A full name followed by "here" ("Chloé Castillo here, writing after…"), or by a comma and a self-introduction
+// ("Nevia Wolkenried, hier meine Rückmeldung"); a comma alone is not enough ("Gute Lage, hier gibt es…").
+const NAME_HERE = new RegExp(
+  `${NOT_A_NAME}(${FULL_NAME})(?=\\s+(?:here|ici|hier|aquí)\\b|\\s*,\\s+(?:here(?:'s|\\s+is)?\\s+(?:my|our)|hier\\s+(?:ist\\s+|sind\\s+)?(?:mein|meine|unser|unsere)|ici\\s+(?:mon|ma|mes|notre|nos)|aquí\\s+(?:mi|mis|nuestr[ao]s?))\\b)`,
+  "gu",
+);
 // A full name right before or after masked contact details: "Oliver Keller, [EMAIL]" or "[EMAIL] Oliver Keller",
 // never across the end of a sentence.
 const NEXT_TO_CONTACT_BEFORE = new RegExp(`${NOT_A_NAME}(${FULL_NAME})(?=\\s*[,(]?\\s*\\[(?:EMAIL|PHONE)\\])`, "gu");
