@@ -30,7 +30,9 @@ export interface VideoData {
     checksTotal: number;
     meanCostUsd: number | null;
     modelsCompared: number | null;
+    populations: { holdout: number; standard: number; urgent: number };
   };
+  classifiedWithThemes: number;
   themeIds: string[];
   themeLabels: string[];
   cards: { theme: number; polarity: string }[];

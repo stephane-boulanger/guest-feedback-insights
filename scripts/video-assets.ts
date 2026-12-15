@@ -66,13 +66,15 @@ const injection = reviews.get(injectionLabel.id)!.text;
 const injectionOutcome = insights.reviews.find((r) => r.id === injectionLabel.id)!;
 
 // Scene 4: a high-urgency classified review, as the console shows it.
-// English first, so the scene reads without translation.
+// English first, so the scene reads without translation; quotes short enough to read whole on screen.
 const urgentCandidates = insights.reviews.filter((r) => r.status === "classified" && r.urgency === "high" && r.themes.length >= 2 && r.text.length < 280);
-const urgent = urgentCandidates.find((r) => r.language === "en") ?? urgentCandidates[0] ?? insights.reviews.find((r) => r.urgency === "high")!;
+const readable = urgentCandidates.filter((r) => r.themes.length <= 3 && r.themes.every((t) => t.quote.length <= 100));
+const urgent =
+  readable.find((r) => r.language === "en") ?? readable[0] ?? urgentCandidates.find((r) => r.language === "en") ?? urgentCandidates[0] ?? insights.reviews.find((r) => r.urgency === "high")!;
 
-// The 3D cards: one per analysed review, coloured by its first theme's polarity.
-const cards = insights.reviews
-  .filter((r) => r.status === "classified" && r.themes.length > 0)
+// The 3D cards: a sample of the classified reviews with a theme, grouped by their first theme.
+const withThemes = insights.reviews.filter((r) => r.status === "classified" && r.themes.length > 0);
+const cards = withThemes
   .slice(0, 220)
   .map((r) => ({ theme: THEME_IDS.indexOf(r.themes[0]!.theme), polarity: r.themes[0]!.polarity }));
 
@@ -111,7 +113,14 @@ const data: VideoData = {
     meanCostUsd: report.operations.cost?.meanUsd ?? null,
     // How many models the default was chosen from (scripts/compare-models.ts), when it is the chosen one.
     modelsCompared: choice && choice.chosen === report.model ? choice.models.length : null,
+    // The reviews each line covers.
+    populations: {
+      holdout: labels.filter((l) => l.split === "holdout").length,
+      standard: labels.filter((l) => l.split === "standard").length,
+      urgent: report.baseline.urgencyHigh.recall.den,
+    },
   },
+  classifiedWithThemes: withThemes.length,
   themeIds: [...THEME_IDS],
   // Indexed like the cards' theme numbers.
   themeLabels: THEME_IDS.map((id) => insights.themes.find((t) => t.id === id)!.label),

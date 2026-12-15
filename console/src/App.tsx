@@ -455,7 +455,7 @@ function Queue({ scoped, queue, hotelName, onOpen }: { scoped: InsightReview[]; 
   const reasons = queueReasonCounts(scoped);
   const skipped = scoped.filter((r) => r.status === "skipped").length;
   return (
-    <Card id="queue-title" title={`${queue.length} review${queue.length === 1 ? "" : "s"} waiting for a person`} subtitle={`Queued reviews never feed the figures.${skipped ? ` ${skipped} empty review${skipped === 1 ? " was" : "s were"} skipped without a model call.` : ""}`}>
+    <Card id="queue-title" title={`${queue.length} review${queue.length === 1 ? "" : "s"} waiting for a person`} subtitle={`Queued reviews stay out of the trends and complaint shares; an urgent one still shows in the alerts.${skipped ? ` ${skipped} empty review${skipped === 1 ? " was" : "s were"} skipped without a model call.` : ""}`}>
       {reasons.length > 0 && (
         <ul className="reason-chips" aria-label="Queue reasons">
           {reasons.map(([q, n]) => (
