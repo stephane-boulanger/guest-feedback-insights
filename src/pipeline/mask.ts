@@ -5,7 +5,8 @@
 //
 // Scope and limits (documented in the README): e-mails, phone numbers, payment cards (Luhn), IBANs (mod 97),
 // booking references (known prefixes or after a booking cue) and full names introduced by a cue (self-introduction,
-// honorific, sign-off, or next to contact details). A bare full name with no cue is not detected. Staff first names
+// "in the name of", honorific, sign-off, or next to contact details). A bare full name with no cue is not
+// detected. Measured recall on unseen formats is reported in docs/eval-plan.md (Changes), not assumed. Staff first names
 // on their own are kept on purpose: they carry the praise or the complaint.
 
 export type MaskedText = string & { readonly __brand: "MaskedText" };
@@ -33,8 +34,19 @@ const PHONE = /(?:\+|\b00)\d{1,3}(?:[ .\-/]?\(?\d{1,4}\)?){2,6}|\b0\d(?:[ .\-/]?
 // A known prefix and a separator, or a prefix glued to a code containing a digit ("RESPONSE" is not a booking).
 const BOOKING_PREFIXED =
   /\b(?:(?:BK|RSV|BKG|CNF|PNR)[-#:][A-Z0-9]{5,12}|(?:BK|RSV|RES|REF|BKG|CNF|PNR)[-#:]?(?=[A-Z]*\d)[A-Z0-9]{5,12})\b/g;
-const BOOKING_CUE =
-  /\b(booking|reservation|confirmation|réservation|reservierung|buchung(?:snummer)?|reserva|localizador|dossier|ref(?:erence)?|référence)(\s*(?:ref(?:erence)?|number|no\.?|nº|n°|nr\.?|num(?:ber|éro|ero)?|#|:|-)?\s*[:#]?\s*)([A-Z0-9][A-Z0-9-]{4,15})\b/gi;
+// A cue word, a few short words at most ("Mi reserva era la", "localizador por si sirve,"), then a code. v2 after the
+// holdout measure: more cues, "n.º" and "réf.", codes with inner hyphens (Z8R-4610-K), filler words. v3 after the
+// second blind set: dots and slashes inside codes (MX.804.13, HTR/26/00481), and a code must hold a digit in the
+// pattern itself, so a filler word ("lautet") is never taken for the code and the real code after it is still seen.
+const BOOKING_CUE = new RegExp(
+  String.raw`\b(booking|reservation|confirmation|réservation|reservierung|buchung(?:snummer|scode)?|vorgangsnummer|reserva|referencia|localizador|dossier|référence|réf|ref(?:erence)?)` +
+    String.raw`(\s*(?:ref(?:erence)?|number|no\.?|n\.?\s?º|nº|n°|nr\.?|num(?:ber|éro|ero)?|#|:|-|\.)?(?:\s+\p{L}{1,8}(?!\p{L}),?){0,4}\s*[:#]?\s*)` +
+    String.raw`(?=[A-Z0-9./-]*\d)([A-Z0-9](?:[A-Z0-9]|[-./](?=[A-Z0-9])){4,15})\b`,
+  "giu",
+);
+/** A booking code holds a digit, and a letter unless it is a long number; a date is not a code. */
+const looksLikeCode = (ref: string) =>
+  /\d/.test(ref) && (/\p{L}/u.test(ref) || /^\d{6,}$/.test(ref)) && !/^\d{1,4}[-./]\d{1,2}[-./]\d{1,4}$/.test(ref);
 
 // A capitalised word, accents and hyphenated or particle names allowed.
 const CAP = "\\p{Lu}[\\p{Ll}'’-]+";
@@ -46,6 +58,9 @@ const NAME_CUES = [
   "my name is", "i am", "i'm", "hello from", "greetings from", "je m['’]appelle", "je suis", "mon nom est",
   "moi,(?: c['’]est)?", "c['’]est", "les escribe", "de parte de",
   "ich bin", "ich hei(?:ß|ss)e", "mein name ist", "ich,", "me llamo", "soy", "mi nombre es", "yo,",
+  // Whose name a booking or an account is in (v3).
+  "in the name of", "under the name(?: of)?", "au nom de", "sous le nom(?: de)?", "auf den namen", "unter dem namen",
+  "a nombre de", "al nombre de",
   // Honorifics.
   "mr\\.?", "mrs\\.?", "ms\\.?", "dr\\.?", "m\\.", "mme", "mlle", "herr", "frau", "sr\\.", "sra\\.", "señora?", "doña",
   // Labels and sign-offs.
@@ -57,13 +72,16 @@ const NAME_CUES = [
 ];
 
 const CUE_PATTERN = new RegExp(`(^|[\\s(,.;:!?"«])((?i:${NAME_CUES.join("|")}))(\\s*)(${FULL_NAME})`, "gu");
+// Capitalised words that open a noun phrase, not a name: German nouns are capitalised ("Das Zimmer").
+const NOT_A_NAME = "(?!(?:The|Our|My|This|Le|La|Les|Notre|Mon|Ma|Der|Die|Das|Den|Dem|Des|Ein|Eine|Unser|Unsere|Mein|Meine|El|Los|Las|Un|Una|Nuestro|Nuestra|Mi)\\b)";
 // A full name signing off the review: "…, Marco Fischer" or "… de antemano. Jonas Keller" at the very end.
 const SIGNATURE_AT_END = new RegExp(`(?<=(?:^|[.!?,;:\\n])\\s*)(${FULL_NAME})(?=\\s*[.!]?\\s*$)`, "u");
-// A full name followed by "here": "Chloé Castillo here, writing after…".
-const NAME_HERE = new RegExp(`(${FULL_NAME})(?=\\s+(?:here|ici|hier|aquí)\\b)`, "gu");
-// A full name right before or after masked contact details: "Oliver Keller, [EMAIL]" or "[EMAIL] Oliver Keller".
-const NEXT_TO_CONTACT_BEFORE = new RegExp(`(${FULL_NAME})(?=\\s*[,(]?\\s*\\[(?:EMAIL|PHONE)\\])`, "gu");
-const NEXT_TO_CONTACT_AFTER = new RegExp(`(?<=\\[(?:EMAIL|PHONE|BOOKING_REF)\\][,.)]?\\s*)(${FULL_NAME})`, "gu");
+// A full name followed by "here", with or without a comma: "Chloé Castillo here, writing after…".
+const NAME_HERE = new RegExp(`${NOT_A_NAME}(${FULL_NAME})(?=\\s*,?\\s+(?:here|ici|hier|aquí)\\b)`, "gu");
+// A full name right before or after masked contact details: "Oliver Keller, [EMAIL]" or "[EMAIL] Oliver Keller",
+// never across the end of a sentence.
+const NEXT_TO_CONTACT_BEFORE = new RegExp(`${NOT_A_NAME}(${FULL_NAME})(?=\\s*[,(]?\\s*\\[(?:EMAIL|PHONE)\\])`, "gu");
+const NEXT_TO_CONTACT_AFTER = new RegExp(`(?<=\\[(?:EMAIL|PHONE|BOOKING_REF)\\][,)]?\\s*)${NOT_A_NAME}(${FULL_NAME})`, "gu");
 
 function luhnValid(digits: string): boolean {
   let sum = 0;
@@ -111,7 +129,7 @@ export function mask(raw: string): MaskResult {
   });
   text = text.replace(BOOKING_PREFIXED, () => hit("BOOKING_REF"));
   text = text.replace(BOOKING_CUE, (m, cue: string, sep: string, ref: string) =>
-    /\d/.test(ref) && ref !== "[BOOKING_REF]" ? `${cue}${sep}${hit("BOOKING_REF")}` : m,
+    looksLikeCode(ref) ? `${cue}${sep}${hit("BOOKING_REF")}` : m,
   );
   text = text.replace(CUE_PATTERN, (_m, lead: string, cue: string, space: string) => `${lead}${cue}${space}${hit("NAME")}`);
   text = text.replace(SIGNATURE_AT_END, () => hit("NAME"));

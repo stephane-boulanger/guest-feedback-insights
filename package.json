@@ -14,7 +14,8 @@
     "test": "vitest run",
     "data:generate": "node scripts/generate-data.ts",
     "data:check": "node scripts/generate-data.ts --check",
-    "classify": "node scripts/classify.ts"
+    "classify": "node scripts/classify.ts",
+    "eval": "node scripts/eval.ts"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
