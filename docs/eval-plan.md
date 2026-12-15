@@ -141,3 +141,8 @@ Same metrics, same splits.
   set-phrase openers is never a name, and a date with a month word is not a code: 0 of the 28 changed, and the
   corpus (143/143, 445 clean reviews untouched) and the second hold-out (25/25) did not move. These cases were
   chosen to test the rules; their frequency in ordinary reviews is unknown.
+- 2026-12-15, while building the Pipeline view: aligning each masked text with its raw text showed that three booking
+  codes in the hold-out (`Z8R-4610-K`, `BRV7X209`, `TQ92-GM47`) kept their first letters, read as a filler word
+  ("la Z", "n.º BRV"). The masking measures missed it, since they only checked that the whole value was gone. A
+  filler word now ends on a space or punctuation, not a digit; the alignment test checks every labelled value is
+  replaced whole (528 of 528 reviews).

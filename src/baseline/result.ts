@@ -5,7 +5,8 @@
 import type { ReviewRecord } from "../data/types.ts";
 import { detectInjection, precheck } from "../pipeline/guards.ts";
 import { mask } from "../pipeline/mask.ts";
-import { queueReasons, type ReviewResult } from "../pipeline/run.ts";
+import { queueReasons } from "../pipeline/routing.ts";
+import type { ReviewResult } from "../pipeline/run.ts";
 import { classifyBaseline } from "./classify.ts";
 
 export function baselineResult(review: ReviewRecord): ReviewResult {

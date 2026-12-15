@@ -1,6 +1,7 @@
 // The console's data contract and the aggregations shared by the console and the weekly digest.
 // Pure functions, no Node or DOM import: this module runs in the browser and in scripts.
 
+import type { PiiKind } from "../pipeline/mask.ts";
 import type { Polarity, Sentiment, ThemeId, Urgency } from "../taxonomy.ts";
 
 export interface InsightTheme {
@@ -25,6 +26,30 @@ export interface InsightReview {
   queue_reasons: string[];
   /** The review after masking: the only form that leaves the pipeline. */
   text: string;
+  /** How the pipeline handled it, for the Pipeline view. Absent from older data files. */
+  trace?: ReviewTrace;
+}
+
+export interface ReviewTrace {
+  pii: Partial<Record<PiiKind, number>>;
+  /** The local tripwire, before any model call. */
+  injection_heuristic: boolean;
+  /** Model calls for this review; 0 for the keyword baseline and for reviews stopped by a guard. */
+  attempts: number;
+  first_try_valid: boolean | null;
+  validation_errors: string[];
+  model: string | null;
+  cost_usd: number;
+  latency_ms: number;
+  confidence: "high" | "low" | null;
+  flags: string[];
+}
+
+/** Reviews picked by the build to show the pipeline at work, each for one behaviour. */
+export interface Featured {
+  id: string;
+  title: string;
+  why: string;
 }
 
 export interface Insights {
@@ -34,6 +59,7 @@ export interface Insights {
   hotels: { id: string; name: string; city: string }[];
   themes: { id: ThemeId; label: string }[];
   reviews: InsightReview[];
+  featured?: Featured[];
 }
 
 export interface Filter {
@@ -55,6 +81,49 @@ export interface Kpis {
   negativeShare: number | null;
   alerts: number;
   queued: number;
+}
+
+/** The run, stage by stage: what the Pipeline view draws. */
+export interface Funnel {
+  received: number;
+  withPii: number;
+  piiValues: number;
+  skipped: number;
+  tooLong: number;
+  /** Reviews that reached the classifier: the model, or the keyword baseline in the demo build. */
+  classifiedBy: number;
+  injectionHeuristic: number;
+  modelCalls: number;
+  firstTryValid: number;
+  retried: number;
+  classified: number;
+  queued: number;
+  costUsd: number;
+  latencyP95Ms: number | null;
+}
+
+export function funnel(reviews: InsightReview[]): Funnel {
+  const traced = reviews.map((r) => r.trace);
+  const piiPer = traced.map((t) => (t ? Object.values(t.pii).reduce((s, n) => s + (n ?? 0), 0) : 0));
+  const skipped = reviews.filter((r) => r.status === "skipped").length;
+  const tooLong = reviews.filter((r) => r.queue_reasons.includes("too_long")).length;
+  const latencies = traced.filter((t) => t && t.attempts > 0).map((t) => t!.latency_ms).sort((a, b) => a - b);
+  return {
+    received: reviews.length,
+    withPii: piiPer.filter((n) => n > 0).length,
+    piiValues: piiPer.reduce((s, n) => s + n, 0),
+    skipped,
+    tooLong,
+    classifiedBy: reviews.length - skipped - tooLong,
+    injectionHeuristic: traced.filter((t) => t?.injection_heuristic).length,
+    modelCalls: traced.reduce((s, t) => s + (t?.attempts ?? 0), 0),
+    firstTryValid: traced.filter((t) => t?.first_try_valid === true).length,
+    retried: traced.filter((t) => (t?.attempts ?? 0) > 1).length,
+    classified: reviews.filter(analysed).length,
+    queued: reviews.filter(awaitingReview).length,
+    costUsd: traced.reduce((s, t) => s + (t?.cost_usd ?? 0), 0),
+    latencyP95Ms: latencies.length === 0 ? null : latencies[Math.min(latencies.length - 1, Math.ceil(latencies.length * 0.95) - 1)]!,
+  };
 }
 
 /** Waiting for a person: queued by a guard or the model, or not classified because the API failed. */

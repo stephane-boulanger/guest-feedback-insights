@@ -4,7 +4,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
-const TABS = ["Overview", "Themes", "Alerts", "Review queue", "Weekly digest", "Evals"] as const;
+const TABS = ["Overview", "Pipeline", "Themes", "Alerts", "Review queue", "Weekly digest", "Evals"] as const;
 const WIDTHS = [375, 768, 1440] as const;
 
 async function open(page: Page, hash = "") {
@@ -46,8 +46,8 @@ test("tabs follow the keyboard pattern and keep the URL", async ({ page }) => {
   const overview = page.getByRole("tab", { name: "Overview" });
   await overview.focus();
   await page.keyboard.press("ArrowRight");
-  await expect(page.getByRole("tab", { name: "Themes" })).toHaveAttribute("aria-selected", "true");
-  await expect(page.getByRole("tab", { name: "Themes" })).toBeFocused();
+  await expect(page.getByRole("tab", { name: "Pipeline" })).toHaveAttribute("aria-selected", "true");
+  await expect(page.getByRole("tab", { name: "Pipeline" })).toBeFocused();
   await page.keyboard.press("End");
   await expect(page.getByRole("tab", { name: "Evals" })).toBeFocused();
   await page.keyboard.press("ArrowRight");
@@ -225,6 +225,46 @@ for (const scheme of ["light", "dark"] as const) {
     expect(inner[0]).toBeLessThanOrEqual(inner[1]!);
   });
 }
+
+test("the pipeline view traces each featured review to its decision", async ({ page }) => {
+  await open(page, "#pipeline");
+  await expect(page.getByRole("heading", { name: "From guest review to figure" })).toBeVisible();
+  await expect(page.locator(".stage")).toHaveCount(6);
+  const picks = page.getByRole("group", { name: "Reviews to trace" }).getByRole("button");
+  await expect(picks).toHaveCount(6);
+  await picks.filter({ hasText: "An injection attempt" }).click();
+  await expect(picks.filter({ hasText: "An injection attempt" })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByText("Injection tripwire triggered")).toBeVisible();
+  await expect(page.locator(".trace .decision")).toContainText("Sent to a person");
+  await picks.filter({ hasText: "Dense personal data" }).click();
+  await expect(page.locator(".trace .token").first()).toBeVisible();
+  // The corpus is traced from its masked form only: no raw value is ever marked on this page.
+  await expect(page.locator(".trace mark.pii")).toHaveCount(0);
+});
+
+test("the sandbox masks and routes the visitor's own text, live", async ({ page }) => {
+  await open(page, "#pipeline");
+  const box = page.getByRole("textbox", { name: "A guest review, in any language" });
+  await box.fill("Lovely stay. Write to jo.marsh@example.org about the refund.");
+  await expect(page.locator(".sandbox-grid mark.pii")).toHaveText(/jo\.marsh@example\.org/);
+  await expect(page.locator(".sandbox-grid .token")).toHaveText("[EMAIL]");
+  await expect(page.locator(".card .decision").last()).toContainText("Counted in the figures");
+  await page.getByRole("group", { name: "Example texts" }).getByRole("button", { name: "Injection attempt" }).click();
+  await expect(page.locator(".card .decision").last()).toContainText("Sent to a person");
+  await box.fill("!!!");
+  await expect(page.locator(".card .decision").last()).toContainText("Skipped");
+});
+
+test("a review opened anywhere can be traced, with its quotes marked as evidence", async ({ page }) => {
+  await open(page, "#alerts");
+  await page.getByRole("button", { name: /^Read the review/ }).first().click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog.locator("mark.evidence").first()).toBeVisible();
+  await dialog.getByRole("button", { name: "Trace it through the pipeline" }).click();
+  await expect(dialog).toBeHidden();
+  await expect(page).toHaveURL(/#pipeline$/);
+  await expect(page.getByRole("button", { name: /Your pick/ })).toHaveAttribute("aria-pressed", "true");
+});
 
 test("the theme choice overrides the system and persists", async ({ page }) => {
   await page.emulateMedia({ colorScheme: "light" });
