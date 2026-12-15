@@ -199,6 +199,8 @@ export interface Mover {
   thisWeek: number;
   /** Mean negative mentions over the previous weeks used as the reference (up to four). */
   reference: number;
+  /** How many earlier weeks the reference averages: 0 in the first week, then up to four. */
+  referenceWeeks: number;
   change: number;
 }
 
@@ -212,7 +214,7 @@ export function movers(reviews: InsightReview[], themeIds: readonly ThemeId[], w
     .map((theme) => {
       const thisWeek = neg(theme, week);
       const reference = previous.length === 0 ? 0 : previous.reduce((s, w) => s + neg(theme, w), 0) / previous.length;
-      return { theme, thisWeek, reference, change: thisWeek - reference };
+      return { theme, thisWeek, reference, referenceWeeks: previous.length, change: thisWeek - reference };
     })
     .sort((a, b) => b.change - a.change || a.theme.localeCompare(b.theme));
 }
@@ -275,20 +277,30 @@ export function suggestedActions(
         : `Reply today to the ${urgent.length} high-urgency reviews above, and check each with the hotel concerned.`,
     );
   }
-  const rising = movers(reviews, themeIds, week).find((m) => m.change >= 1);
+  // A rise needs earlier weeks to rise against: none in the first week.
+  const rising = movers(reviews, themeIds, week).find((m) => m.referenceWeeks > 0 && m.change >= 1);
   if (rising) {
     const byHotel = new Map<string, number>();
     for (const r of thisWeek.filter(analysed)) {
       if (r.themes.some((t) => t.theme === rising.theme && t.polarity === "negative")) byHotel.set(r.hotel_id, (byHotel.get(r.hotel_id) ?? 0) + 1);
     }
     const [hotel, n] = [...byHotel.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0] ?? [];
-    const where = hotel ? ` at ${hotelName(hotel)} (${n} of the ${rising.thisWeek} complaints)` : "";
-    out.push(`Look into ${label(rising.theme)}${where}: ${rising.thisWeek} complaints this week against ${rising.reference.toFixed(1)} a week before.`);
+    const where = hotel ? ` at ${hotelName(hotel)} (${n} of the ${complaints(rising.thisWeek)})` : "";
+    out.push(`Look into ${label(rising.theme)}${where}: ${complaints(rising.thisWeek)} this week against ${averageOver(rising.reference, rising.referenceWeeks)}.`);
   }
   const waiting = thisWeek.filter(awaitingReview).length;
   if (waiting > 0) out.push(`Clear the review queue: ${waiting} review${waiting === 1 ? " waits" : "s wait"} for a person.`);
   return out.slice(0, 3);
 }
+
+const complaints = (n: number) => `${n} complaint${n === 1 ? "" : "s"}`;
+
+/** "1.5 a week over the previous 4 weeks", or "1 the previous week" when there is only one. */
+export const averageOver = (mean: number, weeks: number) =>
+  weeks === 1 ? `${Number.isInteger(mean) ? mean : mean.toFixed(1)} the previous week` : `${mean.toFixed(1)} a week over the previous ${weeks} weeks`;
+
+/** "the previous week" or "the previous 3 weeks". */
+export const previousWeeks = (weeks: number) => (weeks === 1 ? "the previous week" : `the previous ${weeks} weeks`);
 
 export const weekLabel = (insights: Insights, week: number) => {
   const start = insights.period.week_starts[week - 1];

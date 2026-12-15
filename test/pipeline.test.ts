@@ -140,6 +140,16 @@ describe("masking", () => {
   });
 
   it.each([
+    ["Booking reference: ", "17/XQV/2026", "17/Dec/2026"],
+    ["Référence de réservation : ", "42-ZUP-815", "02-mai-2026"],
+    ["Buchungsnummer: ", "83.HOF.71", "13.Mai.2026"],
+    ["Referencia: ", "50/RKT/27", "10/abr/2026"],
+  ])("masks a code shaped like a date, keeps the date: %s%s", (cue, code, date) => {
+    expect(mask(`${cue}${code}.`).text).toBe(`${cue}[BOOKING_REF].`);
+    expect(mask(`${cue}${date}.`).text).toBe(`${cue}${date}.`);
+  });
+
+  it.each([
     "Gute Lage, hier gibt es alles.",
     "Schönes Zimmer, hier schläft man gut.",
     "Kein Aufzug, hier muss man laufen.",
