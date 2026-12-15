@@ -93,8 +93,8 @@
   <div class="cols">
     <div class="box">
       <h3>2024 · Accor Digital</h3>
-      <p>As a Voice of Customer consultant, helped design an automated insights newsletter that combined satisfaction
-        KPIs with a classification of verbatims by OpenAI, on a low-code stack (Make, Supabase, Looker).</p>
+      <p>As a Voice of Customer consultant, helped design an automated insights newsletter combining KPIs and a
+        classification of verbatims, built with Make, Supabase, Looker and OpenAI.</p>
     </div>
     <div class="box">
       <h3>2026 · this repository</h3>
@@ -209,9 +209,11 @@
   addEventListener("keydown", (e) => {
     const dir = { ArrowRight: 1, ArrowLeft: -1, PageDown: 1, PageUp: -1 }[e.key];
     if (!dir) return;
-    // A focused table wider than the screen scrolls first; the arrow moves the slide once its edge is reached.
+    // A focused table wider than the screen scrolls first, while it is on screen; the arrow moves the slide once its
+    // edge is reached, or at once if the table has been scrolled out of view.
     const wrap = e.target instanceof Element ? e.target.closest(".table-wrap") : null;
-    if (wrap && e.key.startsWith("Arrow")) {
+    const shown = wrap && (({ top, bottom }) => bottom > 0 && top < innerHeight)(wrap.getBoundingClientRect());
+    if (shown && e.key.startsWith("Arrow")) {
       const room = dir > 0 ? wrap.scrollWidth - wrap.clientWidth - wrap.scrollLeft : wrap.scrollLeft;
       if (room > 1) return;
     }
