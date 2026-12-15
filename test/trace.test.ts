@@ -56,6 +56,14 @@ describe("segments", () => {
   });
 });
 
+describe("sandbox examples", () => {
+  it("share no value with the dataset", async () => {
+    const source = readFileSync("console/src/pipeline.tsx", "utf8");
+    const presets = source.slice(source.indexOf("const PRESETS"), source.indexOf("function Sandbox"));
+    for (const l of readJsonl<LabelRecord>("data/labels.jsonl")) for (const v of l.pii) expect(presets.includes(v), `${l.id}: ${v}`).toBe(false);
+  });
+});
+
 describe("traceLive", () => {
   it("masks, classifies with the baseline and counts a clean review", () => {
     const t = traceLive("Stayed 3 nights, booking ref KX-48213. Spotless room. Write to lena.hart@example.com.");

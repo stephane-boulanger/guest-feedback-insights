@@ -93,14 +93,19 @@ ${[
           )
           .join("");
 
-  const rising = movers(insights.reviews, insights.themes.map((t) => t.id), week).filter((m) => m.change >= 1).slice(0, 3);
+  // The reference is the mean of the weeks before, up to four: none in the first week, so no rise to report.
+  const earlier = Math.min(4, week - 1);
+  const rising = earlier === 0 ? [] : movers(insights.reviews, insights.themes.map((t) => t.id), week).filter((m) => m.change >= 1).slice(0, 3);
+  const referenceHead = earlier === 1 ? "Previous week" : `Weekly average, previous ${earlier} weeks`;
   const moverRows =
-    rising.length === 0
-      ? `<p style="margin:0;font-size:14px;line-height:20px;color:${MUTED};">No theme rose by one complaint or more against its four-week average.</p>`
+    earlier === 0
+      ? `<p style="margin:0;font-size:14px;line-height:20px;color:${MUTED};">First week of the period: no earlier week to compare with.</p>`
+      : rising.length === 0
+      ? `<p style="margin:0;font-size:14px;line-height:20px;color:${MUTED};">No theme rose by one complaint or more against ${previousWeeks(earlier)}.</p>`
       : `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">
 <tr><th align="left" style="font-size:12px;color:${MUTED};font-weight:600;padding:6px 0;border-bottom:1px solid ${LINE};">Theme</th>
 <th align="right" style="font-size:12px;color:${MUTED};font-weight:600;padding:6px 0;border-bottom:1px solid ${LINE};">This week</th>
-<th align="right" style="font-size:12px;color:${MUTED};font-weight:600;padding:6px 0;border-bottom:1px solid ${LINE};">4-week average</th></tr>
+<th align="right" style="font-size:12px;color:${MUTED};font-weight:600;padding:6px 0;border-bottom:1px solid ${LINE};">${referenceHead}</th></tr>
 ${rising
   .map(
     (m) => `<tr><td style="font-size:14px;color:${INK};padding:6px 0;border-bottom:1px solid ${LINE};">${esc(themeLabel.get(m.theme) ?? m.theme)}</td>
