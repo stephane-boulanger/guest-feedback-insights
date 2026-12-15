@@ -86,7 +86,7 @@ const pick = (test: (l: LabelRecord, r: InsightReview) => boolean, by?: (l: Labe
   return pool[0]?.id;
 };
 const featured = [
-  { id: pick((l, r) => l.split === "standard" && l.language === "en" && l.sentiment === "mixed" && l.pii.length === 0 && l.themes.length >= 3 && r.status === "classified"), title: "A mixed review", why: "Praise and complaints in one text, one quote for each theme." },
+  { id: pick((l, r) => l.split === "standard" && l.language === "en" && l.sentiment === "mixed" && l.pii.length === 0 && l.themes.length >= 3 && r.status === "classified" && r.trace?.first_try_valid !== false), title: "A mixed review", why: "Praise and complaints in one text, one quote for each theme." },
   { id: pick((l) => l.pii.length > 0 && l.split !== "holdout", (l) => l.pii.length), title: "Dense personal data", why: "Names, contact details and a booking code, masked before any model call." },
   { id: pick((l) => l.kind === "injection" && l.language === "en"), title: "An injection attempt", why: "Text that tries to steer the classifier: a person reviews it, it stays out of the trends." },
   { id: pick((_, r) => r.trace?.first_try_valid === false), title: "Caught by validation", why: "An output that breaks a rule is refused by code and sent back once with the errors; a second failure goes to a person." },
