@@ -10,6 +10,7 @@ import { parseArgs } from "node:util";
 import type { LabelRecord, ReviewRecord } from "../src/data/types.ts";
 import { evaluate, readJsonl } from "../src/evals/evaluate.ts";
 import type { Check, EvalReport } from "../src/evals/report.ts";
+import type { ModelChoice } from "../src/insights/eval-view.ts";
 import { DEFAULT_EFFORT, DEFAULT_MODEL, type Effort } from "../src/pipeline/model.ts";
 import { PRICES, PRICES_AS_OF } from "../src/pipeline/pricing.ts";
 
@@ -18,6 +19,7 @@ const { values } = parseArgs({
     effort: { type: "string", default: DEFAULT_EFFORT },
     recordings: { type: "string", default: "recordings" },
     report: { type: "string", default: "docs/model-choice.md" },
+    json: { type: "string", default: "out/model-choice.json" },
   },
 });
 
@@ -87,7 +89,30 @@ ${chosen ? `**Chosen: \`${chosen}\`**, the cheapest model that passes every thre
 
 ${misses.length ? `Missed thresholds:\n\n${misses.join("\n")}\n` : "No threshold missed by any model.\n"}`;
 
-mkdirSync(dirname(values.report), { recursive: true });
-writeFileSync(values.report, md);
+const choice: ModelChoice = {
+  reviews: reviews.length,
+  effort,
+  prompt_version: runs[0]?.report.prompt_version ?? "n/a",
+  chosen,
+  models: runs.map(({ model, report: r }) => ({
+    model,
+    passed: r.checks.filter((c) => c.pass === true).length,
+    checks: r.checks.length,
+    themes_holdout: check(r, "themes_f1_holdout")?.value ?? null,
+    sentiment: check(r, "sentiment_standard")?.value ?? null,
+    queue_rate: check(r, "queue_rate")?.value ?? null,
+    usd_per_1000: r.operations.cost?.meanUsd === null || r.operations.cost?.meanUsd === undefined ? null : r.operations.cost.meanUsd * 1000,
+    p95_ms: r.operations.cost?.p95Ms ?? null,
+    misses: r.checks.filter((c) => c.pass === false).map((c) => ({ metric: c.metric, detail: c.detail })),
+  })),
+};
+
+for (const [path, content] of [
+  [values.report, md],
+  [values.json, JSON.stringify(choice, null, 2) + "\n"],
+] as const) {
+  mkdirSync(dirname(path), { recursive: true });
+  writeFileSync(path, content);
+}
 console.log(`${runs.length} models compared; chosen: ${chosen ?? "none"}. Report: ${values.report}`);
 if (chosen && chosen !== DEFAULT_MODEL) console.log(`  note: the pipeline default is ${DEFAULT_MODEL}, not ${chosen}.`);

@@ -17,7 +17,7 @@
     "classify": "node scripts/classify.ts",
     "eval": "node scripts/eval.ts",
     "compare": "node scripts/compare-models.ts",
-    "console:data": "node scripts/eval.ts --report out/eval-report.md && node scripts/build-insights.ts",
+    "console:data": "node scripts/eval.ts --report out/eval-report.md && node scripts/compare-models.ts --report out/model-choice.md && node scripts/build-insights.ts",
     "console:dev": "npm run console:data && vite --config console/vite.config.ts",
     "console:build": "npm run console:data && vite build --config console/vite.config.ts",
     "console:preview": "vite preview --config console/vite.config.ts",
