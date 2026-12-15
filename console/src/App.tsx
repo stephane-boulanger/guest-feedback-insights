@@ -171,12 +171,14 @@ function Console({ data }: { data: Insights }) {
     setTab(id);
     history.replaceState(null, "", `#${id}`);
   };
-  // Bumped when a dialog hands a review to the pipeline view, which then moves the focus to its trace.
-  const [traceFocus, setTraceFocus] = useState(0);
+  // Set when a dialog hands a review to the pipeline view; the view moves the focus to its trace once, then clears it,
+  // so a later visit or a filter change leaves the focus where the user put it.
+  const [traceFocus, setTraceFocus] = useState(false);
+  const clearTraceFocus = useCallback(() => setTraceFocus(false), []);
   const trace = (id: string) => {
     setOpenReview(null);
     setTraceId(id);
-    setTraceFocus((n) => n + 1);
+    setTraceFocus(true);
     select("pipeline");
   };
 
@@ -224,7 +226,7 @@ function Console({ data }: { data: Insights }) {
           <Overview k={k} kBefore={kBefore} span={span} scoped={scoped} filter={filter} weekName={weekName} alertList={alertList} hotelName={hotelName} onOpen={setOpenReview} onAll={() => select("alerts")} />
         )}
         {tab === "pipeline" && (
-          <Pipeline data={data} scoped={scoped} traceId={traceId} focusTrace={traceFocus} onTrace={setTraceId} labelOf={labelOf} hotelName={hotelName} alerts={alertList.length} />
+          <Pipeline data={data} scoped={scoped} traceId={traceId} focusTrace={traceFocus} onTraceFocused={clearTraceFocus} onTrace={setTraceId} labelOf={labelOf} hotelName={hotelName} alerts={alertList.length} />
         )}
         {tab === "themes" && <Themes data={data} scoped={scoped} filter={filter} labelOf={labelOf} weekName={weekName} hotelName={hotelName} onOpen={setOpenReview} />}
         {tab === "alerts" && <AlertList list={alertList} hotelName={hotelName} labelOf={labelOf} onOpen={setOpenReview} />}

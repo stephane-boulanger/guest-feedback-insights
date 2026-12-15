@@ -110,6 +110,7 @@ export function Pipeline({
   scoped,
   traceId,
   focusTrace,
+  onTraceFocused,
   onTrace,
   labelOf,
   hotelName,
@@ -118,7 +119,8 @@ export function Pipeline({
   data: Insights;
   scoped: InsightReview[];
   traceId: string | null;
-  focusTrace: number;
+  focusTrace: boolean;
+  onTraceFocused: () => void;
   onTrace: (id: string) => void;
   labelOf: (t: ThemeId) => string;
   hotelName: (id: string) => string;
@@ -129,15 +131,17 @@ export function Pipeline({
   const review = data.reviews.find((r) => r.id === selectedId) ?? null;
   const extra = review && !featured.some((f) => f.id === review.id) ? review : null;
   useEffect(() => {
-    if (focusTrace === 0) return;
-    // After the dialog has closed and handed its focus back: move it to the trace and bring the trace into view.
+    if (!focusTrace) return;
+    // After the dialog has closed and handed its focus back: move it to the trace, bring the trace into view, and
+    // consume the request.
     const frame = requestAnimationFrame(() => {
       const el = document.querySelector<HTMLElement>("ol.trace");
       el?.focus({ preventScroll: true });
       el?.scrollIntoView({ block: "start" });
+      onTraceFocused();
     });
     return () => cancelAnimationFrame(frame);
-  }, [focusTrace]);
+  }, [focusTrace, onTraceFocused]);
   return (
     <>
       <Flow data={data} scoped={scoped} alerts={alerts} />
