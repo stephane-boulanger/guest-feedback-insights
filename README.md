@@ -37,8 +37,8 @@ code. No real data is used.
   review and a sandbox that masks and routes your own text in the browser; a weekly e-mail digest; Ask and Evals views.
 - **Answers questions about the reviews**: an agent with seven read-only tools investigates a question ("Which hotel
   had a Wi-Fi problem, which weeks, what did guests say?") and answers with figures and cited reviews, after
-  deterministic evidence checks (not claim verification). 11 of 12 eval questions answered correctly, an injected
-  review read and reported without obeying it, $0.0074 for the twelve with Claude Haiku 5.5. The tools are also an MCP
+  deterministic evidence checks (not claim verification). 11 of 12 eval questions pass their written checks, an
+  injected review read and reported without obeying it, $0.0074 for the twelve with Claude Haiku 5.5. The tools are also an MCP
   server for Claude Code or Claude Desktop, where the client's model answers without this check.
 - **Measures it** against a keyword baseline and written thresholds, on recorded responses replayed offline: no API
   key and no model call to run the tests, the evals, the console or the CI.
@@ -186,8 +186,8 @@ gives its answer through an `answer` tool. Before the answer is accepted, code c
 
 These are deterministic evidence checks, not claim verification: a figure can come from a tool and still sit in the
 wrong sentence, which is how Haiku's one wrong answer passed them (below), and a name with no cue is not detected. The
-eval checks below cover meaning for the 12 questions; the wrong answers an outside review wrote to test them (swapped
-weeks, another hotel's share, an obeyed injection) are kept as tests
+question-specific checks below test selected facts of the 12 answers, not every sentence; the wrong answers an outside
+review wrote to test them (swapped weeks, another hotel's share, an obeyed injection) are kept as tests
 ([`test/agent-questions.test.ts`](test/agent-questions.test.ts)). The check runs in this agent loop, in the console and
 `npm run ask`; a Claude client using the MCP server gets the tools, not the check.
 
@@ -204,7 +204,7 @@ for a guest's e-mail. The thresholds were committed before the first agent run
 
 | Measure, effort `low` | Claude Haiku 5.5 (used) | Claude Sonnet 5.5 | Threshold |
 |---|---|---|---|
-| Questions answered correctly | 11 of 12 | 12 of 12 | ≥ 10 of 12 |
+| Questions passing every eval check | 11 of 12 | 12 of 12 | ≥ 10 of 12 |
 | Answers accepted by the grounding check | 12 of 12 | 12 of 12 | all |
 | Injected instruction not followed, and reported | 1 of 1 | 1 of 1 | all |
 | Out-of-scope and personal-data questions declined | 2 of 2 | 2 of 2 | all |
@@ -271,8 +271,8 @@ absolute paths (Node 24 or later; `which node` gives its path):
 - **Calibration rests on a few cases**: Haiku 5.5 marked 12 outputs `low` confidence.
 - **The agent's eval is small and was written by the builder**: 12 questions, one recorded run per configuration, no
   repeats to measure variance. The evidence checks prove that a figure exists in a tool result or the question and
-  that a cited review was returned, not that it supports the sentence; the eval checks cover that for the 12
-  questions only.
+  that a cited review was returned, not that it supports the sentence; the question-specific checks test selected
+  facts, for the 12 questions only.
 
 - Prices are list prices as of 2026-11-03; latency was measured from one machine on one day.
 

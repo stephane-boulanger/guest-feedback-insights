@@ -409,7 +409,7 @@ const Ask = () => {
             ))}
           </div>
           <div style={{ position: "absolute", left: 960, right: 120, top: 262 }}>
-            <div style={{ font: `500 21px ${FONT}`, color: C.ink2, marginBottom: 12, ...rise(f, 40) }}>From the recorded answer; the checks cover all of it</div>
+            <div style={{ font: `500 21px ${FONT}`, color: C.ink2, marginBottom: 12, ...rise(f, 40) }}>Excerpt · evidence checks on the full answer, not fact-checking</div>
             <div
               style={{
                 font: `400 30px/1.45 ${FONT}`,
@@ -431,7 +431,7 @@ const Ask = () => {
             ))}
           </div>
           <Footer at={96}>
-            {`${a.total} eval questions: ${a.correct} answered correctly by ${a.model}, $${a.costUsd.toFixed(4)} for all ${a.total}. The same tools as an MCP server for Claude.`}
+            {`${a.correct} of ${a.total} eval questions pass their written checks with ${a.model}, $${a.costUsd.toFixed(4)} for all ${a.total}. The same tools as an MCP server for Claude.`}
           </Footer>
         </>
       )}

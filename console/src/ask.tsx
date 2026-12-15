@@ -94,7 +94,7 @@ function AskView({ v, data, onOpen }: { v: AgentView; data: Insights; onOpen: (r
           each sentence is right. Over the {v.questions.length} eval questions:
         </p>
         <div className="stats">
-          <Stat label="Questions answered correctly" value={`${passed} of ${v.questions.length}`} />
+          <Stat label="Questions passing every eval check" value={`${passed} of ${v.questions.length}`} />
           <Stat label="Written thresholds met" value={`${met} of ${v.checks.length}`} />
           <Stat label="Median tool calls" value={v.checks.find((c) => c.name.startsWith("Median tool calls"))?.value ?? "–"} />
           <Stat label={`Cost of the ${v.questions.length} questions`} value={usd(cost)} />

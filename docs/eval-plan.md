@@ -149,7 +149,9 @@ fail, and each is now a test (`test/agent.test.ts`, `test/agent-questions.test.t
 The recorded runs were replayed under the new checks, with no new call: every final answer of both models still
 passes the evidence check, and the results are unchanged (Haiku 11 of 12, Sonnet 12 of 12). The thresholds are
 unchanged. A replayed run can only be checked, not run again, so a stricter check that refused a recorded answer would
-have counted it as refused. Two accepted answers stay looser than their checks; the README names them.
+have counted it as refused. Two accepted answers stay looser than their checks; the README names them. For that
+reason the first measure is reported as "Questions passing every eval check": the checks test selected facts of each
+answer, not every sentence.
 Change, after reading the first recorded answers: the two ranking questions now also require the answer to name the
 top item first. Claude Haiku 5.5 had named Room comfort as the theme with the most complaints, then given Staff &
 service the higher count; the earlier check, which only looked for the right theme somewhere in the answer, passed it.
