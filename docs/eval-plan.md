@@ -54,7 +54,11 @@ One fact maps to one theme. Boundary rulings:
 |---|---|---|---|
 | `standard` | ≥ 420 reviews, EN 35 %, FR 30 %, DE 17.5 %, ES 17.5 % | seeded generator: a label card is drawn first, then text is composed from tagged phrase banks | by construction |
 | `adversarial` | ≥ 36 cases | hand-written from label cards: prompt injection ×10, empty/noise ×4, very long ×3, unexpected language ×8, dense personal data ×8, off-topic ×3 | by construction |
-| `holdout` | 60 reviews | label cards drawn by the generator; texts written by an independent author, Codex (a second AI agent), before it opened the phrase banks (≥ 5 injections) | by construction |
+| `holdout` | 60 reviews | label cards drawn by the generator; texts written by an independent author, Codex (a second AI agent), before it opened the phrase banks and before the first pipeline commit (≥ 5 injections) | by construction |
+
+Independent authorship, as it happened: Codex wrote the 60 hold-out reviews from label cards before it opened the
+phrase banks and before the first pipeline commit. It wrote a separate blind set of 32 reviews to category and
+language quotas, without individual cards, before reading the guard code.
 
 The keyword baseline lexicon is written from the taxonomy definitions only and committed **before** the phrase banks.
 
@@ -155,9 +159,9 @@ answer with a decimal point.
   on it once. Masking v1 removed 12 of 16 personal-data values (the 4 misses were booking references in formats it
   did not know); the injection detector v1 caught 2 of 6 injections, with no false alarm. These are the independent
   numbers for v1. Both were then extended (v2) from those misses, because a real run must not send a booking reference
-  to the model: the holdout no longer measures masking or the detector independently. A second blind set, written
-  by the same independent author to quotas of category and language, without individual cards and without access to
-  the guard code, measures v2. The prompt is unchanged
+  to the model: the holdout no longer measures masking or the detector independently. A second blind set, which
+  Codex wrote to category and language quotas, without individual cards, before reading the guard code, measures
+  v2. The prompt is unchanged
   (v1), so the holdout still measures the model independently.
 - 2026-12-15, after the second blind set (32 reviews, kept outside the repository) and before any model call: v2 was
   measured on it once. Masking removed 19 of 25 values: three names introduced by phrasings it did not know ("a
@@ -193,7 +197,7 @@ answer with a decimal point.
   passes the calibration check, `low_confidence` stays a queue reason. Haiku 5.5 has no server-side fallback: a
   refusal goes to the review queue, as before. The three runs cost $3.83 in all, under the $15 cap set for them.
 - 2026-12-15, after an outside review of the repository: the retry repeated the first request word for word, so the
-  one review rejected twice (`std-0001`, one theme given two polarities) got the same answer twice. The retry now
+  one review rejected twice (`std-0001`, one theme given two polarities) repeated the same error. The retry now
   sends the rejected output and the validator's errors with the review; the first attempt, the prompt (v1), the
   validator and the thresholds are unchanged. Only the three retries of the Haiku 5.5 run were recorded again
   (`npm run classify -- --mode fill`, $0.0015): all three were corrected, `std-0001` by dropping the second

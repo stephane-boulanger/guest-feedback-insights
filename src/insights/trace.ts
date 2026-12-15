@@ -7,6 +7,7 @@ import { detectInjection, MAX_REVIEW_CHARS, precheck, type Precheck } from "../p
 import { mask, type PiiKind } from "../pipeline/mask.ts";
 import { queueReasons, type QueueReason } from "../pipeline/routing.ts";
 import type { Classification } from "../pipeline/schema.ts";
+import type { InsightReview } from "./aggregate.ts";
 import type { Polarity, ThemeId } from "../taxonomy.ts";
 
 export interface Segment {
@@ -129,3 +130,53 @@ export function traceLive(text: string): LiveTrace {
 }
 
 export { MAX_REVIEW_CHARS };
+
+export type CheckState = "pass" | "warn" | "stop" | "info";
+export interface CheckLine {
+  state: CheckState;
+  text: string;
+}
+
+/** The contact tokens the output check looks for. */
+const CONTACT_TOKEN = /\[(EMAIL|PHONE|CARD|IBAN|BOOKING_REF)\]/;
+
+/**
+ * What the trace says about validation, in order. A refusal carries no output: it is named before any claim of
+ * success, and no quote is checked after it.
+ */
+export function validationChecks(r: InsightReview, llm: boolean): CheckLine[] {
+  const t = r.trace;
+  const refused = r.queue_reasons.includes("refusal");
+  const rejected = r.queue_reasons.includes("invalid_output");
+  const calls = llm && t ? t.attempts : 0;
+  const lines: CheckLine[] = [];
+  if (refused && calls === 1) {
+    lines.push({ state: "stop", text: "The model refused to classify the review, so there is no output to validate" });
+  } else {
+    lines.push({
+      state: "pass",
+      text: llm && t?.model ? "Schema and enums: enforced by the API, then parsed again" : "Schema and enums: the baseline output is parsed and checked like a model output",
+    });
+  }
+  if (calls > 0 && t?.first_try_valid === true) lines.push({ state: "pass", text: "Valid on the first attempt" });
+  if (calls > 1 && t?.first_try_valid === false) {
+    lines.push({ state: "warn", text: `Attempt 1 rejected: ${t.validation_errors.join("; ") || "an invalid output"}` });
+    if (refused) lines.push({ state: "stop", text: "Sent back with these errors: the model refused the retry" });
+    else if (rejected) lines.push({ state: "stop", text: `Sent back with these errors, rejected again: ${(t.retry_errors ?? []).join("; ") || "an invalid output"}` });
+    else lines.push({ state: "pass", text: "Sent back with these errors: valid on the retry" });
+  }
+  if (refused) {
+    lines.push({ state: "info", text: "The model returned no classification, so no quote is shown" });
+  } else if (rejected) {
+    lines.push({ state: "info", text: "No output passed validation, so no quote is shown" });
+  } else {
+    const found = r.themes.filter((m) => r.text.includes(m.quote.replace(/\s+/g, " ").trim())).length;
+    lines.push({
+      state: found === r.themes.length ? "pass" : "warn",
+      text: r.themes.length === 0 ? "No theme, so no quote to check" : `${found} of ${r.themes.length} quotes found word for word in the review`,
+    });
+  }
+  const tokens = [r.summary, ...r.themes.map((m) => m.quote)].some((s) => CONTACT_TOKEN.test(s));
+  lines.push({ state: tokens ? "warn" : "pass", text: tokens ? "A token in the output" : "No personal data in the quotes or the summary" });
+  return lines;
+}

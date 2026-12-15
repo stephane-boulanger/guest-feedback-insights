@@ -8,7 +8,7 @@ import type { ReviewResult } from "./run.ts";
 export interface RunRecord {
   id: string;
   started_at: string;
-  mode: "replay" | "record";
+  mode: "replay" | "record" | "fill";
   model: string;
   effort: string;
   prompt_version: string;

@@ -86,7 +86,7 @@ saveRun(
   {
     id: runId,
     started_at: startedAt,
-    mode: values.mode as "replay" | "record",
+    mode: values.mode as "replay" | "record" | "fill",
     model,
     effort,
     prompt_version: PROMPT_VERSION,
