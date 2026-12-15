@@ -161,10 +161,11 @@ gives its answer through an `answer` tool. Before the answer is accepted, code c
 ([`src/agent/ground.ts`](src/agent/ground.ts)):
 
 - every review id it writes was returned by a tool in this run, whatever its case or emphasis;
-- every figure appears, with its sign, in a tool result or in the question, except week numbers named as such
-  ("week 9", "weeks 9 and 10"); the agent copies figures, it does not compute them;
-- every quoted passage is found word for word in a guest's own text that a tool returned, and in the review cited after
-  it in the same sentence, whatever stands between them;
+- every figure, read with its sign, appears in a tool result or in the question, read the same way, except week
+  numbers named as such ("week 9", "weeks 9 and 10"); the agent copies figures, it does not compute them;
+- every passage in double quotes (" ", “ ”, „ “, « ») or curly single quotes (‘ ’) is found word for word in a guest's
+  own text that a tool returned, and, when a review is cited after it before the next quote or blank line, in the
+  first one cited;
 - no personal data that the masking rules detect appears.
 
 These are deterministic evidence checks, not claim verification: a figure can come from a tool and still sit in the
@@ -245,6 +246,8 @@ absolute paths (Node 24 or later; `which node` gives its path):
 
 - **Synthetic data.** The standard set is composed from phrase banks, which makes it easier than real reviews; the
   hold-out is the fairer measure, and it has only 60 reviews.
+- **The evidence checks read text with rules, not meaning.** A passage in straight single quotes is not read as a
+  quote, and a quote with no review cited after it is looked for in every guest text the tools returned.
 - **Names need a cue.** A name with no cue ("Paul was great") is not masked. Staff first names are kept on purpose.
 - **The keyword tripwire is weak.** On a second blind set kept outside the repository, it caught 0 of 10 new
   injection phrasings. The model's own flag is the defence that worked here, measured on 16 injections only.

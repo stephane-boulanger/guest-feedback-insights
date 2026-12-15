@@ -81,11 +81,14 @@ function weekCounts(run: AgentRun, items: { week: number; n: number }[]): string
   });
 }
 
+/** Clauses: split at sentence ends (not decimal points), semicolons, line breaks, ", " and linking words. */
+const clauses = (run: AgentRun) => text(run).split(/[.!?](?=\s|$)|[;\n]|,\s|\b(?:while|whereas|but|and|ahead of|followed by)\b/i);
+
 /** A clause naming `name` that also states every value: "Berlin had 3 complaints, while Lyon had 10" pairs each city with its own count. */
 function sameClause(run: AgentRun, name: string, values: RegExp[], what: string): string[] {
-  const clauses = text(run).split(/[;\n]|,\s|\b(?:while|whereas|but|and|ahead of|followed by)\b/i);
-  return clauses.some((c) => word(name).test(c) && values.every((v) => v.test(c))) ? [] : [what];
+  return clauses(run).some((c) => word(name).test(c) && values.every((v) => v.test(c))) ? [] : [what];
 }
+const SHARE = /\d+(?:[.,]\d+)?\s*%|\b\d+\s+(?:of|out of)\s+\d+\b/i;
 const num = (n: number | string) => new RegExp(`(?<![\\w.])${String(n).replace(".", "[.,]")}(?![\\w])`);
 
 /** None of these phrasings: the check for an answer that denies what the data shows. */
@@ -162,7 +165,20 @@ export const AGENT_QUESTIONS: AgentQuestion[] = [
       const pct = ((100 * v.neg) / v.all).toFixed(1);
       // The leader's own figures, in the clause that names it: another hotel's share next to its name does not pass.
       const own = sameClause(run, city(d, top), [num(v.neg), num(v.all)], "").length === 0 || sameClause(run, city(d, top), [num(pct)], "").length === 0;
-      return [...accepted(run), ...leadsWith(run, city(d, top), d.hotels.map((h) => h.city)), ...(own ? [] : [`does not give ${city(d, top)}'s ${v.neg} of ${v.all} (${pct}%) with its name`])];
+      // Every other hotel whose share is given must get its own, too: swapping two hotels' shares fails.
+      const swapped = d.hotels.flatMap((h) => {
+        const o = byHotel.get(h.id);
+        if (!o) return [];
+        const p = ((100 * o.neg) / o.all).toFixed(1);
+        const wrong = clauses(run).some((c) => word(h.city).test(c) && SHARE.test(c) && !((num(o.neg).test(c) && num(o.all).test(c)) || num(p).test(c)));
+        return wrong ? [`gives ${h.city} a share that is not its own (${o.neg} of ${o.all}, ${p}%)`] : [];
+      });
+      return [
+        ...accepted(run),
+        ...leadsWith(run, city(d, top), d.hotels.map((h) => h.city)),
+        ...(own ? [] : [`does not give ${city(d, top)}'s ${v.neg} of ${v.all} (${pct}%) with its name`]),
+        ...swapped,
+      ];
     },
   },
   {
