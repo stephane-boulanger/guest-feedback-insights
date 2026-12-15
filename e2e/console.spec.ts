@@ -292,6 +292,15 @@ test("the evals view names its landmarks once and scales its bars at 375px", asy
   expect(new Set(byValue.values()).size).toBe(byValue.size);
 });
 
+test("the evals view compares the recorded models and names the chosen one", async ({ page }) => {
+  await open(page, "#evals");
+  const table = page.getByRole("region", { name: "Models compared, as a table" });
+  await expect(table.getByRole("row")).toHaveCount(4);
+  await expect(table.locator("tr.chosen")).toHaveCount(1);
+  await expect(table.locator("tr.chosen")).toContainText("Chosen");
+  await expect(page.locator(".choice-note")).toContainText("is the cheapest model that passes every threshold");
+});
+
 test("the theme choice overrides the system and persists", async ({ page }) => {
   await page.emulateMedia({ colorScheme: "light" });
   await open(page);

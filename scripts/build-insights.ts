@@ -11,7 +11,7 @@ import type { LabelRecord, ReviewRecord } from "../src/data/types.ts";
 import { addDays, GROUP_NAME, HOTELS, PERIOD_START, WEEKS } from "../src/data/world.ts";
 import { renderDigest } from "../src/digest/render.ts";
 import type { EvalReport, SystemMetrics } from "../src/evals/report.ts";
-import type { EvalView } from "../src/insights/eval-view.ts";
+import type { EvalView, ModelChoice } from "../src/insights/eval-view.ts";
 import type { InsightReview, Insights } from "../src/insights/aggregate.ts";
 import { DEFAULT_EFFORT, DEFAULT_MODEL, ReplayClient, type Effort } from "../src/pipeline/model.ts";
 import { PROMPT_VERSION } from "../src/pipeline/prompt.ts";
@@ -161,6 +161,8 @@ const view: EvalView = {
     first_attempt_rejections: report.operations.first_attempt_rejections?.value ?? null,
     pii_found_in_requests: report.operations.pii_in_recorded_requests?.found ?? null,
   },
+  // Written by scripts/compare-models.ts when several models were recorded.
+  choice: existsSync("out/model-choice.json") ? (JSON.parse(readFileSync("out/model-choice.json", "utf8")) as ModelChoice) : null,
 };
 writeFileSync(`${values.out}/data/evals.json`, JSON.stringify(view, null, 2) + "\n");
 console.log(`Evals view: ${view.llm_available ? `${view.model}, ${view.checks.length} checks` : "keyword baseline only"}.`);

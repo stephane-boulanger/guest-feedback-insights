@@ -1583,3 +1583,45 @@ mark.evidence.positive {
     forced-color-adjust: none;
   }
 }
+
+.choice-table tr.chosen th,
+.choice-table tr.chosen td {
+  background: var(--s0);
+}
+
+.chosen-tag {
+  margin-left: 8px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+  border: 1px solid var(--pos);
+}
+
+.cost-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.cost-track {
+  width: 120px;
+  flex: none;
+}
+
+.choice-note {
+  margin: 12px 0 0;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+/* Scrolls inside its focusable region on narrow screens instead of wrapping model names. */
+.choice-table {
+  min-width: 720px;
+}
+
+.choice-table th[scope="row"] {
+  white-space: nowrap;
+}
