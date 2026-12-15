@@ -5,7 +5,9 @@
   "scripts": {
     "assets": "node scripts/build-assets.ts",
     "studio": "remotion studio src/index.ts",
-    "render": "remotion render src/index.ts Explainer out/guest-feedback-insights.mp4 --codec=h264 --crf=18 --gl=angle --concurrency=4"
+    "render": "remotion render src/index.ts Explainer out/guest-feedback-insights.mp4 --codec=h264 --crf=18 --concurrency=4",
+    "still": "remotion still src/index.ts Explainer",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@react-three/fiber": "9.8.2",
