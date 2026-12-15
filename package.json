@@ -13,7 +13,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "data:generate": "node scripts/generate-data.ts",
-    "data:check": "node scripts/generate-data.ts --check"
+    "data:check": "node scripts/generate-data.ts --check",
+    "classify": "node scripts/classify.ts"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -23,5 +24,9 @@
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.76.0",
     "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.21.0",
+    "zod": "^4.6.7"
   }
 }
