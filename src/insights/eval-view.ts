@@ -19,6 +19,29 @@ export interface EvalCheckRow {
   pass: boolean | null;
 }
 
+/** One recorded model in the comparison made by scripts/compare-models.ts. */
+export interface ModelRow {
+  model: string;
+  passed: number;
+  checks: number;
+  themes_holdout: number | null;
+  sentiment: number | null;
+  queue_rate: number | null;
+  usd_per_1000: number | null;
+  p95_ms: number | null;
+  misses: { metric: string; detail: string }[];
+}
+
+export interface ModelChoice {
+  reviews: number;
+  effort: string;
+  prompt_version: string;
+  /** The cheapest model that passes every written threshold, or null when none does. */
+  chosen: string | null;
+  /** Cheapest first. */
+  models: ModelRow[];
+}
+
 export interface EvalView {
   model: string | null;
   effort: string | null;
@@ -37,6 +60,8 @@ export interface EvalView {
     first_attempt_rejections: number | null;
     pii_found_in_requests: number | null;
   };
+  /** Present when more than one model was recorded and compared. */
+  choice: ModelChoice | null;
 }
 
 /** The three figures the overview compares, in this order. */
