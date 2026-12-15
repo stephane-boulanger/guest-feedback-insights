@@ -40,7 +40,7 @@ const BOOKING_PREFIXED =
 // pattern itself, so a filler word ("lautet") is never taken for the code and the real code after it is still seen.
 const BOOKING_CUE = new RegExp(
   String.raw`\b(booking|reservation|confirmation|réservation|reservierung|buchung(?:snummer|scode)?|vorgangsnummer|reserva|referencia|localizador|dossier|référence|réf|ref(?:erence)?)` +
-    String.raw`(\s*(?:ref(?:erence)?|number|no\.?|n\.?\s?º|nº|n°|nr\.?|num(?:ber|éro|ero)?|#|:|-|\.)?(?:\s+\p{L}{1,8}(?!\p{L}),?){0,4}\s*[:#]?\s*)` +
+    String.raw`(\s*(?:ref(?:erence)?|number|no\.?|n\.?\s?º|nº|n°|nr\.?|num(?:ber|éro|ero)?|#|:|-|\.)?(?:\s+\p{L}{1,8}(?![\p{L}\p{N}]),?){0,4}\s*[:#]?\s*)` +
     String.raw`(?=[A-Z0-9./-]*\d)([A-Z0-9](?:[A-Z0-9]|[-./](?=[A-Z0-9])){4,15})\b`,
   "giu",
 );

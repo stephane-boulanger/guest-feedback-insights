@@ -20,9 +20,11 @@ import {
 import type { ThemeId } from "../../src/taxonomy.ts";
 import { Card, Heatmap, TableView, ThemeBars, WeeklyChart } from "./charts.tsx";
 import { Evals } from "./evals.tsx";
+import { Pipeline, RichText } from "./pipeline.tsx";
 
 const TABS = [
   { id: "overview", label: "Overview" },
+  { id: "pipeline", label: "Pipeline" },
   { id: "themes", label: "Themes" },
   { id: "alerts", label: "Alerts" },
   { id: "queue", label: "Review queue" },
@@ -140,6 +142,7 @@ function Console({ data }: { data: Insights }) {
   const [hotel, setHotel] = useState("all");
   const [period, setPeriod] = useState<(typeof PERIODS)[number]["id"]>("all");
   const [openReview, setOpenReview] = useState<InsightReview | null>(null);
+  const [traceId, setTraceId] = useState<string | null>(null);
   const lastWeek = data.period.week_starts.length;
 
   useEffect(() => {
@@ -167,6 +170,16 @@ function Console({ data }: { data: Insights }) {
   const select = (id: TabId) => {
     setTab(id);
     history.replaceState(null, "", `#${id}`);
+  };
+  // Set when a dialog hands a review to the pipeline view; the view moves the focus to its trace once, then clears it,
+  // so a later visit or a filter change leaves the focus where the user put it.
+  const [traceFocus, setTraceFocus] = useState(false);
+  const clearTraceFocus = useCallback(() => setTraceFocus(false), []);
+  const trace = (id: string) => {
+    setOpenReview(null);
+    setTraceId(id);
+    setTraceFocus(true);
+    select("pipeline");
   };
 
   return (
@@ -212,6 +225,9 @@ function Console({ data }: { data: Insights }) {
         {tab === "overview" && (
           <Overview k={k} kBefore={kBefore} span={span} scoped={scoped} filter={filter} weekName={weekName} alertList={alertList} hotelName={hotelName} onOpen={setOpenReview} onAll={() => select("alerts")} />
         )}
+        {tab === "pipeline" && (
+          <Pipeline data={data} scoped={scoped} traceId={traceId} focusTrace={traceFocus} onTraceFocused={clearTraceFocus} onTrace={setTraceId} labelOf={labelOf} hotelName={hotelName} alerts={alertList.length} />
+        )}
         {tab === "themes" && <Themes data={data} scoped={scoped} filter={filter} labelOf={labelOf} weekName={weekName} hotelName={hotelName} onOpen={setOpenReview} />}
         {tab === "alerts" && <AlertList list={alertList} hotelName={hotelName} labelOf={labelOf} onOpen={setOpenReview} />}
         {tab === "queue" && <Queue scoped={scoped} queue={queue} hotelName={hotelName} onOpen={setOpenReview} />}
@@ -219,7 +235,7 @@ function Console({ data }: { data: Insights }) {
         {tab === "evals" && <Evals />}
       </div>
 
-      <ReviewDialog review={openReview} hotelName={hotelName} labelOf={labelOf} onClose={() => setOpenReview(null)} />
+      <ReviewDialog review={openReview} hotelName={hotelName} labelOf={labelOf} onClose={() => setOpenReview(null)} onTrace={trace} />
     </>
   );
 }
@@ -439,7 +455,7 @@ function Queue({ scoped, queue, hotelName, onOpen }: { scoped: InsightReview[]; 
   const reasons = queueReasonCounts(scoped);
   const skipped = scoped.filter((r) => r.status === "skipped").length;
   return (
-    <Card id="queue-title" title={`${queue.length} review${queue.length === 1 ? "" : "s"} waiting for a person`} subtitle={`Queued reviews never feed the figures.${skipped ? ` ${skipped} empty review${skipped === 1 ? " was" : "s were"} skipped without a model call.` : ""}`}>
+    <Card id="queue-title" title={`${queue.length} review${queue.length === 1 ? "" : "s"} waiting for a person`} subtitle={`Queued reviews stay out of the trends and complaint shares; an urgent one still shows in the alerts.${skipped ? ` ${skipped} empty review${skipped === 1 ? " was" : "s were"} skipped without a model call.` : ""}`}>
       {reasons.length > 0 && (
         <ul className="reason-chips" aria-label="Queue reasons">
           {reasons.map(([q, n]) => (
@@ -541,7 +557,19 @@ function Digest({ data }: { data: Insights }) {
   );
 }
 
-function ReviewDialog({ review, hotelName, labelOf, onClose }: { review: InsightReview | null; hotelName: (id: string) => string; labelOf: (t: ThemeId) => string; onClose: () => void }) {
+function ReviewDialog({
+  review,
+  hotelName,
+  labelOf,
+  onClose,
+  onTrace,
+}: {
+  review: InsightReview | null;
+  hotelName: (id: string) => string;
+  labelOf: (t: ThemeId) => string;
+  onClose: () => void;
+  onTrace: (id: string) => void;
+}) {
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const d = ref.current;
@@ -559,7 +587,12 @@ function ReviewDialog({ review, hotelName, labelOf, onClose }: { review: Insight
           <p className="meta">
             Rating {review.rating}/5 · language {review.language ?? "unknown"} · {awaitingReview(review) ? `in review (${review.queue_reasons.map((q) => QUEUE_REASON_LABELS[q] ?? q).join(", ")})` : review.status}
           </p>
-          <p className="review-text">{review.text || "(empty review)"}</p>
+          <p className="review-text">{review.text ? <RichText text={review.text} themes={review.themes} labelOf={labelOf} /> : "(empty review)"}</p>
+          {review.summary && review.language !== "en" && (
+            <p className="summary-en">
+              <span>In English</span> {review.summary}
+            </p>
+          )}
           {review.themes.length > 0 && (
             <ul className="theme-pills" aria-label="Themes">
               {review.themes.map((t) => (
@@ -569,9 +602,12 @@ function ReviewDialog({ review, hotelName, labelOf, onClose }: { review: Insight
               ))}
             </ul>
           )}
-          <form method="dialog">
+          <form method="dialog" className="dialog-actions">
             <button type="submit" autoFocus>
               Close
+            </button>
+            <button type="button" className="link" onClick={() => onTrace(review.id)}>
+              Trace it through the pipeline
             </button>
           </form>
         </>
