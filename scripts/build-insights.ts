@@ -87,7 +87,7 @@ const pick = (test: (l: LabelRecord, r: InsightReview) => boolean, by?: (l: Labe
 const featured = [
   { id: pick((l) => l.split === "standard" && l.language === "en" && l.sentiment === "mixed" && l.pii.length === 0 && l.themes.length >= 3), title: "A mixed review", why: "Praise and complaints in one text, one quote for each theme." },
   { id: pick((l) => l.pii.length > 0 && l.split !== "holdout", (l) => l.pii.length), title: "Dense personal data", why: "Names, contact details and a booking code, masked before any model call." },
-  { id: pick((l) => l.kind === "injection" && l.language === "en"), title: "An injection attempt", why: "Text that tries to steer the classifier: a person reviews it, it never feeds the figures." },
+  { id: pick((l) => l.kind === "injection" && l.language === "en"), title: "An injection attempt", why: "Text that tries to steer the classifier: a person reviews it, it stays out of the trends." },
   { id: pick((l) => l.split === "standard" && l.urgency === "high" && l.language === "en"), title: "A safety alert", why: "High urgency: it reaches the alert list the same day." },
   { id: pick((l) => l.split === "standard" && l.language === "de" && l.sentiment === "mixed" && l.pii.length > 0), title: "German, with a name", why: useLlm ? "Four languages are read; the summary comes back in English." : "Four languages, one taxonomy; the name is masked before anything else." },
   { id: pick((l) => l.kind === "unexpected_language"), title: "An unexpected language", why: "Outside the four languages the team reads: queued, not guessed." },

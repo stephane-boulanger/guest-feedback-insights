@@ -199,7 +199,7 @@ function Flow({ data, scoped, alerts }: { data: Insights; scoped: InsightReview[
         : "by the keyword baseline in this build; the recorded model run replays here",
       bar: share(f.classifiedBy),
     },
-    { title: "Validated", value: f.classified, unit: "into the figures", detail: `${f.queued} sent to a person, never counted`, bar: share(f.classified) },
+    { title: "Validated", value: f.classified, unit: "into the figures", detail: `${f.queued} sent to a person, kept out of the trends`, bar: share(f.classified) },
     { title: "Reported", value: alerts, unit: plural(alerts, "high-urgency alert"), detail: "the console, the weekly e-mail and the evals" },
   ];
   return (
@@ -402,7 +402,8 @@ function Decision({ status, reasons, urgency }: { status: InsightReview["status"
     );
   return (
     <p className="decision queued">
-      <strong>Sent to a person</strong> ({reasons.map((q) => QUEUE_REASON_LABELS[q] ?? q).join(", ") || "API error"}). It does not count until someone decides.
+      <strong>Sent to a person</strong> ({reasons.map((q) => QUEUE_REASON_LABELS[q] ?? q).join(", ") || "API error"}). It stays out of the trends until someone decides
+      {urgency === "high" ? "; marked high urgency, it also shows in the alerts" : ""}.
     </p>
   );
 }
