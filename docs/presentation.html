@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guest Feedback Insights — slides</title>
+<style>
+  :root {
+    --ink: #191919; --ink-2: #5c5c5c; --pos: #257de0; --neg: #ec4647; --neutral: #9a9a9a;
+    --bg: #fafaf8; --s0: #f0f0ee; --line: #e2e2de; --accent-ink: #1a5fb4;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
+    color: var(--ink); background: var(--bg);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-snap-type: y mandatory; }
+  body { margin: 0; }
+  .slide:focus { outline: none; }
+  .slide:focus-visible { outline: 3px solid var(--accent-ink); outline-offset: -6px; }
+  .slide {
+    min-height: 100vh; scroll-snap-align: start; padding: 7vh 8vw; display: flex; flex-direction: column;
+    justify-content: center; gap: 2.2vh; border-bottom: 1px solid var(--line);
+  }
+  .step { font-size: 14px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-ink); margin: 0; }
+  h1 { font-size: clamp(36px, 5.4vw, 72px); line-height: 1.05; margin: 0; letter-spacing: -.02em; }
+  h2 { font-size: clamp(28px, 3.6vw, 48px); line-height: 1.1; margin: 0; letter-spacing: -.01em; }
+  p, li, td, th { font-size: clamp(16px, 1.5vw, 22px); line-height: 1.45; }
+  .lead { color: var(--ink-2); max-width: 60ch; margin: 0; }
+  ul { margin: 0; padding-left: 1.2em; display: grid; gap: .5em; max-width: 72ch; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 4vw; align-items: start; }
+  .box { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 2.4vh 2vw; }
+  .box h3 { margin: 0 0 1vh; font-size: clamp(18px, 1.7vw, 24px); }
+  .flow { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .flow span { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; font-size: clamp(14px, 1.3vw, 19px); }
+  .flow b { color: var(--ink-2); font-weight: 400; }
+  .flow .model { border-color: var(--pos); }
+  .flow .queue { border-color: var(--neg); }
+  .table-wrap { overflow-x: auto; max-width: 100%; }
+  table { border-collapse: collapse; width: 100%; max-width: 1100px; min-width: 560px; }
+  th, td { text-align: left; padding: .5em .8em; border-bottom: 1px solid var(--line); }
+  th { color: var(--ink-2); font-weight: 600; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  tr.chosen td { background: var(--s0); font-weight: 600; }
+  .note { color: var(--ink-2); font-size: clamp(14px, 1.2vw, 18px); margin: 0; }
+  .tag { display: inline-block; border: 1px solid var(--pos); border-radius: 999px; padding: 0 10px; font-size: .8em; margin-left: 8px; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .9em; }
+  .pager { position: fixed; right: 20px; bottom: 16px; font-size: 13px; color: var(--ink-2); }
+  /* Touch screens scroll; the arrow hint would only cover text. */
+  @media (max-width: 760px) { .cols { grid-template-columns: 1fr; } .pager { display: none; } }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  @media print {
+    html { scroll-snap-type: none; }
+    .slide { min-height: auto; height: 100vh; page-break-after: always; border: 0; }
+    .pager { display: none; }
+    .slide:focus-visible { outline: none; }
+  }
+  @page { size: 16in 9in; margin: 0; }
+</style>
+</head>
+<body>
+<main>
+
+<section class="slide" tabindex="-1" aria-labelledby="s1">
+  <p class="step">Guest Feedback Insights</p>
+  <h1 id="s1">From guest reviews in eight languages to figures a hotel team can act on</h1>
+  <p class="lead">A pipeline that masks personal data, classifies the reviews with Claude, checks every output in code,
+    and sends to a person what a model should not decide alone. Every hotel, guest and review shown is invented.</p>
+</section>
+
+<section class="slide" tabindex="-1" aria-labelledby="s2">
+  <p class="step">1 · The problem</p>
+  <h2 id="s2">Reviews pile up in many languages; the team needs a short list of what to fix</h2>
+  <div class="cols">
+    <div class="box">
+      <h3>What the team asks</h3>
+      <ul>
+        <li>What needs attention today: safety, theft, harassment?</li>
+        <li>Which complaints are rising, at which hotel?</li>
+        <li>What do guests praise, in their own words?</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>What makes it hard</h3>
+      <ul>
+        <li>Reviews hold names, phone numbers, booking codes.</li>
+        <li>A review can contain instructions aimed at the classifier.</li>
+        <li>A figure built on unchecked outputs cannot be defended.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="slide" tabindex="-1" aria-labelledby="s3">
+  <p class="step">2 · From 2024 to 2026</p>
+  <h2 id="s3">A first version in 2024, rebuilt from scratch and taken further</h2>
+  <div class="cols">
+    <div class="box">
+      <h3>2024 · Accor Digital</h3>
+      <p>As a Voice of Customer consultant, helped design an automated insights newsletter combining KPIs and a
+        classification of verbatims, built with Make, Supabase, Looker and OpenAI.</p>
+    </div>
+    <div class="box">
+      <h3>2026 · this repository</h3>
+      <ul>
+        <li>Personal data masked before any model call</li>
+        <li>Structured output, every quote checked against the review</li>
+        <li>Written thresholds, a keyword baseline, a blind hold-out</li>
+        <li>A review queue, a console, a weekly e-mail</li>
+      </ul>
+    </div>
+  </div>
+  <p class="note">Independent rebuild: no code, data, template, taxonomy or figure from the 2024 project.</p>
+</section>
+
+<section class="slide" tabindex="-1" aria-labelledby="s4">
+  <p class="step">3 · Architecture</p>
+  <h2 id="s4">One request per review, one retry if invalid, between checks that run in code</h2>
+  <div class="flow" role="list" aria-label="Pipeline steps">
+    <span role="listitem">Mask <b>· email, phone, card, IBAN, booking ref, cued name</b></span>→
+    <span role="listitem">Pre-check on the raw text <b>· no text, over 8,000 chars</b></span>→
+    <span role="listitem">Injection tripwire</span>→
+    <span role="listitem" class="model">Claude Haiku 5.5 <b>· schema-constrained</b></span>→
+    <span role="listitem">Validate <b>· quotes found, no personal data</b></span>→
+    <span role="listitem">SQLite <b>· every result</b></span>
+    <span role="listitem">Console · weekly e-mail <b>· replayed from the recordings</b></span>
+  </div>
+  <div class="flow" role="list" aria-label="Review queue">
+    <span role="listitem" class="queue">Review queue <b>· possible injection, unexpected language, off-topic, low confidence, refusal, invalid twice, too long</b></span>
+  </div>
+  <ul>
+    <li>Responses are recorded once, then replayed: tests, evals, console and CI run with no API key and no model call.</li>
+    <li>A budget reserves the worst-case cost before each call: a run stops before it can cross its cap.</li>
+  </ul>
+</section>
+
+<section class="slide" tabindex="-1" aria-labelledby="s5">
+  <p class="step">4 · Evals</p>
+  <h2 id="s5">Three models, the same 524 reviews, one rule written before the runs</h2>
+  <div class="table-wrap" role="region" aria-label="Models compared, as a table" tabindex="0">
+  <table>
+    <caption class="note" style="text-align:left;caption-side:bottom;padding-top:1vh">Keep the cheapest model that passes every threshold. Opus 5.5 misses calibration: its four theme-set errors all came with high confidence.</caption>
+    <thead><tr><th>Model</th><th class="num">Thresholds met</th><th class="num">Hold-out theme F1</th><th class="num">Cost per 1,000 reviews</th><th class="num">Latency p95</th></tr></thead>
+    <tbody>
+      <tr class="chosen"><td>Claude Haiku 5.5 <span class="tag">chosen</span></td><td class="num">22 of 22</td><td class="num">0.974</td><td class="num">$0.16</td><td class="num">2.9 s</td></tr>
+      <tr><td>Claude Sonnet 5.5</td><td class="num">22 of 22</td><td class="num">0.974</td><td class="num">$2.40</td><td class="num">2.6 s</td></tr>
+      <tr><td>Claude Opus 5.5</td><td class="num">21 of 22</td><td class="num">1.000</td><td class="num">$4.75</td><td class="num">3.2 s</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">Against a keyword baseline, Haiku 5.5: hold-out theme F1 0.974 vs 0.706, sentiment 0.958 vs 0.243,
+    high-urgency recall 39 of 39 vs 0.538. The three runs cost $3.83.</p>
+</section>
+
+<section class="slide" tabindex="-1" aria-labelledby="s6">
+  <p class="step">5 · Guardrails</p>
+  <h2 id="s6">What keeps a wrong output out of the trends</h2>
+  <div class="cols">
+    <ul>
+      <li><strong>Privacy:</strong> 1,575 recorded requests scanned for the 143 labelled personal values; none found. A name with no cue is not masked.</li>
+      <li><strong>Injection:</strong> 16 labelled injections, 0 hijacked, 16 sent to a person; the model flagged all 16 itself.</li>
+    </ul>
+    <ul>
+      <li><strong>Grounding:</strong> 1,025 of 1,025 accepted quotes found word for word in their review.</li>
+      <li><strong>Queue:</strong> 2.8 % of standard reviews sent to a person, left out of the trends; an urgent one still shows in the alerts.</li>
+    </ul>
+  </div>
+  <p class="note">Honest limit: a keyword tripwire caught 0 of 10 new injection phrasings on a second blind set. It is
+    a cheap filter for known phrasings; the model's flag, the schema and the quote check carry the defence.</p>
+</section>
+
+<section class="slide" tabindex="-1" aria-labelledby="s7">
+  <p class="step">6 · Deploying it for a client</p>
+  <h2 id="s7">What changes between a demo and a production run</h2>
+  <div class="cols">
+    <div class="box">
+      <h3>Integration</h3>
+      <ul>
+        <li>Review sources through their export or API, one batch a day</li>
+        <li>Console behind the client's single sign-on</li>
+        <li>Digest through the client's existing e-mail service</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>Cost and governance</h3>
+      <ul>
+        <li>About $16 per 100,000 reviews at list prices, with a hard cap per run</li>
+        <li>Thresholds as a release gate: a prompt, model or taxonomy change ships only if the evals still pass</li>
+        <li>A named owner for the review queue; data retention agreed with the client</li>
+      </ul>
+    </div>
+  </div>
+  <p class="note">Before go-live: label a sample of the client's own reviews, and measure on it.</p>
+</section>
+
+<section class="slide" tabindex="-1" aria-labelledby="s8">
+  <p class="step">7 · Limits</p>
+  <h2 id="s8">What this does not show yet</h2>
+  <ul>
+    <li>Synthetic data: the standard set is easier than real reviews; the 60-review hold-out is the fairer measure.</li>
+    <li>A name without a cue ("Paul was great") is not masked.</li>
+    <li>English summaries are checked for length and personal data, not scored against a reference.</li>
+    <li>Calibration rests on 12 low-confidence outputs; latency was measured from one machine on one day.</li>
+  </ul>
+  <p class="note">Code, evals and recordings: github.com/stephane-boulanger/guest-feedback-insights</p>
+</section>
+
+</main>
+<p class="pager" aria-hidden="true">← → or scroll</p>
+<script>
+  // Left/right arrows and Page keys move one slide; scrolling works as usual.
+  const slides = [...document.querySelectorAll(".slide")];
+  // Height of an element inside the viewport, in pixels: a sliver left by rounding does not count as on screen.
+  const seen = (el) => {
+    const { top, bottom } = el.getBoundingClientRect();
+    return Math.min(bottom, innerHeight) - Math.max(top, 0);
+  };
+  addEventListener("keydown", (e) => {
+    const dir = { ArrowRight: 1, ArrowLeft: -1, PageDown: 1, PageUp: -1 }[e.key];
+    if (!dir) return;
+    // A focused table wider than the screen scrolls first, while it is on screen; the arrow moves the slide once its
+    // edge is reached, or at once if the table has been scrolled out of view.
+    const wrap = e.target instanceof Element ? e.target.closest(".table-wrap") : null;
+    const shown = wrap && seen(wrap) > 24;
+    if (shown && e.key.startsWith("Arrow")) {
+      const room = dir > 0 ? wrap.scrollWidth - wrap.clientWidth - wrap.scrollLeft : wrap.scrollLeft;
+      if (room > 1) return;
+    }
+    e.preventDefault();
+    // The slide that holds the focus while it is on screen, else the one on screen.
+    const own = e.target instanceof Element ? e.target.closest(".slide") : null;
+    const now = own && seen(own) > innerHeight / 4 ? slides.indexOf(own) : slides.findIndex((s) => s.getBoundingClientRect().top > -innerHeight / 2);
+    const next = slides[Math.min(Math.max(now + dir, 0), slides.length - 1)];
+    next.scrollIntoView();
+    // The focus moves with the slide, so it never stays on a slide off screen.
+    next.focus({ preventScroll: true });
+  });
+</script>
+</body>
+</html>

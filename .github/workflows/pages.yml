@@ -29,6 +29,8 @@ jobs:
       - run: npm ci
       # Built from the committed recordings: no key, no model call.
       - run: npm run console:build
+      # The slides live in docs/; Pages serves them next to the console.
+      - run: cp docs/presentation.html dist/slides.html
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
