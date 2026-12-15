@@ -1,0 +1,26 @@
+{
+  "key": "cf5392148f86d8750cb8a76ddb9409a92fb336ae795f162443d7ed57c2050182",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0414",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:21:25.274Z",
+  "request_message": "<review>\nReservamos para un puente de cuatro días con unos amigos. Todo estaba impecable, desde las sábanas hasta el baño. El gimnasio era un cuartucho con dos máquinas viejas.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"cleanliness\",\"polarity\":\"positive\",\"quote\":\"Todo estaba impecable, desde las sábanas hasta el baño.\"},{\"theme\":\"facilities\",\"polarity\":\"negative\",\"quote\":\"El gimnasio era un cuartucho con dos máquinas viejas.\"}],\"summary_en\":\"The guest found the room and bathroom spotless but considered the gym small and equipped with two old machines.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 84,
+        "output": 179,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0001212,
+    "latency_ms": 1695
+  }
+}

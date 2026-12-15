@@ -1,0 +1,26 @@
+{
+  "key": "3538341c883d89f8393076effd7b1d764250aa5fb8d459b6c029b9887ec3270c",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "hld-60",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:31:49.062Z",
+  "request_message": "<review>\nPara mi gusto hacía demasiado calor en la habitación. Eso sí, el baño estaba impecable y el trato que nos dieron fue de diez.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"room_comfort\",\"polarity\":\"negative\",\"quote\":\"Para mi gusto hacía demasiado calor en la habitación.\"},{\"theme\":\"cleanliness\",\"polarity\":\"positive\",\"quote\":\"el baño estaba impecable\"},{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"el trato que nos dieron fue de diez\"}],\"summary_en\":\"The guest found the room too hot but praised the spotless bathroom and excellent treatment by staff.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 67,
+        "output": 204,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.004814,
+    "latency_ms": 3027
+  }
+}

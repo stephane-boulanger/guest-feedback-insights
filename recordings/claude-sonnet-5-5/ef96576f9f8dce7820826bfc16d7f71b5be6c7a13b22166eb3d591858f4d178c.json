@@ -1,0 +1,26 @@
+{
+  "key": "ef96576f9f8dce7820826bfc16d7f71b5be6c7a13b22166eb3d591858f4d178c",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0174",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:24:27.518Z",
+  "request_message": "<review>\nThe beach is a short drive away. A member of staff made unwanted advances and kept touching my arm after I had asked them to stop. The bathroom was spotless, with not a trace of limescale anywhere. Overall an average stay, with good moments and less good ones.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"mixed\",\"urgency\":\"high\",\"themes\":[{\"theme\":\"location\",\"polarity\":\"neutral\",\"quote\":\"The beach is a short drive away.\"},{\"theme\":\"staff_service\",\"polarity\":\"negative\",\"quote\":\"A member of staff made unwanted advances and kept touching my arm after I had asked them to stop.\"},{\"theme\":\"cleanliness\",\"polarity\":\"positive\",\"quote\":\"The bathroom was spotless, with not a trace of limescale anywhere.\"}],\"summary_en\":\"A staff member made unwanted advances and kept touching the guest after being asked to stop; the bathroom was spotless and the beach is a short drive away.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 96,
+        "output": 234,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002765,
+    "latency_ms": 1609
+  }
+}

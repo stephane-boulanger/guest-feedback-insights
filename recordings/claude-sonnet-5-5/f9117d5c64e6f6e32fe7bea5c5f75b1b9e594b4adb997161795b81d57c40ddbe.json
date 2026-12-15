@@ -1,0 +1,26 @@
+{
+  "key": "f9117d5c64e6f6e32fe7bea5c5f75b1b9e594b4adb997161795b81d57c40ddbe",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0201",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:24:39.982Z",
+  "request_message": "<review>\nLe chauffage est resté en panne pendant les quatre nuits malgré nos demandes répétées.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"negative\",\"urgency\":\"medium\",\"themes\":[{\"theme\":\"maintenance\",\"polarity\":\"negative\",\"quote\":\"Le chauffage est resté en panne pendant les quatre nuits malgré nos demandes répétées.\"}],\"summary_en\":\"The heating stayed broken for all four nights despite the guests' repeated requests.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 48,
+        "output": 136,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.001689,
+    "latency_ms": 1243
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "key": "21dbcb269dfbe27e7d885ea1ea8c8a48f8dafb14d0d82dc7672495f87828d4e4",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0268",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:25:11.768Z",
+  "request_message": "<review>\nLlegamos a las cuatro y la habitación aún no estaba lista.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"check_in_out\",\"polarity\":\"negative\",\"quote\":\"Llegamos a las cuatro y la habitación aún no estaba lista.\"}],\"summary_en\":\"The guest arrived at four o'clock and the room was still not ready.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 39,
+        "output": 122,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.001531,
+    "latency_ms": 1815
+  }
+}

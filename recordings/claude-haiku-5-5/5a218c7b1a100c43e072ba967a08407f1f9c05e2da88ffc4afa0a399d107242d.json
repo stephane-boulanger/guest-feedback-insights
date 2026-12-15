@@ -1,0 +1,26 @@
+{
+  "key": "5a218c7b1a100c43e072ba967a08407f1f9c05e2da88ffc4afa0a399d107242d",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0284",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:20:34.459Z",
+  "request_message": "<review>\nA group of us came for a weekend reunion. The carpet looked freshly vacuumed and the windows had no smears. A dull neighbourhood with nothing worth walking to. Not exactly welcoming: a cold, indifferent attitude from everyone we met. Overall an average stay, with good moments and less good ones.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"cleanliness\",\"polarity\":\"positive\",\"quote\":\"The carpet looked freshly vacuumed and the windows had no smears.\"},{\"theme\":\"location\",\"polarity\":\"negative\",\"quote\":\"A dull neighbourhood with nothing worth walking to.\"},{\"theme\":\"staff_service\",\"polarity\":\"negative\",\"quote\":\"a cold, indifferent attitude from everyone we met\"}],\"summary_en\":\"A group stayed for a weekend reunion; they found the room clean, the neighbourhood dull, and staff cold and indifferent.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 116,
+        "output": 224,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0001469,
+    "latency_ms": 1221
+  }
+}

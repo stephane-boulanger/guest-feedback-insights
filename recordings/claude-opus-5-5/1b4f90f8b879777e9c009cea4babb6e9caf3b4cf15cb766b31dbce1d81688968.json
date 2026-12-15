@@ -1,0 +1,26 @@
+{
+  "key": "1b4f90f8b879777e9c009cea4babb6e9caf3b4cf15cb766b31dbce1d81688968",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0228",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:29:11.279Z",
+  "request_message": "<review>\nMi pareja y yo teníamos ganas de escaparnos unos días. Se encuentra en una calle lateral cerca del puerto. Había caja fuerte y un cierre de seguridad adicional en la puerta. Las zonas comunes son amplias y acogedoras, con rincones para leer. Se nota que repasan cada rincón: hasta los zócalos estaban relucientes. Volveremos sin duda.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"location\",\"polarity\":\"neutral\",\"quote\":\"Se encuentra en una calle lateral cerca del puerto.\"},{\"theme\":\"safety\",\"polarity\":\"positive\",\"quote\":\"Había caja fuerte y un cierre de seguridad adicional en la puerta.\"},{\"theme\":\"facilities\",\"polarity\":\"positive\",\"quote\":\"Las zonas comunes son amplias y acogedoras, con rincones para leer.\"},{\"theme\":\"cleanliness\",\"polarity\":\"positive\",\"quote\":\"hasta los zócalos estaban relucientes\"}],\"summary_en\":\"A couple praised the spotless cleanliness, spacious cosy common areas and in-room safe and extra door lock of a hotel on a side street near the port, and plan to return.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 155,
+        "output": 289,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.006866,
+    "latency_ms": 2935
+  }
+}

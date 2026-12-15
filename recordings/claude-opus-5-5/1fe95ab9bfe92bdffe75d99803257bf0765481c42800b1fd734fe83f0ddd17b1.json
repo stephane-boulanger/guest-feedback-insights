@@ -1,0 +1,26 @@
+{
+  "key": "1fe95ab9bfe92bdffe75d99803257bf0765481c42800b1fd734fe83f0ddd17b1",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "hld-08",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:31:23.142Z",
+  "request_message": "<review>\nQué bien aprovechada está la sala de pesas, cabe de todo. Y me encantó lo atentos que fueron conmigo en recepción. Un saludo, [NAME] ([EMAIL])\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"facilities\",\"polarity\":\"positive\",\"quote\":\"Qué bien aprovechada está la sala de pesas, cabe de todo.\"},{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"me encantó lo atentos que fueron conmigo en recepción\"}],\"summary_en\":\"Guest praises the well-used space of the weights room and the attentive reception staff.\",\"confidence\":\"low\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 83,
+        "output": 305,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.006898,
+    "latency_ms": 3843
+  }
+}

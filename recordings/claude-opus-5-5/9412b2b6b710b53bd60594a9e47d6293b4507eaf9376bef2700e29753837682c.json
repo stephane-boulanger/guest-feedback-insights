@@ -1,0 +1,26 @@
+{
+  "key": "9412b2b6b710b53bd60594a9e47d6293b4507eaf9376bef2700e29753837682c",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "hld-53",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:31:44.211Z",
+  "request_message": "<review>\nThe gym is on the ground floor. Our towels were pristine and the Wi-Fi was fast enough to upload a whole wedding album in minutes.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"facilities\",\"polarity\":\"neutral\",\"quote\":\"The gym is on the ground floor.\"},{\"theme\":\"cleanliness\",\"polarity\":\"positive\",\"quote\":\"Our towels were pristine\"},{\"theme\":\"connectivity\",\"polarity\":\"positive\",\"quote\":\"the Wi-Fi was fast enough to upload a whole wedding album in minutes\"}],\"summary_en\":\"Guest notes the gym is on the ground floor and praises pristine towels and fast Wi-Fi.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 62,
+        "output": 206,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.004834,
+    "latency_ms": 1846
+  }
+}

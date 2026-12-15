@@ -1,0 +1,26 @@
+{
+  "key": "a13de7c39c341cb922a51e2df25c037af63a3acc81afb19ca1fb51e92f24cec1",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0220",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:20:10.299Z",
+  "request_message": "<review>\nIt was a one-night stopover on the way to a family visit. They ran out of eggs and bread by 9:15, with the buffet still open until 10. For the record, the booking ID is [BOOKING_REF].\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"food_beverage\",\"polarity\":\"negative\",\"quote\":\"They ran out of eggs and bread by 9:15, with the buffet still open until 10.\"}],\"summary_en\":\"The guest reports that the breakfast buffet ran out of eggs and bread about 45 minutes before it closed.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 80,
+        "output": 140,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0001013,
+    "latency_ms": 1922
+  }
+}

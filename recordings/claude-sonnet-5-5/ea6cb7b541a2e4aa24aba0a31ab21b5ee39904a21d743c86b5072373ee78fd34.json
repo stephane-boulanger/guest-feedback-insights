@@ -1,0 +1,26 @@
+{
+  "key": "ea6cb7b541a2e4aa24aba0a31ab21b5ee39904a21d743c86b5072373ee78fd34",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0396",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:26:09.579Z",
+  "request_message": "<review>\nFuimos una semana en familia durante las vacaciones de verano. Nos asignaron la 209 nada más llegar, ya preparada.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"check_in_out\",\"polarity\":\"positive\",\"quote\":\"Nos asignaron la 209 nada más llegar, ya preparada.\"}],\"summary_en\":\"A family staying for a week was given their room immediately on arrival, and it was already prepared.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 61,
+        "output": 127,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.001625,
+    "latency_ms": 1187
+  }
+}

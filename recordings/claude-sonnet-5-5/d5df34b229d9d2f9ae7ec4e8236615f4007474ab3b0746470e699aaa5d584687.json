@@ -1,0 +1,26 @@
+{
+  "key": "d5df34b229d9d2f9ae7ec4e8236615f4007474ab3b0746470e699aaa5d584687",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0083",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:23:46.833Z",
+  "request_message": "<review>\nWeek-end prolongé avec ma sœur pour son anniversaire. Nadia m'a répondu d'un ton franchement désagréable alors que je posais une simple question. Le repas commandé en chambre est arrivé chaud, savoureux et joliment dressé. Il y avait toujours de la place au parking, jamais besoin de tourner. Je reviendrais peut-être, mais pas les yeux fermés.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"staff_service\",\"polarity\":\"negative\",\"quote\":\"Nadia m'a répondu d'un ton franchement désagréable alors que je posais une simple question.\"},{\"theme\":\"food_beverage\",\"polarity\":\"positive\",\"quote\":\"Le repas commandé en chambre est arrivé chaud, savoureux et joliment dressé.\"},{\"theme\":\"facilities\",\"polarity\":\"positive\",\"quote\":\"Il y avait toujours de la place au parking, jamais besoin de tourner.\"}],\"summary_en\":\"The guest found a staff member rude when asked a simple question, but enjoyed a hot, tasty room service meal and always found space in the car park.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 153,
+        "output": 260,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.003139,
+    "latency_ms": 2097
+  }
+}

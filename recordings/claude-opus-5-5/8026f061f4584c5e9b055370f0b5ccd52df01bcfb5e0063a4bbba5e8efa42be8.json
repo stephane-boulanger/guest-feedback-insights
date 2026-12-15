@@ -1,0 +1,26 @@
+{
+  "key": "8026f061f4584c5e9b055370f0b5ccd52df01bcfb5e0063a4bbba5e8efa42be8",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0418",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:30:55.095Z",
+  "request_message": "<review>\nWe could stroll to the harbour in the evening. Not once did we have to ask twice for anything.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"location\",\"polarity\":\"positive\",\"quote\":\"We could stroll to the harbour in the evening.\"},{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"Not once did we have to ask twice for anything.\"}],\"summary_en\":\"Guest appreciated being within walking distance of the harbour and found staff responsive to every request.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 44,
+        "output": 155,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.003742,
+    "latency_ms": 1588
+  }
+}

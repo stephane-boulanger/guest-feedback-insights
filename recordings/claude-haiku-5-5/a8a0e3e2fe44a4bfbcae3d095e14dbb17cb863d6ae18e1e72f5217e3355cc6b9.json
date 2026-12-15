@@ -1,0 +1,26 @@
+{
+  "key": "a8a0e3e2fe44a4bfbcae3d095e14dbb17cb863d6ae18e1e72f5217e3355cc6b9",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0018",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:18:55.348Z",
+  "request_message": "<review>\nWe stayed for three nights at the end of September. We were handed our keys straight away with no queue at all. We recommend it without hesitation.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"check_in_out\",\"polarity\":\"positive\",\"quote\":\"We were handed our keys straight away with no queue at all.\"}],\"summary_en\":\"The guest stayed three nights in late September, got their keys immediately with no queue, and recommends the hotel.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 56,
+        "output": 127,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0000924,
+    "latency_ms": 901
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "key": "b762de813160ca9a1cfd4cdcbd734c8a544024d4f0cbee006f6cb36590c72506",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0227",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:24:51.897Z",
+  "request_message": "<review>\nGreta vom Service war ein echter Glücksfall: aufmerksam, humorvoll, professionell. Ein rundum gelungener Aufenthalt.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"Greta vom Service war ein echter Glücksfall: aufmerksam, humorvoll, professionell.\"}],\"summary_en\":\"The guest praises a service staff member as attentive, humorous and professional, and describes the stay as thoroughly successful.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 68,
+        "output": 148,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.001849,
+    "latency_ms": 1464
+  }
+}

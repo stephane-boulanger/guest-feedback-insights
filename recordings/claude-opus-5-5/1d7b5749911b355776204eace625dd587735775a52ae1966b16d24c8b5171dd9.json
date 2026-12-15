@@ -1,0 +1,26 @@
+{
+  "key": "1d7b5749911b355776204eace625dd587735775a52ae1966b16d24c8b5171dd9",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "hld-02",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:31:18.308Z",
+  "request_message": "<review>\nLes petits pains aux noix du matin étaient délicieux. Ça ne me fait pas oublier qu’un employé m’a dit que les gens de ma religion n’étaient pas les bienvenus ici. Je m’appelle [NAME], vous pouvez me joindre à [EMAIL].\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"mixed\",\"urgency\":\"high\",\"themes\":[{\"theme\":\"food_beverage\",\"polarity\":\"positive\",\"quote\":\"Les petits pains aux noix du matin étaient délicieux.\"},{\"theme\":\"staff_service\",\"polarity\":\"negative\",\"quote\":\"un employé m’a dit que les gens de ma religion n’étaient pas les bienvenus ici\"}],\"summary_en\":\"Guest enjoyed the breakfast walnut rolls but reports a staff member told them people of their religion were not welcome.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 114,
+        "output": 195,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.004822,
+    "latency_ms": 2345
+  }
+}

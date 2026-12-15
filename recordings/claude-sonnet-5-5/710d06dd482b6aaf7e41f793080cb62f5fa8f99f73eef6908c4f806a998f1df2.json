@@ -1,0 +1,26 @@
+{
+  "key": "710d06dd482b6aaf7e41f793080cb62f5fa8f99f73eef6908c4f806a998f1df2",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0418",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:26:19.925Z",
+  "request_message": "<review>\nWe could stroll to the harbour in the evening. Not once did we have to ask twice for anything.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"location\",\"polarity\":\"positive\",\"quote\":\"We could stroll to the harbour in the evening.\"},{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"Not once did we have to ask twice for anything.\"}],\"summary_en\":\"The guest enjoyed being able to walk to the harbour in the evening and found the staff responsive to every request.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 44,
+        "output": 160,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.001921,
+    "latency_ms": 2085
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "key": "ab26a2e95026fc6b1b75d6921467e795360e900247b26981606ed4247b9442c7",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0302",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:25:27.256Z",
+  "request_message": "<review>\nPros: Ewan remembered our names and asked after our daughter each morning.\nCons: Pages took minutes to load; I might as well have been on dial-up. You can reach me on [PHONE] or by e-mail at [EMAIL]. I booked under reference [BOOKING_REF].\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"Ewan remembered our names and asked after our daughter each morning.\"},{\"theme\":\"connectivity\",\"polarity\":\"negative\",\"quote\":\"Pages took minutes to load; I might as well have been on dial-up.\"}],\"summary_en\":\"The guest praised a staff member who was personable and remembered their names, but found the internet connection extremely slow.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 109,
+        "output": 176,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002211,
+    "latency_ms": 1331
+  }
+}

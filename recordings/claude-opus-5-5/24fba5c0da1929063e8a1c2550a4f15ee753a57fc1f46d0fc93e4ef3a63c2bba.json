@@ -1,0 +1,26 @@
+{
+  "key": "24fba5c0da1929063e8a1c2550a4f15ee753a57fc1f46d0fc93e4ef3a63c2bba",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0430",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:31:02.406Z",
+  "request_message": "<review>\nSéjour professionnel de deux nuits en milieu de semaine. Les couloirs et le hall étaient toujours nets, la moquette sans la moindre tache. Le départ express m'a évité de faire la queue avant mon train. La piscine est ouverte de 8 h à 20 h. Je n'ai pas eu une seule fois à répéter une demande, tout était réglé dans la minute.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"cleanliness\",\"polarity\":\"positive\",\"quote\":\"Les couloirs et le hall étaient toujours nets, la moquette sans la moindre tache.\"},{\"theme\":\"check_in_out\",\"polarity\":\"positive\",\"quote\":\"Le départ express m'a évité de faire la queue avant mon train.\"},{\"theme\":\"facilities\",\"polarity\":\"neutral\",\"quote\":\"La piscine est ouverte de 8 h à 20 h.\"},{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"Je n'ai pas eu une seule fois à répéter une demande, tout était réglé dans la minute.\"}],\"summary_en\":\"Business guest praises spotless corridors and lobby, express check-out, and very responsive handling of requests; notes pool opening hours.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 146,
+        "output": 301,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00707,
+    "latency_ms": 2497
+  }
+}

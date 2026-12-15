@@ -1,0 +1,26 @@
+{
+  "key": "673ed91c8632a2d309921e3143fdc6aacd5e6119aab555aa30c8492ba553b533",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0104",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:23:56.912Z",
+  "request_message": "<review>\nBeaucoup de chaînes en plusieurs langues, et l'écran se connectait facilement à mon téléphone. On rejoint le centre en un quart d'heure grâce au bus qui s'arrête devant la porte.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"connectivity\",\"polarity\":\"positive\",\"quote\":\"Beaucoup de chaînes en plusieurs langues, et l'écran se connectait facilement à mon téléphone.\"},{\"theme\":\"location\",\"polarity\":\"positive\",\"quote\":\"On rejoint le centre en un quart d'heure grâce au bus qui s'arrête devant la porte.\"}],\"summary_en\":\"The guest liked the many TV channels in several languages, the easy phone connection to the screen, and the bus stop at the door that reaches the centre in fifteen minutes.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 89,
+        "output": 225,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002661,
+    "latency_ms": 1872
+  }
+}

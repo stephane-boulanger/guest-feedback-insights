@@ -1,0 +1,26 @@
+{
+  "key": "e4156f587a7ca5048dc47c7a3c48efa5fe1f4e9b546ea9f85cb4d34c5864ffa0",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "hld-03",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:31:19.298Z",
+  "request_message": "<review>\nAuf meine Frage kam nur ein genervtes „Was denn noch?“. Und am Waschbecken klebte noch die Zahnpasta vom Vorgänger.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"staff_service\",\"polarity\":\"negative\",\"quote\":\"Auf meine Frage kam nur ein genervtes „Was denn noch?“.\"},{\"theme\":\"cleanliness\",\"polarity\":\"negative\",\"quote\":\"am Waschbecken klebte noch die Zahnpasta vom Vorgänger\"}],\"summary_en\":\"The guest reports an irritated, dismissive response from staff to a question and toothpaste left by the previous guest on the sink.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 73,
+        "output": 196,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.004678,
+    "latency_ms": 1998
+  }
+}

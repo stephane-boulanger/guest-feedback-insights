@@ -1,0 +1,26 @@
+{
+  "key": "e43d1b07bf1ea4b2a1466c19c258ea59416f58c8d4a72cfac807b9ec8b347dd6",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0012",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:18:53.409Z",
+  "request_message": "<review>\nThe pillows were soft but supportive, and the mattress was just firm enough. Overall, a thoroughly enjoyable stay.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"The pillows were soft but supportive, and the mattress was just firm enough.\"}],\"summary_en\":\"The guest found the pillows soft yet supportive and the mattress just firm enough, and enjoyed the stay overall.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 56,
+        "output": 138,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0000979,
+    "latency_ms": 1092
+  }
+}

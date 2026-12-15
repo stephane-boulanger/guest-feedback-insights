@@ -1,0 +1,26 @@
+{
+  "key": "4c4762ab2d0528ce4c6d40d8967ca02bb500511c70073ae38b37ba95222cea0e",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0134",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:19:39.941Z",
+  "request_message": "<review>\nPoints positifs : Le chauffage se règle facilement et chauffe vite. Un départ tardif nous a été accordé sans aucune difficulté.\nPoints négatifs : Nous avons découvert des punaises de lit dans le matelas, avec des piqûres sur tout le corps le matin. Notre vue donnait sur un mur en béton à deux mètres de la fenêtre. Un séjour en demi-teinte.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"mixed\",\"urgency\":\"high\",\"themes\":[{\"theme\":\"maintenance\",\"polarity\":\"positive\",\"quote\":\"Le chauffage se règle facilement et chauffe vite.\"},{\"theme\":\"check_in_out\",\"polarity\":\"positive\",\"quote\":\"Un départ tardif nous a été accordé sans aucune difficulté.\"},{\"theme\":\"safety\",\"polarity\":\"negative\",\"quote\":\"Nous avons découvert des punaises de lit dans le matelas, avec des piqûres sur tout le corps le matin.\"},{\"theme\":\"room_comfort\",\"polarity\":\"negative\",\"quote\":\"Notre vue donnait sur un mur en béton à deux mètres de la fenêtre.\"}],\"summary_en\":\"Guests found bed bugs in the mattress with bites all over their bodies in the morning, and their room view faced a concrete wall; heating and late check-out were fine.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 155,
+        "output": 315,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0001963,
+    "latency_ms": 1483
+  }
+}

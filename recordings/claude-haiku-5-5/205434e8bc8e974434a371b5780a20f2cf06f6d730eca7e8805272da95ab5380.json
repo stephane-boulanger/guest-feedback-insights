@@ -1,0 +1,26 @@
+{
+  "key": "205434e8bc8e974434a371b5780a20f2cf06f6d730eca7e8805272da95ab5380",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0255",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:20:24.041Z",
+  "request_message": "<review>\nJ'étais de passage pour un congrès qui durait toute la semaine. Le restaurant propose un menu du jour et une carte courte.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"neutral\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"food_beverage\",\"polarity\":\"neutral\",\"quote\":\"Le restaurant propose un menu du jour et une carte courte.\"}],\"summary_en\":\"The guest, staying for a week-long conference, notes that the restaurant offers a daily set menu and a short à la carte menu.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 59,
+        "output": 388,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0002232,
+    "latency_ms": 1915
+  }
+}

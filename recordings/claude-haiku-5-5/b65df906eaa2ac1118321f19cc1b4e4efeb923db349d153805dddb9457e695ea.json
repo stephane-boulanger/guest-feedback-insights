@@ -1,0 +1,26 @@
+{
+  "key": "b65df906eaa2ac1118321f19cc1b4e4efeb923db349d153805dddb9457e695ea",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0291",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:20:36.860Z",
+  "request_message": "<review>\nNous étions un groupe de six collègues réunis pour un séminaire. Le repas commandé en chambre est arrivé chaud, savoureux et joliment dressé.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"food_beverage\",\"polarity\":\"positive\",\"quote\":\"Le repas commandé en chambre est arrivé chaud, savoureux et joliment dressé.\"}],\"summary_en\":\"A group of six colleagues on a seminar reports that their room service meal arrived hot, tasty and nicely presented.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 71,
+        "output": 146,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00010339999999999999,
+    "latency_ms": 966
+  }
+}

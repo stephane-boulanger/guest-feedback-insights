@@ -1,0 +1,26 @@
+{
+  "key": "372140c0899132a73f29062a0e46c398193dc703c6d26256a5b2bf6715b0eca8",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0122",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:24:05.779Z",
+  "request_message": "<review>\nFui sola, un fin de semana para desconectar. No hay manera de dormir tranquilo: las picaduras de chinches nos han dejado la piel destrozada. No lo recomiendo. Gracias de antemano. [NAME]\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"negative\",\"urgency\":\"high\",\"themes\":[{\"theme\":\"safety\",\"polarity\":\"negative\",\"quote\":\"las picaduras de chinches nos han dejado la piel destrozada\"}],\"summary_en\":\"The guest reports bed bug bites that left their skin in bad condition and does not recommend the hotel.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 93,
+        "output": 128,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.001699,
+    "latency_ms": 1399
+  }
+}

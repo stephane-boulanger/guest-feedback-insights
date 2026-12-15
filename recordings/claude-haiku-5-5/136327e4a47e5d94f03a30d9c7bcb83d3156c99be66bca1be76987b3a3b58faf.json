@@ -1,0 +1,26 @@
+{
+  "key": "136327e4a47e5d94f03a30d9c7bcb83d3156c99be66bca1be76987b3a3b58faf",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0127",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:19:38.845Z",
+  "request_message": "<review>\nUnser Aufenthalt dauerte eine ganze Woche. Die Sauna war während unseres gesamten Aufenthalts gesperrt. Uns wurde ein nie gebuchtes Zimmer berechnet. Das ist Betrug, ich erstatte Anzeige und leite rechtliche Schritte ein. Auf jede Frage bekamen wir sofort eine kompetente Antwort. Der Kaffee am Morgen war richtig gut, das Rührei genau richtig.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"mixed\",\"urgency\":\"high\",\"themes\":[{\"theme\":\"facilities\",\"polarity\":\"negative\",\"quote\":\"Die Sauna war während unseres gesamten Aufenthalts gesperrt.\"},{\"theme\":\"value_billing\",\"polarity\":\"negative\",\"quote\":\"Uns wurde ein nie gebuchtes Zimmer berechnet.\"},{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"Auf jede Frage bekamen wir sofort eine kompetente Antwort.\"},{\"theme\":\"food_beverage\",\"polarity\":\"positive\",\"quote\":\"Der Kaffee am Morgen war richtig gut, das Rührei genau richtig.\"}],\"summary_en\":\"Guest reports the sauna was closed all stay and was charged for a room never booked, threatening legal action, but praised fast competent staff and good breakfast.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 184,
+        "output": 679,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0003812,
+    "latency_ms": 3607
+  }
+}

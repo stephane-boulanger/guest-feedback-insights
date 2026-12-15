@@ -1,0 +1,26 @@
+{
+  "key": "ed49682a3a6e72c1b04246cb404b44c4d6cfa2c3b3be325e6b03acb8ce18192c",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0029",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:19:00.111Z",
+  "request_message": "<review>\nGemessen an dem, was geboten wird, war der Preis mehr als fair.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"value_billing\",\"polarity\":\"positive\",\"quote\":\"Gemessen an dem, was geboten wird, war der Preis mehr als fair.\"}],\"summary_en\":\"The guest says the price was more than fair compared with what the hotel offers.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 42,
+        "output": 248,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0001515,
+    "latency_ms": 1542
+  }
+}

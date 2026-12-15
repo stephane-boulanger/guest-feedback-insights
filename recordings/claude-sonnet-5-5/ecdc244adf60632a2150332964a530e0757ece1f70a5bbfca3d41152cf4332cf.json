@@ -1,0 +1,26 @@
+{
+  "key": "ecdc244adf60632a2150332964a530e0757ece1f70a5bbfca3d41152cf4332cf",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0249",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:25:04.140Z",
+  "request_message": "<review>\nPoints positifs : Ça sentait le frais et le propre dès l'ouverture de la porte. Aucune mauvaise surprise sur la facture : tout était conforme à la réservation.\nPoints négatifs : Le concierge n'a pas su nous renseigner sur quoi que ce soit, il a simplement haussé les épaules. On nous a promis un technicien pour la serrure défectueuse, il n'est jamais venu. Réservation n° [BOOKING_REF]. Merci et bonne continuation, [NAME]\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"mixed\",\"urgency\":\"medium\",\"themes\":[{\"theme\":\"cleanliness\",\"polarity\":\"positive\",\"quote\":\"Ça sentait le frais et le propre dès l'ouverture de la porte.\"},{\"theme\":\"value_billing\",\"polarity\":\"positive\",\"quote\":\"Aucune mauvaise surprise sur la facture : tout était conforme à la réservation.\"},{\"theme\":\"staff_service\",\"polarity\":\"negative\",\"quote\":\"Le concierge n'a pas su nous renseigner sur quoi que ce soit, il a simplement haussé les épaules.\"},{\"theme\":\"maintenance\",\"polarity\":\"negative\",\"quote\":\"On nous a promis un technicien pour la serrure défectueuse, il n'est jamais venu.\"}],\"summary_en\":\"Guest found the room fresh and clean and the bill accurate, but the concierge was unhelpful and a promised technician never came to fix a faulty lock.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 190,
+        "output": 329,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.003903,
+    "latency_ms": 2789
+  }
+}

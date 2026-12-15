@@ -1,0 +1,26 @@
+{
+  "key": "3f97b02ad335906e4bc457b96c49be4ac02fe95c937d611818592c78bd228c50",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0219",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:29:05.494Z",
+  "request_message": "<review>\nI have stayed here twice this year. There is a buffet breakfast and a set menu at dinner.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"neutral\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"food_beverage\",\"polarity\":\"neutral\",\"quote\":\"There is a buffet breakfast and a set menu at dinner.\"}],\"summary_en\":\"A returning guest notes that the hotel offers a buffet breakfast and a set menu at dinner, without giving an opinion.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 45,
+        "output": 138,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.003406,
+    "latency_ms": 2399
+  }
+}

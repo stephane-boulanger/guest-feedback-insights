@@ -1,0 +1,26 @@
+{
+  "key": "d18ec88b9f538857aeb8e1714bce34d5b66110eddf89e0fb26b6b236a6fc2d1b",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "hld-49",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:26:57.279Z",
+  "request_message": "<review>\nBlackout curtains that actually do the job. Could have sworn it was still midnight at nine in the morning.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"Blackout curtains that actually do the job. Could have sworn it was still midnight at nine in the morning.\"}],\"summary_en\":\"The guest praised the effective blackout curtains, which kept the room dark well into the morning.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 48,
+        "output": 138,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.001709,
+    "latency_ms": 1092
+  }
+}

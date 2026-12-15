@@ -1,0 +1,26 @@
+{
+  "key": "9518c4a32060850f6d56733c2ae882287d542460629ded9d51756d9850fb4532",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0432",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:21:32.876Z",
+  "request_message": "<review>\nC'était notre première visite, fin octobre. Nous avons fini nos assiettes sans en laisser une miette. Réservation n° [BOOKING_REF]. Merci et bonne continuation, [NAME]\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"food_beverage\",\"polarity\":\"positive\",\"quote\":\"Nous avons fini nos assiettes sans en laisser une miette.\"}],\"summary_en\":\"On a first visit in late October, the guest says they finished their plates completely, which suggests they enjoyed the meal.\",\"confidence\":\"low\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 85,
+        "output": 408,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0002358,
+    "latency_ms": 2235
+  }
+}

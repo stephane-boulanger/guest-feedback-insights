@@ -1,0 +1,26 @@
+{
+  "key": "424b9f6d01df988c872f081b350803d6bdc2b6f2b7b3948536849e12ba06c27a",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0032",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:19:01.093Z",
+  "request_message": "<review>\nQuatre nuits avec mes parents, pour l'anniversaire de mariage de ces derniers. Les œufs étaient cuits à la demande et le café vraiment très bon. Mon fils avait oublié son doudou : Greta l'a retrouvé et nous l'a fait parvenir avec un petit mot. Tout s'est bien passé, nous sommes ravis. Mon numéro de réservation : [BOOKING_REF]. Cordialement, [NAME]\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"food_beverage\",\"polarity\":\"positive\",\"quote\":\"Les œufs étaient cuits à la demande et le café vraiment très bon.\"},{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"Greta l'a retrouvé et nous l'a fait parvenir avec un petit mot.\"}],\"summary_en\":\"Guest stayed four nights for a parents' anniversary, praising the made-to-order eggs and coffee and staff member Greta who returned a forgotten toy.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 173,
+        "output": 210,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0001456,
+    "latency_ms": 2004
+  }
+}

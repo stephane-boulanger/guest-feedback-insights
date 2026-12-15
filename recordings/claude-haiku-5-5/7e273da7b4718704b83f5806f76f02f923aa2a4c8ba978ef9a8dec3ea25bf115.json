@@ -1,0 +1,26 @@
+{
+  "key": "7e273da7b4718704b83f5806f76f02f923aa2a4c8ba978ef9a8dec3ea25bf115",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0404",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:21:21.199Z",
+  "request_message": "<review>\nNous avons réservé ce séjour à la dernière minute, pour un mariage chez des amis. Beaucoup de chaînes en plusieurs langues, et l'écran se connectait facilement à mon téléphone. Les oreillers étaient plats comme des crêpes.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"connectivity\",\"polarity\":\"positive\",\"quote\":\"l'écran se connectait facilement à mon téléphone\"},{\"theme\":\"room_comfort\",\"polarity\":\"negative\",\"quote\":\"Les oreillers étaient plats comme des crêpes.\"}],\"summary_en\":\"The guest booked last minute for a wedding, praised the TV's easy phone connection and many channels, and found the pillows flat.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 106,
+        "output": 180,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0001239,
+    "latency_ms": 1056
+  }
+}

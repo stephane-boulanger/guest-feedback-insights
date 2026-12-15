@@ -1,0 +1,26 @@
+{
+  "key": "fd07a87124b5a5a4dab7310796f95bd27975bac567f0d674dc4628e982453ef3",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "hld-50",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:26:57.497Z",
+  "request_message": "<review>\nEnfin un bassin où j’ai le temps de faire plus de trois brasses avant de toucher le bord ! Mon adresse pour le suivi est [EMAIL].\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"facilities\",\"polarity\":\"positive\",\"quote\":\"Enfin un bassin où j’ai le temps de faire plus de trois brasses avant de toucher le bord !\"}],\"summary_en\":\"The guest is pleased that the pool is large enough to swim more than a few strokes before reaching the edge.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 72,
+        "output": 146,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.001837,
+    "latency_ms": 1182
+  }
+}

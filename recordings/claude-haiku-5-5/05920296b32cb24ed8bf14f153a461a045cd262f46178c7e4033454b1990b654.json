@@ -1,0 +1,26 @@
+{
+  "key": "05920296b32cb24ed8bf14f153a461a045cd262f46178c7e4033454b1990b654",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "hld-07",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:21:45.015Z",
+  "request_message": "<review>\nLob für die Dusche! Der Thermostat hat die eingestellte Wassertemperatur aufs Grad genau gehalten.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"maintenance\",\"polarity\":\"positive\",\"quote\":\"Der Thermostat hat die eingestellte Wassertemperatur aufs Grad genau gehalten.\"}],\"summary_en\":\"The guest praises the shower, noting the thermostat kept the set water temperature exactly.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 60,
+        "output": 139,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0000988,
+    "latency_ms": 865
+  }
+}

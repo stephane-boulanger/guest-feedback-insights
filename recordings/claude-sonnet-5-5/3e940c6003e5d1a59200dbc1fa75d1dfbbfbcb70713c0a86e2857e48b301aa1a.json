@@ -1,0 +1,26 @@
+{
+  "key": "3e940c6003e5d1a59200dbc1fa75d1dfbbfbcb70713c0a86e2857e48b301aa1a",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0037",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:23:25.885Z",
+  "request_message": "<review>\nFür 190 € pro Nacht bekommt man hier erstaunlich viel.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"value_billing\",\"polarity\":\"positive\",\"quote\":\"Für 190 € pro Nacht bekommt man hier erstaunlich viel.\"}],\"summary_en\":\"The guest feels the hotel offers surprisingly good value for the nightly price.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 42,
+        "output": 128,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.001597,
+    "latency_ms": 1073
+  }
+}

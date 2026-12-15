@@ -1,0 +1,26 @@
+{
+  "key": "9973279a9c12243cc05f2fc6c42b23c818084451c5393144e4056b9d9a1bb866",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "hld-51",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:31:44.216Z",
+  "request_message": "<review>\nDer Herr an der Rezeption hat mich von oben herab behandelt. Sowas muss ich mir im Urlaub wirklich nicht geben.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"staff_service\",\"polarity\":\"negative\",\"quote\":\"Der Herr an der Rezeption hat mich von oben herab behandelt.\"}],\"summary_en\":\"The guest felt treated condescendingly by a male receptionist and found this unacceptable on holiday.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 66,
+        "output": 133,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00339,
+    "latency_ms": 2288
+  }
+}

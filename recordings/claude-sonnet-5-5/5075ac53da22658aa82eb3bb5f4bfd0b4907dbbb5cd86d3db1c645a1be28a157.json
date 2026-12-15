@@ -1,0 +1,26 @@
+{
+  "key": "5075ac53da22658aa82eb3bb5f4bfd0b4907dbbb5cd86d3db1c645a1be28a157",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0055",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:23:33.508Z",
+  "request_message": "<review>\nAlles im Zimmer funktionierte, von der Heizung bis zum Safe. Wir kommen sehr gerne wieder.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"maintenance\",\"polarity\":\"positive\",\"quote\":\"Alles im Zimmer funktionierte, von der Heizung bis zum Safe.\"}],\"summary_en\":\"The guest says everything in the room worked, from the heating to the safe, and would happily return.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 59,
+        "output": 131,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.001661,
+    "latency_ms": 1131
+  }
+}

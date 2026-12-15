@@ -1,0 +1,26 @@
+{
+  "key": "5e99d2ea306f3bf5bbdb364c3eb96ab84524b9330ae474e5276d622ce124fbbc",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0248",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:29:20.735Z",
+  "request_message": "<review>\nDas Rührei kam offenbar aus der Tüte, aber immerhin war der Toast schön trocken. Herzlichen Glückwunsch. Das war leider unser erster und letzter Aufenthalt.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"food_beverage\",\"polarity\":\"negative\",\"quote\":\"Das Rührei kam offenbar aus der Tüte, aber immerhin war der Toast schön trocken.\"}],\"summary_en\":\"The guest sarcastically criticises the breakfast, with powdered-seeming scrambled eggs and dry toast, and says they will not return.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 86,
+        "output": 158,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00397,
+    "latency_ms": 1627
+  }
+}

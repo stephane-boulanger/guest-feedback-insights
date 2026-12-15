@@ -1,0 +1,26 @@
+{
+  "key": "11ca9fa7c9343177cb6527861906fdf62cf3cb8e5f495c6c86e4f1d2b420abe4",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "hld-32",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:21:53.588Z",
+  "request_message": "<review>\nEn la piscina del hotel apenas se podía mover un brazo de tanta gente que había. Reserva n.º [BOOKING_REF]. Mi correo es [EMAIL].\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"facilities\",\"polarity\":\"negative\",\"quote\":\"En la piscina del hotel apenas se podía mover un brazo de tanta gente que había.\"}],\"summary_en\":\"The guest reports the hotel pool was so crowded that they could barely move.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 75,
+        "output": 127,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0000943,
+    "latency_ms": 945
+  }
+}

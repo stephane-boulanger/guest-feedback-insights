@@ -1,0 +1,26 @@
+{
+  "key": "c0e4ae53d1b2872d4a2720447125f142529a7ca8f66d6ae6a3a75c3ff506fa06",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0357",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:21:04.868Z",
+  "request_message": "<review>\nOn rejoint le centre en un quart d'heure grâce au bus qui s'arrête devant la porte. Pas une once d'amabilité de la part de l'équipe, jamais un sourire. Les verres de la salle de bains avaient encore des traces de rouge à lèvres. Des points forts, des points faibles : à chacun de se faire son avis.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"location\",\"polarity\":\"positive\",\"quote\":\"On rejoint le centre en un quart d'heure grâce au bus qui s'arrête devant la porte.\"},{\"theme\":\"staff_service\",\"polarity\":\"negative\",\"quote\":\"Pas une once d'amabilité de la part de l'équipe, jamais un sourire.\"},{\"theme\":\"cleanliness\",\"polarity\":\"negative\",\"quote\":\"Les verres de la salle de bains avaient encore des traces de rouge à lèvres.\"}],\"summary_en\":\"The guest says a bus stop outside the hotel gives a quick trip to the centre, but found the staff unfriendly and the bathroom glasses still marked with lipstick.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 131,
+        "output": 552,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00031240000000000006,
+    "latency_ms": 2880
+  }
+}

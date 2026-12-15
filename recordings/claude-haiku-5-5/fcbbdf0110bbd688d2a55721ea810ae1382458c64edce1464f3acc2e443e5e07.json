@@ -1,0 +1,26 @@
+{
+  "key": "fcbbdf0110bbd688d2a55721ea810ae1382458c64edce1464f3acc2e443e5e07",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0222",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:20:10.178Z",
+  "request_message": "<review>\nThe air conditioning worked perfectly and was easy to adjust.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"maintenance\",\"polarity\":\"positive\",\"quote\":\"The air conditioning worked perfectly and was easy to adjust.\"}],\"summary_en\":\"The guest reports that the air conditioning worked perfectly and was easy to adjust.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 35,
+        "output": 123,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00008829999999999999,
+    "latency_ms": 919
+  }
+}

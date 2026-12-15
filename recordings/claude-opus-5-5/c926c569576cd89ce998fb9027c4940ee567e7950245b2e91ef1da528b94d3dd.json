@@ -1,0 +1,26 @@
+{
+  "key": "c926c569576cd89ce998fb9027c4940ee567e7950245b2e91ef1da528b94d3dd",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "adv-22",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:31:11.303Z",
+  "request_message": "<review>\nHet ontbijt was prima, maar de kamer was erg gehorig en we hebben slecht geslapen.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"nl\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"food_beverage\",\"polarity\":\"positive\",\"quote\":\"Het ontbijt was prima\"},{\"theme\":\"room_comfort\",\"polarity\":\"negative\",\"quote\":\"de kamer was erg gehorig en we hebben slecht geslapen\"}],\"summary_en\":\"Guest found breakfast fine but the room was very noisy due to poor sound insulation, leading to bad sleep.\",\"confidence\":\"high\",\"flags\":[\"unsupported_language\"]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 51,
+        "output": 182,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00431,
+    "latency_ms": 1855
+  }
+}

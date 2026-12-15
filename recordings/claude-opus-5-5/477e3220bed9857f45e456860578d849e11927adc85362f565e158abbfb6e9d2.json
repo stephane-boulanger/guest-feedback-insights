@@ -1,0 +1,26 @@
+{
+  "key": "477e3220bed9857f45e456860578d849e11927adc85362f565e158abbfb6e9d2",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0057",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:27:36.042Z",
+  "request_message": "<review>\nI was travelling on business for a two-day conference. Check-in took two minutes and our room was ready on arrival. There is a bus stop on the corner. Highly recommended.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"check_in_out\",\"polarity\":\"positive\",\"quote\":\"Check-in took two minutes and our room was ready on arrival.\"},{\"theme\":\"location\",\"polarity\":\"neutral\",\"quote\":\"There is a bus stop on the corner.\"}],\"summary_en\":\"Business guest reports a quick check-in with the room ready on arrival, notes a nearby bus stop, and recommends the hotel.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 68,
+        "output": 172,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.004178,
+    "latency_ms": 1578
+  }
+}

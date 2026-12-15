@@ -1,0 +1,26 @@
+{
+  "key": "cb3b0950e3bfd0cd60c23750ad9ffa6af7f3aef87f284cc11674b49a881c83bd",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0366",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:25:58.225Z",
+  "request_message": "<review>\nTomás sighed and rolled their eyes when we asked for a small favour. Our window looked straight onto a brick wall. The towels were bright white and smelled of fresh laundry.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"staff_service\",\"polarity\":\"negative\",\"quote\":\"Tomás sighed and rolled their eyes when we asked for a small favour.\"},{\"theme\":\"room_comfort\",\"polarity\":\"negative\",\"quote\":\"Our window looked straight onto a brick wall.\"},{\"theme\":\"cleanliness\",\"polarity\":\"positive\",\"quote\":\"The towels were bright white and smelled of fresh laundry.\"}],\"summary_en\":\"A staff member reacted dismissively to a small request and the window faced a brick wall, but the towels were spotless and fresh.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 73,
+        "output": 224,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002619,
+    "latency_ms": 2415
+  }
+}

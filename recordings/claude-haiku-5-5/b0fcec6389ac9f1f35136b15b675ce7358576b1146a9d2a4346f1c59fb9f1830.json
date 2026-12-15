@@ -1,0 +1,26 @@
+{
+  "key": "b0fcec6389ac9f1f35136b15b675ce7358576b1146a9d2a4346f1c59fb9f1830",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0259",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:20:26.045Z",
+  "request_message": "<review>\nWir sind mit den Kindern über das verlängerte Wochenende gekommen. Während unseres Aufenthalts ist uns nichts abhandengekommen. Das Viertel ist lebendig, mit vielen kleinen Läden und Cafés. Von uns eine klare Empfehlung.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"location\",\"polarity\":\"positive\",\"quote\":\"Das Viertel ist lebendig, mit vielen kleinen Läden und Cafés.\"}],\"summary_en\":\"The guest with children recommends the hotel, praising the lively neighbourhood with many small shops and cafés and reporting nothing was lost.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 116,
+        "output": 147,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00010839999999999999,
+    "latency_ms": 1697
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "key": "3077b7557db707e7824e4edb9e89e2cc10a8125d9dcbe2b59fc0ced3b4b6e201",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0046",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:27:29.732Z",
+  "request_message": "<review>\nJ'ai repoussé mon assiette après deux bouchées.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"food_beverage\",\"polarity\":\"negative\",\"quote\":\"J'ai repoussé mon assiette après deux bouchées.\"}],\"summary_en\":\"The guest pushed their plate away after two bites, implying the meal was poor.\",\"confidence\":\"low\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 35,
+        "output": 122,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.003046,
+    "latency_ms": 1329
+  }
+}

@@ -2,20 +2,17 @@
 //
 //   npm run eval                       replay the default model and effort, write docs/eval-report.md
 //   npm run eval -- --strict           exit 1 when a threshold is missed or recordings are missing
-//   npm run eval -- --model claude-haiku-5-5 --effort low --report out/eval-haiku.md
+//   npm run eval -- --model claude-sonnet-5-5 --effort low --report out/eval-sonnet.md
 //
 // No network, no key: LLM results come from recordings/ (see scripts/classify.ts).
 
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 import { parseArgs } from "node:util";
-import { baselineResult } from "../src/baseline/result.ts";
 import type { LabelRecord, ReviewRecord } from "../src/data/types.ts";
-import { buildChecks, renderMarkdown, systemMetrics, type EvalReport } from "../src/evals/report.ts";
-import { costAndLatency, firstAttemptRejections, queueRate } from "../src/evals/metrics.ts";
-import { DEFAULT_EFFORT, DEFAULT_MODEL, ReplayClient, type Effort, type Recording } from "../src/pipeline/model.ts";
-import { PROMPT_VERSION } from "../src/pipeline/prompt.ts";
-import { runPipeline } from "../src/pipeline/run.ts";
+import { evaluate, readJsonl } from "../src/evals/evaluate.ts";
+import { renderMarkdown } from "../src/evals/report.ts";
+import { DEFAULT_EFFORT, DEFAULT_MODEL, type Effort } from "../src/pipeline/model.ts";
 
 const { values } = parseArgs({
   options: {
@@ -28,56 +25,10 @@ const { values } = parseArgs({
   },
 });
 
-const readJsonl = <T>(path: string): T[] =>
-  readFileSync(path, "utf8").trim().split("\n").filter(Boolean).map((l) => JSON.parse(l) as T);
 const reviews = readJsonl<ReviewRecord>("data/reviews.jsonl");
 const labels = readJsonl<LabelRecord>("data/labels.jsonl");
-
-/** Every personal-data string of the labels searched in every recorded request: the leak check on what was sent. */
-function scanRecordings(dir: string, model: string): { found: number; files: number } | null {
-  const path = `${dir}/${model}`;
-  if (!existsSync(path)) return null;
-  const pii = [...new Set(labels.flatMap((l) => l.pii))];
-  let found = 0;
-  let files = 0;
-  for (const file of readdirSync(path).filter((f) => f.endsWith(".json"))) {
-    files++;
-    const recording = JSON.parse(readFileSync(`${path}/${file}`, "utf8")) as Recording;
-    found += pii.filter((p) => recording.request_message.includes(p)).length;
-  }
-  return { found, files };
-}
-
-const baseline = new Map(reviews.map((r) => [r.id, baselineResult(r)]));
-const effort = values.effort as Effort;
-const replay = await runPipeline(reviews, { client: new ReplayClient(values.recordings, values.model, effort) }, 8);
-const llmAvailable = replay.missingRecordings.length === 0 && replay.stopped === null;
-const llm = new Map(replay.results.map((r) => [r.id, r]));
-const piiScan = scanRecordings(values.recordings, values.model);
-
-const baselineMetrics = systemMetrics("keyword baseline", baseline, labels);
-const llmMetrics = llmAvailable ? systemMetrics(`${values.model} (${effort})`, llm, labels) : null;
-const standardIds = new Set(labels.filter((l) => l.split === "standard").map((l) => l.id));
-const queueReasons: Record<string, number> = {};
-for (const r of replay.results) for (const q of r.queue_reasons) queueReasons[q] = (queueReasons[q] ?? 0) + 1;
-
-const report: EvalReport = {
-  model: llmAvailable ? values.model : null,
-  effort: llmAvailable ? effort : null,
-  prompt_version: PROMPT_VERSION,
-  llm_available: llmAvailable,
-  llm_missing_recordings: replay.missingRecordings,
-  checks: llmMetrics ? buildChecks(llmMetrics, baselineMetrics, llm, labels, piiScan) : [],
-  llm: llmMetrics,
-  baseline: baselineMetrics,
-  operations: {
-    cost: llmAvailable ? costAndLatency(replay.results) : null,
-    queue_rate_standard: llmAvailable ? queueRate(replay.results.filter((r) => standardIds.has(r.id))) : null,
-    queue_reasons: queueReasons,
-    first_attempt_rejections: llmAvailable ? firstAttemptRejections(replay.results) : null,
-    pii_in_recorded_requests: piiScan,
-  },
-};
+const { report } = await evaluate({ model: values.model, effort: values.effort as Effort, recordings: values.recordings, reviews, labels });
+const llmAvailable = report.llm_available;
 
 for (const [path, content] of [
   [values.report, renderMarkdown(report)],
@@ -92,7 +43,7 @@ console.log(
   llmAvailable
     ? `${report.checks.length} checks: ${report.checks.filter((c) => c.pass).length} pass, ${misses.length} miss, ` +
         `${report.checks.filter((c) => c.pass === null).length} not evaluable. Report: ${values.report}`
-    : `LLM results not available (${replay.missingRecordings.length} reviews without recordings); baseline only. Report: ${values.report}`,
+    : `LLM results not available (${report.llm_missing_recordings.length} reviews without recordings); baseline only. Report: ${values.report}`,
 );
 for (const m of misses) console.log(`  miss: ${m.metric}: ${m.value === null ? "n/a" : m.value.toFixed(3)} (${m.threshold})`);
 if (values.strict && (!llmAvailable || misses.length > 0)) process.exit(1);

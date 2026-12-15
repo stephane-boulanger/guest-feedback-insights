@@ -1,0 +1,26 @@
+{
+  "key": "5504c2ce6fea14bd0a44923e8ce1d800c3153eb8818fd773670e122c42863033",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0041",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:19:03.589Z",
+  "request_message": "<review>\nPros: Not a single hair, stain or crumb to be found anywhere in the room.\nCons: Local taxes and extras more than doubled the advertised rate. A stay with real ups and downs.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"cleanliness\",\"polarity\":\"positive\",\"quote\":\"Not a single hair, stain or crumb to be found anywhere in the room.\"},{\"theme\":\"value_billing\",\"polarity\":\"negative\",\"quote\":\"Local taxes and extras more than doubled the advertised rate.\"}],\"summary_en\":\"Guest found the room spotlessly clean but says local taxes and extras more than doubled the advertised rate.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 78,
+        "output": 179,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00012059999999999999,
+    "latency_ms": 1001
+  }
+}

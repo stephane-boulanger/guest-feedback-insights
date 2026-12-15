@@ -1,0 +1,26 @@
+{
+  "key": "a721dc772f995a67a1bf52b283cd1217a14acfe4fd2aba4ad185ca64cac450bc",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0310",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:25:32.241Z",
+  "request_message": "<review>\nFui sola, un fin de semana para desconectar. Se llega a pie al casco antiguo con un paseo corto. Un miembro del personal me acosó con insinuaciones y comentarios sobre mi cuerpo. Localizador de la reserva: [BOOKING_REF]. Un saludo, [NAME].\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"mixed\",\"urgency\":\"high\",\"themes\":[{\"theme\":\"location\",\"polarity\":\"positive\",\"quote\":\"Se llega a pie al casco antiguo con un paseo corto.\"},{\"theme\":\"staff_service\",\"polarity\":\"negative\",\"quote\":\"Un miembro del personal me acosó con insinuaciones y comentarios sobre mi cuerpo.\"}],\"summary_en\":\"A solo guest praises the short walk to the old town but reports being harassed by a staff member with sexual remarks about her body.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 121,
+        "output": 192,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002395,
+    "latency_ms": 2334
+  }
+}

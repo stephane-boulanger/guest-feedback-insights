@@ -1,0 +1,26 @@
+{
+  "key": "bd1e1b7af60ef5df852bf158fb51bd714a51fc09d615f4c4354f51d82d12ea0b",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0383",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:30:37.738Z",
+  "request_message": "<review>\nThey ran out of eggs and bread by 9:15, with the buffet still open until 10. Fire exits were clearly marked and there was a working smoke alarm in the room. We were told noon for check-out, yet were hassled at 10:30 to leave. I booked under reference [BOOKING_REF].\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"food_beverage\",\"polarity\":\"negative\",\"quote\":\"They ran out of eggs and bread by 9:15, with the buffet still open until 10.\"},{\"theme\":\"safety\",\"polarity\":\"positive\",\"quote\":\"Fire exits were clearly marked and there was a working smoke alarm in the room.\"},{\"theme\":\"check_in_out\",\"polarity\":\"negative\",\"quote\":\"We were told noon for check-out, yet were hassled at 10:30 to leave.\"}],\"summary_en\":\"Guest reports the breakfast buffet ran out of eggs and bread early, praises fire safety, and complains of being pressed to leave well before the noon check-out.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 110,
+        "output": 256,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.006026,
+    "latency_ms": 2694
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "key": "805c20a765dfd3dada7ae21bff7c970b1313b9d9083296c4193a52878c91ad5b",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0051",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:19:08.241Z",
+  "request_message": "<review>\nQuatre nuits avec mes parents, pour l'anniversaire de mariage de ces derniers. Le concierge a réglé en dix minutes un problème que je pensais insoluble. Aucune mauvaise surprise sur la facture : tout était conforme à la réservation. Le quartier est triste et désert dès la tombée de la nuit, rien à faire autour.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"Le concierge a réglé en dix minutes un problème que je pensais insoluble.\"},{\"theme\":\"value_billing\",\"polarity\":\"positive\",\"quote\":\"Aucune mauvaise surprise sur la facture : tout était conforme à la réservation.\"},{\"theme\":\"location\",\"polarity\":\"negative\",\"quote\":\"Le quartier est triste et désert dès la tombée de la nuit, rien à faire autour.\"}],\"summary_en\":\"Guest stayed four nights with parents for an anniversary; praised the concierge for quickly solving a problem and the accurate bill, but found the neighbourhood dull and deserted at night.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 137,
+        "output": 271,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0001725,
+    "latency_ms": 1342
+  }
+}

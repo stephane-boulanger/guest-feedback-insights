@@ -1,0 +1,26 @@
+{
+  "key": "b4fd5ac108b3bed4a722ee6985f3aba10f1de52227c9bf72627fddfd0521571e",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0404",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:30:47.958Z",
+  "request_message": "<review>\nNous avons réservé ce séjour à la dernière minute, pour un mariage chez des amis. Beaucoup de chaînes en plusieurs langues, et l'écran se connectait facilement à mon téléphone. Les oreillers étaient plats comme des crêpes.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"connectivity\",\"polarity\":\"positive\",\"quote\":\"Beaucoup de chaînes en plusieurs langues, et l'écran se connectait facilement à mon téléphone.\"},{\"theme\":\"room_comfort\",\"polarity\":\"negative\",\"quote\":\"Les oreillers étaient plats comme des crêpes.\"}],\"summary_en\":\"Guest praised the TV's many multilingual channels and easy phone connection but found the pillows very flat.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 106,
+        "output": 194,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00477,
+    "latency_ms": 1891
+  }
+}

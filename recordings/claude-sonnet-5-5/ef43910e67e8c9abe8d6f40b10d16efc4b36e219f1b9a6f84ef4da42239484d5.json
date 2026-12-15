@@ -1,0 +1,26 @@
+{
+  "key": "ef43910e67e8c9abe8d6f40b10d16efc4b36e219f1b9a6f84ef4da42239484d5",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0420",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:26:20.062Z",
+  "request_message": "<review>\nFui sola, un fin de semana para desconectar. Limpieza de diez.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"cleanliness\",\"polarity\":\"positive\",\"quote\":\"Limpieza de diez.\"}],\"summary_en\":\"The guest stayed alone for a weekend getaway and praised the excellent cleanliness.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 41,
+        "output": 114,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.001455,
+    "latency_ms": 1490
+  }
+}

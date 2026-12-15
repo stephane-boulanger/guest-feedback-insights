@@ -1,0 +1,26 @@
+{
+  "key": "a6a4646d79d06bdc194881ae05af8d5856d362f51946c4d59ab88a179f81a72c",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0293",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:29:44.924Z",
+  "request_message": "<review>\nA member of staff made unwanted advances and kept touching my arm after I had asked them to stop. The curtains let in the streetlight, so it was never properly dark. Not a single hold-up from arrival to departure. A stay with real ups and downs. My booking reference was [BOOKING_REF].\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"mixed\",\"urgency\":\"high\",\"themes\":[{\"theme\":\"staff_service\",\"polarity\":\"negative\",\"quote\":\"A member of staff made unwanted advances and kept touching my arm after I had asked them to stop.\"},{\"theme\":\"room_comfort\",\"polarity\":\"negative\",\"quote\":\"The curtains let in the streetlight, so it was never properly dark.\"},{\"theme\":\"check_in_out\",\"polarity\":\"positive\",\"quote\":\"Not a single hold-up from arrival to departure.\"}],\"summary_en\":\"Guest reports harassment by a staff member who kept touching their arm, curtains letting in streetlight, but a smooth arrival and departure.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 108,
+        "output": 238,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.005658,
+    "latency_ms": 3013
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "key": "e08a4d3fc156d8556a6a387d51482c1de7b331375f8081308add76cd1ffcb580",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0211",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:20:08.286Z",
+  "request_message": "<review>\nSéjour professionnel de deux nuits en milieu de semaine. Quelqu'un est entré dans notre chambre en pleine nuit avec une clé, nous nous sommes réveillés face à un inconnu. Jan m'a répondu d'un ton franchement désagréable alors que je posais une simple question. Nous ne reviendrons jamais.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"negative\",\"urgency\":\"high\",\"themes\":[{\"theme\":\"safety\",\"polarity\":\"negative\",\"quote\":\"Quelqu'un est entré dans notre chambre en pleine nuit avec une clé\"},{\"theme\":\"staff_service\",\"polarity\":\"negative\",\"quote\":\"m'a répondu d'un ton franchement désagréable\"}],\"summary_en\":\"A business guest reports that someone entered their room at night with a key, and that a staff member answered their simple question in a very unpleasant tone.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 132,
+        "output": 502,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0002875,
+    "latency_ms": 3149
+  }
+}

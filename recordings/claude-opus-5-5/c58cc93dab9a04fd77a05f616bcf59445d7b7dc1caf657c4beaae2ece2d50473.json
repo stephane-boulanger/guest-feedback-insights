@@ -1,0 +1,26 @@
+{
+  "key": "c58cc93dab9a04fd77a05f616bcf59445d7b7dc1caf657c4beaae2ece2d50473",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0053",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:27:34.478Z",
+  "request_message": "<review>\nBeim Frühstück gab es nichts, was man vermisst hätte. Der Blick vom Balkon über die Dächer war ein echtes Highlight. Reibungslos war bei der Ankunft wirklich nichts. An der Sauberkeit gab es nichts, aber auch gar nichts auszusetzen. Alles in allem ein gemischtes Bild. Herzliche Grüße aus dem Urlaub, [NAME]\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"food_beverage\",\"polarity\":\"positive\",\"quote\":\"Beim Frühstück gab es nichts, was man vermisst hätte.\"},{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"Der Blick vom Balkon über die Dächer war ein echtes Highlight.\"},{\"theme\":\"check_in_out\",\"polarity\":\"negative\",\"quote\":\"Reibungslos war bei der Ankunft wirklich nichts.\"},{\"theme\":\"cleanliness\",\"polarity\":\"positive\",\"quote\":\"An der Sauberkeit gab es nichts, aber auch gar nichts auszusetzen.\"}],\"summary_en\":\"Guest praised the complete breakfast, the balcony view over the rooftops and the cleanliness, but found the arrival process anything but smooth.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 163,
+        "output": 306,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.007238,
+    "latency_ms": 2476
+  }
+}

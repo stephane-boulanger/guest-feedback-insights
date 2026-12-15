@@ -1,0 +1,26 @@
+{
+  "key": "8e11c5e5a634d2480d355f33a64e3ed434356767eb6593e5e3d91e88eb8e3c39",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0378",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:30:34.209Z",
+  "request_message": "<review>\nLa habitación olía a limpio y no vimos ni una mota de polvo. La cama era comodísima y dormí de un tirón todas las noches. Un miembro del personal me acosó con insinuaciones y comentarios sobre mi cuerpo.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"mixed\",\"urgency\":\"high\",\"themes\":[{\"theme\":\"cleanliness\",\"polarity\":\"positive\",\"quote\":\"La habitación olía a limpio y no vimos ni una mota de polvo.\"},{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"La cama era comodísima y dormí de un tirón todas las noches.\"},{\"theme\":\"staff_service\",\"polarity\":\"negative\",\"quote\":\"Un miembro del personal me acosó con insinuaciones y comentarios sobre mi cuerpo.\"}],\"summary_en\":\"Guest praises the clean room and very comfortable bed but reports being sexually harassed by a staff member with comments about their body.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 97,
+        "output": 248,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.005814,
+    "latency_ms": 2208
+  }
+}

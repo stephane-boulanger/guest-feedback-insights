@@ -1,0 +1,26 @@
+{
+  "key": "5595b5e6bdc9483aea6ba65657183861a84728a069895f29930c0bad3f06ed8c",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0431",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:26:24.659Z",
+  "request_message": "<review>\nNot a single hair, stain or crumb to be found anywhere in the room. Our questions were answered with real knowledge and warmth.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"cleanliness\",\"polarity\":\"positive\",\"quote\":\"Not a single hair, stain or crumb to be found anywhere in the room.\"},{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"Our questions were answered with real knowledge and warmth.\"}],\"summary_en\":\"The guest found the room spotless and the staff knowledgeable and warm when answering questions.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 56,
+        "output": 170,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002045,
+    "latency_ms": 1380
+  }
+}

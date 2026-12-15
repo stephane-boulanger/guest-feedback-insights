@@ -1,0 +1,26 @@
+{
+  "key": "1e01f45624bfc679ab83df79c4361e748dac907e2204643cfe83d597454c25a7",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0275",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:29:35.486Z",
+  "request_message": "<review>\nUne nuit sans le moindre bruit et à la bonne température : exactement ce qu'il me fallait. La plage est à cinq minutes à pied, difficile de faire mieux. Un séjour réussi, merci à tous.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"Une nuit sans le moindre bruit et à la bonne température\"},{\"theme\":\"location\",\"polarity\":\"positive\",\"quote\":\"La plage est à cinq minutes à pied, difficile de faire mieux.\"}],\"summary_en\":\"The guest enjoyed a quiet night at a comfortable temperature and praised the location five minutes' walk from the beach.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 90,
+        "output": 184,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.004506,
+    "latency_ms": 1741
+  }
+}

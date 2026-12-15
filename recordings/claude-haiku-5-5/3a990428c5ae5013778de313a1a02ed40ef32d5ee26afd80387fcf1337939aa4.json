@@ -1,0 +1,26 @@
+{
+  "key": "3a990428c5ae5013778de313a1a02ed40ef32d5ee26afd80387fcf1337939aa4",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0266",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:20:28.482Z",
+  "request_message": "<review>\nThere are bus stops right outside and a direct line to the airport. Immaculate throughout, right down to the corridors and the lobby floor. Not once did I tire of the evening menu; everything was full of flavour. I could work all afternoon on my laptop without a hiccup.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"location\",\"polarity\":\"positive\",\"quote\":\"There are bus stops right outside and a direct line to the airport.\"},{\"theme\":\"cleanliness\",\"polarity\":\"positive\",\"quote\":\"Immaculate throughout, right down to the corridors and the lobby floor.\"},{\"theme\":\"food_beverage\",\"polarity\":\"positive\",\"quote\":\"Not once did I tire of the evening menu; everything was full of flavour.\"},{\"theme\":\"connectivity\",\"polarity\":\"positive\",\"quote\":\"I could work all afternoon on my laptop without a hiccup.\"}],\"summary_en\":\"Guest praises the transport links, the immaculate cleanliness, the flavourful evening menu and the reliable connection for laptop work.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 100,
+        "output": 275,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0001708,
+    "latency_ms": 1403
+  }
+}

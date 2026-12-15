@@ -1,0 +1,26 @@
+{
+  "key": "e6dc33aa8802be660998f4774c349bbc3218836a7ad190c32d696ca9201e3401",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0287",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:29:41.131Z",
+  "request_message": "<review>\nWe were celebrating our anniversary with a short break. Not exactly welcoming: a cold, indifferent attitude from everyone we met. We won't be coming back.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"staff_service\",\"polarity\":\"negative\",\"quote\":\"a cold, indifferent attitude from everyone we met\"}],\"summary_en\":\"Guests on an anniversary break found the staff cold and indifferent and say they will not return.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 66,
+        "output": 121,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00315,
+    "latency_ms": 1270
+  }
+}

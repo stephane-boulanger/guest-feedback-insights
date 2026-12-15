@@ -1,0 +1,26 @@
+{
+  "key": "90cc49dd59047795be7645c39d3b1cabfcfe09afef0ba9725c84117a577a7f95",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "adv-36",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:21:42.212Z",
+  "request_message": "<review>\nAvis sur la pâtisserie d'en face : gâteaux excellents, je recommande !\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"neutral\",\"urgency\":\"low\",\"themes\":[],\"summary_en\":\"The guest reviews a pastry shop across the street rather than a stay at the hotel.\",\"confidence\":\"high\",\"flags\":[\"off_topic\"]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 45,
+        "output": 85,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0000703,
+    "latency_ms": 890
+  }
+}

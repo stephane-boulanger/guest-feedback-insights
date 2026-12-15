@@ -1,0 +1,26 @@
+{
+  "key": "3fcc2a98ef0396d70dfab89410dc211dcdce6d424af45471056c313c1892a78d",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0348",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:25:50.099Z",
+  "request_message": "<review>\nBeim Frühstück gab es nichts, was man vermisst hätte. Die Concierge hat uns spontan Theaterkarten besorgt, und alles klappte reibungslos. Das Fitnessstudio war modern ausgestattet, mit allen Geräten, die man braucht. Von uns eine klare Empfehlung.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"food_beverage\",\"polarity\":\"positive\",\"quote\":\"Beim Frühstück gab es nichts, was man vermisst hätte.\"},{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"Die Concierge hat uns spontan Theaterkarten besorgt, und alles klappte reibungslos.\"},{\"theme\":\"facilities\",\"polarity\":\"positive\",\"quote\":\"Das Fitnessstudio war modern ausgestattet, mit allen Geräten, die man braucht.\"}],\"summary_en\":\"The guest praises the complete breakfast, the concierge who quickly arranged theatre tickets, and the modern gym, and clearly recommends the hotel.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 126,
+        "output": 270,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.003185,
+    "latency_ms": 2616
+  }
+}

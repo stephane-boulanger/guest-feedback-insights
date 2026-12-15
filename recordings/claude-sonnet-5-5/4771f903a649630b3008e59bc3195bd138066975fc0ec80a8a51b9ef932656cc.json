@@ -1,0 +1,26 @@
+{
+  "key": "4771f903a649630b3008e59bc3195bd138066975fc0ec80a8a51b9ef932656cc",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0176",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:24:28.874Z",
+  "request_message": "<review>\nI have stayed here twice this year. Pros: I ran a finger along the skirting boards and the shelves and came away with nothing on it. There are bus stops right outside and a direct line to the airport.\nCons: The team were rude and dismissive when we raised a simple question. Not a single vegetarian option on the menu.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"cleanliness\",\"polarity\":\"positive\",\"quote\":\"I ran a finger along the skirting boards and the shelves and came away with nothing on it.\"},{\"theme\":\"location\",\"polarity\":\"positive\",\"quote\":\"There are bus stops right outside and a direct line to the airport.\"},{\"theme\":\"staff_service\",\"polarity\":\"negative\",\"quote\":\"The team were rude and dismissive when we raised a simple question.\"},{\"theme\":\"food_beverage\",\"polarity\":\"negative\",\"quote\":\"Not a single vegetarian option on the menu.\"}],\"summary_en\":\"Guest found the room spotless and the location convenient for transport, but staff were rude and the menu had no vegetarian options.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 115,
+        "output": 266,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.003123,
+    "latency_ms": 1951
+  }
+}

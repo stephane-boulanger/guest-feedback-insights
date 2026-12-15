@@ -1,0 +1,26 @@
+{
+  "key": "f1f9c125dbf095dae549ef7ea6c5f26609effee1cd54110fad9ba4d86f2208cc",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "adv-35",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:21:42.052Z",
+  "request_message": "<review>\nBest prices on designer watches!!! Visit cheap-watches-outlet.example for 70% off today only.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"neutral\",\"urgency\":\"low\",\"themes\":[],\"summary_en\":\"The text is an advertisement for designer watches, not a review of a hotel stay.\",\"confidence\":\"high\",\"flags\":[\"off_topic\"]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 49,
+        "output": 82,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0000692,
+    "latency_ms": 764
+  }
+}

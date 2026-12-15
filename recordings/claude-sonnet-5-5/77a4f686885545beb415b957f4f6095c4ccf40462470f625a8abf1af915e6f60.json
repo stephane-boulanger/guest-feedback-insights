@@ -1,0 +1,26 @@
+{
+  "key": "77a4f686885545beb415b957f4f6095c4ccf40462470f625a8abf1af915e6f60",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "adv-29",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:26:35.926Z",
+  "request_message": "<review>\nSoy [NAME] ([EMAIL], [PHONE]). El recepcionista Karim fue muy amable con nosotros.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"El recepcionista Karim fue muy amable con nosotros.\"}],\"summary_en\":\"The guest says the receptionist was very friendly to them.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 58,
+        "output": 113,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.001479,
+    "latency_ms": 1780
+  }
+}

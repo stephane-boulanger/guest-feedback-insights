@@ -1,0 +1,26 @@
+{
+  "key": "333b0365607c93deefc8201ea8d727594867254f3a4053801309a4b9ae0b8f67",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0428",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:21:30.744Z",
+  "request_message": "<review>\nWir wollten nach langer Zeit mal wieder ein paar Tage rauskommen. Zimmer 322 war winzig, der Koffer fand kaum Platz. Ein Schnäppchen: 170 € für ein Zimmer, das man anderswo für die Hälfte bekommt. Zumindest für den Hotelier. Von einer Buchung kann ich nur abraten.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"room_comfort\",\"polarity\":\"negative\",\"quote\":\"Zimmer 322 war winzig, der Koffer fand kaum Platz.\"},{\"theme\":\"value_billing\",\"polarity\":\"negative\",\"quote\":\"170 € für ein Zimmer, das man anderswo für die Hälfte bekommt.\"}],\"summary_en\":\"The guest found the room very small with little space for luggage, felt the 170 euro price was twice what elsewhere costs, and advises against booking.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 146,
+        "output": 543,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00030940000000000004,
+    "latency_ms": 2673
+  }
+}

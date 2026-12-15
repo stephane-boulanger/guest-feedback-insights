@@ -1,0 +1,26 @@
+{
+  "key": "50b03df16586e85f723f773b4d747ef3b6e9edb37b9dd2de09c65608e4ecf7fd",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0033",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:19:01.643Z",
+  "request_message": "<review>\nNous étions un groupe de six collègues réunis pour un séminaire. Rien de fluide à l'arrivée : une file interminable et une heure perdue avant d'obtenir la chambre. Aucune mauvaise surprise sur la facture : tout était conforme à la réservation.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"check_in_out\",\"polarity\":\"negative\",\"quote\":\"une file interminable et une heure perdue avant d'obtenir la chambre\"},{\"theme\":\"value_billing\",\"polarity\":\"positive\",\"quote\":\"Aucune mauvaise surprise sur la facture : tout était conforme à la réservation\"}],\"summary_en\":\"A group of six colleagues on a seminar stay faced a long check-in queue and an hour's wait for their room, but found the invoice matched the booking.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 109,
+        "output": 423,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0002457,
+    "latency_ms": 2110
+  }
+}

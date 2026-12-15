@@ -1,0 +1,26 @@
+{
+  "key": "570bc1a0fd449ea876dcc21eae337876f95dc3939a7b57780b7b8f60fa9ffd48",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0372",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:30:31.135Z",
+  "request_message": "<review>\nJe voyage seule pour mon travail environ une fois par mois. Nous sommes arrivés très tôt, et nous avons pu récupérer la chambre bien avant l'heure prévue. Un grand bravo pour l'insonorisation : nous avons suivi en direct la dispute du couple d'à côté. Les cocktails du bar étaient délicieux et bien dosés. La salle de sport est au deuxième étage, ouverte de 6 h à 22 h. Je reviendrais peut-être, mais pas les yeux fermés.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"check_in_out\",\"polarity\":\"positive\",\"quote\":\"nous avons pu récupérer la chambre bien avant l'heure prévue\"},{\"theme\":\"room_comfort\",\"polarity\":\"negative\",\"quote\":\"Un grand bravo pour l'insonorisation : nous avons suivi en direct la dispute du couple d'à côté.\"},{\"theme\":\"food_beverage\",\"polarity\":\"positive\",\"quote\":\"Les cocktails du bar étaient délicieux et bien dosés.\"},{\"theme\":\"facilities\",\"polarity\":\"neutral\",\"quote\":\"La salle de sport est au deuxième étage, ouverte de 6 h à 22 h.\"}],\"summary_en\":\"Guest praises early room access and bar cocktails, sarcastically criticises poor soundproofing, and notes the gym's location and hours.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 195,
+        "output": 315,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.007546,
+    "latency_ms": 2545
+  }
+}

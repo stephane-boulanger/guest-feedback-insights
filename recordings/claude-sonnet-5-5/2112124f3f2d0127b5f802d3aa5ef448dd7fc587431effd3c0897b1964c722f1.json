@@ -1,0 +1,26 @@
+{
+  "key": "2112124f3f2d0127b5f802d3aa5ef448dd7fc587431effd3c0897b1964c722f1",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0095",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:23:52.190Z",
+  "request_message": "<review>\nI was travelling on business for a two-day conference. Not once did we have to ask twice for anything. Next to a busy ring road and nowhere near the sights. Overall an average stay, with good moments and less good ones.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"Not once did we have to ask twice for anything.\"},{\"theme\":\"location\",\"polarity\":\"negative\",\"quote\":\"Next to a busy ring road and nowhere near the sights.\"}],\"summary_en\":\"A business guest found staff responsive but disliked the location beside a busy ring road far from the sights, calling the stay average overall.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 81,
+        "output": 170,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002095,
+    "latency_ms": 1327
+  }
+}

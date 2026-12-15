@@ -1,0 +1,26 @@
+{
+  "key": "d975666dcfb822568a6781fdee8554147306e4ccf1758e466882fad5cecdca9a",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0252",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:29:23.128Z",
+  "request_message": "<review>\nViajé por trabajo y me quedé tres noches. Dormimos como bebés.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"Dormimos como bebés.\"}],\"summary_en\":\"Business traveller stayed three nights and slept very well.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 43,
+        "output": 103,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002698,
+    "latency_ms": 1190
+  }
+}

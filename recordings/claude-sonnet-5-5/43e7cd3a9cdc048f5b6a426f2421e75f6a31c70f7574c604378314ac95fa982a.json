@@ -1,0 +1,26 @@
+{
+  "key": "43e7cd3a9cdc048f5b6a426f2421e75f6a31c70f7574c604378314ac95fa982a",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0327",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:25:38.788Z",
+  "request_message": "<review>\nI was travelling on business for a two-day conference. Check-out was a breeze. Highly recommended.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"check_in_out\",\"polarity\":\"positive\",\"quote\":\"Check-out was a breeze.\"}],\"summary_en\":\"A business traveller found check-out quick and easy and highly recommends the hotel.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 46,
+        "output": 111,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.001435,
+    "latency_ms": 971
+  }
+}

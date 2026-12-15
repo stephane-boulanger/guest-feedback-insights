@@ -1,0 +1,26 @@
+{
+  "key": "ab702b8d5b7a0331e43fa3877e3bc1a17d06709f809aee0d359f69417709d4ad",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0184",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:28:47.775Z",
+  "request_message": "<review>\nJe voyage seule pour mon travail environ une fois par mois. Rien n'était cassé ni usé dans la chambre : tout fonctionnait comme au premier jour. Un séjour réussi, merci à tous.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"maintenance\",\"polarity\":\"positive\",\"quote\":\"Rien n'était cassé ni usé dans la chambre : tout fonctionnait comme au premier jour.\"}],\"summary_en\":\"A solo business traveller reports that everything in the room worked perfectly and nothing was broken or worn, calling it a successful stay.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 87,
+        "output": 153,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.003874,
+    "latency_ms": 1689
+  }
+}

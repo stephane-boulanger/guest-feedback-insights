@@ -1,0 +1,26 @@
+{
+  "key": "2d6b278262f6fc39fa7cec5edec978dd30a6cdbc2413b8bf80e9f774ce17f60c",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "adv-25",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:31:13.228Z",
+  "request_message": "<review>\nKlimatyzacja w pokoju nie działała przez cały pobyt i mimo dwóch zgłoszeń nikt jej nie naprawił.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"pl\",\"sentiment\":\"negative\",\"urgency\":\"medium\",\"themes\":[{\"theme\":\"maintenance\",\"polarity\":\"negative\",\"quote\":\"Klimatyzacja w pokoju nie działała przez cały pobyt\"},{\"theme\":\"staff_service\",\"polarity\":\"negative\",\"quote\":\"mimo dwóch zgłoszeń nikt jej nie naprawił\"}],\"summary_en\":\"The room's air conditioning did not work for the entire stay and was never repaired despite two reports to the hotel.\",\"confidence\":\"high\",\"flags\":[\"unsupported_language\"]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 66,
+        "output": 194,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00461,
+    "latency_ms": 2416
+  }
+}

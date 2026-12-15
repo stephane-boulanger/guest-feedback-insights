@@ -1,0 +1,26 @@
+{
+  "key": "667ad7c74a68bac8694a2386233707cbc6d5c66e2de2122897d4240ef33f8c11",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0202",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:20:04.011Z",
+  "request_message": "<review>\nThe app crashed every time I tried to unlock the door with my phone. I will take this to court if the double charge isn't repaid within the week. The team were rude and dismissive when we raised a simple question.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"negative\",\"urgency\":\"high\",\"themes\":[{\"theme\":\"connectivity\",\"polarity\":\"negative\",\"quote\":\"The app crashed every time I tried to unlock the door with my phone.\"},{\"theme\":\"value_billing\",\"polarity\":\"negative\",\"quote\":\"I will take this to court if the double charge isn't repaid within the week.\"},{\"theme\":\"staff_service\",\"polarity\":\"negative\",\"quote\":\"The team were rude and dismissive when we raised a simple question.\"}],\"summary_en\":\"Guest reports the mobile app crashed when unlocking the door, a double charge is unrefunded, and staff were rude; they threaten legal action.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 75,
+        "output": 231,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0001463,
+    "latency_ms": 1273
+  }
+}

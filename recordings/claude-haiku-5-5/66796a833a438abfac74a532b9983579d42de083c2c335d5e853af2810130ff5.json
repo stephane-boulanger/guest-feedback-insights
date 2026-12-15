@@ -1,0 +1,26 @@
+{
+  "key": "66796a833a438abfac74a532b9983579d42de083c2c335d5e853af2810130ff5",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "hld-09",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:21:45.209Z",
+  "request_message": "<review>\nI'm fussy about dust. Ran a finger over the top of the headboard and it came away clean.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"cleanliness\",\"polarity\":\"positive\",\"quote\":\"Ran a finger over the top of the headboard and it came away clean.\"}],\"summary_en\":\"The guest, who is particular about dust, found the top of the headboard clean when checked with a finger.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 45,
+        "output": 127,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0000913,
+    "latency_ms": 880
+  }
+}

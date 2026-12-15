@@ -1,0 +1,26 @@
+{
+  "key": "f2d4c5ff82b32763fa4fa895532440301d3f73f024493b805775141599a48996",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0090",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:23:50.863Z",
+  "request_message": "<review>\nNot once were we disturbed by noise, and the room stayed pleasantly cool in the evening. The bedding smelled freshly laundered and the shower glass was streak-free. The heating came on quickly and kept the room cosy.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"Not once were we disturbed by noise, and the room stayed pleasantly cool in the evening.\"},{\"theme\":\"cleanliness\",\"polarity\":\"positive\",\"quote\":\"The bedding smelled freshly laundered and the shower glass was streak-free.\"},{\"theme\":\"maintenance\",\"polarity\":\"positive\",\"quote\":\"The heating came on quickly and kept the room cosy.\"}],\"summary_en\":\"The guest enjoyed a quiet, comfortably cool room with fresh bedding, a clean shower and heating that worked quickly.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 87,
+        "output": 241,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002817,
+    "latency_ms": 2528
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "key": "95cffb4a28ff12918c638b6d068b352cfbf378e970a4c677515656d09b96b88b",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0225",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:24:53.202Z",
+  "request_message": "<review>\nPetite escapade en amoureux pour fêter nos dix ans de mariage. Le chauffage se règle facilement et chauffe vite. Nos demandes restaient sans réponse, il fallait toujours relancer. Nous avons dîné au restaurant de l'hôtel : cuisine fine, produits de saison, assiettes soignées. La note comportait une erreur de calcul, corrigée sur place, mais ça agace. Un séjour en demi-teinte.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"maintenance\",\"polarity\":\"positive\",\"quote\":\"Le chauffage se règle facilement et chauffe vite.\"},{\"theme\":\"staff_service\",\"polarity\":\"negative\",\"quote\":\"Nos demandes restaient sans réponse, il fallait toujours relancer.\"},{\"theme\":\"food_beverage\",\"polarity\":\"positive\",\"quote\":\"cuisine fine, produits de saison, assiettes soignées\"},{\"theme\":\"value_billing\",\"polarity\":\"negative\",\"quote\":\"La note comportait une erreur de calcul, corrigée sur place, mais ça agace.\"}],\"summary_en\":\"Guests praised the easy, fast heating and the refined restaurant food, but found staff unresponsive to requests and were annoyed by a bill error that was corrected on the spot.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 171,
+        "output": 302,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.003595,
+    "latency_ms": 2837
+  }
+}

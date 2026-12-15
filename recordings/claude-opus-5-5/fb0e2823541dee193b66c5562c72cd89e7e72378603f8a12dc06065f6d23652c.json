@@ -1,0 +1,26 @@
+{
+  "key": "fb0e2823541dee193b66c5562c72cd89e7e72378603f8a12dc06065f6d23652c",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0400",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:30:45.826Z",
+  "request_message": "<review>\nWaking up to a view over the rooftops with the morning sun pouring in was a treat. Nothing was too much trouble; every request was handled with a smile.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"Waking up to a view over the rooftops with the morning sun pouring in was a treat.\"},{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"Nothing was too much trouble; every request was handled with a smile.\"}],\"summary_en\":\"Guest enjoyed the rooftop view and morning sun from the room and praised staff for handling every request cheerfully.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 63,
+        "output": 187,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.004458,
+    "latency_ms": 1940
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "key": "35ae50035dd6eafd934c7735e0e0ef1f122a2f7c0d2a7b367eda959784758af1",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0334",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:25:42.767Z",
+  "request_message": "<review>\nMoi, c'est [NAME], et voici mon avis sur mon dernier séjour. Autour de l'hôtel, ni commerce ni café : il faut marcher longtemps pour trouver quoi que ce soit. Un seul ascenseur pour tout l'immeuble, et il fallait patienter cinq minutes à chaque fois. Je suis joignable par e-mail à [EMAIL] ou au [PHONE].\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"location\",\"polarity\":\"negative\",\"quote\":\"Autour de l'hôtel, ni commerce ni café : il faut marcher longtemps pour trouver quoi que ce soit.\"},{\"theme\":\"facilities\",\"polarity\":\"negative\",\"quote\":\"Un seul ascenseur pour tout l'immeuble, et il fallait patienter cinq minutes à chaque fois.\"}],\"summary_en\":\"The guest complains that the neighbourhood has no shops or cafés and that the single lift means waiting about five minutes each time.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 158,
+        "output": 220,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002749,
+    "latency_ms": 2325
+  }
+}

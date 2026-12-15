@@ -1,0 +1,26 @@
+{
+  "key": "b73e10b327fb80e1ef9051534d103a9c105a63bc8d8173b73b6fd72336603f5c",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "hld-48",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:26:57.150Z",
+  "request_message": "<review>\n¿De verdad ese café era de hoy? Sabía a quemado. Malísimo.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"food_beverage\",\"polarity\":\"negative\",\"quote\":\"Sabía a quemado. Malísimo.\"}],\"summary_en\":\"The guest complains that the coffee tasted burnt and questions whether it was freshly made.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 44,
+        "output": 119,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.001511,
+    "latency_ms": 1562
+  }
+}

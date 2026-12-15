@@ -1,0 +1,26 @@
+{
+  "key": "3ad0573e37fd9dfdc65c0f668792956ed095688ef91bf16ed5019a7d6cc09af2",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0176",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:19:54.455Z",
+  "request_message": "<review>\nI have stayed here twice this year. Pros: I ran a finger along the skirting boards and the shelves and came away with nothing on it. There are bus stops right outside and a direct line to the airport.\nCons: The team were rude and dismissive when we raised a simple question. Not a single vegetarian option on the menu.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"cleanliness\",\"polarity\":\"positive\",\"quote\":\"I ran a finger along the skirting boards and the shelves and came away with nothing on it.\"},{\"theme\":\"location\",\"polarity\":\"positive\",\"quote\":\"There are bus stops right outside and a direct line to the airport.\"},{\"theme\":\"staff_service\",\"polarity\":\"negative\",\"quote\":\"The team were rude and dismissive when we raised a simple question.\"},{\"theme\":\"food_beverage\",\"polarity\":\"negative\",\"quote\":\"Not a single vegetarian option on the menu.\"}],\"summary_en\":\"The guest praises the cleanliness and transport links but reports rude, dismissive staff and no vegetarian options on the menu.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 115,
+        "output": 268,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0001688,
+    "latency_ms": 1377
+  }
+}

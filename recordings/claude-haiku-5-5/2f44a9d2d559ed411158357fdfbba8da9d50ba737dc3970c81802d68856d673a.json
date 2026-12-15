@@ -1,0 +1,26 @@
+{
+  "key": "2f44a9d2d559ed411158357fdfbba8da9d50ba737dc3970c81802d68856d673a",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0333",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:20:52.767Z",
+  "request_message": "<review>\nWe were celebrating our anniversary with a short break. Streaming on the big TV worked first time, with a huge choice of channels. We were allowed a late departure without any fuss, which saved our day.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"connectivity\",\"polarity\":\"positive\",\"quote\":\"Streaming on the big TV worked first time, with a huge choice of channels.\"},{\"theme\":\"check_in_out\",\"polarity\":\"positive\",\"quote\":\"We were allowed a late departure without any fuss, which saved our day.\"}],\"summary_en\":\"Guests on an anniversary break say the TV streaming worked first time and a late departure was granted without fuss.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 75,
+        "output": 179,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0001203,
+    "latency_ms": 1048
+  }
+}

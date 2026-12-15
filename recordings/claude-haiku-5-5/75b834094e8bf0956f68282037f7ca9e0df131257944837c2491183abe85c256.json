@@ -1,0 +1,26 @@
+{
+  "key": "75b834094e8bf0956f68282037f7ca9e0df131257944837c2491183abe85c256",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "hld-39",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:21:56.566Z",
+  "request_message": "<review>\nZweimal um die Ecke und schon steht man am Bahnsteig. Für meine frühen Züge war das einfach ideal.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"location\",\"polarity\":\"positive\",\"quote\":\"Zweimal um die Ecke und schon steht man am Bahnsteig.\"}],\"summary_en\":\"The guest says the hotel is only a short walk from the train platform, which suited their early train departures.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 59,
+        "output": 242,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00015020000000000002,
+    "latency_ms": 1579
+  }
+}

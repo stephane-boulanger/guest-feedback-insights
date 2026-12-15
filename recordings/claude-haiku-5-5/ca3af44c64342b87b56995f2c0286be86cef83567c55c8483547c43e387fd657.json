@@ -1,0 +1,26 @@
+{
+  "key": "ca3af44c64342b87b56995f2c0286be86cef83567c55c8483547c43e387fd657",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0225",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:20:11.703Z",
+  "request_message": "<review>\nPetite escapade en amoureux pour fêter nos dix ans de mariage. Le chauffage se règle facilement et chauffe vite. Nos demandes restaient sans réponse, il fallait toujours relancer. Nous avons dîné au restaurant de l'hôtel : cuisine fine, produits de saison, assiettes soignées. La note comportait une erreur de calcul, corrigée sur place, mais ça agace. Un séjour en demi-teinte.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"maintenance\",\"polarity\":\"positive\",\"quote\":\"Le chauffage se règle facilement et chauffe vite.\"},{\"theme\":\"staff_service\",\"polarity\":\"negative\",\"quote\":\"Nos demandes restaient sans réponse, il fallait toujours relancer.\"},{\"theme\":\"food_beverage\",\"polarity\":\"positive\",\"quote\":\"cuisine fine, produits de saison, assiettes soignées\"},{\"theme\":\"value_billing\",\"polarity\":\"negative\",\"quote\":\"La note comportait une erreur de calcul, corrigée sur place, mais ça agace.\"}],\"summary_en\":\"A couple celebrating their tenth anniversary praised the heating and restaurant but found requests went unanswered and the bill had a calculation error, corrected on site.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 171,
+        "output": 297,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0001889,
+    "latency_ms": 1404
+  }
+}

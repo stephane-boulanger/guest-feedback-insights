@@ -11,7 +11,8 @@ import { ClassificationSchema } from "./schema.ts";
 
 export type Effort = "low" | "medium" | "high";
 
-export const DEFAULT_MODEL = "claude-opus-5-5";
+// Chosen by measurement: the cheapest model that passes every threshold (docs/model-choice.md, `npm run compare`).
+export const DEFAULT_MODEL = "claude-haiku-5-5";
 export const DEFAULT_EFFORT: Effort = "low";
 export const MAX_OUTPUT_TOKENS = 4096;
 

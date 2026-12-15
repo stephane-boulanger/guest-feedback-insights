@@ -1,0 +1,26 @@
+{
+  "key": "6d75e72198e59524f6121498b07d31f89d7b7b1e440708bbb962f932f8e15bb8",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0203",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:28:57.632Z",
+  "request_message": "<review>\nA group of us came for a weekend reunion. The spa is on the first floor. There are bus stops right outside and a direct line to the airport. Our questions were answered with real knowledge and warmth.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"facilities\",\"polarity\":\"neutral\",\"quote\":\"The spa is on the first floor.\"},{\"theme\":\"location\",\"polarity\":\"positive\",\"quote\":\"There are bus stops right outside and a direct line to the airport.\"},{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"Our questions were answered with real knowledge and warmth.\"}],\"summary_en\":\"A group on a weekend reunion noted the spa's location, praised the convenient bus and airport links, and found staff knowledgeable and warm.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 75,
+        "output": 212,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.005006,
+    "latency_ms": 1945
+  }
+}

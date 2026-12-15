@@ -1,6 +1,7 @@
 // The Evals view: the latest offline evaluation report, model against the keyword baseline.
 
 import { useCallback, useEffect, useState } from "react";
+import { formatCheckValue } from "../../src/evals/format.ts";
 import { HEADLINE_METRICS, type EvalCheckRow, type EvalMetricRow, type EvalView } from "../../src/insights/eval-view.ts";
 import { Card } from "./charts.tsx";
 
@@ -121,7 +122,7 @@ function Report({ v }: { v: EvalView }) {
                       {c.metric}
                       {c.detail && <span className="cell-note">{c.detail}</span>}
                     </th>
-                    <td className="num">{c.value === null ? "–" : c.value.toFixed(3)}</td>
+                    <td className="num">{formatCheckValue(c.value, "–")}</td>
                     <td>{c.threshold}</td>
                     <td>
                       <Result pass={c.pass} />

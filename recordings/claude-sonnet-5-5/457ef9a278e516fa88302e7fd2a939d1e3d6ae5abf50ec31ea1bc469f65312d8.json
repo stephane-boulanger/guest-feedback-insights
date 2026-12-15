@@ -1,0 +1,26 @@
+{
+  "key": "457ef9a278e516fa88302e7fd2a939d1e3d6ae5abf50ec31ea1bc469f65312d8",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0120",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:24:05.564Z",
+  "request_message": "<review>\nNot a single hair, stain or crumb to be found anywhere in the room. The network password never worked and I couldn't get online at all. Booked through the direct offer and saved a good chunk of money. Breakfast was cold, greasy and repetitive. I might return, but only if a few things changed.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"cleanliness\",\"polarity\":\"positive\",\"quote\":\"Not a single hair, stain or crumb to be found anywhere in the room.\"},{\"theme\":\"connectivity\",\"polarity\":\"negative\",\"quote\":\"The network password never worked and I couldn't get online at all.\"},{\"theme\":\"value_billing\",\"polarity\":\"positive\",\"quote\":\"Booked through the direct offer and saved a good chunk of money.\"},{\"theme\":\"food_beverage\",\"polarity\":\"negative\",\"quote\":\"Breakfast was cold, greasy and repetitive.\"}],\"summary_en\":\"Guest found the room spotless and the direct booking cheap, but the Wi-Fi password failed and breakfast was cold, greasy and repetitive.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 106,
+        "output": 278,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.003225,
+    "latency_ms": 2069
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "key": "46858dbfa57b2914431a52bd0dd5b7ee1b1e3a7f31a4fdb9777099816729a491",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0036",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:19:02.458Z",
+  "request_message": "<review>\nWir sind mit den Kindern über das verlängerte Wochenende gekommen. Parken war kein Problem, die Tiefgarage hatte immer einen freien Platz. Wir kommen sehr gerne wieder.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"facilities\",\"polarity\":\"positive\",\"quote\":\"Parken war kein Problem, die Tiefgarage hatte immer einen freien Platz.\"}],\"summary_en\":\"The guest with children had no parking problems, as the underground garage always had a free space, and they would happily return.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 90,
+        "output": 247,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00015580000000000002,
+    "latency_ms": 1364
+  }
+}

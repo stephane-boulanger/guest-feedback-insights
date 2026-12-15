@@ -1,0 +1,26 @@
+{
+  "key": "e550cfd5acd76084fa12af1a517ab402997166844c78bf59d51165ea1dda0d50",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0116",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:19:32.819Z",
+  "request_message": "<review>\nOur questions were answered with real knowledge and warmth. The Wi-Fi was fast and stable, perfect for video calls.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"Our questions were answered with real knowledge and warmth.\"},{\"theme\":\"connectivity\",\"polarity\":\"positive\",\"quote\":\"The Wi-Fi was fast and stable, perfect for video calls.\"}],\"summary_en\":\"The guest praises staff for knowledgeable, warm answers to questions and reports fast, stable Wi-Fi suitable for video calls.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 55,
+        "output": 185,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0001213,
+    "latency_ms": 1152
+  }
+}

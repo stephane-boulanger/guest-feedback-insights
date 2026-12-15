@@ -1,0 +1,26 @@
+{
+  "key": "04db8fbaa6e19f6d3c931ebe4730deadee0c53815db62e65702217c31c859bc5",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0201",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:20:03.501Z",
+  "request_message": "<review>\nLe chauffage est resté en panne pendant les quatre nuits malgré nos demandes répétées.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"negative\",\"urgency\":\"medium\",\"themes\":[{\"theme\":\"maintenance\",\"polarity\":\"negative\",\"quote\":\"Le chauffage est resté en panne pendant les quatre nuits malgré nos demandes répétées.\"}],\"summary_en\":\"The heating was broken for all four nights of the stay despite repeated requests for a repair.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 48,
+        "output": 138,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00009709999999999999,
+    "latency_ms": 924
+  }
+}

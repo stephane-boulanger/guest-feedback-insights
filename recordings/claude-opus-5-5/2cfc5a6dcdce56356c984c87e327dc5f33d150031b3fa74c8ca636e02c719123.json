@@ -1,0 +1,26 @@
+{
+  "key": "2cfc5a6dcdce56356c984c87e327dc5f33d150031b3fa74c8ca636e02c719123",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "hld-27",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:31:31.744Z",
+  "request_message": "<review>\nEndlich mal ein Zimmer, in dem man den Koffer offen liegen lassen kann und noch reichlich Platz hat. Die Schiebetür zum Bad lief wunderbar leicht auf ihrer Schiene.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"Endlich mal ein Zimmer, in dem man den Koffer offen liegen lassen kann und noch reichlich Platz hat.\"},{\"theme\":\"maintenance\",\"polarity\":\"positive\",\"quote\":\"Die Schiebetür zum Bad lief wunderbar leicht auf ihrer Schiene.\"}],\"summary_en\":\"Guest praises the spacious room with plenty of space for an open suitcase and a smoothly running sliding bathroom door.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 94,
+        "output": 219,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.005222,
+    "latency_ms": 2103
+  }
+}

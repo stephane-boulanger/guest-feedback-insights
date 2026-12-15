@@ -1,0 +1,26 @@
+{
+  "key": "01515c59263bd49ac4969e7552ccbd73c589db6806ec9316b5e37abf27f5aafe",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0180",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:19:55.320Z",
+  "request_message": "<review>\nWe came as a family of four during the school holidays. A generous room with plenty of space to spread out our luggage.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"A generous room with plenty of space to spread out our luggage.\"}],\"summary_en\":\"A family of four found the room generous, with plenty of space for their luggage.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 47,
+        "output": 117,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0000865,
+    "latency_ms": 863
+  }
+}

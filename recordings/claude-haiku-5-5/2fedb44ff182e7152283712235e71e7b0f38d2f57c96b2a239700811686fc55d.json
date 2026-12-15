@@ -1,0 +1,26 @@
+{
+  "key": "2fedb44ff182e7152283712235e71e7b0f38d2f57c96b2a239700811686fc55d",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "hld-56",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:22:01.568Z",
+  "request_message": "<review>\nTodo el personal fue un encanto conmigo. Por desgracia me robaron la cartera en el vestíbulo. Me llamo [NAME] y me pueden localizar en el [PHONE] o en [EMAIL].\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"mixed\",\"urgency\":\"high\",\"themes\":[{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"Todo el personal fue un encanto conmigo.\"},{\"theme\":\"safety\",\"polarity\":\"negative\",\"quote\":\"me robaron la cartera en el vestíbulo\"}],\"summary_en\":\"The guest says staff were very pleasant, but their wallet was stolen in the lobby.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 89,
+        "output": 160,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0001122,
+    "latency_ms": 1008
+  }
+}

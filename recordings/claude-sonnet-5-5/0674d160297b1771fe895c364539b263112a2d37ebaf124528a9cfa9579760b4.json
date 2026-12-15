@@ -1,0 +1,26 @@
+{
+  "key": "0674d160297b1771fe895c364539b263112a2d37ebaf124528a9cfa9579760b4",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0250",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:25:02.437Z",
+  "request_message": "<review>\nThere is a bus stop on the corner.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"neutral\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"location\",\"polarity\":\"neutral\",\"quote\":\"There is a bus stop on the corner.\"}],\"summary_en\":\"The guest notes that there is a bus stop on the corner near the hotel.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 26,
+        "output": 109,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.001375,
+    "latency_ms": 1002
+  }
+}

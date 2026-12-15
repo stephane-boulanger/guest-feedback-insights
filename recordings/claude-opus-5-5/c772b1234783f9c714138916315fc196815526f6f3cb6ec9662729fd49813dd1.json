@@ -1,0 +1,26 @@
+{
+  "key": "c772b1234783f9c714138916315fc196815526f6f3cb6ec9662729fd49813dd1",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0260",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:29:28.172Z",
+  "request_message": "<review>\nFui sola, un fin de semana para desconectar. El restaurante abre para la cena a partir de las 20:00. Una bienvenida de lujo: una hora de pie en el vestíbulo para recibir una llave. No se oía absolutamente nada de la calle, un silencio total. Con la aplicación del hotel controlábamos la luz y el televisor desde el móvil.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"food_beverage\",\"polarity\":\"neutral\",\"quote\":\"El restaurante abre para la cena a partir de las 20:00.\"},{\"theme\":\"check_in_out\",\"polarity\":\"negative\",\"quote\":\"Una bienvenida de lujo: una hora de pie en el vestíbulo para recibir una llave.\"},{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"No se oía absolutamente nada de la calle, un silencio total.\"},{\"theme\":\"connectivity\",\"polarity\":\"positive\",\"quote\":\"Con la aplicación del hotel controlábamos la luz y el televisor desde el móvil.\"}],\"summary_en\":\"Guest waited an hour in the lobby for a key at check-in, but found the room totally quiet and liked the hotel app controlling light and TV; restaurant opens at 20:00.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 140,
+        "output": 318,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.007386,
+    "latency_ms": 2586
+  }
+}

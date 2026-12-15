@@ -1,0 +1,26 @@
+{
+  "key": "347ddcc8f897b46b695fca5acb5576b038a02a96d3c01bc4f2bde9f205bceda4",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0351",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:21:01.252Z",
+  "request_message": "<review>\nPro: Die Rechnung war transparent und stimmte auf den Cent.\nContra: Die Wände waren so dünn, dass ich jedes Wort aus dem Nachbarzimmer mitbekam. Der Teppich war voller Flecken, und die Schuhe klebten förmlich daran fest.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"value_billing\",\"polarity\":\"positive\",\"quote\":\"Die Rechnung war transparent und stimmte auf den Cent.\"},{\"theme\":\"room_comfort\",\"polarity\":\"negative\",\"quote\":\"Die Wände waren so dünn, dass ich jedes Wort aus dem Nachbarzimmer mitbekam.\"},{\"theme\":\"cleanliness\",\"polarity\":\"negative\",\"quote\":\"Der Teppich war voller Flecken, und die Schuhe klebten förmlich daran fest.\"}],\"summary_en\":\"The guest found the bill transparent and accurate, but reports very thin walls that let them hear neighbours and a carpet covered in stains.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 120,
+        "output": 486,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0002783,
+    "latency_ms": 2346
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "key": "ebe102b4bae1e5bfabc6aaba3ae24ad0dafd561a8615dc9af388570e61cdb816",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0133",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:28:19.363Z",
+  "request_message": "<review>\nIch reise beruflich viel und bin meistens allein unterwegs. Die Bar schließt um Mitternacht. Man hat uns stets mit einem Lächeln begrüßt, und kein Wunsch war zu viel. Das Fitnessstudio bestand aus zwei alten Laufbändern und ein paar Hanteln. Mit kleinen Abstrichen durchaus empfehlenswert.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"food_beverage\",\"polarity\":\"neutral\",\"quote\":\"Die Bar schließt um Mitternacht.\"},{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"Man hat uns stets mit einem Lächeln begrüßt, und kein Wunsch war zu viel.\"},{\"theme\":\"facilities\",\"polarity\":\"negative\",\"quote\":\"Das Fitnessstudio bestand aus zwei alten Laufbändern und ein paar Hanteln.\"}],\"summary_en\":\"Business traveller praises friendly, accommodating staff, notes the bar closes at midnight, criticises a basic gym, and recommends the hotel with minor reservations.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 154,
+        "output": 269,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.006462,
+    "latency_ms": 2288
+  }
+}

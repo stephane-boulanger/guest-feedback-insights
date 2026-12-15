@@ -1,0 +1,26 @@
+{
+  "key": "489e81e543a710c7baa09c22ee07928c944f37fdba8dc438f55b4fe033c55584",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0149",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:24:17.112Z",
+  "request_message": "<review>\nAsistí a un congreso y pasé allí una semana. Lo bueno: Cuando se fundió una bombilla, la cambiaron en cinco minutos.\nLo malo: Karim nos contestó de mala gana y sin mirarnos. Para cualquier consulta, escríbanme a [EMAIL].\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"maintenance\",\"polarity\":\"positive\",\"quote\":\"Cuando se fundió una bombilla, la cambiaron en cinco minutos.\"},{\"theme\":\"staff_service\",\"polarity\":\"negative\",\"quote\":\"Karim nos contestó de mala gana y sin mirarnos.\"}],\"summary_en\":\"A guest on a week-long conference stay praised the quick replacement of a blown bulb but found a staff member curt and dismissive.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 120,
+        "output": 191,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002383,
+    "latency_ms": 1517
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "key": "15d02962048d3175c969355c5047b485d366fbc0a36b99f3cee39242d1e9178b",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0321",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:25:37.248Z",
+  "request_message": "<review>\nParken war kein Problem, die Tiefgarage hatte immer einen freien Platz. Beim Abreisen musste ich keine einzige Minute anstehen. Der Föhn hat genau zwei Minuten durchgehalten, eine echte Meisterleistung der Ingenieurskunst. Das Preis-Leistungs-Verhältnis stimmt hinten und vorne nicht.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"facilities\",\"polarity\":\"positive\",\"quote\":\"Parken war kein Problem, die Tiefgarage hatte immer einen freien Platz.\"},{\"theme\":\"check_in_out\",\"polarity\":\"positive\",\"quote\":\"Beim Abreisen musste ich keine einzige Minute anstehen.\"},{\"theme\":\"maintenance\",\"polarity\":\"negative\",\"quote\":\"Der Föhn hat genau zwei Minuten durchgehalten, eine echte Meisterleistung der Ingenieurskunst.\"},{\"theme\":\"value_billing\",\"polarity\":\"negative\",\"quote\":\"Das Preis-Leistungs-Verhältnis stimmt hinten und vorne nicht.\"}],\"summary_en\":\"Guest found parking easy and checkout quick, but the hairdryer broke after two minutes and the value for money was poor.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 149,
+        "output": 321,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.003741,
+    "latency_ms": 1993
+  }
+}

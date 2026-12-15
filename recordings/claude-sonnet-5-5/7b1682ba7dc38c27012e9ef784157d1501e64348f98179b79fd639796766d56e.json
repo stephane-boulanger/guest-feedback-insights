@@ -1,0 +1,26 @@
+{
+  "key": "7b1682ba7dc38c27012e9ef784157d1501e64348f98179b79fd639796766d56e",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0360",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:25:54.477Z",
+  "request_message": "<review>\nNous voyagions en famille, avec deux enfants de six et neuf ans. Idéalement situé... pour ceux qui aiment marcher une heure. Nadia a pris le temps de répondre à toutes nos questions et de nous conseiller des sorties.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"location\",\"polarity\":\"negative\",\"quote\":\"Idéalement situé... pour ceux qui aiment marcher une heure.\"},{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"Nadia a pris le temps de répondre à toutes nos questions et de nous conseiller des sorties.\"}],\"summary_en\":\"A family says the hotel is sarcastically 'ideally located' only for those happy to walk an hour, but a staff member answered all questions and recommended outings.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 101,
+        "output": 207,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002505,
+    "latency_ms": 1538
+  }
+}

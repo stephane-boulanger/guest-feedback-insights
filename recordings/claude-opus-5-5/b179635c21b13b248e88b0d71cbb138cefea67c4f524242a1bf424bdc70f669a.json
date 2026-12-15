@@ -1,0 +1,26 @@
+{
+  "key": "b179635c21b13b248e88b0d71cbb138cefea67c4f524242a1bf424bdc70f669a",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0150",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:28:29.192Z",
+  "request_message": "<review>\nJ'étais de passage pour un congrès qui durait toute la semaine. Personne ne décrochait le téléphone, il fallait descendre à chaque fois pour obtenir quoi que ce soit.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"staff_service\",\"polarity\":\"negative\",\"quote\":\"Personne ne décrochait le téléphone, il fallait descendre à chaque fois pour obtenir quoi que ce soit.\"}],\"summary_en\":\"The guest, attending a week-long conference, complains that nobody answered the phone, so they had to go downstairs for every request.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 81,
+        "output": 157,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00393,
+    "latency_ms": 2044
+  }
+}

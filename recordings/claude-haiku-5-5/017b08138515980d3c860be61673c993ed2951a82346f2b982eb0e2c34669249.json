@@ -1,0 +1,26 @@
+{
+  "key": "017b08138515980d3c860be61673c993ed2951a82346f2b982eb0e2c34669249",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0368",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:21:08.593Z",
+  "request_message": "<review>\nReservamos para un puente de cuatro días con unos amigos. Precio muy razonable para lo que ofrece; nada que ver con lo que cobran otros sitios. No pudimos usar la zona de niños: estaba cerrada y sin explicación. Quizá volvería, pero con reservas.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"value_billing\",\"polarity\":\"positive\",\"quote\":\"Precio muy razonable para lo que ofrece\"},{\"theme\":\"facilities\",\"polarity\":\"negative\",\"quote\":\"No pudimos usar la zona de niños: estaba cerrada y sin explicación.\"}],\"summary_en\":\"The guest found the price very reasonable for what was offered, but the children's area was closed without explanation, so they may return only with reservations.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 114,
+        "output": 421,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0002452,
+    "latency_ms": 2193
+  }
+}

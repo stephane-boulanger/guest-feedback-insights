@@ -1,0 +1,26 @@
+{
+  "key": "8396f114cc6918aebd34ba82298a0124483f3a9ac61c6181a615876b05a78d77",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0221",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:20:10.301Z",
+  "request_message": "<review>\nLe chauffage se règle facilement et chauffe vite. Le repas commandé en chambre est arrivé chaud, savoureux et joliment dressé.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"maintenance\",\"polarity\":\"positive\",\"quote\":\"Le chauffage se règle facilement et chauffe vite.\"},{\"theme\":\"food_beverage\",\"polarity\":\"positive\",\"quote\":\"Le repas commandé en chambre est arrivé chaud, savoureux et joliment dressé.\"}],\"summary_en\":\"The guest says the heating is easy to adjust and heats quickly, and the room service meal arrived hot, tasty and nicely presented.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 66,
+        "output": 196,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0001279,
+    "latency_ms": 1562
+  }
+}

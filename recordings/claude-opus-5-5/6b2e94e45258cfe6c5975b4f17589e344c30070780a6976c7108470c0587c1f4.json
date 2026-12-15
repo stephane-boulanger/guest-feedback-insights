@@ -1,0 +1,26 @@
+{
+  "key": "6b2e94e45258cfe6c5975b4f17589e344c30070780a6976c7108470c0587c1f4",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0033",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:27:23.891Z",
+  "request_message": "<review>\nNous étions un groupe de six collègues réunis pour un séminaire. Rien de fluide à l'arrivée : une file interminable et une heure perdue avant d'obtenir la chambre. Aucune mauvaise surprise sur la facture : tout était conforme à la réservation.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"check_in_out\",\"polarity\":\"negative\",\"quote\":\"une file interminable et une heure perdue avant d'obtenir la chambre\"},{\"theme\":\"value_billing\",\"polarity\":\"positive\",\"quote\":\"Aucune mauvaise surprise sur la facture : tout était conforme à la réservation.\"}],\"summary_en\":\"A group of colleagues faced a very long check-in queue and lost an hour before getting the room, but the invoice matched the booking.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 109,
+        "output": 197,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.004842,
+    "latency_ms": 2622
+  }
+}

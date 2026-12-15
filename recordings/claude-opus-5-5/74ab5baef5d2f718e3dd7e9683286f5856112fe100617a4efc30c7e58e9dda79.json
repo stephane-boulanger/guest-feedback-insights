@@ -1,0 +1,26 @@
+{
+  "key": "74ab5baef5d2f718e3dd7e9683286f5856112fe100617a4efc30c7e58e9dda79",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0152",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:28:29.953Z",
+  "request_message": "<review>\nSéjour professionnel de deux nuits en milieu de semaine. Le « jardin » vanté sur le site est un bout de gazon avec deux chaises en plastique, très zen. La chasse d'eau coulait en permanence.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"facilities\",\"polarity\":\"negative\",\"quote\":\"Le « jardin » vanté sur le site est un bout de gazon avec deux chaises en plastique, très zen.\"},{\"theme\":\"maintenance\",\"polarity\":\"negative\",\"quote\":\"La chasse d'eau coulait en permanence.\"}],\"summary_en\":\"Business guest found the advertised garden to be a tiny lawn with two plastic chairs, and the toilet flush ran constantly.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 91,
+        "output": 195,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00473,
+    "latency_ms": 2086
+  }
+}

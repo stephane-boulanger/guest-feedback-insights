@@ -1,0 +1,26 @@
+{
+  "key": "3f53600c1100173f0439ad721bb5d5c09606c531617560b0bc2452b2739b619e",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0418",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:21:26.106Z",
+  "request_message": "<review>\nWe could stroll to the harbour in the evening. Not once did we have to ask twice for anything.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"Not once did we have to ask twice for anything.\"}],\"summary_en\":\"The guest could walk to the harbour in the evening and found staff responded to requests the first time.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 44,
+        "output": 118,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0000867,
+    "latency_ms": 977
+  }
+}

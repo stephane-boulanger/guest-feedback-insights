@@ -1,0 +1,26 @@
+{
+  "key": "109803df48dd930d893a4abe720e6e93a9410e3fcea6917c4ed84c4773160778",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0179",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:19:54.973Z",
+  "request_message": "<review>\nLe restaurant fermait à 21 h, bien trop tôt pour dîner. Franchement, nous avons connu bien mieux ailleurs.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"food_beverage\",\"polarity\":\"negative\",\"quote\":\"Le restaurant fermait à 21 h, bien trop tôt pour dîner.\"}],\"summary_en\":\"The guest says the restaurant closed at 9 pm, too early for dinner, and found better food elsewhere.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 64,
+        "output": 140,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0000997,
+    "latency_ms": 1123
+  }
+}

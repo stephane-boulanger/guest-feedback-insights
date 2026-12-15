@@ -1,0 +1,26 @@
+{
+  "key": "749cb949e3a9b9b7bb0b7165672a088e90479e8d2233300cd676775bf7dfeca5",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0215",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:29:03.074Z",
+  "request_message": "<review>\nWe were on a road trip and stopped for two nights. Hi, I'm [NAME] and this is my honest review. A bargain compared with similar places we have tried. Our questions were answered with real knowledge and warmth.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"value_billing\",\"polarity\":\"positive\",\"quote\":\"A bargain compared with similar places we have tried.\"},{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"Our questions were answered with real knowledge and warmth.\"}],\"summary_en\":\"Guest on a two-night road trip stop found the stay a bargain and praised knowledgeable, warm staff.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 83,
+        "output": 168,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.004158,
+    "latency_ms": 1662
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "key": "3bef5b41fc1467684547b9a21c0077d4c6abfd2cfddbcaf96f2d37a86b7d96dc",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0279",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:25:17.599Z",
+  "request_message": "<review>\nÉramos un grupo de seis compañeros de la universidad. Ubicación perfecta, a cinco minutos andando de todo. Volveremos sin duda.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"location\",\"polarity\":\"positive\",\"quote\":\"Ubicación perfecta, a cinco minutos andando de todo.\"}],\"summary_en\":\"A group of friends praise the perfect location, within a five-minute walk of everything, and say they will return.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 68,
+        "output": 126,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.001629,
+    "latency_ms": 1500
+  }
+}

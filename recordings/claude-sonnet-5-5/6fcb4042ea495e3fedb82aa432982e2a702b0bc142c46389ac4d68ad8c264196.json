@@ -1,0 +1,26 @@
+{
+  "key": "6fcb4042ea495e3fedb82aa432982e2a702b0bc142c46389ac4d68ad8c264196",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0112",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:24:01.324Z",
+  "request_message": "<review>\nIch bin morgens satt und glücklich vom Tisch aufgestanden. Wir haben deutlich weniger bezahlt, als wir erwartet hatten. Das Bad glänzte jeden Tag, als wäre es frisch eröffnet. Die Dusche hatte kräftigen Druck und funktionierte einwandfrei. Ein rundum gelungener Aufenthalt.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"food_beverage\",\"polarity\":\"positive\",\"quote\":\"Ich bin morgens satt und glücklich vom Tisch aufgestanden.\"},{\"theme\":\"value_billing\",\"polarity\":\"positive\",\"quote\":\"Wir haben deutlich weniger bezahlt, als wir erwartet hatten.\"},{\"theme\":\"cleanliness\",\"polarity\":\"positive\",\"quote\":\"Das Bad glänzte jeden Tag, als wäre es frisch eröffnet.\"},{\"theme\":\"maintenance\",\"polarity\":\"positive\",\"quote\":\"Die Dusche hatte kräftigen Druck und funktionierte einwandfrei.\"}],\"summary_en\":\"The guest enjoyed a satisfying breakfast, paid less than expected, found the bathroom spotless daily and the shower working perfectly.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 149,
+        "output": 312,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.003651,
+    "latency_ms": 2305
+  }
+}

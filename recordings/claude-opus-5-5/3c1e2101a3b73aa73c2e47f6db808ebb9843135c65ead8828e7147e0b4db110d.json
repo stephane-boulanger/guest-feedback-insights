@@ -1,0 +1,26 @@
+{
+  "key": "3c1e2101a3b73aa73c2e47f6db808ebb9843135c65ead8828e7147e0b4db110d",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0111",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:28:06.143Z",
+  "request_message": "<review>\nNous avons réservé ce séjour à la dernière minute, pour un mariage chez des amis. Beaucoup trop cher pour ce que c'est : 125 € la nuit pour ça, c'est du vol. Nos bagages ont été gardés toute la journée après le départ, c'était très pratique.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"value_billing\",\"polarity\":\"negative\",\"quote\":\"Beaucoup trop cher pour ce que c'est : 125 € la nuit pour ça, c'est du vol.\"},{\"theme\":\"check_in_out\",\"polarity\":\"positive\",\"quote\":\"Nos bagages ont été gardés toute la journée après le départ, c'était très pratique.\"}],\"summary_en\":\"Guest found the stay far too expensive for what it offered but appreciated that luggage was stored all day after check-out.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 116,
+        "output": 207,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00507,
+    "latency_ms": 2901
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "key": "59375475d8c62a169a75f1217ef091528c49493e315644f08aa762c568a2b28d",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0167",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:19:50.512Z",
+  "request_message": "<review>\nC'était notre première visite, fin octobre. Points positifs : Je n'ai pas eu une seule fois à répéter une demande, tout était réglé dans la minute. La facture était claire, détaillée, sans aucun frais caché. J'ai pu travailler toute la semaine sans une seule déconnexion.\nPoints négatifs : La chasse d'eau coulait en permanence.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"mixed\",\"urgency\":\"medium\",\"themes\":[{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"Je n'ai pas eu une seule fois à répéter une demande, tout était réglé dans la minute.\"},{\"theme\":\"value_billing\",\"polarity\":\"positive\",\"quote\":\"La facture était claire, détaillée, sans aucun frais caché.\"},{\"theme\":\"connectivity\",\"polarity\":\"positive\",\"quote\":\"J'ai pu travailler toute la semaine sans une seule déconnexion.\"},{\"theme\":\"maintenance\",\"polarity\":\"negative\",\"quote\":\"La chasse d'eau coulait en permanence.\"}],\"summary_en\":\"The guest praised fast staff handling of requests, a clear invoice and stable Wi-Fi, but reported a toilet cistern that constantly leaked.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 142,
+        "output": 299,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.000187,
+    "latency_ms": 1600
+  }
+}

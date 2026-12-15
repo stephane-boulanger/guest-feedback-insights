@@ -1,0 +1,26 @@
+{
+  "key": "5739450fbf4dec00a791dd087d2c3d9c6d42d087ed504978737333677cd197ea",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "hld-28",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:26:49.513Z",
+  "request_message": "<review>\nA las seis de la tarde aún estábamos con las maletas esperando que la habitación estuviera lista. Nos la dieron a las siete. Fatal.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"check_in_out\",\"polarity\":\"negative\",\"quote\":\"A las seis de la tarde aún estábamos con las maletas esperando que la habitación estuviera lista. Nos la dieron a las siete.\"}],\"summary_en\":\"The guest waited with their luggage until seven in the evening for the room to be ready and found this terrible.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 66,
+        "output": 154,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.001905,
+    "latency_ms": 1590
+  }
+}

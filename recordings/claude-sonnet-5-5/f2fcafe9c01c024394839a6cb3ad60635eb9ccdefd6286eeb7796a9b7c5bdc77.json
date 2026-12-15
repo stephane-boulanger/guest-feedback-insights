@@ -1,0 +1,26 @@
+{
+  "key": "f2fcafe9c01c024394839a6cb3ad60635eb9ccdefd6286eeb7796a9b7c5bdc77",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0413",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:26:18.145Z",
+  "request_message": "<review>\nWe travelled with our elderly parents for a week in the spring. [NAME] here, writing after a recent trip. The spa is on the first floor. It was a stay like any other. Kind regards, [NAME]\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"neutral\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"facilities\",\"polarity\":\"neutral\",\"quote\":\"The spa is on the first floor.\"}],\"summary_en\":\"A guest who stayed a week with elderly parents notes that the spa is on the first floor and gives no judgement of the stay.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 79,
+        "output": 125,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.001641,
+    "latency_ms": 1973
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "key": "a262ef557392f2635f23e31e8d6b60ff25d6195376fac6448cd233e824ca77eb",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0098",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:23:53.837Z",
+  "request_message": "<review>\nI was travelling on business for a two-day conference. Tomás remembered our names and asked after our daughter each morning. The beach was just across the road. Highly recommended.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"Tomás remembered our names and asked after our daughter each morning.\"},{\"theme\":\"location\",\"polarity\":\"positive\",\"quote\":\"The beach was just across the road.\"}],\"summary_en\":\"A business traveller praises a staff member who remembered the guests' names and asked after their child, and liked the beachfront location.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 66,
+        "output": 163,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.001995,
+    "latency_ms": 1329
+  }
+}

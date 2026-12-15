@@ -1,0 +1,26 @@
+{
+  "key": "cedf0bd1f68d10637bf4a8b534097ffa00c875a30e4111e2efe774fd57d3bb71",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0027",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:23:21.967Z",
+  "request_message": "<review>\nA group of us came for a weekend reunion. Hello from [NAME]; here are my thoughts on the visit. The gym was cramped, with two treadmills and no free weights. Not once did we have to ask twice for anything. I might return, but only if a few things changed.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"facilities\",\"polarity\":\"negative\",\"quote\":\"The gym was cramped, with two treadmills and no free weights.\"},{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"Not once did we have to ask twice for anything.\"}],\"summary_en\":\"Guest found the gym cramped with limited equipment but said staff responded to every request without needing a reminder.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 98,
+        "output": 167,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002099,
+    "latency_ms": 1499
+  }
+}

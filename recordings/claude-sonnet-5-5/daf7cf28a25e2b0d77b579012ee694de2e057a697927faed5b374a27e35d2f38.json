@@ -1,0 +1,26 @@
+{
+  "key": "daf7cf28a25e2b0d77b579012ee694de2e057a697927faed5b374a27e35d2f38",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0300",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:25:27.279Z",
+  "request_message": "<review>\nReservamos para un puente de cuatro días con unos amigos. Temperatura ideal dentro de la habitación, ni frío ni calor. La habitación estaba sucia, con restos de comida de otro huésped bajo la cama. Platos de producto local y sabor casero, de los que repites. Quizá volvería, pero con reservas.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"Temperatura ideal dentro de la habitación, ni frío ni calor.\"},{\"theme\":\"cleanliness\",\"polarity\":\"negative\",\"quote\":\"La habitación estaba sucia, con restos de comida de otro huésped bajo la cama.\"},{\"theme\":\"food_beverage\",\"polarity\":\"positive\",\"quote\":\"Platos de producto local y sabor casero, de los que repites.\"}],\"summary_en\":\"Guest found the room temperature ideal and the local home-style food excellent, but the room was dirty with leftover food under the bed; might return with reservations.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 127,
+        "output": 250,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002987,
+    "latency_ms": 1822
+  }
+}

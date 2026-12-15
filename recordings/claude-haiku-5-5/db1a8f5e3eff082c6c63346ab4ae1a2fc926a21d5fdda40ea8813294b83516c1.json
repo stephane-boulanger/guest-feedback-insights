@@ -1,0 +1,26 @@
+{
+  "key": "db1a8f5e3eff082c6c63346ab4ae1a2fc926a21d5fdda40ea8813294b83516c1",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0392",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:21:17.552Z",
+  "request_message": "<review>\nNous voyagions en famille, avec deux enfants de six et neuf ans. Le petit-déjeuner était copieux et varié, avec du pain frais et de bonnes viennoiseries. Tout s'est bien passé, nous sommes ravis.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"food_beverage\",\"polarity\":\"positive\",\"quote\":\"Le petit-déjeuner était copieux et varié, avec du pain frais et de bonnes viennoiseries.\"}],\"summary_en\":\"A family with two children reports that the breakfast was generous and varied, with fresh bread and good pastries, and that everything went well.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 99,
+        "output": 154,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00011020000000000001,
+    "latency_ms": 1008
+  }
+}

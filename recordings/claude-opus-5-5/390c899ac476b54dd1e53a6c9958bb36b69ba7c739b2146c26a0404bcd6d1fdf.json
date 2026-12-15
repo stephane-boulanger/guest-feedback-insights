@@ -1,0 +1,26 @@
+{
+  "key": "390c899ac476b54dd1e53a6c9958bb36b69ba7c739b2146c26a0404bcd6d1fdf",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0212",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:29:00.765Z",
+  "request_message": "<review>\nNot a single hair, stain or crumb to be found anywhere in the room.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"cleanliness\",\"polarity\":\"positive\",\"quote\":\"Not a single hair, stain or crumb to be found anywhere in the room.\"}],\"summary_en\":\"The guest found the room spotlessly clean.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 38,
+        "output": 114,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002898,
+    "latency_ms": 1179
+  }
+}

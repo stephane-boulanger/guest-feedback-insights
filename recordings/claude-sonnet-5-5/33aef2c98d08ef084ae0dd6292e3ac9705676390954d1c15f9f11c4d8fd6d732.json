@@ -1,0 +1,26 @@
+{
+  "key": "33aef2c98d08ef084ae0dd6292e3ac9705676390954d1c15f9f11c4d8fd6d732",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0332",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:25:42.895Z",
+  "request_message": "<review>\nQuatre nuits avec mes parents, pour l'anniversaire de mariage de ces derniers. Pas du tout central, contrairement à ce que laissait croire la description. Il est possible de commander un plateau-repas en chambre jusqu'à 22 h. Nadia nous a spontanément proposé de l'aide avec les poussettes. Un séjour en demi-teinte.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"location\",\"polarity\":\"negative\",\"quote\":\"Pas du tout central, contrairement à ce que laissait croire la description.\"},{\"theme\":\"food_beverage\",\"polarity\":\"neutral\",\"quote\":\"Il est possible de commander un plateau-repas en chambre jusqu'à 22 h.\"},{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"Nadia nous a spontanément proposé de l'aide avec les poussettes.\"}],\"summary_en\":\"Guests found the hotel not central as described, noted room service trays until 10 pm, and appreciated a staff member spontaneously offering help with strollers.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 142,
+        "output": 253,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.003047,
+    "latency_ms": 2646
+  }
+}

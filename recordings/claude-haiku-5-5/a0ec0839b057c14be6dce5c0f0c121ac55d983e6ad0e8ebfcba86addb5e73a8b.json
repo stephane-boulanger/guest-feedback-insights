@@ -1,0 +1,26 @@
+{
+  "key": "a0ec0839b057c14be6dce5c0f0c121ac55d983e6ad0e8ebfcba86addb5e73a8b",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0273",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:20:30.035Z",
+  "request_message": "<review>\nMi pareja y yo teníamos ganas de escaparnos unos días. Lo bueno: Cenamos en el restaurante del hotel y la comida estaba deliciosa.\nLo malo: La cerradura de la puerta se atascaba y costaba un mundo abrirla. Pueden llamarme al [PHONE] o escribirme a [EMAIL]. Gracias de antemano. [NAME]\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"mixed\",\"urgency\":\"medium\",\"themes\":[{\"theme\":\"food_beverage\",\"polarity\":\"positive\",\"quote\":\"Cenamos en el restaurante del hotel y la comida estaba deliciosa.\"},{\"theme\":\"maintenance\",\"polarity\":\"negative\",\"quote\":\"La cerradura de la puerta se atascaba y costaba un mundo abrirla.\"}],\"summary_en\":\"The guest enjoyed the hotel restaurant's delicious food but reports the room door lock often jammed, making it hard to open, and asks to be contacted.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 153,
+        "output": 208,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0001426,
+    "latency_ms": 1249
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "key": "103a6a0b4c3429278a0135f81eff22f56d8ea3f800c455a2e2506b9b5b70b274",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0403",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:21:20.639Z",
+  "request_message": "<review>\nA group of us came for a weekend reunion. Pros: The bar made a cracking cocktail and the snacks were tasty.\nCons: Pages took minutes to load; I might as well have been on dial-up.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"food_beverage\",\"polarity\":\"positive\",\"quote\":\"The bar made a cracking cocktail and the snacks were tasty.\"},{\"theme\":\"connectivity\",\"polarity\":\"negative\",\"quote\":\"Pages took minutes to load; I might as well have been on dial-up.\"}],\"summary_en\":\"A group guest praised the bar's cocktails and snacks but reported that web pages loaded extremely slowly during the stay.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 81,
+        "output": 184,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0001234,
+    "latency_ms": 1052
+  }
+}

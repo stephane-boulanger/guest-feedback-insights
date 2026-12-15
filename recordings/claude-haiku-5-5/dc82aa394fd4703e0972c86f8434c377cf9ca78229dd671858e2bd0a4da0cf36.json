@@ -1,0 +1,26 @@
+{
+  "key": "dc82aa394fd4703e0972c86f8434c377cf9ca78229dd671858e2bd0a4da0cf36",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0163",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:19:49.050Z",
+  "request_message": "<review>\nJ'étais de passage pour un congrès qui durait toute la semaine. Une odeur de tabac froid imprégnait la chambre dès l'entrée. Un coin calme, mais relié au reste de la ville par un tramway très fréquent. Nos plats sont arrivés froids, après plus d'une heure d'attente.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"cleanliness\",\"polarity\":\"negative\",\"quote\":\"Une odeur de tabac froid imprégnait la chambre dès l'entrée.\"},{\"theme\":\"location\",\"polarity\":\"positive\",\"quote\":\"Un coin calme, mais relié au reste de la ville par un tramway très fréquent.\"},{\"theme\":\"food_beverage\",\"polarity\":\"negative\",\"quote\":\"Nos plats sont arrivés froids, après plus d'une heure d'attente.\"}],\"summary_en\":\"The guest reports a cold-tobacco smell in the room, praises the calm and well-connected location, and says meals arrived cold after over an hour's wait.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 122,
+        "output": 256,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0001635,
+    "latency_ms": 1478
+  }
+}

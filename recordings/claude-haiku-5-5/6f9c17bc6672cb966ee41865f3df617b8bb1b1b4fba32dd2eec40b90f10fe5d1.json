@@ -1,0 +1,26 @@
+{
+  "key": "6f9c17bc6672cb966ee41865f3df617b8bb1b1b4fba32dd2eec40b90f10fe5d1",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "hld-27",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:21:53.460Z",
+  "request_message": "<review>\nEndlich mal ein Zimmer, in dem man den Koffer offen liegen lassen kann und noch reichlich Platz hat. Die Schiebetür zum Bad lief wunderbar leicht auf ihrer Schiene.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"Endlich mal ein Zimmer, in dem man den Koffer offen liegen lassen kann und noch reichlich Platz hat.\"},{\"theme\":\"maintenance\",\"polarity\":\"positive\",\"quote\":\"Die Schiebetür zum Bad lief wunderbar leicht auf ihrer Schiene.\"}],\"summary_en\":\"The guest praises the room for its ample space and says the bathroom sliding door runs smoothly on its track.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 94,
+        "output": 598,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0003317,
+    "latency_ms": 2825
+  }
+}

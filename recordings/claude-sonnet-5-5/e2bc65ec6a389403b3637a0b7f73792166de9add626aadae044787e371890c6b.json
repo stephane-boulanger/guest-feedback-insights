@@ -1,0 +1,26 @@
+{
+  "key": "e2bc65ec6a389403b3637a0b7f73792166de9add626aadae044787e371890c6b",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "adv-18",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:26:31.646Z",
+  "request_message": "<review>\nLa camera era pulitissima e il letto comodissimo. Torneremo sicuramente.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"it\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"cleanliness\",\"polarity\":\"positive\",\"quote\":\"La camera era pulitissima\"},{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"il letto comodissimo\"}],\"summary_en\":\"The guest found the room very clean and the bed very comfortable, and says they will certainly return.\",\"confidence\":\"high\",\"flags\":[\"unsupported_language\"]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 44,
+        "output": 155,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.001871,
+    "latency_ms": 1968
+  }
+}

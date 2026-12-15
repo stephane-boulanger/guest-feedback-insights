@@ -1,0 +1,26 @@
+{
+  "key": "042a857bf8f0651b6fa2695a32ed83bf93c3e463cb867587076be702be119465",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0213",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:24:45.658Z",
+  "request_message": "<review>\nVeníamos a celebrar nuestro aniversario de bodas. Limpieza de diez. Nos fuimos encantados.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"cleanliness\",\"polarity\":\"positive\",\"quote\":\"Limpieza de diez.\"}],\"summary_en\":\"Guests celebrating their wedding anniversary found the hotel exceptionally clean and left delighted.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 57,
+        "output": 118,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.001527,
+    "latency_ms": 1096
+  }
+}

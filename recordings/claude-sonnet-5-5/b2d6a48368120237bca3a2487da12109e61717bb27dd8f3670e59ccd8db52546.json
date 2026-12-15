@@ -1,0 +1,26 @@
+{
+  "key": "b2d6a48368120237bca3a2487da12109e61717bb27dd8f3670e59ccd8db52546",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0325",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:25:38.567Z",
+  "request_message": "<review>\nThe heating came on quickly and kept the room cosy. The restaurant served a delicious dinner, and the portions were generous. A stay we will remember fondly.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"The heating came on quickly and kept the room cosy.\"},{\"theme\":\"food_beverage\",\"polarity\":\"positive\",\"quote\":\"The restaurant served a delicious dinner, and the portions were generous.\"}],\"summary_en\":\"The guest enjoyed a cosy, quickly heated room and a delicious dinner with generous portions at the restaurant.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 64,
+        "output": 179,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002151,
+    "latency_ms": 1595
+  }
+}

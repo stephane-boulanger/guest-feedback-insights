@@ -1,0 +1,26 @@
+{
+  "key": "97659d2062201ad7712ff174b9b3f2a95cac1007856f10c4c2ced5b321d1e11c",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0020",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:23:18.545Z",
+  "request_message": "<review>\nLe matelas était affaissé au milieu, nous glissions l'un vers l'autre toute la nuit. Nous ne reviendrons jamais.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"room_comfort\",\"polarity\":\"negative\",\"quote\":\"Le matelas était affaissé au milieu, nous glissions l'un vers l'autre toute la nuit.\"}],\"summary_en\":\"The guests found the mattress sagging in the middle, which made them slide toward each other all night, and say they will not return.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 64,
+        "output": 148,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.001841,
+    "latency_ms": 1716
+  }
+}

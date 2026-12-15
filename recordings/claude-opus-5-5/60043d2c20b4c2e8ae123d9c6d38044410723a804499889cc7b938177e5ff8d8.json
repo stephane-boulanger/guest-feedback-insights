@@ -1,0 +1,26 @@
+{
+  "key": "60043d2c20b4c2e8ae123d9c6d38044410723a804499889cc7b938177e5ff8d8",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0071",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:27:43.120Z",
+  "request_message": "<review>\nVeníamos a celebrar nuestro aniversario de bodas. Había una fuga bajo el lavabo y el suelo del baño siempre estaba encharcado. Me agredieron en el pasillo de madrugada. Se encuentra en una calle lateral cerca del puerto. Una estancia para olvidar.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"negative\",\"urgency\":\"high\",\"themes\":[{\"theme\":\"maintenance\",\"polarity\":\"negative\",\"quote\":\"Había una fuga bajo el lavabo y el suelo del baño siempre estaba encharcado.\"},{\"theme\":\"safety\",\"polarity\":\"negative\",\"quote\":\"Me agredieron en el pasillo de madrugada.\"},{\"theme\":\"location\",\"polarity\":\"neutral\",\"quote\":\"Se encuentra en una calle lateral cerca del puerto.\"}],\"summary_en\":\"Guest reports a leak under the bathroom sink leaving the floor flooded and being assaulted in the hallway at night; hotel is on a side street near the port.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 120,
+        "output": 242,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.005786,
+    "latency_ms": 3129
+  }
+}

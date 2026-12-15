@@ -1,0 +1,26 @@
+{
+  "key": "d514da202147485acdc56f4ca693ef976be2e5d7c5f3e68843a96a89d5cf747a",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0245",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:20:20.048Z",
+  "request_message": "<review>\nTrato cercano y profesional, de esos que te hacen sentir en casa. La habitación estaba sucia, con restos de comida de otro huésped bajo la cama. El spa es una maravilla: sauna, jacuzzi y cabinas de masaje. Tiene cosas buenas y otras mejorables, así que lo dejo en un aprobado.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"mixed\",\"urgency\":\"medium\",\"themes\":[{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"Trato cercano y profesional, de esos que te hacen sentir en casa.\"},{\"theme\":\"cleanliness\",\"polarity\":\"negative\",\"quote\":\"La habitación estaba sucia, con restos de comida de otro huésped bajo la cama.\"},{\"theme\":\"facilities\",\"polarity\":\"positive\",\"quote\":\"El spa es una maravilla: sauna, jacuzzi y cabinas de masaje.\"}],\"summary_en\":\"The guest praises the friendly, professional staff and the spa, but found the room dirty with leftover food from a previous guest under the bed.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 132,
+        "output": 253,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.000163,
+    "latency_ms": 1287
+  }
+}

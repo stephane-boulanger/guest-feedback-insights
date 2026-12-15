@@ -1,0 +1,26 @@
+{
+  "key": "4c9d92a5e2a842925bf6e2af5d4332fda95c2ab84eb019f7c3fd47b5d4bf8fbd",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0173",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:19:53.407Z",
+  "request_message": "<review>\nWeek-end prolongé avec ma sœur pour son anniversaire. Idéalement situé... pour ceux qui aiment marcher une heure. Un chargeur universel était fourni à côté du bureau, une attention bien pensée. Un séjour en demi-teinte.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"location\",\"polarity\":\"negative\",\"quote\":\"Idéalement situé... pour ceux qui aiment marcher une heure\"},{\"theme\":\"connectivity\",\"polarity\":\"positive\",\"quote\":\"Un chargeur universel était fourni à côté du bureau, une attention bien pensée\"}],\"summary_en\":\"The guest stayed with their sister for a birthday long weekend; the location suits only people who enjoy an hour's walk, but a universal charger by the desk was a nice touch.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 105,
+        "output": 569,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0003183,
+    "latency_ms": 2867
+  }
+}

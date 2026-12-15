@@ -1,0 +1,26 @@
+{
+  "key": "a9762faa88eb8a0d6f1eb5d744e771f2f316734ab5b47776202b55a1c3644442",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0084",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:23:47.357Z",
+  "request_message": "<review>\nMe retuvieron un depósito de 145 € que nunca me devolvieron, aunque lo he reclamado varias veces. No lo recomiendo.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"negative\",\"urgency\":\"medium\",\"themes\":[{\"theme\":\"value_billing\",\"polarity\":\"negative\",\"quote\":\"Me retuvieron un depósito de 145 € que nunca me devolvieron, aunque lo he reclamado varias veces.\"}],\"summary_en\":\"The guest says a 145 euro deposit was withheld and never refunded despite several claims, and does not recommend the hotel.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 65,
+        "output": 157,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.001933,
+    "latency_ms": 1329
+  }
+}

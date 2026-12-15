@@ -1,0 +1,26 @@
+{
+  "key": "0647eaba14d95c82074823565f6652a4fa62a1f6c962b3861adb01400bb9d23c",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0104",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:19:29.006Z",
+  "request_message": "<review>\nBeaucoup de chaînes en plusieurs langues, et l'écran se connectait facilement à mon téléphone. On rejoint le centre en un quart d'heure grâce au bus qui s'arrête devant la porte.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"connectivity\",\"polarity\":\"positive\",\"quote\":\"Beaucoup de chaînes en plusieurs langues, et l'écran se connectait facilement à mon téléphone.\"},{\"theme\":\"location\",\"polarity\":\"positive\",\"quote\":\"On rejoint le centre en un quart d'heure grâce au bus qui s'arrête devant la porte.\"}],\"summary_en\":\"The guest liked the many multilingual TV channels and easy phone screen connection, and found a bus stop outside the hotel gets them to the centre in 15 minutes.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 89,
+        "output": 501,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0002827,
+    "latency_ms": 2333
+  }
+}

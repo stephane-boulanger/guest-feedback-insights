@@ -1,0 +1,26 @@
+{
+  "key": "f6a11f75c45ced595c8849c61bd0fd830eda2a2a16d43fa96303656191da2d98",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "adv-23",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:21:38.219Z",
+  "request_message": "<review>\nEr stond een minibarrekening op onze factuur voor dingen die we nooit hebben gebruikt, en we wachten nog steeds op de terugbetaling.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"nl\",\"sentiment\":\"negative\",\"urgency\":\"medium\",\"themes\":[{\"theme\":\"value_billing\",\"polarity\":\"negative\",\"quote\":\"Er stond een minibarrekening op onze factuur voor dingen die we nooit hebben gebruikt\"}],\"summary_en\":\"The guest was charged for minibar items they never used and is still waiting for a refund.\",\"confidence\":\"high\",\"flags\":[\"unsupported_language\"]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 69,
+        "output": 145,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0001027,
+    "latency_ms": 992
+  }
+}

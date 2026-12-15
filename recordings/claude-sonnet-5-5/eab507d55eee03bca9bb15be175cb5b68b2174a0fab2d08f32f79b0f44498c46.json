@@ -1,0 +1,26 @@
+{
+  "key": "eab507d55eee03bca9bb15be175cb5b68b2174a0fab2d08f32f79b0f44498c46",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0043",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:23:29.104Z",
+  "request_message": "<review>\nMein Mann und ich haben hier unseren Hochzeitstag gefeiert. Rui vom Service war ein echter Glücksfall: aufmerksam, humorvoll, professionell. Wir haben uns insgesamt sehr wohlgefühlt.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"Rui vom Service war ein echter Glücksfall: aufmerksam, humorvoll, professionell.\"}],\"summary_en\":\"Guests celebrating their wedding anniversary praised a staff member as attentive, humorous and professional and felt very comfortable overall.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 104,
+        "output": 154,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.001981,
+    "latency_ms": 1320
+  }
+}

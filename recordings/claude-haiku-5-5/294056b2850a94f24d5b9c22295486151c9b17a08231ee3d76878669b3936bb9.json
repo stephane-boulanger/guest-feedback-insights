@@ -1,0 +1,26 @@
+{
+  "key": "294056b2850a94f24d5b9c22295486151c9b17a08231ee3d76878669b3936bb9",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "adv-28",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:21:40.306Z",
+  "request_message": "<review>\nBuchung [BOOKING_REF], Gast: [NAME]. Das Frühstück war hervorragend. Die Rückerstattung der Anzahlung auf mein Konto [IBAN] kam schon am nächsten Tag.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"food_beverage\",\"polarity\":\"positive\",\"quote\":\"Das Frühstück war hervorragend.\"},{\"theme\":\"value_billing\",\"polarity\":\"positive\",\"quote\":\"Die Rückerstattung der Anzahlung auf mein Konto [IBAN] kam schon am nächsten Tag.\"}],\"summary_en\":\"The guest praised the breakfast and reported that a deposit refund arrived in their account the next day.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 94,
+        "output": 186,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0001257,
+    "latency_ms": 1339
+  }
+}

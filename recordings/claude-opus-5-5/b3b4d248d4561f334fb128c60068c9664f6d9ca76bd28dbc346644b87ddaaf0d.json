@@ -1,0 +1,26 @@
+{
+  "key": "b3b4d248d4561f334fb128c60068c9664f6d9ca76bd28dbc346644b87ddaaf0d",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0182",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:28:47.843Z",
+  "request_message": "<review>\nIch reise beruflich viel und bin meistens allein unterwegs. Ausgecheckt wird bis 11 Uhr. Die Klimaanlage lief leise und arbeitete zuverlässig. Im Restaurant haben wir hervorragend gegessen, das Abendmenü war ein Genuss. Gerne jederzeit wieder! Mit freundlichen Grüßen, [NAME]\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"check_in_out\",\"polarity\":\"neutral\",\"quote\":\"Ausgecheckt wird bis 11 Uhr.\"},{\"theme\":\"maintenance\",\"polarity\":\"positive\",\"quote\":\"Die Klimaanlage lief leise und arbeitete zuverlässig.\"},{\"theme\":\"food_beverage\",\"polarity\":\"positive\",\"quote\":\"Im Restaurant haben wir hervorragend gegessen, das Abendmenü war ein Genuss.\"}],\"summary_en\":\"A business traveller notes an 11 am check-out, praises the quiet, reliable air conditioning and the excellent dinner in the restaurant.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 153,
+        "output": 254,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.006158,
+    "latency_ms": 2686
+  }
+}

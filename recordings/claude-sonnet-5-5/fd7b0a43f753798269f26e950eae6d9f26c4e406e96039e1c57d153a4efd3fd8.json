@@ -1,0 +1,26 @@
+{
+  "key": "fd7b0a43f753798269f26e950eae6d9f26c4e406e96039e1c57d153a4efd3fd8",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0390",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:26:07.533Z",
+  "request_message": "<review>\nWe stayed for three nights at the end of September. Check-out was a breeze. We recommend it without hesitation.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"check_in_out\",\"polarity\":\"positive\",\"quote\":\"Check-out was a breeze.\"}],\"summary_en\":\"The guest stayed three nights, found check-out very easy and recommends the hotel without hesitation.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 49,
+        "output": 117,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.001501,
+    "latency_ms": 1100
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "key": "04e56e5eba518f5b4f1f9eca3191c35b222071f8688eb764c40bac3734f816e0",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0374",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:26:01.194Z",
+  "request_message": "<review>\nWe stayed for three nights at the end of September. The app crashed every time I tried to unlock the door with my phone. Not a single hair, stain or crumb to be found anywhere in the room. Overall an average stay, with good moments and less good ones.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"connectivity\",\"polarity\":\"negative\",\"quote\":\"The app crashed every time I tried to unlock the door with my phone.\"},{\"theme\":\"cleanliness\",\"polarity\":\"positive\",\"quote\":\"Not a single hair, stain or crumb to be found anywhere in the room.\"}],\"summary_en\":\"The guest found the room spotless but the mobile app repeatedly crashed when trying to unlock the door, calling the stay average overall.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 91,
+        "output": 188,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002295,
+    "latency_ms": 2063
+  }
+}

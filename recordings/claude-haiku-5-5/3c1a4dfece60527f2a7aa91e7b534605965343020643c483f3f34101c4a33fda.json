@@ -1,0 +1,26 @@
+{
+  "key": "3c1a4dfece60527f2a7aa91e7b534605965343020643c483f3f34101c4a33fda",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0193",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:20:00.393Z",
+  "request_message": "<review>\nUne seule nuit, en route vers nos vacances. Le personnel semblait ne pas savoir ce qu'il faisait : trois questions, trois réponses différentes. Une déception, globalement.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"staff_service\",\"polarity\":\"negative\",\"quote\":\"Le personnel semblait ne pas savoir ce qu'il faisait : trois questions, trois réponses différentes.\"}],\"summary_en\":\"The guest stayed one night and was disappointed because staff gave three different answers to three questions.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 80,
+        "output": 143,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00010279999999999999,
+    "latency_ms": 913
+  }
+}

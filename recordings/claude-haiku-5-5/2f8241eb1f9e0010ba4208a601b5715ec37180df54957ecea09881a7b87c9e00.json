@@ -1,0 +1,26 @@
+{
+  "key": "2f8241eb1f9e0010ba4208a601b5715ec37180df54957ecea09881a7b87c9e00",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0088",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:19:20.740Z",
+  "request_message": "<review>\nI have stayed here twice this year. The service was a masterclass in indifference, as no one ever looked up from their phone. The pillows were soft but supportive, and the mattress was just firm enough. Feel free to contact me at [EMAIL] if you need more details.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"staff_service\",\"polarity\":\"negative\",\"quote\":\"The service was a masterclass in indifference, as no one ever looked up from their phone.\"},{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"The pillows were soft but supportive, and the mattress was just firm enough.\"}],\"summary_en\":\"Guest stayed twice, found staff indifferent and phone-focused, but liked the soft, supportive pillows and firm mattress.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 97,
+        "output": 194,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00013,
+    "latency_ms": 1279
+  }
+}

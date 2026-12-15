@@ -1,0 +1,26 @@
+{
+  "key": "eb91c4beae7014f99416c159e40dbda12f813f8eb50c295d1327ffaff1b89fc4",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0344",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:20:57.654Z",
+  "request_message": "<review>\nWir sind im Winter für vier Nächte angereist. Kein Fleck auf dem Teppich, kein Staub auf den Regalen: Hier wird gründlich geputzt. Wir haben uns jederzeit sicher gefühlt.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"de\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"cleanliness\",\"polarity\":\"positive\",\"quote\":\"Kein Fleck auf dem Teppich, kein Staub auf den Regalen: Hier wird gründlich geputzt.\"},{\"theme\":\"safety\",\"polarity\":\"positive\",\"quote\":\"Wir haben uns jederzeit sicher gefühlt.\"}],\"summary_en\":\"The guest stayed four winter nights, found the hotel thoroughly cleaned with no stains or dust, and felt safe throughout.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 98,
+        "output": 442,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0002541,
+    "latency_ms": 1968
+  }
+}

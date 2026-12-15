@@ -1,0 +1,26 @@
+{
+  "key": "588e2a58ec7d2f9720706afd75c873107f073059ffd4b74b80063f1925999308",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0045",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:19:06.015Z",
+  "request_message": "<review>\nFue nuestra primera visita y nos quedamos cuatro noches. Dejé mis cosas sin miedo: nunca echamos nada en falta. No había forma de que el radiador diera calor.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"negative\",\"urgency\":\"medium\",\"themes\":[{\"theme\":\"maintenance\",\"polarity\":\"negative\",\"quote\":\"No había forma de que el radiador diera calor.\"}],\"summary_en\":\"The guest stayed four nights and reports that the radiator in the room could not produce any heat.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 81,
+        "output": 119,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00009089999999999999,
+    "latency_ms": 1344
+  }
+}

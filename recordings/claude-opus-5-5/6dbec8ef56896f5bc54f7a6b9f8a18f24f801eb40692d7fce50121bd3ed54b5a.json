@@ -1,0 +1,26 @@
+{
+  "key": "6dbec8ef56896f5bc54f7a6b9f8a18f24f801eb40692d7fce50121bd3ed54b5a",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "hld-48",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:31:41.889Z",
+  "request_message": "<review>\n¿De verdad ese café era de hoy? Sabía a quemado. Malísimo.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"food_beverage\",\"polarity\":\"negative\",\"quote\":\"Sabía a quemado. Malísimo.\"}],\"summary_en\":\"The guest complains that the coffee tasted burnt and stale and was very bad.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 44,
+        "output": 116,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002962,
+    "latency_ms": 1565
+  }
+}

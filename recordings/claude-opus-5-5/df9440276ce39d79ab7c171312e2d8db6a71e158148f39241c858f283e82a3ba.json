@@ -1,0 +1,26 @@
+{
+  "key": "df9440276ce39d79ab7c171312e2d8db6a71e158148f39241c858f283e82a3ba",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0362",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:30:26.867Z",
+  "request_message": "<review>\nThis was a long weekend away with my partner. A generous room with plenty of space to spread out our luggage. Late check-out is available on request until 2 p.m. Not once did I tire of the evening menu; everything was full of flavour. We would happily come back.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"A generous room with plenty of space to spread out our luggage.\"},{\"theme\":\"check_in_out\",\"polarity\":\"neutral\",\"quote\":\"Late check-out is available on request until 2 p.m.\"},{\"theme\":\"food_beverage\",\"polarity\":\"positive\",\"quote\":\"Not once did I tire of the evening menu; everything was full of flavour.\"}],\"summary_en\":\"Guest enjoyed a spacious room and flavourful evening menu, noted late check-out until 2 p.m. on request, and would return.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 93,
+        "output": 230,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.005438,
+    "latency_ms": 2845
+  }
+}

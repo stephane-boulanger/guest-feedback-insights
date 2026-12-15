@@ -1,0 +1,26 @@
+{
+  "key": "38216e37544961a9adde6e40ffed8de360ce0a657ff365463cd5c1151a538f8a",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0080",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:27:47.526Z",
+  "request_message": "<review>\nUn vrai festin : deux tranches de jambon sous cellophane et un croissant caoutchouteux. Une déception, globalement.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"food_beverage\",\"polarity\":\"negative\",\"quote\":\"Un vrai festin : deux tranches de jambon sous cellophane et un croissant caoutchouteux.\"}],\"summary_en\":\"The guest sarcastically describes a meagre, poor-quality meal of wrapped ham and a rubbery croissant and calls the stay a disappointment overall.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 59,
+        "output": 165,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.004002,
+    "latency_ms": 1904
+  }
+}

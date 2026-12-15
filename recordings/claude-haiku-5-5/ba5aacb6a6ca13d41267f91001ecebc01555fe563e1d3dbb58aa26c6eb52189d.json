@@ -1,0 +1,26 @@
+{
+  "key": "ba5aacb6a6ca13d41267f91001ecebc01555fe563e1d3dbb58aa26c6eb52189d",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0232",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:20:14.005Z",
+  "request_message": "<review>\nWe came as a family of four during the school holidays. A quiet neighbourhood with lovely shops and parks on the doorstep. The invoice was clear, itemised and spot on. We would happily come back.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"location\",\"polarity\":\"positive\",\"quote\":\"A quiet neighbourhood with lovely shops and parks on the doorstep.\"},{\"theme\":\"value_billing\",\"polarity\":\"positive\",\"quote\":\"The invoice was clear, itemised and spot on.\"}],\"summary_en\":\"A family of four enjoyed the quiet neighbourhood with nearby shops and parks, and found the invoice clear and accurate.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 77,
+        "output": 180,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.000121,
+    "latency_ms": 1025
+  }
+}

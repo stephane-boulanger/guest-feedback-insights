@@ -1,0 +1,26 @@
+{
+  "key": "22bf3bca0fab3eb74e2c8683f80d12c9b783b88f36448e2e454f0f6d07550e0d",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0119",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:24:04.378Z",
+  "request_message": "<review>\nLe petit-déjeuner était copieux et varié, avec du pain frais et de bonnes viennoiseries. On n'entendait strictement rien de la rue, même fenêtre entrouverte. Nous gardons un excellent souvenir de ce séjour.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"food_beverage\",\"polarity\":\"positive\",\"quote\":\"Le petit-déjeuner était copieux et varié, avec du pain frais et de bonnes viennoiseries.\"},{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"On n'entendait strictement rien de la rue, même fenêtre entrouverte.\"}],\"summary_en\":\"The guest praises a generous, varied breakfast with fresh bread and pastries, a very quiet room despite the street, and an excellent overall stay.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 101,
+        "output": 215,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002585,
+    "latency_ms": 1576
+  }
+}

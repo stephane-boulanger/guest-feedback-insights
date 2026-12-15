@@ -1,0 +1,26 @@
+{
+  "key": "7b74f95edb054fee16088087050602544e5e4dd77bd5eedae981ae8ed3183721",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0396",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:21:18.478Z",
+  "request_message": "<review>\nFuimos una semana en familia durante las vacaciones de verano. Nos asignaron la 209 nada más llegar, ya preparada.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"check_in_out\",\"polarity\":\"positive\",\"quote\":\"Nos asignaron la 209 nada más llegar, ya preparada.\"}],\"summary_en\":\"The family stayed one week during summer holidays and was assigned room 209 immediately on arrival, already prepared.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 61,
+        "output": 135,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0000969,
+    "latency_ms": 925
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "key": "546b0f0d7a021f0881ccd6179210818175b69cb9a6374ecd44de33d9bf2f4bed",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0025",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:18:57.749Z",
+  "request_message": "<review>\nA very reasonable price and no surprises on the final bill. The towels were bright white and smelled of fresh laundry.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"value_billing\",\"polarity\":\"positive\",\"quote\":\"A very reasonable price and no surprises on the final bill.\"},{\"theme\":\"cleanliness\",\"polarity\":\"positive\",\"quote\":\"The towels were bright white and smelled of fresh laundry.\"}],\"summary_en\":\"The guest found the price reasonable with no surprises on the final bill, and the towels were clean and fresh-smelling.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 51,
+        "output": 174,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00011539999999999999,
+    "latency_ms": 1364
+  }
+}

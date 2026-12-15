@@ -1,0 +1,26 @@
+{
+  "key": "6a0408f5725a68a2ec23d275b8329c32a6b19f55f8e86db520ee20895cab356c",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0085",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:23:48.334Z",
+  "request_message": "<review>\nNo se oía absolutamente nada de la calle, un silencio total. Para llegar a la estación hay que caminar casi media hora cuesta arriba. El spa es minúsculo: con cuatro personas ya estaba lleno. Localizador de la reserva: [BOOKING_REF]. Gracias de antemano. [NAME]\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"es\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"No se oía absolutamente nada de la calle, un silencio total.\"},{\"theme\":\"location\",\"polarity\":\"negative\",\"quote\":\"Para llegar a la estación hay que caminar casi media hora cuesta arriba.\"},{\"theme\":\"facilities\",\"polarity\":\"negative\",\"quote\":\"El spa es minúsculo: con cuatro personas ya estaba lleno.\"}],\"summary_en\":\"The guest found the room perfectly quiet but the station is a long uphill walk away and the spa is tiny and gets full with four people.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 125,
+        "output": 238,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002863,
+    "latency_ms": 2199
+  }
+}

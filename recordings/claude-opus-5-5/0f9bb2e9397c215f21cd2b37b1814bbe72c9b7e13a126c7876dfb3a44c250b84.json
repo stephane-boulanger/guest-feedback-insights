@@ -1,0 +1,26 @@
+{
+  "key": "0f9bb2e9397c215f21cd2b37b1814bbe72c9b7e13a126c7876dfb3a44c250b84",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0104",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:28:03.000Z",
+  "request_message": "<review>\nBeaucoup de chaînes en plusieurs langues, et l'écran se connectait facilement à mon téléphone. On rejoint le centre en un quart d'heure grâce au bus qui s'arrête devant la porte.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"connectivity\",\"polarity\":\"positive\",\"quote\":\"Beaucoup de chaînes en plusieurs langues, et l'écran se connectait facilement à mon téléphone.\"},{\"theme\":\"location\",\"polarity\":\"positive\",\"quote\":\"On rejoint le centre en un quart d'heure grâce au bus qui s'arrête devant la porte.\"}],\"summary_en\":\"Guest praises the TV with many multilingual channels and easy phone casting, and the bus stop at the door reaching the centre in fifteen minutes.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "claude-opus-5-5": {
+        "input": 89,
+        "output": 220,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.005222,
+    "latency_ms": 2410
+  }
+}

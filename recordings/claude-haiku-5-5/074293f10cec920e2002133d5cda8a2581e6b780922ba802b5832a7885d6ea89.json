@@ -1,0 +1,26 @@
+{
+  "key": "074293f10cec920e2002133d5cda8a2581e6b780922ba802b5832a7885d6ea89",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0251",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:20:22.932Z",
+  "request_message": "<review>\nQuatre nuits avec mes parents, pour l'anniversaire de mariage de ces derniers. Il y avait des cheveux qui n'étaient pas les miens sur l'oreiller. La chambre est minuscule : impossible d'ouvrir deux valises en même temps.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"negative\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"cleanliness\",\"polarity\":\"negative\",\"quote\":\"Il y avait des cheveux qui n'étaient pas les miens sur l'oreiller.\"},{\"theme\":\"room_comfort\",\"polarity\":\"negative\",\"quote\":\"La chambre est minuscule : impossible d'ouvrir deux valises en même temps.\"}],\"summary_en\":\"Guest reports hair that was not theirs on the pillow and a very small room where two suitcases cannot be opened at the same time.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 108,
+        "output": 445,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0002566,
+    "latency_ms": 2145
+  }
+}

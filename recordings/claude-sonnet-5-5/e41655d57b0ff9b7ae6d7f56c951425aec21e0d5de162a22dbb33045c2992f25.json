@@ -1,0 +1,26 @@
+{
+  "key": "e41655d57b0ff9b7ae6d7f56c951425aec21e0d5de162a22dbb33045c2992f25",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0296",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:25:25.693Z",
+  "request_message": "<review>\nNothing was too much trouble; every request was handled with a smile. A mouse ran across the floor and we saw droppings behind the wardrobe. Not one thing was broken: lights, lock and taps were all fine. I might return, but only if a few things changed.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"mixed\",\"urgency\":\"high\",\"themes\":[{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"Nothing was too much trouble; every request was handled with a smile.\"},{\"theme\":\"safety\",\"polarity\":\"negative\",\"quote\":\"A mouse ran across the floor and we saw droppings behind the wardrobe.\"},{\"theme\":\"maintenance\",\"polarity\":\"positive\",\"quote\":\"Not one thing was broken: lights, lock and taps were all fine.\"}],\"summary_en\":\"Staff were very helpful and nothing in the room was broken, but the guests saw a mouse and droppings in the room.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 96,
+        "output": 228,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.002705,
+    "latency_ms": 1953
+  }
+}

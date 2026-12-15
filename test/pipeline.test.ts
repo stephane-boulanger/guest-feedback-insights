@@ -389,12 +389,12 @@ describe("record and replay", () => {
     const text = mask("Lovely breakfast. Contact: a.b@example.com").text;
     const recorder = new RecordingClient(new FakeClient(() => okResponse(truthfulOutput(text))), dir);
     const recorded = await recorder.call({ reviewId: "x", text, attempt: 1 });
-    const replayed = await new ReplayClient(dir).call({ reviewId: "x", text, attempt: 1 });
+    const replayed = await new ReplayClient(dir, "claude-opus-5-5").call({ reviewId: "x", text, attempt: 1 });
     expect(replayed).toEqual(recorded);
     const file = readFileSync(join(dir, "claude-opus-5-5", `${replayKey("claude-opus-5-5", "low", "x", text, 1)}.json`), "utf8");
     expect(file).not.toContain("a.b@example.com");
     await expect(new ReplayClient(dir, "claude-opus-5-5", "medium").call({ reviewId: "x", text, attempt: 1 })).rejects.toThrow(ReplayMissingError);
-    await expect(new ReplayClient(dir).call({ reviewId: "x", text, attempt: 2 })).rejects.toThrow(ReplayMissingError);
+    await expect(new ReplayClient(dir, "claude-opus-5-5").call({ reviewId: "x", text, attempt: 2 })).rejects.toThrow(ReplayMissingError);
   });
 
   it("keeps a separate recording for two reviews with the same text", async () => {
@@ -402,7 +402,9 @@ describe("record and replay", () => {
     const text = mask("Lovely breakfast.").text;
     const recorder = new RecordingClient(new FakeClient(() => okResponse(truthfulOutput(text))), dir);
     await recorder.call({ reviewId: "a", text, attempt: 1 });
-    await expect(new ReplayClient(dir).call({ reviewId: "b", text, attempt: 1 })).rejects.toThrow(ReplayMissingError);
+    const replay = new ReplayClient(dir, "claude-opus-5-5");
+    await expect(replay.call({ reviewId: "a", text, attempt: 1 })).resolves.toBeDefined();
+    await expect(replay.call({ reviewId: "b", text, attempt: 1 })).rejects.toThrow(ReplayMissingError);
     expect(replayKey("claude-opus-5-5", "low", "a", text, 1)).not.toBe(replayKey("claude-opus-5-5", "low", "b", text, 1));
   });
 

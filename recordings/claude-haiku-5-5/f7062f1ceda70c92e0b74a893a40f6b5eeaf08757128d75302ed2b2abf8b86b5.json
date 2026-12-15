@@ -1,0 +1,26 @@
+{
+  "key": "f7062f1ceda70c92e0b74a893a40f6b5eeaf08757128d75302ed2b2abf8b86b5",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0196",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:20:01.928Z",
+  "request_message": "<review>\nWe travelled with our elderly parents for a week in the spring. Not once were we disturbed by noise, and the room stayed pleasantly cool in the evening. Not what I would call a smooth arrival: no key, no room and no explanation for over an hour.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"Not once were we disturbed by noise, and the room stayed pleasantly cool in the evening.\"},{\"theme\":\"check_in_out\",\"polarity\":\"negative\",\"quote\":\"no key, no room and no explanation for over an hour.\"}],\"summary_en\":\"Guest with elderly parents found the room quiet and cool, but the arrival was delayed over an hour with no key, room or explanation.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 94,
+        "output": 191,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00012820000000000003,
+    "latency_ms": 1527
+  }
+}

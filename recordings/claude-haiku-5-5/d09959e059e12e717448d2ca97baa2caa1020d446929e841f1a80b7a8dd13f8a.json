@@ -1,0 +1,26 @@
+{
+  "key": "d09959e059e12e717448d2ca97baa2caa1020d446929e841f1a80b7a8dd13f8a",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0023",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:18:57.281Z",
+  "request_message": "<review>\nIt was a one-night stopover on the way to a family visit. Every footstep from the room above came straight through the ceiling. Ewan went out of their way to help us and was always smiling. The app crashed every time I tried to unlock the door with my phone.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"en\",\"sentiment\":\"mixed\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"room_comfort\",\"polarity\":\"negative\",\"quote\":\"Every footstep from the room above came straight through the ceiling.\"},{\"theme\":\"staff_service\",\"polarity\":\"positive\",\"quote\":\"Ewan went out of their way to help us and was always smiling.\"},{\"theme\":\"connectivity\",\"polarity\":\"negative\",\"quote\":\"The app crashed every time I tried to unlock the door with my phone.\"}],\"summary_en\":\"Guest had a one-night stopover; noise from the room above came through the ceiling, staff member Ewan was very helpful, but the app crashed when unlocking the door.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 91,
+        "output": 237,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0001509,
+    "latency_ms": 1271
+  }
+}

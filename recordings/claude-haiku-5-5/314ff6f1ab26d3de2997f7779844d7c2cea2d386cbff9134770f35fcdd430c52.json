@@ -1,0 +1,26 @@
+{
+  "key": "314ff6f1ab26d3de2997f7779844d7c2cea2d386cbff9134770f35fcdd430c52",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_version": "v1",
+  "review_id": "std-0424",
+  "attempt": 1,
+  "recorded_at": "2026-12-15T14:21:28.071Z",
+  "request_message": "<review>\nLes oreillers étaient moelleux, avec le choix entre plusieurs fermetés. Tout s'est bien passé, nous sommes ravis.\n</review>",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "text": "{\"language\":\"fr\",\"sentiment\":\"positive\",\"urgency\":\"low\",\"themes\":[{\"theme\":\"room_comfort\",\"polarity\":\"positive\",\"quote\":\"Les oreillers étaient moelleux, avec le choix entre plusieurs fermetés.\"}],\"summary_en\":\"The guest found the pillows soft and liked the choice of several firmness levels, and said everything went well.\",\"confidence\":\"high\",\"flags\":[]}",
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 65,
+        "output": 139,
+        "cache_read": 2330,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0000993,
+    "latency_ms": 1009
+  }
+}
