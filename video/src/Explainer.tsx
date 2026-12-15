@@ -16,7 +16,8 @@ const T = {
   classify: sec(24),
   sort: sec(30),
   console: sec(36),
-  evals: sec(48),
+  evals: sec(42),
+  ask: sec(48),
   outro: sec(54),
   end: sec(60),
 };
@@ -272,7 +273,6 @@ const Sorted = () => {
 const SHOTS = [
   { file: "shots/overview.png", caption: "Overview: this week's complaint share against the period average, and what needs attention" },
   { file: "shots/themes.png", caption: "Themes: complaints and praise side by side, each with the guests' own words" },
-  { file: "shots/alerts.png", caption: "Alerts: high-urgency reviews first, in a dark theme chosen rather than inverted" },
 ];
 
 const Console = () => {
@@ -345,7 +345,7 @@ const Evals = () => {
     ["High-urgency recall", `${pop.urgent} urgent reviews, all sets`, baseline?.urgencyRecall ?? null, llm?.urgencyRecall ?? null],
   ] as const;
   return (
-    <Scene len={T.outro - T.evals}>
+    <Scene len={T.ask - T.evals}>
       <Header step="5 · Evaluation" title="Measured against a keyword baseline" sub="Same labels for both systems; each line names the reviews it covers." />
       <div style={{ position: "absolute", left: 120, top: 400, display: "flex", gap: 32, font: `500 24px ${FONT}`, ...rise(f, 14) }}>
         <span>
@@ -380,6 +380,64 @@ const Evals = () => {
   );
 };
 
+// 6. Ask the reviews --------------------------------------------------------------------------------------------------
+
+const Ask = () => {
+  const f = useCurrentFrame();
+  const a = DATA.agent;
+  return (
+    <Scene len={T.outro - T.ask}>
+      {/* The sorted cards stay behind every scene; here they would sit under small text, so they are dimmed further. */}
+      <AbsoluteFill style={{ background: "rgba(11, 11, 11, 0.75)" }} />
+      <Header step="6 · Ask the reviews" title="A manager asks; an agent answers, checked by code" />
+      {a === null ? (
+        <Footer at={20}>The agent's recorded runs appear here once they are committed.</Footer>
+      ) : (
+        <>
+          <div style={{ position: "absolute", left: 120, top: 300, width: 760 }}>
+            <div style={{ font: `500 30px/1.4 ${FONT}`, padding: "22px 28px", borderRadius: 16, background: C.raised, border: `1px solid ${C.hairline}`, ...rise(f, 8) }}>
+              {a.question}
+            </div>
+            {a.tools.map((t, i) => (
+              <div key={i} style={{ display: "flex", gap: 16, alignItems: "baseline", marginTop: 22, ...rise(f, 26 + i * 12, 12) }}>
+                <span style={{ font: `600 26px ${MONO}`, color: C.accent }}>→</span>
+                <div>
+                  <div style={{ font: `600 28px ${FONT}` }}>{t.title}</div>
+                  <div style={{ font: `400 21px/1.35 ${FONT}`, color: C.ink2, marginTop: 4 }}>{t.input}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+          <div style={{ position: "absolute", left: 960, right: 120, top: 300 }}>
+            <div
+              style={{
+                font: `400 26px/1.45 ${FONT}`,
+                padding: "22px 28px",
+                borderRadius: 16,
+                background: C.surface,
+                border: `1px solid ${C.hairline}`,
+                boxShadow: `inset 4px 0 0 ${C.accent}`,
+                ...rise(f, 70),
+              }}
+            >
+              {a.answer}
+            </div>
+            {a.checks.map((c, i) => (
+              <div key={c} style={{ font: `500 25px ${FONT}`, marginTop: 14, display: "flex", gap: 14, ...rise(f, 88 + i * 7, 10) }}>
+                <span style={{ color: C.pos }}>✓</span>
+                {c}
+              </div>
+            ))}
+          </div>
+          <Footer at={110}>
+            {`${a.total} eval questions: ${a.correct} answered correctly by ${a.model}, $${a.costUsd.toFixed(4)} for all ${a.total}. The same tools as an MCP server for Claude.`}
+          </Footer>
+        </>
+      )}
+    </Scene>
+  );
+};
+
 // 7. Digest and end card ----------------------------------------------------------------------------------------------
 
 const Outro = () => {
@@ -396,7 +454,7 @@ const Outro = () => {
           />
         </div>
         <div style={{ position: "absolute", left: 1180, right: 120, top: 300 }}>
-          <div style={{ font: `600 24px ${FONT}`, color: C.accent, letterSpacing: 1.5, textTransform: "uppercase", ...rise(f, 10) }}>6 · Weekly digest</div>
+          <div style={{ font: `600 24px ${FONT}`, color: C.accent, letterSpacing: 1.5, textTransform: "uppercase", ...rise(f, 10) }}>7 · Weekly digest</div>
           <div style={{ font: `650 52px/1.15 ${FONT}`, marginTop: 14, ...rise(f, 16) }}>Monday’s e-mail</div>
           <div style={{ font: `400 30px/1.45 ${FONT}`, color: C.ink2, marginTop: 20, ...rise(f, 24) }}>
             What needs attention today, which complaints are rising, what guests loved, and what waits for a person.
@@ -406,7 +464,7 @@ const Outro = () => {
       <AbsoluteFill style={{ opacity: card, background: "radial-gradient(ellipse 60% 50% at 50% 50%, rgba(11,11,11,0.92) 30%, rgba(11,11,11,0) 100%)" }} />
       <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", textAlign: "center", opacity: card }}>
         <div style={{ font: `700 88px ${FONT}`, letterSpacing: -1 }}>guest-feedback-insights</div>
-        <div style={{ font: `400 32px ${FONT}`, color: C.ink2, marginTop: 26 }}>TypeScript · Claude API · SQLite · React · Playwright · Remotion</div>
+        <div style={{ font: `400 32px ${FONT}`, color: C.ink2, marginTop: 26 }}>TypeScript · Claude API · MCP · SQLite · React · Playwright · Remotion</div>
         <div style={{ font: `400 24px ${FONT}`, color: C.ink2, marginTop: 40 }}>All hotels, guests and reviews are invented.</div>
       </AbsoluteFill>
     </Scene>
@@ -451,8 +509,11 @@ export const Explainer = () => {
       <Sequence from={T.console} durationInFrames={T.evals - T.console}>
         <Console />
       </Sequence>
-      <Sequence from={T.evals} durationInFrames={T.outro - T.evals}>
+      <Sequence from={T.evals} durationInFrames={T.ask - T.evals}>
         <Evals />
+      </Sequence>
+      <Sequence from={T.ask} durationInFrames={T.outro - T.ask}>
+        <Ask />
       </Sequence>
       <Sequence from={T.outro} durationInFrames={T.end - T.outro}>
         <Outro />

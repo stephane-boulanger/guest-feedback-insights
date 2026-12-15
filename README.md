@@ -28,7 +28,7 @@ the phrase banks (see [How it was built](#how-it-was-built)). No real data is us
 - **Routes what a model should not decide alone** to a review queue: possible injection, unexpected language, off-topic,
   low confidence, refusal, invalid output, text over 8,000 characters.
 - **Shows it**: a console with trends per theme and hotel, high-urgency alerts, the queue, a step-by-step trace of any
-  review and a sandbox that masks and routes your own text in the browser; a weekly e-mail digest; an Evals view.
+  review and a sandbox that masks and routes your own text in the browser; a weekly e-mail digest; Ask and Evals views.
 - **Answers questions about the reviews**: an agent with seven read-only tools investigates a question ("Which hotel
   had a Wi-Fi problem, which weeks, what did guests say?") and answers with figures and cited reviews, each checked by
   code. 11 of 12 eval questions answered correctly, an injected review read and reported without obeying it, $0.0074
@@ -245,7 +245,7 @@ absolute paths (Node 24 or later; `which node` gives its path):
 
 ## How it was built
 
-Built on 15 December 2026 by two AI coding agents in separate roles, with one person deciding.
+Built on 15 December 2026 by AI agents in separate roles, with one person deciding.
 
 - **One agent builds, another verifies.** Claude Code (Claude Opus 5.5) wrote the code. Codex reviewed the delivered
   commit of each lot on a fresh clone, against a written brief, and answered pass or fail with file and line; the
@@ -255,6 +255,8 @@ Built on 15 December 2026 by two AI coding agents in separate roles, with one pe
 - **Test data the builder did not write.** Codex also wrote the 60 hold-out reviews from label cards, before it opened
   the phrase banks and before the first pipeline commit, and a second blind set of 32 to quotas of category and
   language, before reading the guard code; they give the independent figures above.
+- **Current documentation, checked first.** Before the MCP server was written, a third agent (Pi) read the current SDK
+  and client documentation and reported versions and commands with their sources.
 - **The person decides.** Scope, the invented-data rule, the cost cap, "best value for money" as the model criterion,
   the licence and each publication were mine. The working rule was a branch and a pull request per lot, merged
   without rewriting history.

@@ -32,6 +32,17 @@ export interface VideoData {
     modelsCompared: number | null;
     populations: { holdout: number; standard: number; urgent: number };
   };
+  /** The agent's first eval question as recorded, and its eval totals; null when the build has no agent data. */
+  agent: {
+    model: string;
+    question: string;
+    tools: { title: string; input: string }[];
+    answer: string;
+    checks: string[];
+    correct: number;
+    total: number;
+    costUsd: number;
+  } | null;
   classifiedWithThemes: number;
   themeIds: string[];
   themeLabels: string[];
