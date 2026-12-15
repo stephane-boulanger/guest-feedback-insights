@@ -1,0 +1,25 @@
+{
+  "name": "guest-feedback-insights-video",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "assets": "node scripts/build-assets.ts",
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts Explainer out/guest-feedback-insights.mp4 --codec=h264 --crf=18 --concurrency=4",
+    "still": "remotion still src/index.ts Explainer",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@react-three/fiber": "9.8.2",
+    "@remotion/cli": "4.0.550",
+    "@remotion/three": "4.0.550",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.550",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/three": "^0.187.0"
+  }
+}

@@ -1,0 +1,39 @@
+// Shape of data.generated.ts, shared with scripts/video-assets.ts so both sides are checked.
+
+export interface Scores {
+  themesStandard: number | null;
+  themesHoldout: number | null;
+  sentiment: number | null;
+  urgencyRecall: number | null;
+}
+
+export interface VideoData {
+  source: { kind: "llm" | "baseline"; model: string | null; effort: string | null; prompt_version: string };
+  totals: { reviews: number; languages: number; hotels: number; queued: number; alerts: number };
+  pii: { total: number; masked: number };
+  masking: { text: string; token?: string }[];
+  injection: { text: string; status: string; reasons: string[] };
+  urgent: {
+    text: string;
+    language: string | null;
+    sentiment: string | null;
+    urgency: string | null;
+    themes: { theme: string; polarity: string; quote: string }[];
+    summary: string | null;
+  };
+  evals: {
+    llmAvailable: boolean;
+    model: string | null;
+    llm: Scores | null;
+    baseline: Scores | null;
+    checksPassed: number;
+    checksTotal: number;
+    meanCostUsd: number | null;
+    modelsCompared: number | null;
+    populations: { holdout: number; standard: number; urgent: number };
+  };
+  classifiedWithThemes: number;
+  themeIds: string[];
+  themeLabels: string[];
+  cards: { theme: number; polarity: string }[];
+}

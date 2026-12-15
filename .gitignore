@@ -12,3 +12,7 @@ test-results/
 out/
 console/public/data/
 console/public/digest/
+video/node_modules/
+video/out/
+video/public/shots/
+video/src/data.generated.ts
