@@ -267,6 +267,18 @@ test("a review opened anywhere can be traced, with its quotes marked as evidence
   // The focus lands on the trace, which is brought into view.
   await expect(page.locator("ol.trace")).toBeFocused();
   await expect(page.locator("ol.trace")).toBeInViewport();
+  // Once only: a filter change or a later visit to the view leaves the focus where the user put it.
+  const period = page.getByRole("combobox", { name: "Period" });
+  await period.focus();
+  await period.selectOption({ index: 1 });
+  await expect(period).toBeFocused();
+  const overview = page.getByRole("tab", { name: "Overview" });
+  await overview.click();
+  await page.keyboard.press("ArrowRight");
+  await expect(page.getByRole("tab", { name: "Pipeline" })).toBeFocused();
+  await page.keyboard.press("End");
+  await expect(page.getByRole("tab", { name: "Evals" })).toBeFocused();
+  await expect(page).toHaveURL(/#evals$/);
 });
 
 test("the sandbox keeps a text past the limit whole and queues it", async ({ page }) => {
