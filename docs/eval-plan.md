@@ -153,6 +153,8 @@ fail, and each is now a test (`test/agent.test.ts`, `test/agent-questions.test.t
   to the first review cited after it before the next quote or blank line, past a "[sic]" or a sentence end; curly
   single quotes are read; clauses also end at a sentence end; `q-cleanliness` checks the share of every hotel it
   names, not only the leader's. Rules on text, not meaning: the README lists what they do not read.
+- Fourth round: a quote followed by a group of ids is matched to the first id of the group only; a share written
+  "8/17" is read like "8 of 17".
 
 The recorded runs were replayed under the new checks, with no new call: every final answer of both models still
 passes the evidence check, and the results are unchanged (Haiku 11 of 12, Sonnet 12 of 12). The thresholds are

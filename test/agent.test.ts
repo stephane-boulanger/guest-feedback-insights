@@ -165,6 +165,8 @@ describe("grounding check, outside review probes", () => {
     '"Pages took minutes to load" (approx. one guest). See [std-0304].',
     '"Pages took minutes to load"\n[std-0304].',
     "‘No hot tea’ [std-0302].",
+    // Fourth round: a group of ids whose first one does not hold the passage.
+    '"Pages took minutes to load" [std-0304, std-0302].',
   ];
   it.each(refused)("refuses %s", (answer) => expect(checkGrounding(answer, ev).ok).toBe(false));
 
@@ -175,6 +177,7 @@ describe("grounding check, outside review probes", () => {
     '"Pages took minutes to load" (a guest who worked remotely) [std-0302].',
     "Weeks 9-10, from 2026-12-02: 2 complaints.",
     "The guest’s words: ‘Pages took minutes to load’ [std-0302].",
+    '"Pages took minutes to load" [std-0302, std-0304].',
   ];
   it.each(accepted)("accepts %s", (answer) => expect(checkGrounding(answer, ev).errors).toEqual([]));
 });
