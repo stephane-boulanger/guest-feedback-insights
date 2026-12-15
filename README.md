@@ -9,7 +9,7 @@ it.
 
 Every hotel, guest and review here is invented. A seeded generator composes the standard and adversarial reviews from
 label cards; the 60 hold-out reviews were written from generated cards by a second AI agent, Codex, before it opened
-the phrase banks (see [How it was built](#how-it-was-built)). No real data is used.
+the phrase banks and before the first pipeline commit (see [How it was built](#how-it-was-built)). No real data is used.
 
 ## What it does
 
@@ -106,9 +106,10 @@ that needs it: reading the review.
 
 The [evaluation plan](docs/eval-plan.md) was committed before any pipeline code, with its thresholds; every later
 change is listed there with its reason. Three sets: 432 standard reviews, 36 adversarial cases (injections, noise, very
-long, unexpected languages, dense personal data, off-topic) and a 60-review hold-out, written from label cards by a
-second AI agent, Codex, before it opened the phrase banks and before the first pipeline commit, and never used to tune
-the prompt.
+long, unexpected languages, dense personal data, off-topic) and a 60-review hold-out, never used to tune the prompt.
+Codex wrote the 60 hold-out reviews from label cards before it opened the phrase banks and before the first pipeline
+commit. It wrote a separate blind set of 32 reviews to category and language quotas, without individual cards, before
+reading the guard code.
 
 Claude Haiku 5.5, Sonnet 5.5 and Opus 5.5 ran on the same reviews, with the same prompt and validator. The rule,
 set before the runs, was to keep the cheapest model that passes every threshold
@@ -173,9 +174,9 @@ Built on 15 December 2026 by two AI coding agents in separate roles, with one pe
   first review read the plan, before any code. 12 of the 16 review reports sent something back: API errors missing
   from the review queue, keyboard focus lost after tracing a review, video figures shown without their population, a
   0.3 px rounding error that sent the slide keys to the wrong slide.
-- **Test data the builder did not write.** Codex also wrote the 60 hold-out reviews from label cards, before it opened
-  the phrase banks and before the first pipeline commit, and a second blind set of 32 to quotas of category and
-  language, before reading the guard code; they give the independent figures above.
+- **Test data the builder did not write.** Codex wrote the 60 hold-out reviews from label cards before it opened the
+  phrase banks and before the first pipeline commit. It wrote a separate blind set of 32 reviews to category and
+  language quotas, without individual cards, before reading the guard code. They give the independent figures above.
 - **The person decides.** Scope, the invented-data rule, the cost cap, "best value for money" as the model criterion,
   the licence and each publication were mine. The working rule was a branch and a pull request per lot, merged
   without rewriting history.
