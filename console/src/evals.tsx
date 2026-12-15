@@ -1,0 +1,192 @@
+// The Evals view: the latest offline evaluation report, model against the keyword baseline.
+
+import { useCallback, useEffect, useState } from "react";
+import { HEADLINE_METRICS, type EvalCheckRow, type EvalMetricRow, type EvalView } from "../../src/insights/eval-view.ts";
+import { Card } from "./charts.tsx";
+
+type Load = { state: "loading" } | { state: "error"; message: string } | { state: "ready"; data: EvalView };
+
+const two = (v: number | null) => (v === null ? "–" : v.toFixed(2));
+const percent = (v: number | null) => (v === null ? "–" : `${Math.round(v * 100)} %`);
+
+export function Evals() {
+  const [load, setLoad] = useState<Load>({ state: "loading" });
+  const fetchReport = useCallback(() => {
+    setLoad({ state: "loading" });
+    fetch("data/evals.json")
+      .then((r) => {
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        return r.json() as Promise<EvalView>;
+      })
+      .then((data) => setLoad({ state: "ready", data }))
+      .catch((e: unknown) => setLoad({ state: "error", message: e instanceof Error ? e.message : String(e) }));
+  }, []);
+  useEffect(fetchReport, [fetchReport]);
+
+  if (load.state === "loading") {
+    return (
+      <p className="status" role="status">
+        Loading the evaluation report…
+      </p>
+    );
+  }
+  if (load.state === "error") {
+    return (
+      <div className="status error" role="alert">
+        <p>The evaluation report could not be loaded ({load.message}). Check your connection, then try again.</p>
+        <button type="button" onClick={fetchReport}>
+          Try again
+        </button>
+      </div>
+    );
+  }
+  return <Report v={load.data} />;
+}
+
+function Report({ v }: { v: EvalView }) {
+  const evaluable = v.checks.filter((c) => c.pass !== null);
+  const met = evaluable.filter((c) => c.pass).length;
+  const modelName = v.model ?? "Model";
+  return (
+    <>
+      <Card
+        id="evals-title"
+        title="Evaluation report"
+        subtitle={
+          v.llm_available
+            ? `${v.model} · effort ${v.effort} · prompt ${v.prompt_version} · replayed from the committed recordings, no network. Covers the whole data set: the filters above do not apply.`
+            : `Keyword baseline only: the model's figures appear once its recorded run is committed (${v.missing_recordings} reviews have no recording yet). Covers the whole data set: the filters above do not apply.`
+        }
+      >
+        {v.llm_available && (
+          <div className="stats">
+            <Stat label="Written thresholds met" value={`${met} of ${evaluable.length}`} />
+            <Stat label="Cost per review" value={v.operations.mean_usd === null ? "–" : `$${v.operations.mean_usd.toFixed(4)}`} />
+            <Stat label="Latency, 95th percentile" value={v.operations.p95_ms === null ? "–" : `${(v.operations.p95_ms / 1000).toFixed(1)} s`} />
+            <Stat label="Sent to a person" value={percent(v.operations.queue_rate)} />
+          </div>
+        )}
+        <Compare rows={HEADLINE_METRICS.map((id) => v.metrics.find((m) => m.id === id)!).filter(Boolean)} modelName={modelName} />
+      </Card>
+
+      <Card id="metrics-title" title="Every metric" subtitle="Same reviews, same labels, both systems behind the same local guards">
+        <div className="table-scroll" role="region" aria-label="Every metric, as a table" tabIndex={0}>
+          <table className="data-table">
+            <caption className="sr-only">Every metric, keyword baseline against the model</caption>
+            <thead>
+              <tr>
+                <th scope="col">Metric</th>
+                <th scope="col">Reviews</th>
+                <th scope="col" className="num">
+                  Keyword baseline
+                </th>
+                <th scope="col" className="num">
+                  {modelName}
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {v.metrics.map((m) => (
+                <tr key={m.id}>
+                  <th scope="row">{m.label}</th>
+                  <td>{m.population}</td>
+                  <td className="num">{two(m.baseline)}</td>
+                  <td className="num">{v.llm_available ? two(m.model) : "pending"}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </Card>
+
+      {v.checks.length > 0 && (
+        <Card id="checks-title" title="Written thresholds" subtitle="Set before any model call; a miss stays a miss and is explained in the report">
+          <div className="table-scroll" role="region" aria-label="Thresholds and results, as a table" tabIndex={0}>
+            <table className="data-table">
+              <caption className="sr-only">Thresholds and results</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Check</th>
+                  <th scope="col" className="num">
+                    Value
+                  </th>
+                  <th scope="col">Threshold</th>
+                  <th scope="col">Result</th>
+                </tr>
+              </thead>
+              <tbody>
+                {v.checks.map((c) => (
+                  <tr key={c.id}>
+                    <th scope="row">
+                      {c.metric}
+                      {c.detail && <span className="cell-note">{c.detail}</span>}
+                    </th>
+                    <td className="num">{c.value === null ? "–" : c.value.toFixed(3)}</td>
+                    <td>{c.threshold}</td>
+                    <td>
+                      <Result pass={c.pass} />
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </Card>
+      )}
+    </>
+  );
+}
+
+function Stat({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="stat">
+      <p className="stat-label">{label}</p>
+      <p className="stat-value">{value}</p>
+    </div>
+  );
+}
+
+function Result({ pass }: { pass: EvalCheckRow["pass"] }) {
+  if (pass === null) return <span className="result na">– Not evaluable</span>;
+  return pass ? <span className="result met">✓ Met</span> : <span className="result missed">✗ Missed</span>;
+}
+
+/** Headline comparison: two thin bars per metric on a 0 to 1 scale, values written next to them. */
+function Compare({ rows, modelName }: { rows: EvalMetricRow[]; modelName: string }) {
+  return (
+    <figure className="compare">
+      <figcaption>
+        <span className="key baseline">Keyword baseline</span>
+        <span className="key model">{modelName}</span>
+      </figcaption>
+      {rows.map((m) => (
+        <div className="compare-row" key={m.id}>
+          <p className="compare-label">
+            {m.label}, {m.population}
+          </p>
+          <Bar value={m.baseline} kind="baseline" />
+          <Bar value={m.model} kind="model" />
+        </div>
+      ))}
+    </figure>
+  );
+}
+
+function Bar({ value, kind }: { value: number | null; kind: "baseline" | "model" }) {
+  const who = kind === "baseline" ? "Keyword baseline" : "Model";
+  if (value === null) {
+    return <p className="compare-pending">{who}: pending the recorded run</p>;
+  }
+  return (
+    <div className="compare-bar">
+      {/* The track holds the scale, the number sits outside it: 0.85 and 1.00 never draw the same length. */}
+      <span className="compare-track" aria-hidden="true">
+        <span className={`bar ${kind}`} style={{ width: `${Math.max(value, 0.005) * 100}%` }} />
+      </span>
+      <span className="compare-value">
+        <span className="sr-only">{who}: </span>
+        {value.toFixed(2)}
+      </span>
+    </div>
+  );
+}

@@ -10,24 +10,37 @@
   },
   "scripts": {
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p console",
     "test": "vitest run",
     "data:generate": "node scripts/generate-data.ts",
     "data:check": "node scripts/generate-data.ts --check",
     "classify": "node scripts/classify.ts",
-    "eval": "node scripts/eval.ts"
+    "eval": "node scripts/eval.ts",
+    "console:data": "node scripts/eval.ts --report out/eval-report.md && node scripts/build-insights.ts",
+    "console:dev": "npm run console:data && vite --config console/vite.config.ts",
+    "console:build": "npm run console:data && vite build --config console/vite.config.ts",
+    "console:preview": "vite preview --config console/vite.config.ts",
+    "e2e": "playwright test"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.0",
     "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
     "eslint": "^10.17.0",
     "globals": "^17.15.0",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.76.0",
+    "vite": "^8.4.4",
     "vitest": "^5.1.2"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.21.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "zod": "^4.6.7"
   }
 }
