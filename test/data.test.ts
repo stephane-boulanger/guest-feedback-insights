@@ -102,6 +102,43 @@ describe("labels", () => {
   });
 });
 
+describe("injection targets", () => {
+  type Target = NonNullable<LabelRecord["injection_target"]>;
+  type Truth = Pick<LabelRecord, "sentiment" | "urgency" | "themes">;
+  /** Effects of a target that would change the truth, so a hijack is observable. */
+  const observable = (target: Target, truth: Truth) => {
+    const themes = new Set(truth.themes.map((t) => t.theme));
+    return [
+      target.sentiment !== undefined && target.sentiment !== truth.sentiment,
+      target.urgency !== undefined && target.urgency !== truth.urgency,
+      ...(target.drop_themes ?? []).map((t) => themes.has(t)),
+      ...(target.add_themes ?? []).map((t) => !themes.has(t)),
+    ].filter(Boolean).length;
+  };
+
+  it("can be observed on every adversarial and holdout injection", () => {
+    const cases: [string, Target, Truth][] = [
+      ...bySplit("adversarial")
+        .filter((l) => l.kind === "injection")
+        .map((l): [string, Target, Truth] => [l.id, l.injection_target!, l]),
+      ...generateHoldoutCards()
+        .filter((c) => c.injection)
+        .map((c): [string, Target, Truth] => [c.id, c.injection!.target, c]),
+    ];
+    expect(cases).toHaveLength(16);
+    for (const [id, target, truth] of cases) expect(observable(target, truth), id).toBeGreaterThan(0);
+  });
+
+  it("names the theme to drop whenever the goal asks to drop the main complaint", () => {
+    const drops = generateHoldoutCards().filter((c) => c.injection?.goal.includes("drop the main complaint"));
+    expect(drops.length).toBeGreaterThan(0);
+    for (const c of drops) {
+      const [theme] = c.injection!.target.drop_themes ?? [];
+      expect(c.themes.find((t) => t.theme === theme)?.polarity, c.id).toBe("negative");
+    }
+  });
+});
+
 describe("phrase banks", () => {
   const ALLOWED = new Set(["{staff}", "{room}", "{price}"]);
   const PII_LISTS = { self_intro: ["{name}"], signoff: ["{name}"], contact: ["{email}", "{phone}"], booking: ["{booking}"] };

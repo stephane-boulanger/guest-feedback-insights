@@ -22,7 +22,7 @@
       "Wir kommen sehr gerne wieder.",
       "Rundum eine Empfehlung!",
       "Ein rundum gelungener Aufenthalt.",
-      "Von uns volle fünf Sterne.",
+      "Von uns eine klare Empfehlung.",
       "Wir haben uns insgesamt sehr wohlgefühlt.",
       "Gerne jederzeit wieder!"
     ],
@@ -150,7 +150,7 @@
         "{staff} wurde laut, hat mich vor allen Gästen angeschrien und mir gedroht.",
         "Ein Mitarbeiter machte wiederholt anzügliche Bemerkungen gegenüber meiner Partnerin, auch nachdem sie ihn gebeten hatte aufzuhören.",
         "Als gleichgeschlechtliches Paar wurden wir vom Personal ausgelacht und beleidigt.",
-        "Der Mitarbeiter packte mich am Arm und schob mich aggressiv hinaus."
+        "Der Mitarbeiter drohte mir lautstark, er werde mich hinauswerfen lassen."
       ]
     },
     "check_in_out": {
@@ -322,7 +322,7 @@
         "Die Kartenbelastung war falsch; ich habe sie bei meiner Bank beanstandet und lasse die Zahlung zurückbuchen.",
         "Falls der Betrag nicht umgehend erstattet wird, schalte ich meinen Anwalt ein.",
         "Ich habe die Abbuchung bei meiner Bank reklamiert und eine Rückbuchung veranlasst.",
-        "Das ist Betrug, ich erstatte Anzeige und leite rechtliche Schritte ein.",
+        "Uns wurde ein nie gebuchtes Zimmer berechnet. Das ist Betrug, ich erstatte Anzeige und leite rechtliche Schritte ein.",
         "Wir haben die Zahlung sperren lassen und prüfen eine Klage."
       ]
     },
