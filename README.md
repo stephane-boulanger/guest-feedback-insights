@@ -149,9 +149,10 @@ Against the keyword baseline, Haiku 5.5 ([full report](docs/eval-report.md)):
 
 ## Where this comes from
 
-From September 2024 to February 2025, at Accor Digital, I co-designed an automated insights newsletter for the digital
-team: guest-feedback KPIs and a classification of guest verbatims by OpenAI, on a low-code stack (Make, Supabase,
-Looker). This repository rebuilds that idea from scratch in 2026, as an independent project, and takes it further:
+From September 2024 to February 2025, as a Voice of Customer consultant at Accor Digital, I helped design an automated
+insights newsletter that combined satisfaction KPIs with a classification of verbatims by OpenAI, on a low-code stack
+(Make, Supabase, Looker). This repository rebuilds that idea from scratch in 2026, as an independent project on invented
+hotel reviews, and takes it further:
 personal data masked before any model call, structured output checked against the review, evals against a baseline,
 a review queue, a console and a weekly e-mail. Nothing here comes from Accor: no code, data, template, taxonomy or
 figure.
