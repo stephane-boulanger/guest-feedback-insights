@@ -2,7 +2,6 @@
 
 import {
   alerts,
-  analysed,
   awaitingReview,
   formatDay,
   inScope,
@@ -12,6 +11,8 @@ import {
   movers,
   QUEUE_REASON_LABELS,
   queueReasonCounts,
+  representativeVoices,
+  suggestedActions,
 } from "../insights/aggregate.ts";
 
 const esc = (s: string) =>
@@ -98,14 +99,24 @@ ${rising
   )
   .join("")}</table>`;
 
-  const praise = thisWeek
-    .filter((r) => analysed(r) && r.sentiment === "positive" && r.themes.length > 0)
-    .slice(0, 2)
+  const themeIds = insights.themes.map((t) => t.id);
+  const voices = representativeVoices(insights.reviews, themeIds, week)
     .map(
-      (r) => `<p style="margin:0 0 8px 0;font-size:14px;line-height:20px;color:${INK};">“${esc(r.themes[0]!.quote)}”
-<span style="color:${MUTED};">· ${esc(hotelName.get(r.hotel_id) ?? r.hotel_id)}</span></p>`,
+      (v) => `<p style="margin:0 0 10px 0;font-size:14px;line-height:20px;color:${INK};">“${esc(v.quote)}”<br>
+<span style="font-size:13px;color:${MUTED};">${v.polarity === "negative" ? "Complaint" : "Praise"} · ${esc(themeLabel.get(v.theme) ?? v.theme)} · ${esc(hotelName.get(v.review.hotel_id) ?? v.review.hotel_id)}</span></p>`,
     )
     .join("");
+
+  const actions = suggestedActions(insights.reviews, themeIds, week, (t) => themeLabel.get(t) ?? t, (id) => hotelName.get(id) ?? id);
+  const actionRows =
+    actions.length === 0
+      ? `<p style="margin:0;font-size:14px;line-height:20px;color:${MUTED};">No action stands out this week.</p>`
+      : actions
+          .map(
+            (a) => `<p style="margin:0 0 8px 0;font-size:14px;line-height:20px;color:${INK};"><span style="font-size:11px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;color:${MUTED};border:1px solid ${LINE};padding:1px 6px;">Suggestion</span> ${esc(a)}</p>`,
+          )
+          .join("") +
+        `<p style="margin:4px 0 0 0;font-size:12px;line-height:18px;color:${MUTED};">Simple rules on the figures above, not a model; the team decides.</p>`;
 
   const reasons = queueReasonCounts(thisWeek);
   const queueLine =
@@ -139,7 +150,8 @@ ${rising
 ${section("This week in numbers", figures)}
 ${section("Needs attention today", alertRows)}
 ${section("Rising complaints", moverRows)}
-${praise ? section("What guests loved", praise) : ""}
+${voices ? section("Three reviews that sum up the week", voices) : ""}
+${section("Suggested actions", actionRows)}
 ${section("Review queue", `<p style="margin:0;font-size:14px;line-height:20px;color:${INK};">${esc(queueLine)}</p>`)}
 <tr><td style="padding:24px 32px 28px 32px;">
 <p style="margin:0;font-size:12px;line-height:18px;color:${MUTED};border-top:1px solid ${LINE};padding-top:12px;">${esc(source)} Personal data is masked before any model call. All reviews, hotels and guests are invented for this demo.</p>

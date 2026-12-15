@@ -148,6 +148,79 @@ export function movers(reviews: InsightReview[], themeIds: readonly ThemeId[], w
     .sort((a, b) => b.change - a.change || a.theme.localeCompare(b.theme));
 }
 
+export interface Voice {
+  review: InsightReview;
+  theme: ThemeId;
+  polarity: "positive" | "negative";
+  quote: string;
+}
+
+const latestFirst = (a: InsightReview, b: InsightReview) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id);
+
+/**
+ * Three reviews that sum up a week, chosen by rule: the latest complaint on the week's most-criticised theme, the
+ * latest praise on its most-praised theme, then the latest complaint on another theme (or praise if none).
+ */
+export function representativeVoices(reviews: InsightReview[], themeIds: readonly ThemeId[], week: number, hotel = "all"): Voice[] {
+  const scoped = reviews.filter((r) => analysed(r) && r.week === week && (hotel === "all" || r.hotel_id === hotel)).sort(latestFirst);
+  const count = (theme: ThemeId, polarity: Voice["polarity"]) =>
+    scoped.filter((r) => r.themes.some((t) => t.theme === theme && t.polarity === polarity)).length;
+  const top = (polarity: Voice["polarity"], exclude: ThemeId[]) =>
+    themeIds
+      .filter((t) => !exclude.includes(t) && count(t, polarity) > 0)
+      .sort((a, b) => count(b, polarity) - count(a, polarity) || themeIds.indexOf(a) - themeIds.indexOf(b))[0];
+  const voices: Voice[] = [];
+  const pick = (theme: ThemeId | undefined, polarity: Voice["polarity"]) => {
+    if (!theme) return;
+    const review = scoped.find((r) => !voices.some((v) => v.review.id === r.id) && r.themes.some((t) => t.theme === theme && t.polarity === polarity));
+    const mention = review?.themes.find((t) => t.theme === theme && t.polarity === polarity);
+    if (review && mention) voices.push({ review, theme, polarity, quote: mention.quote });
+  };
+  const complaint = top("negative", []);
+  const praise = top("positive", []);
+  pick(complaint, "negative");
+  pick(praise, "positive");
+  const other = top("negative", complaint ? [complaint] : []);
+  if (other) pick(other, "negative");
+  else pick(top("positive", praise ? [praise] : []), "positive");
+  return voices.slice(0, 3);
+}
+
+/**
+ * Actions the figures point to, written as suggestions for the team: simple rules, no model. At most three.
+ */
+export function suggestedActions(
+  reviews: InsightReview[],
+  themeIds: readonly ThemeId[],
+  week: number,
+  label: (t: ThemeId) => string,
+  hotelName: (id: string) => string,
+): string[] {
+  const thisWeek = reviews.filter((r) => r.week === week);
+  const out: string[] = [];
+  const urgent = alerts(thisWeek);
+  if (urgent.length > 0) {
+    out.push(
+      urgent.length === 1
+        ? "Reply today to the high-urgency review above, and check it with the hotel concerned."
+        : `Reply today to the ${urgent.length} high-urgency reviews above, and check each with the hotel concerned.`,
+    );
+  }
+  const rising = movers(reviews, themeIds, week).find((m) => m.change >= 1);
+  if (rising) {
+    const byHotel = new Map<string, number>();
+    for (const r of thisWeek.filter(analysed)) {
+      if (r.themes.some((t) => t.theme === rising.theme && t.polarity === "negative")) byHotel.set(r.hotel_id, (byHotel.get(r.hotel_id) ?? 0) + 1);
+    }
+    const [hotel, n] = [...byHotel.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0] ?? [];
+    const where = hotel ? ` at ${hotelName(hotel)} (${n} of the ${rising.thisWeek} complaints)` : "";
+    out.push(`Look into ${label(rising.theme)}${where}: ${rising.thisWeek} complaints this week against ${rising.reference.toFixed(1)} a week before.`);
+  }
+  const waiting = thisWeek.filter(awaitingReview).length;
+  if (waiting > 0) out.push(`Clear the review queue: ${waiting} review${waiting === 1 ? " waits" : "s wait"} for a person.`);
+  return out.slice(0, 3);
+}
+
 export const weekLabel = (insights: Insights, week: number) => {
   const start = insights.period.week_starts[week - 1];
   return start ? `Week ${week} · ${formatDay(start)}` : `Week ${week}`;

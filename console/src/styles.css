@@ -682,6 +682,95 @@ tbody th {
   font-variant-numeric: tabular-nums;
 }
 
+/* Evals */
+.compare {
+  margin: 20px 0 0;
+  display: grid;
+  gap: 14px;
+}
+
+.compare figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+.key::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  margin-right: 6px;
+  vertical-align: -1px;
+}
+
+.key.baseline::before,
+.bar.baseline {
+  background: var(--neutral);
+}
+
+.key.model::before,
+.bar.model {
+  background: var(--pos);
+}
+
+.compare-row {
+  display: grid;
+  gap: 4px;
+}
+
+.compare-label {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.compare-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bar {
+  display: block;
+  height: 14px;
+  border-radius: 0 4px 4px 0;
+  max-width: calc(100% - 48px);
+}
+
+.compare-value {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.compare-pending {
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+.cell-note {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--ink-2);
+}
+
+.result {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.result.missed {
+  color: var(--critical);
+}
+
+.result.na {
+  color: var(--ink-2);
+  font-weight: 400;
+}
+
 /* Lists */
 .alert-list,
 .quotes {

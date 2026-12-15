@@ -62,7 +62,6 @@ const queueReasons: Record<string, number> = {};
 for (const r of replay.results) for (const q of r.queue_reasons) queueReasons[q] = (queueReasons[q] ?? 0) + 1;
 
 const report: EvalReport = {
-  generated_at: new Date().toISOString(),
   model: llmAvailable ? values.model : null,
   effort: llmAvailable ? effort : null,
   prompt_version: PROMPT_VERSION,
