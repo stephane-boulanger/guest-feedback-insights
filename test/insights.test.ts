@@ -78,7 +78,7 @@ describe("aggregations", () => {
       review({ id: "p", week: 8 }),
     ];
     const [top] = movers(rs, ["connectivity", "cleanliness"], 11);
-    expect(top).toEqual({ theme: "connectivity", thisWeek: 3, reference: 0.25, change: 2.75 });
+    expect(top).toEqual({ theme: "connectivity", thisWeek: 3, reference: 0.25, referenceWeeks: 4, change: 2.75 });
   });
 });
 
@@ -128,10 +128,21 @@ describe("digest voices and suggestions", () => {
     const actions = suggestedActions(week, ids, 11, (t) => (t === "connectivity" ? "Wi-Fi & tech" : "Cleanliness"), () => "Test Lisbon");
     expect(actions).toEqual([
       "Reply today to the high-urgency review above, and check it with the hotel concerned.",
-      "Look into Wi-Fi & tech at Test Lisbon (2 of the 2 complaints): 2 complaints this week against 0.0 a week before.",
+      "Look into Wi-Fi & tech at Test Lisbon (2 of the 2 complaints): 2 complaints this week against 0.0 a week over the previous 4 weeks.",
       "Clear the review queue: 1 review waits for a person.",
     ]);
     expect(suggestedActions([], ids, 11, String, String)).toEqual([]);
+  });
+
+  it("agrees in number and names the weeks it compares with", () => {
+    const one = [review({ id: "a", week: 2, date: "2026-09-29" })];
+    expect(suggestedActions(one, ids, 2, () => "Wi-Fi & tech", () => "Test Lisbon")).toEqual([
+      "Look into Wi-Fi & tech at Test Lisbon (1 of the 1 complaint): 1 complaint this week against 0 the previous week.",
+    ]);
+    // The first week has nothing to rise against.
+    const first = [review({ id: "b", week: 1, date: "2026-09-22" })];
+    expect(suggestedActions(first, ids, 1, String, String)).toEqual([]);
+    expect(renderDigest(insights([...one, review({ id: "c", week: 1, date: "2026-09-22" })]), 2)).toContain("vs the previous week");
   });
 
   it("labels each action as a suggestion in the e-mail", () => {
