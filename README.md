@@ -149,3 +149,7 @@ Looker). This repository rebuilds that idea from scratch in 2026, as an independ
 personal data masked before any model call, structured output checked against the review, evals against a baseline,
 a review queue, a console and a weekly e-mail. Nothing here comes from Accor: no code, data, template, taxonomy or
 figure.
+
+## License
+
+[MIT](LICENSE). The data set is invented and may be reused under the same terms.
