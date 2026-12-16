@@ -24,7 +24,7 @@
     "console:build": "npm run console:data && vite build --config console/vite.config.ts && cp docs/presentation.html dist/slides.html",
     "console:preview": "vite preview --config console/vite.config.ts",
     "e2e": "playwright test",
-    "video:assets": "node scripts/video-assets.ts",
+    "video:assets": "npm run console:build && node scripts/video-assets.ts",
     "docs:media": "node scripts/docs-media.ts"
   },
   "devDependencies": {
