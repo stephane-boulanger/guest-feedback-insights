@@ -43,8 +43,9 @@ jobs:
             test-results/
           if-no-files-found: ignore
 
-  # Scans the whole history on every push and pull request. The gitleaks action scanned only the pushed range with
-  # --no-merges, which is empty when the push is a merge commit, so the job passed after scanning 0 commits.
+  # Scans the whole history on pushes to main and on pull requests. The gitleaks action scanned only the pushed range
+  # with --no-merges, which is empty when the push is a merge commit, so the job passed after scanning 0 commits.
+  # Limit: merge commits are not scanned, so a line added only while resolving a merge is not checked.
   secrets:
     runs-on: ubuntu-latest
     env:
