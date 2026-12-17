@@ -43,12 +43,28 @@ jobs:
             test-results/
           if-no-files-found: ignore
 
+  # Scans the whole history on every push and pull request. The gitleaks action scanned only the pushed range with
+  # --no-merges, which is empty when the push is a merge commit, so the job passed after scanning 0 commits.
   secrets:
     runs-on: ubuntu-latest
+    env:
+      GITLEAKS_VERSION: 8.24.3
+      GITLEAKS_SHA256: 9991e0b2903da4c8f6122b5c3186448b927a5da4deef1fe45271c3793f4ee29c
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: gitleaks/gitleaks-action@v2
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Install gitleaks (pinned checksum)
+        run: |
+          tarball="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          curl -sSfLO "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/${tarball}"
+          echo "${GITLEAKS_SHA256}  ${tarball}" | sha256sum -c -
+          tar -xzf "${tarball}" gitleaks
+      - name: Scan every commit
+        shell: bash
+        run: |
+          ./gitleaks git --redact --no-color --verbose --exit-code 1 . 2>&1 | tee gitleaks.log
+          scanned=$(grep -oE '[0-9]+ commits scanned' gitleaks.log | grep -oE '^[0-9]+')
+          expected=$(git rev-list --all --no-merges --count)
+          echo "scanned ${scanned:-0} of ${expected} non-merge commits"
+          test "${scanned:-0}" -eq "${expected}"
