@@ -295,6 +295,27 @@ describe("the reader of quoted passages", () => {
     expect(contents('"never closed')).toEqual([]);
   });
 
+  it("finds the invented quote behind a quoted number, and refuses a quotation mark with no partner", () => {
+    const none = collectEvidence(["9"], []);
+    expect(contents('A guest rated us "9" and "the lobby was full of sharks".')).toEqual(["the lobby was full of sharks"]);
+    expect(checkGrounding('A guest rated us "9" and "the lobby was full of sharks".', none).errors.join()).toContain("full of sharks");
+    for (const text of ['One said "the lobby was full of sharks.', "One said “the lobby was full of sharks.", 'So "bad\n\nroom" and "full of sharks"']) {
+      expect(checkGrounding(text, none).errors.join(), text).toContain("a quotation mark has no partner");
+    }
+  });
+
+  it("reads a length of time as a figure, unless it is the whole period", () => {
+    const none = collectEvidence([], []);
+    expect(checkGrounding("The problem lasted 3 weeks.", none).errors.join()).toContain("the figure 3 appears in no tool result");
+    expect(checkGrounding("Over the 12 weeks, week 9 was the worst.", none).ok).toBe(true);
+  });
+
+  it("does not take a hotel's name at the end of an answer for a guest's", () => {
+    const text = "The hotel with the problem: Corvane Berlin Mitte.";
+    expect(checkGrounding(text, collectEvidence([], []), 12, ["Corvane Berlin Mitte"]).ok).toBe(true);
+    expect(checkGrounding("Thanks, Marta Ruiz", collectEvidence([], []), 12, ["Corvane Berlin Mitte"]).errors.join()).toContain("personal data (NAME)");
+  });
+
   it("stays fast on an unclosed quote full of spaces, which a visitor can paste in the Ask view", () => {
     const text = `"${" ".repeat(300)}${"a".repeat(600)}${" ".repeat(499)}`;
     const start = performance.now();

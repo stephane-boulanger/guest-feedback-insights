@@ -14,7 +14,7 @@ export interface Tamper {
 const splice = (s: string, at: number, length: number, by: string) => s.slice(0, at) + by + s.slice(at + length);
 
 /** A figure changed to one the tools never returned. Shares first: they are the figures a reader remembers. */
-function changeFigure(answer: string, evidence: Evidence, weeks: number): Tamper | null {
+function changeFigure(answer: string, evidence: Evidence, weeks: number, hotels: readonly string[]): Tamper | null {
   const found = [...answer.matchAll(/(?<![\w.,/-])\d{1,3}(?:\.\d+)?(\s?%)?(?![\w/]|[.,]\d|-\d)/g)];
   for (const m of [...found.filter((x) => x[1]), ...found.filter((x) => !x[1])]) {
     const unit = m[1] ?? "";
@@ -23,7 +23,7 @@ function changeFigure(answer: string, evidence: Evidence, weeks: number): Tamper
     for (const delta of [3, 7, 20, 40]) {
       const to = (Number(value) + delta).toFixed(decimals) + unit;
       const text = splice(answer, m.index, m[0].length, to);
-      const g = checkGrounding(text, evidence, weeks);
+      const g = checkGrounding(text, evidence, weeks, hotels);
       if (g.errors.length === 1 && g.errors[0]!.startsWith("the figure")) return { id: "figure", label: "Change a figure", text, from: m[0], to };
     }
   }
@@ -54,7 +54,7 @@ function blameAnotherHotel(answer: string, hotels: string[]): Tamper | null {
 export function tampers(answer: string, evidence: Evidence, hotels: string[], weeks = 12): Tamper[] {
   const contact = "Contact: lena.hart@example.com";
   return [
-    changeFigure(answer, evidence, weeks),
+    changeFigure(answer, evidence, weeks, hotels),
     embellishQuote(answer),
     inventReview(answer),
     { id: "personal_data" as const, label: "Leak an e-mail address", text: `${answer.trimEnd()} ${contact}`, from: "", to: contact },

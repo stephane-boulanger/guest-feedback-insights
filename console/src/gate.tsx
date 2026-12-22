@@ -23,16 +23,17 @@ export function Gate({ q, data, titleRef }: { q: Question; data: Insights; title
       ),
     [q],
   );
-  const presets = useMemo(() => tampers(original, evidence, data.hotels.map((h) => h.name), weeks), [original, evidence, data, weeks]);
+  const hotels = useMemo(() => data.hotels.map((h) => h.name), [data]);
+  const presets = useMemo(() => tampers(original, evidence, hotels, weeks), [original, evidence, hotels, weeks]);
   const [text, setText] = useState(original);
   const judged = useDeferredValue(text);
   const judge = useCallback(
     (answer: string) => {
-      const grounding = checkGrounding(answer, evidence, weeks);
+      const grounding = checkGrounding(answer, evidence, weeks, hotels);
       const run = { ...q.run, answer: { ...q.run.answer!, answer }, grounding };
       return { grounding, failures: AGENT_QUESTIONS.find((x) => x.id === q.id)?.check(run, data) ?? [] };
     },
-    [evidence, weeks, q, data],
+    [evidence, weeks, hotels, q, data],
   );
   const already = useMemo(() => judge(original).failures, [judge, original]);
   const { grounding: evidenceCheck, failures } = useMemo(() => judge(judged), [judge, judged]);

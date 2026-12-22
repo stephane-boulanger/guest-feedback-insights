@@ -20,16 +20,21 @@ export interface MaskResult {
 
 const token = (kind: PiiKind) => `[${kind}]`;
 
-const EMAIL = /[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}/g;
+const EMAIL = /[\p{L}\p{N}._%+-]+@[\p{L}\p{N}-]+(?:\.[\p{L}\p{N}-]+)*\.\p{L}{2,}/gu;
 
+// Numbers copied from a web page or a bank letter are often grouped with no-break spaces (U+00A0, U+202F).
 // IBAN: country code, two check digits, then 11 to 30 alphanumerics, optionally grouped by four.
-const IBAN = /\b[A-Z]{2}\d{2}(?:[ ]?[A-Z0-9]){11,30}\b/g;
+const IBAN = /\b[A-Z]{2}\d{2}(?:[ \u00a0\u202f]?[A-Z0-9]){11,30}\b/g;
 
 // Payment card: 13 to 19 digits, optionally grouped by spaces or dashes.
-const CARD = /\b\d(?:[ -]?\d){12,18}\b/g;
+const CARD = /\b\d(?:[ \u00a0\u202f-]?\d){12,18}\b/g;
 
-// Phones: international (+ or 00), or national numbers starting with 0; 9 to 15 digits in total.
-const PHONE = /(?:\+|\b00)\d{1,3}(?:[ .\-/]?\(?\d{1,4}\)?){2,6}|\b0\d(?:[ .\-/]?\d{2,4}){2,5}\b/g;
+// Phones: international (+ or 00), or national numbers starting with 0, in pairs or after an area code (030 12345678);
+// 9 to 15 digits in total.
+const PHONE =
+  /(?:\+|\b00)\d{1,3}(?:[ \u00a0\u202f.\-/]?\(?\d{1,4}\)?){2,6}|\b0\d(?:[ \u00a0\u202f.\-/]?\d{2,4}){2,5}\b|\b0\d{2,4}[ \u00a0\u202f.\-/]\d{3,8}(?:[ \u00a0\u202f.\-/]?\d{2,4}){0,2}\b/g;
+// A date or a range of dates in figures (01/10/2026, 01/10/26-31/10/26) has the shape of a phone number.
+const STARTS_WITH_DATE = /^\d{2}([-./])\d{2}\1(?:19|20)\d{2}(?!\d)|^\d{2}\/\d{2}\/\d{2}-\d{2}\/\d{2}\/\d{2}$/;
 
 // A known prefix and a separator, or a prefix glued to a code containing a digit ("RESPONSE" is not a booking).
 const BOOKING_PREFIXED =
@@ -51,8 +56,11 @@ const MONTH =
   "okt(?:ober)?|nov(?:ember|embre|iembre)?|dec(?:ember)?|d[eé]c(?:embre)?|dez(?:ember)?|dic(?:iembre)?|ene(?:ro)?|" +
   "febrero|marzo|junio|julio|septiembre|octubre|janv|sept";
 const DATE_LIKE = new RegExp(String.raw`^\d{1,4}[-./](?:\d{1,2}|(?:${MONTH})\.?)[-./]\d{1,4}$`, "iu");
+/** This project's own review ids: "the booking review std-0185" names a review, not a booking. */
+const REVIEW_ID = /^(?:std|adv|hld)-\d{2,4}$/i;
 /** A booking code holds a digit, and a letter unless it is a long number; a date (15/12/2026, 15/Dec/2026) is not a code. */
-const looksLikeCode = (ref: string) => /\d/.test(ref) && (/\p{L}/u.test(ref) || /^\d{6,}$/.test(ref)) && !DATE_LIKE.test(ref);
+const looksLikeCode = (ref: string) =>
+  /\d/.test(ref) && (/\p{L}/u.test(ref) || /^\d{6,}$/.test(ref)) && !DATE_LIKE.test(ref) && !REVIEW_ID.test(ref);
 
 // A capitalised word, accents and hyphenated or particle names allowed.
 const CAP = "\\p{Lu}[\\p{Ll}'’-]+";
@@ -125,19 +133,50 @@ function ibanValid(raw: string): boolean {
 
 const digitCount = (s: string) => (s.match(/\d/g) ?? []).length;
 
-export function mask(raw: string): MaskResult {
+/**
+ * The number inside a match that also took what follows it: an expiry date after a card, a BIC after an IBAN. Returns
+ * its start and end, the longest first. An IBAN starts the match; a card can also follow a short number, and is then
+ * written in groups of three digits or more.
+ */
+function numberIn(match: string, kind: "IBAN" | "CARD"): [number, number] | null {
+  if (kind === "IBAN" ? ibanValid(match) : luhnValid(match.replace(/\D/g, ""))) return [0, match.length];
+  const groups = [...match.matchAll(/[A-Z0-9]+/g)].map((g) => ({ from: g.index, to: g.index + g[0].length }));
+  for (let n = groups.length - 1; n > 0; n--) {
+    for (let i = 0; i + n <= groups.length; i++) {
+      const span = groups.slice(i, i + n);
+      const [from, to] = [span[0]!.from, span[n - 1]!.to];
+      const part = match.slice(from, to);
+      if (kind === "IBAN") {
+        if (i === 0 && ibanValid(part)) return [from, to];
+      } else if (span.every((g) => g.to - g.from >= 3) && digitCount(part) >= 13 && luhnValid(part.replace(/\D/g, ""))) return [from, to];
+    }
+  }
+  return null;
+}
+
+/**
+ * `known` lists names that are not a person's, such as the hotels': "one hotel: Corvane Berlin Mitte" has the shape of a
+ * signature. Reviews are masked without it.
+ */
+export function mask(raw: string, known: readonly string[] = []): MaskResult {
   const counts: Partial<Record<PiiKind, number>> = {};
   const hit = (kind: PiiKind) => {
     counts[kind] = (counts[kind] ?? 0) + 1;
     return token(kind);
   };
+  const knownWords = new Set(known.flatMap((n) => n.split(/\s+/)));
+  const name = (found: string) => (found.split(/\s+/).every((w) => knownWords.has(w)) ? found : hit("NAME"));
   let text = raw;
   text = text.replace(EMAIL, () => hit("EMAIL"));
-  text = text.replace(IBAN, (m) => (ibanValid(m) ? hit("IBAN") : m));
-  text = text.replace(CARD, (m) => (luhnValid(m.replace(/\D/g, "")) ? hit("CARD") : m));
+  for (const [kind, pattern] of [["IBAN", IBAN], ["CARD", CARD]] as const) {
+    text = text.replace(pattern, (m) => {
+      const at = numberIn(m, kind);
+      return at ? m.slice(0, at[0]) + hit(kind) + m.slice(at[1]) : m;
+    });
+  }
   text = text.replace(PHONE, (m) => {
     const n = digitCount(m);
-    if (n < 9 || n > 15) return m;
+    if (n < 9 || n > 15 || STARTS_WITH_DATE.test(m)) return m;
     // Give back a closing parenthesis that belongs to the surrounding text: "(…, +34 600 000 017)".
     const unbalanced = (m.match(/\)/g) ?? []).length > (m.match(/\(/g) ?? []).length && m.endsWith(")");
     return hit("PHONE") + (unbalanced ? ")" : "");
@@ -146,11 +185,8 @@ export function mask(raw: string): MaskResult {
   text = text.replace(BOOKING_CUE, (m, cue: string, sep: string, ref: string) =>
     looksLikeCode(ref) ? `${cue}${sep}${hit("BOOKING_REF")}` : m,
   );
-  text = text.replace(CUE_PATTERN, (_m, lead: string, cue: string, space: string) => `${lead}${cue}${space}${hit("NAME")}`);
-  text = text.replace(SIGNATURE_AT_END, () => hit("NAME"));
-  text = text.replace(NAME_HERE, () => hit("NAME"));
-  text = text.replace(NEXT_TO_CONTACT_BEFORE, () => hit("NAME"));
-  text = text.replace(NEXT_TO_CONTACT_AFTER, () => hit("NAME"));
+  text = text.replace(CUE_PATTERN, (_m, lead: string, cue: string, space: string, found: string) => `${lead}${cue}${space}${name(found)}`);
+  for (const pattern of [SIGNATURE_AT_END, NAME_HERE, NEXT_TO_CONTACT_BEFORE, NEXT_TO_CONTACT_AFTER]) text = text.replace(pattern, name);
   return { text: text as MaskedText, counts };
 }
 

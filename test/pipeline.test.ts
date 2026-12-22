@@ -77,6 +77,31 @@ class FakeClient implements ModelClient {
 }
 
 describe("masking", () => {
+  it("finds a number when something else is written right after it, and with no-break spaces", () => {
+    const masked = (t: string) => mask(t).text as string;
+    expect(masked("Card 4111 1111 1111 1111 12/27 was charged twice.")).toBe("Card [CARD] 12/27 was charged twice.");
+    expect(masked("My IBAN is DE89370400440532013000 BIC COBADEFFXXX.")).toBe("My IBAN is [IBAN] BIC COBADEFFXXX.");
+    expect(masked("Rappelez-moi au 06\u00a012\u00a034\u00a056\u00a078.")).toBe("Rappelez-moi au [PHONE].");
+    expect(masked("Karte 4111\u202f1111\u202f1111\u202f1111")).toBe("Karte [CARD]");
+    expect(masked("Meine Nummer ist 030 12345678.")).toBe("Meine Nummer ist [PHONE].");
+    expect(masked("Écrivez à hélène.dupré@exemple.fr")).toBe("Écrivez à [EMAIL]");
+  });
+
+  it("leaves dates, review ids and the hotels' own names in a question", () => {
+    const hotels = ["Corvane Berlin Mitte", "Corvane Seville Old Town"];
+    for (const q of [
+      "Summarise the alerts from 01/10/26-31/10/26.",
+      "What happened between 01/10/2026 and 31/10/2026?",
+      "What did the booking review std-0185 say?",
+      "¿Qué dice la reserva std-0185?",
+      "Tell me about one hotel: Corvane Berlin Mitte.",
+      "Wi-Fi in week 9, Seville Old Town",
+      "Top 3 themes in weeks 9 to 12, 2026?",
+    ]) expect(mask(q, hotels).text).toBe(q);
+    // A guest's name is still hidden, next to a hotel's or not.
+    expect(mask("My name is Marta Ruiz, at Corvane Berlin Mitte", hotels).text).toBe("My name is [NAME], at Corvane Berlin Mitte");
+  });
+
   it("removes every personal-data string of the local dataset before any model call", () => {
     for (const r of local) {
       const masked = mask(r.text).text;

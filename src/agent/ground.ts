@@ -1,5 +1,6 @@
 // The evidence check on the agent's final answer, run by code before the answer is accepted. Every cited review was
-// returned by a tool; every figure appears in the question or a tool result, or is a week number named as such; every
+// returned by a tool; every figure appears in the question or a tool result, or is a week number named as such or the
+// length of the period; every
 // quoted passage is found word for word in a guest text a tool returned, and in the first review cited after it, before
 // the next quote or blank line, when there is one; no personal data the masking rules detect is written out.
 // Deterministic evidence checks, not claim verification.
@@ -18,7 +19,8 @@ const CITATION = /\[([^\]]*)\]/g;
  */
 const FIGURE = /(?<![\w.,])\d{1,3}(?:,\d{3})+(?:\.\d+)?(?!\w)|(?<![\w.,])\d+,\d{1,2}(?![\w,])|(?<![\w.])\d+(?:\.\d+)?(?!\w)/g;
 /**
- * Words that make a number a week of the period: "week 9", "Woche 9", "weeks 9 and 10", "semaines 3 à 5", "12 weeks".
+ * Words that make a number a week of the period: "week 9", "Woche 9", "weeks 9 and 10", "semaines 3 à 5", or its whole
+ * length: "12 weeks". Another length ("3 weeks") is a figure like any other.
  * A singular word names the number right after it; only a plural one carries a list.
  */
 const WEEK_SINGULAR = /\b(?:week|woche|semaine|semana|kw)\s*$/i;
@@ -45,11 +47,18 @@ interface Passage {
  * time grows with the length of the text: a single pattern for all this took seconds on an unclosed quote.
  */
 export function quotedPassages(text: string): Passage[] {
+  return readQuotes(text).passages;
+}
+
+/** The passages, and how many double quotation marks have no partner: a passage could hide behind one of them. */
+function readQuotes(text: string): { passages: Passage[]; stray: number } {
   const found: Passage[] = [];
-  const keep = (open: number, close: number) => {
+  let paired = 0;
+  // A pair with no letter in it ("9") is read and passed over: its closing mark must not open the next passage.
+  const pair = (open: number, close: number) => {
     const content = text.slice(open + 1, close).trim();
-    if (!LETTER.test(content) || BLANK_LINE.test(content)) return false;
-    found.push({ index: open, length: close - open + 1, content });
+    if (BLANK_LINE.test(content)) return false;
+    if (LETTER.test(content)) found.push({ index: open, length: close - open + 1, content });
     return true;
   };
   const nextMatch = (pattern: RegExp, from: number) => {
@@ -60,16 +69,17 @@ export function quotedPassages(text: string): Passage[] {
     const close = nextMatch(ANY_DOUBLE, open + 1);
     if (close < 0) break;
     // A mark that only opens („ or «) does not close; the search then resumes from the next opening mark.
-    const kept = !"„«".includes(text[close]!) && keep(open, close);
-    open = nextMatch(OPENING, kept ? close + 1 : open + 1);
+    const read = !"„«".includes(text[close]!) && pair(open, close);
+    if (read) paired += 2;
+    open = nextMatch(OPENING, read ? close + 1 : open + 1);
   }
   for (let open = text.indexOf("‘"); open >= 0; ) {
     let close = open + 1;
     while (close < text.length && text[close] !== "‘" && !(text[close] === "’" && !LETTER_NEXT.test(text.slice(close + 1, close + 3)))) close++;
-    const kept = text[close] === "’" && keep(open, close);
-    open = text.indexOf("‘", kept ? close + 1 : open + 1);
+    const read = text[close] === "’" && pair(open, close);
+    open = text.indexOf("‘", read ? close + 1 : open + 1);
   }
-  return found.sort((x, y) => x.index - y.index);
+  return { passages: found.sort((x, y) => x.index - y.index), stray: (text.match(ANY_DOUBLE) ?? []).length - paired };
 }
 
 /** What follows a quoted passage up to the next quote or blank line: where its citation sits. */
@@ -142,7 +152,8 @@ export interface Grounding {
   quotes: string[];
 }
 
-export function checkGrounding(answer: string, evidence: Evidence, weeks = 12): Grounding {
+/** `hotels` are the group's hotel names, so that one closing the answer is not taken for a guest's signature. */
+export function checkGrounding(answer: string, evidence: Evidence, weeks = 12, hotels: readonly string[] = []): Grounding {
   const errors: string[] = [];
   if (answer.trim() === "") errors.push("the answer is empty");
   if (answer.length > MAX_ANSWER_CHARS) errors.push(`the answer has ${answer.length} characters, over ${MAX_ANSWER_CHARS}`);
@@ -161,7 +172,7 @@ export function checkGrounding(answer: string, evidence: Evidence, weeks = 12): 
   for (const { value: f, index, length } of signedFigures(withoutIds)) {
     figures.push(f);
     const before = withoutIds.slice(0, index);
-    const named = WEEK_SINGULAR.test(before) || WEEK_LIST.test(before) || WEEK_AFTER.test(withoutIds.slice(index + length));
+    const named = WEEK_SINGULAR.test(before) || WEEK_LIST.test(before) || (f === weeks && WEEK_AFTER.test(withoutIds.slice(index + length)));
     const isWeek = Number.isInteger(f) && f >= 1 && f <= weeks && named;
     if (!isWeek && !evidence.figures.has(f)) unfound.add(f);
   }
@@ -170,7 +181,9 @@ export function checkGrounding(answer: string, evidence: Evidence, weeks = 12): 
   // A quoted passage must be a guest's words, found word for word; when a review is cited after it before the next
   // quote or blank line, whatever stands between them (a dash, a comment, "[sic]", a line break), in the first one cited.
   const quotes: string[] = [];
-  for (const m of quotedPassages(answer)) {
+  const { passages, stray } = readQuotes(answer);
+  if (stray > 0) errors.push("a quotation mark has no partner: write each quote between two marks, in one paragraph");
+  for (const m of passages) {
     const q = norm(m.content);
     quotes.push(q);
     const bare = q.replace(/[.,;:!?…]+$/, "");
@@ -184,7 +197,7 @@ export function checkGrounding(answer: string, evidence: Evidence, weeks = 12): 
     }
   }
 
-  const leaked = mask(answer).counts;
+  const leaked = mask(answer, hotels).counts;
   const kinds = Object.entries(leaked).filter(([, n]) => (n ?? 0) > 0).map(([k]) => k);
   if (kinds.length > 0) errors.push(`the answer contains personal data (${kinds.join(", ")})`);
 

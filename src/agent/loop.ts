@@ -186,7 +186,8 @@ export async function askAgent(
   const system = agentSystemPrompt(insights);
   const tools = agentTools();
   // A question typed by a person can carry personal data: it is masked like a review, before anything is sent or kept.
-  const asked = mask(question.text).text;
+  const hotels = insights.hotels.map((h) => h.name);
+  const asked = mask(question.text, hotels).text;
   const messages: Anthropic.Beta.BetaMessageParam[] = [{ role: "user", content: asked }];
   const withFallback = usesServerFallback(client.model);
   const run: AgentRun = {
@@ -254,7 +255,7 @@ export async function askAgent(
         answerAttempts++;
         const parsed = AnswerInput.safeParse(call.input);
         const grounding = parsed.success
-          ? checkGrounding(parsed.data.answer, collectEvidence([asked], toolResults), insights.period.week_starts.length)
+          ? checkGrounding(parsed.data.answer, collectEvidence([asked], toolResults), insights.period.week_starts.length, hotels)
           : { ok: false, errors: [parsed.error.message], citations: [], figures: [], quotes: [] };
         run.grounding = grounding;
         if (grounding.ok && parsed.success) {
