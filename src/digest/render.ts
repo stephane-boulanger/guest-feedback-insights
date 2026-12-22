@@ -161,7 +161,7 @@ ${rising
 <tr><td style="padding:28px 20px 0 20px;">
 <div style="font-size:12px;line-height:16px;color:${MUTED};letter-spacing:0.04em;text-transform:uppercase;">Weekly guest feedback digest</div>
 <h1 style="margin:4px 0 0 0;font-size:22px;line-height:28px;color:${INK};">${esc(insights.group)} · week ${week}</h1>
-<p style="margin:4px 0 0 0;font-size:14px;line-height:20px;color:${MUTED};">${esc(range)} · ${insights.hotels.length} hotels · all figures computed from classified reviews</p>
+<p style="margin:4px 0 0 0;font-size:14px;line-height:20px;color:${MUTED};">${esc(range)} · ${insights.hotels.length} hotels · trends and complaint shares from classified reviews only</p>
 </td></tr>
 ${section("This week in numbers", figures)}
 ${section("Needs attention today", alertRows)}
@@ -170,7 +170,7 @@ ${voices ? section("Three reviews that sum up the week", voices) : ""}
 ${section("Suggested actions", actionRows)}
 ${section("Review queue", `<p style="margin:0;font-size:14px;line-height:20px;color:${INK};">${esc(queueLine)}</p>`)}
 <tr><td style="padding:24px 20px 28px 20px;">
-<p style="margin:0;font-size:12px;line-height:18px;color:${MUTED};border-top:1px solid ${LINE};padding-top:12px;">${esc(source)} Personal data is masked before any model call. All reviews, hotels and guests are invented for this demo.</p>
+<p style="margin:0;font-size:12px;line-height:18px;color:${MUTED};border-top:1px solid ${LINE};padding-top:12px;">${esc(source)} Recognised personal data is masked before any model call. All reviews, hotels and guests are invented for this demo.</p>
 </td></tr>
 </table>
 </td></tr>

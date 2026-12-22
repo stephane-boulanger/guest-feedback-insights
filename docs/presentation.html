@@ -64,7 +64,7 @@
   <h1 id="s1">From guest reviews in four languages to figures a hotel team can act on</h1>
   <p class="lead">A pipeline that masks personal data, classifies the reviews with Claude, checks every output in code,
     and sends to a person what a model should not decide alone. Managers then ask questions in plain language: an agent
-    answers, and code checks where every figure it gives comes from. Every hotel, guest and review shown is invented.</p>
+    answers, and code checks its evidence before the answer is shown. Every hotel, guest and review shown is invented.</p>
 </section>
 
 <section class="slide" tabindex="-1" aria-labelledby="s2">
@@ -101,7 +101,7 @@
     <span role="listitem">Pre-check on the raw text <b>· no text, over 8,000 chars</b></span>→
     <span role="listitem">Injection tripwire</span>→
     <span role="listitem" class="model">Claude Haiku 5.5 <b>· schema-constrained</b></span>→
-    <span role="listitem">Validate <b>· quotes found, no personal data</b></span>→
+    <span role="listitem">Validate <b>· quotes found, no contact or payment data</b></span>→
     <span role="listitem">SQLite <b>· every result</b></span>
     <span role="listitem">Console · weekly e-mail <b>· replayed from the recordings</b></span>
   </div>
@@ -116,7 +116,7 @@
 
 <section class="slide" tabindex="-1" aria-labelledby="s4">
   <p class="step">3 · Evals</p>
-  <h2 id="s4">Three models, the same 524 reviews, one rule written before the runs</h2>
+  <h2 id="s4">Three models, the same 524 reviews, one rule set before the runs</h2>
   <div class="table-wrap" role="region" aria-label="Models compared, as a table" tabindex="0">
   <table>
     <caption class="note" style="text-align:left;caption-side:bottom;padding-top:1vh">Keep the cheapest model that passes every threshold. Opus 5.5 misses calibration: its four theme-set errors all came with high confidence.</caption>
@@ -142,7 +142,7 @@
     </ul>
     <ul>
       <li><strong>Grounding:</strong> 1,027 of 1,027 accepted quotes found word for word in their review.</li>
-      <li><strong>Queue:</strong> 2.5% of standard reviews sent to a person, left out of the trends; an urgent one still shows in the alerts.</li>
+      <li><strong>Queue:</strong> 2.5% of standard reviews sent to a person, left out of the trends; one marked high urgency still shows in the alerts.</li>
     </ul>
   </div>
   <p class="note">Honest limit: a keyword tripwire caught 0 of 10 new injection phrasings on a second blind set. It is
@@ -157,7 +157,7 @@
       <h3>How it answers</h3>
       <ul>
         <li>Seven read-only tools over the classified, masked reviews; at most 8 calls</li>
-        <li>Before an answer is shown, code checks its evidence: cited reviews came from a tool, figures are in a tool result or the question (weeks named as such), quoted passages are found word for word in a guest's text, and in the first review cited after them, no personal data detected. Evidence checks, not proof that each sentence is right</li>
+        <li>Before an answer is shown, code checks its evidence: cited reviews came from a tool, numbers in digits are in a tool result or the question (except weeks named as such), quotes are found word for word in a guest's text, and in the first review cited after them before the next quote or blank line; no personal data that the rules detect. Evidence checks, not proof that each sentence is right</li>
         <li>A refused answer goes back once, with its errors</li>
         <li>The same tools as an MCP server, for Claude Code or Claude Desktop</li>
       </ul>
@@ -207,7 +207,7 @@
   <ul>
     <li>Synthetic data: the standard set is easier than real reviews; the 60-review hold-out is the fairer measure.</li>
     <li>A name without a cue ("Paul was great") is not masked.</li>
-    <li>English summaries are checked for length and personal data, not scored against a reference.</li>
+    <li>English summaries are checked for length and for contact, payment and booking data, not scored against a reference.</li>
     <li>Calibration rests on 12 low-confidence outputs; latency was measured from one machine on one day.</li>
     <li>The agent's eval has 12 questions written by the builder, one recorded run each.</li>
   </ul>

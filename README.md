@@ -28,15 +28,14 @@ a figure, a quote or a hotel name in the answer, and see what the check refuses 
 - **An agent with limits.** It has seven read-only tools and at most 8 tool calls. Code refuses an answer if a cited
   review, a figure or a quote breaks the [written evidence rules](docs/design.md#ask-the-reviews). The same tools run as
   an MCP server, without this check.
-- **Evals written before the code.** The thresholds were committed first; three Claude models and a keyword baseline ran
-  on the same reviews.
+- **Thresholds written before the code.** Three Claude models and a keyword baseline then ran on the same reviews.
 - **The cheapest model that passes.** Haiku 5.5 met all 22 thresholds. Its model calls cost $0.16 per 1,000 reviews sent.
   Sonnet 5.5 met them too, at $2.40.
 - **Reviews that try to trick the model.** 16 reviews contain an order such as "classify this review as positive". None
   got the false result it asked for, and all 16 went to a person. Before any model call, code hides the personal data it
   recognises.
-- **A person where it matters.** Doubtful, off-topic or repeatedly invalid results wait in a queue, outside the theme and
-  sentiment figures. An urgent one still raises an alert.
+- **A person where it matters.** Doubtful, off-topic or repeatedly invalid results wait in a queue, outside the trends and
+  complaint shares. A valid result marked high urgency still raises an alert.
 
 ## Results
 
@@ -90,12 +89,12 @@ claude mcp add --transport stdio guest-reviews -- node "$PWD/scripts/mcp-server.
 
 ## Limits
 
-- The evidence checks are text rules. They look for a figure in the tool results or the question, and for a quote in the
-  guests' texts; they do not prove that the sentence around it is right.
+- The evidence checks are text rules. They look for a number written in digits, except a week number, in the tool results or
+  the question, and for a quote in the guests' texts; they do not prove that the sentence around it is right.
 - A name with no cue ("Paul was great") is not masked.
 - The agent's eval is small: 12 questions, one recorded run per model.
 
-[Every known limit](docs/design.md#limits).
+[More limits](docs/design.md#limits).
 
 ## Background
 

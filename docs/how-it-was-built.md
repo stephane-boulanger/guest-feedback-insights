@@ -4,7 +4,7 @@ Built in December 2026 by AI agents in separate roles, with one person deciding.
 
 - **One agent builds, another verifies.** Claude Code (Claude Opus 5.5, then Opus 5.6) wrote the code. Codex reviewed the delivered
   commit of each lot on a fresh clone, against a written brief, and answered pass or fail with file and line; the
-  first review read the plan, before any code. Up to version 1.0, 12 of the 16 review reports sent something back:
+  first review read the plan, before any pipeline code. Up to version 1.0, 12 of the 16 review reports sent something back:
   API errors missing from the review queue, keyboard focus lost after tracing a review, video figures shown without
   their population, a 0.3 px rounding error that sent the slide keys to the wrong slide. On the agent, the reviews
   wrote answers the checks accepted and should have refused (a computed total, a short invented quote, swapped
@@ -25,6 +25,6 @@ From September 2024 to February 2025, as a Voice of Customer consultant at Accor
 insights newsletter combining KPIs and a classification of verbatims, built with Make, Supabase, Looker and OpenAI.
 This repository rebuilds that idea from scratch in 2026, as an independent project on invented
 hotel reviews, and takes it further:
-personal data masked before any model call, structured output checked against the review, evals against a baseline,
+recognised personal data masked before any model call, structured output checked against the review, evals against a baseline,
 a review queue, a console and a weekly e-mail. Nothing here comes from Accor: no code, data, template, taxonomy or
 figure.

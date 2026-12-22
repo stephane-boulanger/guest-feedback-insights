@@ -147,7 +147,7 @@ function Choice({ c }: { c: ModelChoice }) {
     <Card
       id="choice-title"
       title={`${c.models.length} models, one rule`}
-      subtitle={`The same ${c.reviews} reviews, prompt ${c.prompt_version}, effort ${c.effort} and validator for each. Rule written before the runs: keep the cheapest model that passes every threshold.`}
+      subtitle={`The same ${c.reviews} reviews, prompt ${c.prompt_version}, effort ${c.effort} and validator for each. Rule set before the runs: keep the cheapest model that passes every threshold.`}
     >
       <div className="table-scroll" role="region" aria-label="Models compared, as a table" tabIndex={0}>
         <table className="data-table choice-table">

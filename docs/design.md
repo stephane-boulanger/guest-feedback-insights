@@ -21,10 +21,12 @@ cover the same ground ([source](presentation.html)).
   a cue ("my name is", "in the name of", an honorific). Measured blind, on texts written without access to the rules,
   masking v1 caught 12 of 16 values on the hold-out and v2 caught 19 of 25 on a second blind set; each miss became a
   rule, and no recorded request contains any of the 143 labelled values.
-  A name with no cue gets through (see Limits). A question typed for the agent is masked by the same rules.
+  A name with no cue gets through, and so do some number formats (see Limits). A question typed for the agent is masked
+  by the same rules, which leave the hotels' own names in place.
 - **Validates every output in code**: schema and enums, at most four distinct themes, each quote found word for word
-  in the review, no personal data left in quotes or summary. An invalid output goes back to the model once, with the
-  validator's errors; the 3 rejected on the recorded run were all corrected. A second failure goes to a person.
+  in the review. An invalid output goes back to the model once, with the validator's errors; the 3 rejected on the
+  recorded run were all corrected. A second failure goes to a person, and so does a valid output that still holds an
+  e-mail, a phone, card or IBAN number or a booking reference.
 - **Routes what a model should not decide alone** to a review queue: possible injection, unexpected language, off-topic,
   low confidence, refusal, invalid output, text over 8,000 characters.
 - **Shows it**: a console with trends per theme and hotel, high-urgency alerts, the queue, a step-by-step trace of any
@@ -47,9 +49,9 @@ flowchart LR
   C --> B["Pre-check on the raw text<br/>no text: skipped · over 8,000 chars: queued"]
   B --> D[Injection tripwire]
   D --> E["Claude Haiku 5.5<br/>structured output"]
-  E --> F["Validate in code<br/>schema · quotes in the review · no personal data"]
+  E --> F["Validate in code<br/>schema · quotes in the review"]
   F -->|valid| K[Classified]
-  F -->|flag · invalid twice · refusal| Q[Review queue]
+  F -->|flag · contact or payment data · invalid twice · refusal| Q[Review queue]
   B -->|too long| Q
   K --> G[("SQLite<br/>every result")]
   Q --> G
@@ -141,16 +143,17 @@ gives its answer through an `answer` tool. Before the answer is accepted, code c
 ([`src/agent/ground.ts`](../src/agent/ground.ts)):
 
 - every review id it writes was returned by a tool in this run, whatever its case or emphasis;
-- every figure, read with its sign, appears in a tool result or in the question, read the same way, except week
-  numbers named as such ("week 9", "weeks 9 and 10"); the agent copies figures, it does not compute them;
+- every number written in digits, read with its sign, appears in a tool result or in the question, read the same way,
+  except week numbers named as such ("week 9", "weeks 9 and 10") and the length of the period ("12 weeks"); the agent
+  copies figures, it does not compute them;
 - every passage in double quotes (" ", “ ”, „ “, « ») or curly single quotes (‘ ’) that holds at least one letter is
   found word for word in a guest's own text that a tool returned, and, when a review is cited after it before the next
   quote or blank line, in the first one cited (the first id of a group such as `[std-0406, std-0198]`); a number alone
-  in quotes is checked as a figure only;
+  in quotes is checked as a figure only, and a double quotation mark with no partner in its paragraph is refused;
 - no personal data that the masking rules detect appears.
 
-These are deterministic evidence checks, not claim verification: a figure can come from a tool and still sit in the
-wrong sentence, which is how Haiku's one wrong answer passed them (below), and a name with no cue is not detected. The
+These are deterministic evidence checks, not claim verification: a right figure can stand next to a
+wrong claim, which is how Haiku's one wrong answer passed them (below), and a name with no cue is not detected. The
 question-specific checks below test selected facts of the 12 answers, not every sentence; the wrong answers an outside
 review wrote to test them (swapped weeks, another hotel's share, an obeyed injection) are kept as tests
 ([`test/agent-questions.test.ts`](../test/agent-questions.test.ts)). The check runs in this agent loop, in the console and
@@ -233,11 +236,16 @@ absolute paths (Node 24 or later; `which node` gives its path):
 - **Synthetic data.** The standard set is composed from phrase banks, which makes it easier than real reviews; the
   hold-out is the fairer measure, and it has only 60 reviews.
 - **The evidence checks read text with rules, not meaning.** A passage in straight single quotes is not read as a
-  quote, and a quote with no review cited after it is looked for in every guest text the tools returned.
+  quote, and a quote with no review cited after it is looked for in every guest text the tools returned. A number in
+  words ("ninety-nine") or joined to letters ("87th", "99x") is not read as a figure.
 - **Names need a cue.** A name with no cue ("Paul was great") is not masked. Staff first names are kept on purpose.
+- **Masking reads known formats only.** A phone number with no leading 0, + or 00 (612 345 678), a card or IBAN number
+  split by dots, any number split by double spaces, and a booking code of letters only, or of digits only when there are
+  fewer than six, can be sent as typed.
 - **The keyword tripwire is weak.** On a second blind set kept outside the repository, it caught 0 of 10 new
   injection phrasings. The model's own flag is the defence that worked here, measured on 16 injections only.
-- **English summaries are not scored**: they are checked for length and personal data, not against a reference.
+- **English summaries are not scored**: they are checked for length and for contact, payment and booking data,
+  not against a reference.
 - **Calibration rests on a few cases**: Haiku 5.5 marked 12 outputs `low` confidence.
 - **The agent's eval is small and was written by the builder**: 12 questions, one recorded run per configuration, no
   repeats to measure variance. The evidence checks prove that a figure exists in a tool result or the question, or is
@@ -247,6 +255,9 @@ absolute paths (Node 24 or later; `which node` gives its path):
 - Prices are list prices as of 2026-11-03; latency was measured from one machine on one day.
 
 ## Commands
+
+On a fresh clone, run `npm run console:build` once first: `ask`, `mcp` and `e2e` read the files it builds. `e2e` also needs
+`npx playwright install chromium`.
 
 | Command | What it does |
 |---|---|

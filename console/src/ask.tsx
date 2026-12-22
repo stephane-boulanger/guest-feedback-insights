@@ -110,8 +110,8 @@ function AskView({ v, data, question, onQuestion, autoPlay, onAutoPlayed, onOpen
         <details className="table-view ask-scope">
           <summary>What exactly the code checks</summary>
           <p className="meta">
-            Every cited review was returned by a tool; every figure appears in a tool result or the question
-            (week numbers only when named as such); every passage of words in double or curly quotes is found word for word in a guest&apos;s text, and
+            Every cited review was returned by a tool; every number in digits appears in a tool result or the question
+            (except a week named as such, or the 12-week period); every passage of words in double or curly quotes is found word for word in a guest&apos;s text, and
             in the first review cited after it before the next quote or blank line, when there is one; no personal data that the masking rules detect. These are
             evidence checks, not proof that each sentence is right.
           </p>
@@ -124,8 +124,8 @@ function AskView({ v, data, question, onQuestion, autoPlay, onAutoPlayed, onOpen
           <Stat label={`Cost of the ${v.questions.length} questions`} value={usd(cost)} />
         </div>
         <p className="meta ask-own">
-          Ask your own from a clone: <code>npm run ask -- --question "…" --max-usd 0.2</code>, or connect the MCP server (<code>npm run mcp</code>) to Claude
-          and ask there.
+          Ask your own from a clone: run <code>npm run console:data</code> once, then <code>npm run ask -- --question "…" --max-usd 0.2</code> (a live call,
+          with your API key), or connect the MCP server (<code>npm run mcp</code>) to Claude.
         </p>
       </Card>
       <Card id="ask-configs" title="Configurations measured" subtitle="Cheapest first; the console uses the first that meets every written threshold.">
