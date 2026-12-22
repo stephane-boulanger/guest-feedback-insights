@@ -95,9 +95,7 @@ const firstQuestion = agentView?.questions[0];
 const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 /** A tool call's input in a few words: "theme connectivity · hotel ber · weeks 1–12". */
 function toolInput({ from_week, to_week, ...rest }: Record<string, unknown>): string {
-  const parts = Object.entries(rest)
-    .filter(([k]) => k !== "limit")
-    .map(([k, v]) => `${k.replace(/_/g, " ")} ${String(v)}`);
+  const parts = Object.entries(rest).map(([k, v]) => `${k.replace(/_/g, " ")} ${String(v)}`);
   if (from_week !== undefined) parts.push(`weeks ${String(from_week)}–${String(to_week)}`);
   return parts.join(" · ");
 }

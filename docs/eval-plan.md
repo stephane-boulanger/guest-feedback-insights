@@ -204,6 +204,26 @@ the nine complaints are about the connection. It says that the breakfast comment
 positive. The cause is the same in both: asked for short answers, the agent also asks for fewer quotes (three of nine
 for the Wi-Fi question, eight with a2), the latest first, and generalises from them.
 
+Change, written before any recorded run with it (a5). This goes past "a4 is the last wording": the project's owner
+decided it after reading those two sentences. The cause is in the tools, so the tools change first.
+
+- `find_quotes` no longer lets the model choose how many quotes it reads. It returns up to 20, spread over the matches
+  when there are more, with the count of each polarity. In these reviews, that is every complaint about one theme at
+  one hotel.
+- Each tool result starts with its one-line finding, computed by code: what is highest, by count and by share. The
+  console already showed that line to the reader.
+- Code refuses an answer that says what guests "mostly" report or "focus on", in the four languages, or that holds a
+  leftover tag, and sends it back like an evidence error. This is a rule on words, not meaning.
+- The instructions say what the tools do not count (subjects inside a theme), and put urgent cases before the most
+  frequent complaint when the question asks what to fix first.
+- Unchanged: the questions, their checks, the thresholds, the models and their effort.
+- Work on it stops after four rounds or 5 USD, every call since a3 included. Each round ran on eleven to thirteen
+  questions outside this set. A reader who had not seen the change checked every sentence of rounds 1 and 3 against the
+  data: 5 of 102 did not hold in round 1, 3 of 132 in round 3, none of them a wrong figure or quote.
+- Then each configuration is recorded once. The run is published if the chosen configuration passes every threshold,
+  two separate readings of its twelve answers find no false sentence, and the first answer a visitor reads has at most
+  75 words and 10 figures. Otherwise a2 stays.
+
 ## Changes
 
 - 2026-12-15, before any pipeline code, after an independent review of this plan: boundary rulings added; holdout

@@ -1,4 +1,5 @@
-// One line per tool call for the Agent view: what the tool found, computed from its result, never written by the model.
+// One line per tool call: what the tool found, computed from its result, never written by the model. The agent reads this
+// line with the result, and the Agent view shows the same one.
 // The theme tools count classified reviews only, so "none found" names that scope: a queued review may still hold one.
 
 const count = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
@@ -26,6 +27,7 @@ interface ThemeRow {
   label: string;
   mentions: number;
   negative: number;
+  negative_share_pct: number | null;
 }
 
 /** Returns null for a tool it does not know, so that a new tool shows its raw result rather than a wrong sentence. */
@@ -46,13 +48,18 @@ export function describeFinding(tool: string, result: unknown): string | null {
       return `${count(total, "negative mention")} in ${count(weeks.length, "week")}, most in ${peak}`;
     }
     case "theme_summary": {
-      const { top, items } = leaders((result as { themes: ThemeRow[] }).themes, (t) => t.negative);
+      const { themes } = result as { themes: ThemeRow[] };
+      const { top, items } = leaders(themes, (t) => t.negative);
       if (items.length === 0) return NONE;
-      return `Most negative mentions: ${list(items.map((t) => t.label))} (${top}${items.length === 1 ? ` of ${items[0]!.mentions}` : " each"})`;
+      const share = leaders(themes, (t) => t.negative_share_pct);
+      const detail = share.items.length === 1 ? `, ${share.items[0]!.negative} of ${share.items[0]!.mentions}` : "";
+      return `Most negative mentions: ${list(items.map((t) => t.label))} (${top}${items.length === 1 ? ` of ${items[0]!.mentions}` : " each"}). Highest negative share: ${list(share.items.map((t) => t.label))} (${share.top}%${detail})`;
     }
     case "find_quotes": {
-      const r = result as { total_matches: number; quotes: unknown[] };
-      return `${count(r.total_matches, "matching mention")}, ${count(r.quotes.length, "quote")} returned`;
+      const r = result as { total_matches: number; by_polarity: Record<string, number>; quotes: unknown[] };
+      const kinds = Object.entries(r.by_polarity).filter(([, n]) => n > 0);
+      const split = kinds.length > 1 ? ` (${kinds.map(([k, n]) => `${n} ${k}`).join(", ")})` : "";
+      return `${count(r.total_matches, "matching mention")}${split}, ${count(r.quotes.length, "quote")} returned`;
     }
     case "get_review": {
       const r = result as { rating: number; status: string; queue_reasons: string[] };
