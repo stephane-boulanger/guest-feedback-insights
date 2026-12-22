@@ -44,7 +44,6 @@ export function Slip({ n, index, step, lit, open, onToggle, onReview }: SlipProp
     const key = [index, ...path].join("/");
     return { "data-cell": key, className: lit.has(key) ? "lit" : undefined };
   };
-  const total = (["total_matches", "total"] as const).find((k) => typeof result?.[k] === "number");
   const title = TOOL_TITLES[step.tool] ?? step.tool;
   const finding = step.is_error ? null : describeFinding(step.tool, step.result);
   return (
@@ -70,7 +69,7 @@ export function Slip({ n, index, step, lit, open, onToggle, onReview }: SlipProp
       </h3>
       {finding && (
         <p className="finding">
-          <span {...(total && cell(total))}>{finding}</span>
+          <Finding text={finding} result={result} cell={cell} />
         </p>
       )}
       <div id={bodyId} hidden={!open}>
@@ -103,6 +102,34 @@ export function Slip({ n, index, step, lit, open, onToggle, onReview }: SlipProp
         </details>
       </div>
     </li>
+  );
+}
+
+/** The single counts of a result, in the order its finding says them. */
+const COUNTS = ["total_matches", "total", "total_waiting_for_a_person", "high_urgency"];
+
+/** The finding, each single count tied to its field: only the number is lit, not the sentence. */
+function Finding({ text, result, cell }: { text: string; result: Row; cell: Cell }) {
+  const out: ReactNode[] = [];
+  let at = 0;
+  for (const key of COUNTS) {
+    if (typeof result[key] !== "number") continue;
+    const found = new RegExp(`\\b${result[key]}\\b`).exec(text.slice(at));
+    if (!found) continue;
+    const start = at + found.index;
+    at = start + found[0].length;
+    out.push(
+      <Fragment key={key}>
+        {text.slice(at - found[0].length - found.index, start)}
+        <span {...cell(key)}>{found[0]}</span>
+      </Fragment>,
+    );
+  }
+  return (
+    <>
+      {out}
+      {text.slice(at)}
+    </>
   );
 }
 
@@ -263,11 +290,11 @@ export function whereFound(mark: Mark, steps: ToolStep[]): string {
     const none = steps.length === 0 ? "in no tool result" : steps.length === 1 ? "neither in the tool result" : `in none of the ${steps.length} tool results`;
     return `${mark.text} is found ${none}, nor in the question.`;
   }
-  if (n > 1) return `${mark.text} is found in ${n} places. The check needs one: it does not know which one the sentence means.`;
+  if (n > 1) return `${mark.text} is in ${n} data fields. The check needs one: it does not know which one the sentence means.`;
   const p = mark.places[0]!;
   const { record, field } = recordAt(steps[p.step]!.result, p.path);
   const name = [record.hotel, record.label, record.reason, record.review_id, record.week === undefined ? undefined : `week ${String(record.week)}`].filter((x) => typeof x === "string" && x !== "");
-  return `${mark.text} is found once in ${all}: ${[tool(p), ...name.slice(0, 2), HEAD[field] ?? words(field)].join(", ")}.`;
+  return `${mark.text} is in one data field of ${all}: ${[tool(p), ...name.slice(0, 2), HEAD[field] ?? words(field)].join(", ")}.`;
 }
 
 /** On a narrow screen the slips are far below: the tool's own record opens under the paragraph instead. */
@@ -293,7 +320,11 @@ export function InlineEvidence({ mark, steps, onReview }: { mark: Mark; steps: T
     } else {
       // The sentence above already names the row when the figure is in one place.
       const names = mark.places.length > 1 ? ["hotel", "label", "reason"] : [];
-      const shown = Object.entries(record).filter(([k, v]) => (typeof v === "number" || k === field || names.includes(k)) && typeof v !== "object");
+      // The value found comes right after the name of its row, so that it shows above the verdict.
+      const rank = (k: string) => (names.includes(k) ? 0 : k === field ? 1 : 2);
+      const shown = Object.entries(record)
+        .filter(([k, v]) => (typeof v === "number" || k === field || names.includes(k)) && typeof v !== "object")
+        .sort(([a], [b]) => rank(a) - rank(b));
       body = (
         <dl>
           {shown.map(([k, v]) => (

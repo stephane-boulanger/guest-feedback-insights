@@ -1,6 +1,6 @@
 // The Agent view, the site's first screen: one recorded question on the board, then how the agent did over all of them.
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import type { AgentView } from "../../src/agent/report.ts";
 import type { InsightReview, Insights } from "../../src/insights/aggregate.ts";
 import { Board } from "./board.tsx";
@@ -44,13 +44,14 @@ export function Ask(props: AskProps) {
       .catch((e: unknown) => setLoad({ state: "error", message: e instanceof Error ? e.message : String(e) }));
   }, []);
   useEffect(fetchAgent, [fetchAgent]);
+  const languages = useMemo(() => new Set(props.data.reviews.map((r) => r.language).filter(Boolean)).size, [props.data]);
   return (
     <>
       <div className="claim">
         <h1>
           <span>An AI agent answers.</span> <span>Code checks its evidence.</span>
         </h1>
-        <p className="lead">A demo on guest reviews from {props.data.hotels.length} invented hotels.</p>
+        <p className="lead">A demo on invented reviews of {props.data.hotels.length} invented hotels, in {languages} languages.</p>
       </div>
       {load.state === "loading" ? (
         <p className="status" role="status">

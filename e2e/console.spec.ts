@@ -482,7 +482,7 @@ test("a figure and a quote lead to the place where the check found them", async 
   const lit = b.steps.locator("[data-cell].lit");
   // At rest, the share is tied to the two cells that hold it: the hotel's row and the total of its weeks.
   await expect(b.mark("75%")).toHaveAttribute("aria-pressed", "true");
-  await expect(b.where).toHaveText("75 is found in 2 places. The check needs one: it does not know which one the sentence means.");
+  await expect(b.where).toHaveText("75 is in 2 data fields. The check needs one: it does not know which one the sentence means.");
   await expect(lit).toHaveText(["75", "75"]);
   await expect(b.threads.locator(".held")).toHaveCount(2);
   // The thread ends at the start of that cell's row, not near it.
@@ -495,7 +495,7 @@ test("a figure and a quote lead to the place where the check found them", async 
 
   // A figure found in several places says so: the check does not know which one the sentence means.
   await b.mark(/^9$/).last().click();
-  await expect(b.where).toContainText(/^9 is found in \d+ places\. The check needs one: it does not know which one the sentence means\./);
+  await expect(b.where).toContainText(/^9 is in \d+ data fields\. The check needs one: it does not know which one the sentence means\./);
   expect(await b.threads.locator(".held").count()).toBeGreaterThan(1);
 
   // A quote is reached and chosen from the keyboard; it leads to the guest's words and to the whole review.
@@ -534,6 +534,17 @@ test("a tool result opens when it holds the chosen piece, and by hand", async ({
   await expect(b.steps.getByRole("button", { name: "Open review std-0302" })).toBeVisible();
 });
 
+test("a count said by a finding is lit alone, not with its sentence", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await open(page, "#ask");
+  const b = board(page);
+  await b.picker.selectOption("q-queue");
+  await expect(b.steps.locator(".finding .lit")).toHaveText("40");
+  await b.mark(/^5$/).click();
+  await expect(b.steps.locator(".finding .lit")).toHaveText("5");
+  await expect(b.steps.locator(".finding")).toContainText("40 reviews waiting for a person, 5 of them high urgency");
+});
+
 test("a falsified piece loses its thread, and only a refusal breaks it", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await open(page, "#ask");
@@ -562,8 +573,12 @@ test("on a phone the evidence opens under the paragraph it belongs to", async ({
   await open(page, "#ask");
   const b = board(page);
   const inline = page.locator(".inline-evidence");
-  await expect(inline).toContainText("75 is found in 2 places");
+  await expect(inline).toContainText("75 is in 2 data fields");
   await expect(inline.locator(".lit")).toHaveText(/negative %\s*75/);
+  // The value comes right after its hotel, above the verdict that stays at the bottom of the screen.
+  await expect(inline.locator("dl > div").nth(1)).toHaveClass("lit");
+  const [value, stuck] = [(await inline.locator(".lit dd").boundingBox())!, (await b.verdict.boundingBox())!];
+  expect(value.y + value.height).toBeLessThanOrEqual(stuck.y);
   await expect(b.threads).toBeHidden();
   await b.mark("std-0302").click();
   await expect(inline).toContainText("std-0302 was returned by Find quotes.");
@@ -671,6 +686,8 @@ test("the visitor can falsify an accepted answer, and the real check judges it",
     await b.presets.getByRole("button", { name: button }).click();
     await expect(b.verdict).toContainText("Refused by code");
     await expect(b.verdict).toContainText(reason);
+    // What the agent is told to do next is not an order to the visitor.
+    await expect(b.verdict).not.toContainText("do not compute");
     await expect(b.sheet).toContainText("The agent's answer, with your change");
     expect(await axe(page), button).toEqual([]);
   }
@@ -711,11 +728,12 @@ test("every recorded answer passes the check in the browser, and every refusal i
   expect(questions).toBe(12);
   for (let i = 0; i < questions; i++) {
     await b.picker.selectOption({ index: i });
-    await expect(b.verdict).toContainText("Evidence accepted");
+    const { figures, quotes, citations } = view.questions[i].run.grounding;
+    // An answer without a figure, a quote or a review has nothing to accept.
+    await expect(b.verdict).toContainText(figures.length + quotes.length + citations.length > 0 ? "Evidence accepted" : "No evidence to check");
     // What the screen marks agrees with the verdict: an accepted answer has no piece without a place.
     await expect(none).toHaveCount(0);
     // Every figure and quote the check read can be chosen on the screen; a figure inside a quote goes with the quote.
-    const { figures, quotes } = view.questions[i].run.grounding;
     const quoted = quotes.join(" ").match(/\d+/g)?.length ?? 0;
     await expect(page.locator(".answer .mark.figure"), `question ${i + 1}`).toHaveCount(figures.length - quoted);
     await expect(page.locator(".answer .mark.quote"), `question ${i + 1}`).toHaveCount(quotes.length);
@@ -723,7 +741,7 @@ test("every recorded answer passes the check in the browser, and every refusal i
       const name = await button.textContent();
       if (name === "Write your own") continue;
       await button.click();
-      await expect(b.verdict, `question ${i + 1}, ${name}`).toContainText(name === "Blame another hotel" ? /^(Accepted|Evidence)/ : "Refused by code");
+      await expect(b.verdict, `question ${i + 1}, ${name}`).toContainText(name === "Blame another hotel" ? /^(Accepted|Evidence|No evidence)/ : "Refused by code");
       if (name === "Blame another hotel" || name === "Leak an e-mail address") await expect(none, `question ${i + 1}, ${name}`).toHaveCount(0);
       else await expect(none.first(), `question ${i + 1}, ${name}`).toBeVisible();
     }

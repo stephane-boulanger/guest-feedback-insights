@@ -46,8 +46,13 @@ function accepted(g: Grounding, question: string, results: unknown[]): string {
     g.quotes.length > 0 ? `${plural(g.quotes.length, "quote")}, word for word in the guests' texts` : "",
     g.citations.length > 0 ? `${plural(g.citations.length, "cited review")}, ${g.citations.length === 1 ? "" : "each "}returned by a tool` : "",
   ].filter(Boolean);
-  return `${parts.length > 0 ? parts.join(". ") : "No figure, quote or review to check"}. No personal data detected.`;
+  return `${parts.length > 0 ? parts.join(". ") : "The answer holds no figure, quote or cited review"}. No personal data detected.`;
 }
+
+const noEvidence = (g: Grounding) => g.figures.length + g.quotes.length + g.citations.length === 0;
+
+/** The check's errors also tell the agent what to do next; a visitor reads what is wrong. */
+const forVisitor = (error: string) => sentence(error.replace(/: (copy figures, do not compute them|give the quotes as examples, or a count a tool returned)$/, ""));
 
 export function Board({ q, data, picker, onReview }: { q: Question; data: Insights; picker: ReactNode; onReview: (id: string) => void }) {
   const id = useId();
@@ -262,11 +267,11 @@ export function Board({ q, data, picker, onReview }: { q: Question; data: Insigh
       <section className={`check-panel ${state}`} aria-labelledby={`${id}-fool`} hidden={!answered}>
         <div className="verdict" role="status">
           <p className="verdict-title">
-            {state === "refused" ? "Refused by code" : state === "caught" ? (preset?.id === "hotel" ? "Accepted, but wrong" : "Evidence passes, eval check fails") : "Evidence accepted"}
+            {state === "refused" ? "Refused by code" : state === "caught" ? (preset?.id === "hotel" ? "Accepted, but wrong" : "Evidence passes, eval check fails") : noEvidence(grounding) ? "No evidence to check" : "Evidence accepted"}
           </p>
           <div className="verdict-text">
             {state === "refused" ? (
-              grounding.errors.map((e) => <p key={e}>{sentence(e)}.</p>)
+              grounding.errors.map((e) => <p key={e}>{forVisitor(e)}.</p>)
             ) : state === "caught" ? (
               <>
                 <p>Every figure, quote and review still passes: the check does not judge the sentence around them.</p>
