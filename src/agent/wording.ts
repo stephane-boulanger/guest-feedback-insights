@@ -18,7 +18,8 @@ const TAG = /<\/?[a-z][a-z_-]*>/i;
 
 /** Empty when the wording follows both rules. `answer` comes without its quotes: a guest's words are not judged. */
 export function wordingErrors(answer: string): string[] {
-  const own = answer.replace(/\s+/g, " ");
+  // The same words are read the same way, whatever the encoding of their accents, invisible characters or blanks.
+  const own = answer.normalize("NFKC").replace(/\p{Cf}/gu, "").replace(/\s+/g, " ");
   const said = [...new Set([...own.matchAll(MOSTLY)].map((m) => m[0].toLowerCase()))];
   const tag = TAG.exec(own)?.[0];
   return [

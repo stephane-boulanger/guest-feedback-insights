@@ -43,6 +43,13 @@ describe("rules on the wording of an answer", () => {
     },
   );
 
+  it.each(["La majorité des critiques sont négatives.", "La mayoría de las reseñas son negativas.", "Die Gäste klagen hauptsächlich über die App.", "Guests mostly complain."])(
+    "refuses the same words whatever their encoding: %s",
+    (answer) => {
+      for (const same of [answer.normalize("NFC"), answer.normalize("NFD"), answer.replace(/(?<=\p{L}{3})(?=\p{L})/gu, "\u00ad")]) expect(wordingErrors(same)).toHaveLength(1);
+    },
+  );
+
   it("is part of the evidence check, and leaves a guest's own words alone", () => {
     const evidence = collectEvidence([], [{ review_id: "std-0001", quote: "it was mostly fine, mainly quiet" }]);
     expect(checkGrounding('One guest wrote "it was mostly fine" [std-0001].', evidence).errors).toEqual([]);

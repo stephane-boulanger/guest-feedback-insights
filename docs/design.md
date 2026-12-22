@@ -154,7 +154,7 @@ gives its answer through an `answer` tool. Before the answer is accepted, code c
 - no personal data that the masking rules detect appears;
 - the answer holds none of the listed words that stand for a count without giving it, such as "mostly", "most guests" or
   "focus on", in English, French, German or Spanish. They are refused even in a right sentence: the agent writes the
-  count, which code can check ([`src/agent/wording.ts`](../src/agent/wording.ts)).
+  count a tool returned, which code can check, or gives quotes as examples ([`src/agent/wording.ts`](../src/agent/wording.ts)).
 
 These are deterministic evidence checks, not claim verification: a right figure can stand next to a
 wrong claim, and a name with no cue is not detected. The

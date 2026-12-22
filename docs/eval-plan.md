@@ -260,8 +260,8 @@ Result of a6, first round, 2026-12-22: both models passed 12 of 12 (medians of 5
   (`src/agent/readings.ts`) for the exact text of the twelve answers: once one of them changes, the run counts as not
   read, and it cannot be chosen.
 - After this recording, the rule on words such as "mostly" lost its two exceptions, a polarity and a week: "most guests
-  are negative about the app" got through. The answer now gives the count in every case. No recorded answer of a6 holds
-  one of these words, so none changed.
+  are negative about the app" got through. Such a word is now always refused: the answer gives the count a tool
+  returned, or quotes as examples. No recorded answer of a6 holds one of these words, so none changed.
 
 ## Changes
 
