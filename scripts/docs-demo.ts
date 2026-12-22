@@ -33,29 +33,35 @@ async function record(colorScheme: "light" | "dark") {
   await page.getByRole("button", { name: "Watch the agent investigate" }).waitFor();
   await page.waitForTimeout(500);
   await page.evaluate(() => window.scrollTo(0, 0));
-  await shoot(2.6);
+  await shoot(2);
   await page.getByRole("button", { name: "Watch the agent investigate" }).click();
   const status = page.locator(".replay").getByRole("status");
-  const total = Number(/of (\d+)/.exec((await status.textContent()) ?? "")![1]);
+  const stepCount = Number(/of (\d+)/.exec((await status.textContent()) ?? "")![1]);
   // The steps and the answer fit one screen from here, so the frames do not scroll.
   const pin = (selector: string) =>
     page.locator(selector).evaluate((el) => window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 14, behavior: "instant" }));
-  for (let n = 1; n <= total; n++) {
-    await status.filter({ hasText: `Step ${n} of ${total}` }).waitFor();
+  for (let n = 1; n <= stepCount; n++) {
+    await status.filter({ hasText: `Step ${n} of ${stepCount}` }).waitFor();
     // Lets the step's entrance finish before the capture.
     await page.waitForTimeout(600);
     await pin(".replay");
-    await shoot(n === total ? 3.6 : 1.4);
+    await shoot(n === stepCount ? 3 : 1.4);
   }
-  await page.getByRole("button", { name: "Embellish a quote" }).click();
+  // The same panel before and after one click: accepted, then refused.
+  await page.locator(".gate").waitFor();
   await pin(".gate");
+  await shoot(2);
+  await page.getByRole("button", { name: "Embellish a quote" }).click();
+  await page.mouse.move(0, 0);
   await page.waitForTimeout(300);
   await shoot(4);
   await page.close();
   const listFile = join(dir, "frames.txt");
   writeFileSync(listFile, `${frames.map((f) => `file '${f.file}'\nduration ${f.seconds}`).join("\n")}\n`);
   const out = `docs/media/demo-${colorScheme}.gif`;
-  const filter = "fps=10,split[a][b];[a]palettegen=max_colors=128:stats_mode=full[p];[b][p]paletteuse=dither=none:diff_mode=rectangle";
+  // The concat list does not hold its last image for its full duration: it is held here, then cut to the exact length.
+  const total = frames.reduce((sum, f) => sum + f.seconds, 0).toFixed(1);
+  const filter = `fps=10,tpad=stop_mode=clone:stop_duration=10,trim=duration=${total},split[a][b];[a]palettegen=max_colors=128:stats_mode=full[p];[b][p]paletteuse=dither=none:diff_mode=rectangle`;
   execFileSync("ffmpeg", ["-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", listFile, "-filter_complex", filter, "-loop", "0", out], { stdio: "inherit" });
   rmSync(dir, { recursive: true });
   return out;
