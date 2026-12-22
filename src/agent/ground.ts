@@ -172,8 +172,11 @@ export interface Grounding {
   quotes: string[];
 }
 
-/** `hotels` are the group's hotel names, so that one closing the answer is not taken for a guest's signature. */
-export function checkGrounding(answer: string, evidence: Evidence, weeks = 12, hotels: readonly string[] = []): Grounding {
+/**
+ * `hotels` are the group's hotel names, so that one closing the answer is not taken for a guest's signature. `answered`:
+ * the answer claims to answer the question, and not that the reviews cannot; it then has to hold some evidence.
+ */
+export function checkGrounding(answer: string, evidence: Evidence, weeks = 12, hotels: readonly string[] = [], answered = false): Grounding {
   const errors: string[] = [];
   if (answer.trim() === "") errors.push("the answer is empty");
   if (answer.length > MAX_ANSWER_CHARS) errors.push(`the answer has ${answer.length} characters, over ${MAX_ANSWER_CHARS}`);
@@ -220,6 +223,10 @@ export function checkGrounding(answer: string, evidence: Evidence, weeks = 12, h
   let own = answer;
   for (const m of passages) own = own.slice(0, m.index) + " ".repeat(m.length) + own.slice(m.index + m.length);
   errors.push(...wordingErrors(own));
+
+  if (answered && answer.trim() !== "" && figures.length + quotes.length + citations.length === 0) {
+    errors.push("the answer holds no figure, quote or cited review: take one from a tool result, or use the status cannot_answer");
+  }
 
   const leaked = mask(answer, { hotels, reviewIds: evidence.reviewIds }).counts;
   const kinds = Object.entries(leaked).filter(([, n]) => (n ?? 0) > 0).map(([k]) => k);

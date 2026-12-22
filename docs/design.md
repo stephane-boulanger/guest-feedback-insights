@@ -152,6 +152,7 @@ gives its answer through an `answer` tool. Before the answer is accepted, code c
   quote or blank line, in the first one cited (the first id of a group such as `[std-0406, std-0198]`); a number alone
   in quotes is checked as a figure only, and a double quotation mark with no partner in its paragraph is refused, unless it marks inches (42");
 - no personal data that the masking rules detect appears;
+- an answer that does not decline the question holds at least one figure, quote or cited review;
 - the answer holds none of the listed words that stand for a count without giving it, such as "mostly", "most guests" or
   "focus on", in English, French, German or Spanish. They are refused even in a right sentence: the agent writes the
   count a tool returned, which code can check, or gives quotes as examples ([`src/agent/wording.ts`](../src/agent/wording.ts)).

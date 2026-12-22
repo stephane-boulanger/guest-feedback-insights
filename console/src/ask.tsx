@@ -124,7 +124,8 @@ function AskView({ v, data, question, onQuestion, onOpen }: AskProps & { v: Agen
             (except a week named as such, or the 12-week period); every passage of words in double or curly quotes is found word
             for word in a guest&apos;s text, and in the first review cited after it before the next quote or blank line, when
             there is one; no personal data that the masking rules detect; no word from a short list, such as
-            &ldquo;mostly&rdquo;, that stands for a count without giving it. These are evidence checks, not proof that each
+            &ldquo;mostly&rdquo;, that stands for a count without giving it; and at least one figure, quote or cited review,
+            unless the agent declines the question. These are evidence checks, not proof that each
             sentence is right: on a new question, a person still has to read the answer.
           </p>
         </details>

@@ -272,6 +272,8 @@ Change, written on 2026-12-22 before any recorded run with it (a7). It targets t
 - Two checks are added: the Lyon answer names Food & beverage wherever it says "better" or "improved"; the Edinburgh
   answer cites every urgent review or says that others exist. Both fail the a6 answers. No other check, threshold, model
   or effort changes, and the tools stay as they are.
+- Code refuses an answer to a question that holds no figure, quote or cited review: on the trial questions, one answer was
+  the letter "x", and the check let it through.
 - Tried on questions outside this set, then recorded once per round, two rounds at most, under the same 5 USD in all.
   Published: the cheapest configuration that passes every threshold, readings included, and in which neither of the two
   answers says more than the data for either reader. Otherwise a6 stays.

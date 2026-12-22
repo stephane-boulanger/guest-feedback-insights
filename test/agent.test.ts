@@ -249,6 +249,17 @@ describe("agent loop", () => {
     expect(JSON.stringify(client.seen[1]!.messages.at(-1)!.content)).toContain("2 negative of 2 mentions. 2 quotes returned");
   });
 
+  it("refuses an answer without any evidence, unless it declines the question", async () => {
+    const client = new ScriptedClient([
+      () => [quotes()],
+      () => [use("answer", { status: "answered", answer: "x" })],
+      () => [use("answer", { status: "cannot_answer", answer: "The reviews do not say." })],
+    ]);
+    const run = await askAgent(data, { id: "q", text: "Wi-Fi?" }, client);
+    expect(run).toMatchObject({ status: "cannot_answer", answer_corrections: 1 });
+    expect(run.steps.find((s) => s.is_error)?.result).toEqual([expect.stringContaining("no figure, quote or cited review")]);
+  });
+
   it("sends grounding errors back once, then accepts the corrected answer", async () => {
     const client = new ScriptedClient([
       () => [quotes()],
