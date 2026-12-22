@@ -476,12 +476,34 @@ test("the browser's Back button returns to the previous view and closes an open 
   await expect(selected).toHaveText("Overview");
   await page.goForward();
   await expect(selected).toHaveText("Ask");
-  // Arrow keys pass over tabs without filling the history: one step back is enough to leave them.
+  // Views reached with the arrow keys are entries like the others.
   await selected.focus();
   await page.keyboard.press("ArrowRight");
   await page.keyboard.press("ArrowRight");
+  await expect(selected).toHaveText(/^Alerts/);
   await page.goBack();
-  await expect(selected).toHaveText("Overview");
+  await expect(selected).toHaveText("Themes");
+});
+
+test("Back closes an open review after the arrow keys returned to the first view", async ({ page }) => {
+  await open(page, "#ask");
+  const selected = page.getByRole("tab", { selected: true });
+  await page.getByRole("tab", { name: "Themes" }).click();
+  await page.keyboard.press("ArrowLeft");
+  await expect(selected).toHaveText("Ask");
+  await page.getByRole("button", { name: /^Open review/ }).first().click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await page.goBack();
+  await expect(page.getByRole("dialog")).toBeHidden();
+  await expect(selected).toHaveText("Themes");
+});
+
+test("a link to a view changed by hand in the address bar opens it", async ({ page }) => {
+  await open(page, "#ask");
+  await page.evaluate(() => {
+    window.location.hash = "evals";
+  });
+  await expect(page.getByRole("tab", { selected: true })).toHaveText("Evals");
 });
 
 test("the link to every alert lands on the top of that view, with the focus on its tab", async ({ page }) => {

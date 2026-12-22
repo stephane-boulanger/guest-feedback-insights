@@ -112,7 +112,7 @@ function AskView({ v, data, question, onQuestion, autoPlay, onAutoPlayed, onOpen
           <p className="meta">
             Every cited review was returned by a tool; every figure appears in a tool result or the question
             (week numbers only when named as such); every passage of words in double or curly quotes is found word for word in a guest&apos;s text, and
-            in the first review cited after it when there is one; no personal data that the masking rules detect. These are
+            in the first review cited after it before the next quote or blank line, when there is one; no personal data that the masking rules detect. These are
             evidence checks, not proof that each sentence is right.
           </p>
         </details>

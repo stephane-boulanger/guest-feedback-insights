@@ -162,8 +162,8 @@ function Console({ data }: { data: Insights }) {
       setOpenReview(null);
       setTab(tabFromHash());
     };
-    window.addEventListener("hashchange", onHash);
-    return () => window.removeEventListener("hashchange", onHash);
+    window.addEventListener("popstate", onHash);
+    return () => window.removeEventListener("popstate", onHash);
   }, []);
 
   const span = PERIODS.find((p) => p.id === period)!.weeks;
@@ -185,14 +185,11 @@ function Console({ data }: { data: Insights }) {
   // Set by the welcome card, so the first run plays once on arrival; opening the tab itself never starts a replay.
   const [askReplay, setAskReplay] = useState(false);
   const clearAskReplay = useCallback(() => setAskReplay(false), []);
-  // Each view opened is a history entry, so the browser's Back button returns to the one before. Arrow keys pass over
-  // several tabs in a row and replace the entry instead.
-  const select = (id: TabId, passing = false) => {
+  // Each view shown is a history entry, however it was opened, so the browser's Back button returns to the one before.
+  const select = (id: TabId) => {
     setAskReplay(false);
     setTab(id);
-    if (tabFromHash() === id) return;
-    if (passing) history.replaceState(null, "", `#${id}`);
-    else history.pushState(null, "", `#${id}`);
+    if (tabFromHash() !== id) history.pushState(null, "", `#${id}`);
   };
   // Set when a dialog hands a review to the pipeline view; the view moves the focus to its trace once, then clears it,
   // so a later visit or a filter change leaves the focus where the user put it.
@@ -303,14 +300,14 @@ function SourceBadge({ data }: { data: Insights }) {
   );
 }
 
-function Tabs({ tab, onSelect, counts }: { tab: TabId; onSelect: (t: TabId, passing?: boolean) => void; counts: { alerts: number; queue: number } }) {
+function Tabs({ tab, onSelect, counts }: { tab: TabId; onSelect: (t: TabId) => void; counts: { alerts: number; queue: number } }) {
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
   const onKey = (e: KeyboardEvent, i: number) => {
     const last = TABS.length - 1;
     const next = e.key === "ArrowRight" ? (i === last ? 0 : i + 1) : e.key === "ArrowLeft" ? (i === 0 ? last : i - 1) : e.key === "Home" ? 0 : e.key === "End" ? last : null;
     if (next === null) return;
     e.preventDefault();
-    onSelect(TABS[next]!.id, true);
+    onSelect(TABS[next]!.id);
     refs.current[next]?.focus();
   };
   return (
