@@ -155,7 +155,9 @@ gives its answer through an `answer` tool. Before the answer is accepted, code c
 - an answer that does not decline the question holds at least one figure, quote or cited review;
 - an answer that writes the number of urgent reviews as "11 urgent reviews" or "11 high-urgency reviews" (or the same in
   French, German or Spanish) and names some of them names them all. The rule applies when a tool returned the full list.
-  An answer that puts the number another way ("11 of them are urgent", "eleven"), or does not give it, escapes this rule;
+  An answer that puts the number another way ("11 of them are urgent", "eleven"), or does not give it, escapes this rule.
+  So does a number the code reads as a week, after the word "week" or a list of weeks ("in weeks 1 to 12, 11 urgent
+  reviews");
 - the answer holds none of the listed words that stand for a count without giving it, such as "mostly", "most guests" or
   "focus on", in English, French, German or Spanish. They are refused even in a right sentence: the agent writes the
   count a tool returned, which code can check, or gives quotes as examples ([`src/agent/wording.ts`](../src/agent/wording.ts)).

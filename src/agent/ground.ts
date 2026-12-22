@@ -23,10 +23,11 @@ const FIGURE = /(?<![\w.,])\.\d+(?!\w)|(?<![\w.,])\d{1,3}(?:,\d{3})+(?:\.\d+)?(?
 /**
  * Words that make a number a week of the period: "week 9", "Woche 9", "weeks 9 and 10", "semaines 3 à 5", or its whole
  * length: "12 weeks". Another length ("3 weeks") is a figure like any other.
- * A singular word names the number right after it; only a plural one carries a list.
+ * A singular word names the number right after it; only a plural one carries a list. After a number, the word closes a
+ * length and names nothing: "over 12 weeks 11 urgent reviews".
  */
-const WEEK_SINGULAR = /\b(?:week|woche|semaine|semana|kw)\s*$/i;
-const WEEK_LIST = /\b(?:weeks|wochen|semaines|semanas)\s+(?:\d{1,2}\s*(?:,|&|and|to|und|bis|et|à|au|y|a|hasta|-|–|—)\s*)*$/i;
+const WEEK_SINGULAR = /(?<!(?<!\d)1\s+)\b(?:week|woche|semaine|semana|kw)\s*$/i;
+const WEEK_LIST = /(?<!\d\s+)\b(?:weeks|wochen|semaines|semanas)\s+(?:\d{1,2}\s*(?:,|&|and|to|und|bis|et|à|au|y|a|hasta|-|–|—)\s*)*$/i;
 const WEEK_AFTER = /^\s*(?:weeks?|wochen?|semaines?|semanas?)\b/i;
 /** ISO dates in tool results: their day, month and year may be written out ("23 November 2026"). */
 const ISO_DATE = /\b(\d{4})-(\d{2})-(\d{2})\b/g;
@@ -101,8 +102,8 @@ function readQuotes(text: string): { passages: Passage[]; stray: number } {
 /** What follows a quoted passage up to the next quote or blank line: where its citation sits. */
 const AFTER_QUOTE = /^[\s\S]*?(?=["“„«‘]|\n\s*\n|$)/;
 /** What follows a count of urgent reviews: "11 urgent reviews", "11 high-urgency reviews", "11 avis urgents",
- * "11 dringende Bewertungen", "11 reseñas urgentes". Nothing else stands between the number and the word. */
-const COUNTS_URGENT = /^\s+(?:urgent|high[- ]urgency|dringende|(?:avis|commentaires?|reseñas?|opiniones|comentarios?)\s+urgent)/iu;
+ * "11 dringende Bewertungen", "11 reseñas urgentes". Nothing else but emphasis marks stands between the number and the word. */
+const COUNTS_URGENT = /^[\s*_]+(?:urgent|high[- ]urgency|dringende|(?:avis|commentaires?|reseñas?|opiniones|comentarios?)\s+urgent)/iu;
 /** Tool-result fields that hold a guest's own words. */
 const GUEST_TEXT_KEYS = new Set(["quote", "guest_text"]);
 

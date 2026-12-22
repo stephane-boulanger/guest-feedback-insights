@@ -256,13 +256,17 @@ describe("agent loop", () => {
     const missing = "the answer gives 11 urgent reviews and names 9 of them: cite the others too (std-0019, std-0020)";
     expect(errors(`11 urgent reviews: ${names(9)}.`)).toEqual([missing]);
     expect(errors(`Of the 11 high-urgency reviews, for example ${names(9)}.`)).toEqual([missing]);
-    for (const said of ["11 avis urgents", "11 dringende Bewertungen", "11 reseñas urgentes", "11 high urgency reviews", "All 11 urgent ones"]) expect(errors(`${said}: ${names(9)}.`), said).toEqual([missing]);
+    for (const said of ["11 avis urgents", "11 dringende Bewertungen", "11 reseñas urgentes", "11 high urgency reviews", "All 11 urgent ones", "**11** urgent reviews", "Over 12 weeks 11 urgent reviews"]) expect(errors(`${said}: ${names(9)}.`), said).toEqual([missing]);
     expect(errors(`11 urgent reviews: ${names(11)}.`)).toEqual([]);
     expect(errors("11 urgent reviews.")).toEqual([]);
     // Another 11 is not their number: a week, or a count of something else.
     expect(errors(`In week 11, a guest reported bed bugs ${names(1)}.`)).toEqual([]);
     expect(errors(`In week 11 an urgent review reports bed bugs ${names(1)}.`)).toEqual([]);
     expect(errors(`During the first 11 weeks an urgent review reported bed bugs ${names(1)}.`)).toEqual([]);
+    expect(errors(`In week 11 urgent reviews rose ${names(1)}.`)).toEqual([]);
+    expect(errors(`In weeks 9 to 11 urgent reviews rose ${names(1)}.`)).toEqual([]);
+    // Documented limit: after a list of weeks, the number can be one more week.
+    expect(errors(`In weeks 1 to 12, 11 urgent reviews: ${names(1)}.`)).toEqual([]);
     // The rule reads one form only, so that it never takes another number for this one.
     expect(errors(`11 of them are urgent: ${names(1)}.`)).toEqual([]);
     expect(errors(`11 mentions, one of them urgent ${names(1)}.`)).toEqual([]);
