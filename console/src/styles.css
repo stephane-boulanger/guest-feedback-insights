@@ -25,6 +25,8 @@
   --s5: #2370cd;
   --s6: #1757ac;
   --s7: #0e3d7e;
+  --on-low: #191919;
+  --on-high: #ffffff;
   --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
@@ -55,6 +57,8 @@
     --s5: #6aabf1;
     --s6: #9dc8f7;
     --s7: #cce3fd;
+    --on-low: #ffffff;
+    --on-high: #191919;
   }
 }
 
@@ -84,6 +88,8 @@
   --s5: #6aabf1;
   --s6: #9dc8f7;
   --s7: #cce3fd;
+  --on-low: #ffffff;
+  --on-high: #191919;
 }
 
 * {
@@ -243,6 +249,13 @@ h1 {
   color: var(--ink-2);
 }
 
+@media (max-width: 560px) {
+  .badge {
+    border-radius: 12px;
+    text-wrap: balance;
+  }
+}
+
 .badge code {
   color: var(--ink);
   font-size: 12px;
@@ -260,14 +273,11 @@ h1 {
   margin-bottom: 16px;
 }
 
-.filters select:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
-}
-
-.filters-note {
-  align-self: center;
-  margin: 0;
+.filters.scope {
+  min-height: 36px;
+  align-items: center;
+  font-size: 14px;
+  color: var(--ink-2);
 }
 
 /* Tabs */
@@ -1650,7 +1660,12 @@ mark.evidence.positive {
 
 .ask-scope {
   max-width: 80ch;
-  margin: 24px 0 12px;
+  margin: 24px 0 20px;
+}
+
+.ask-totals {
+  margin: 0 0 10px;
+  font-size: 15px;
 }
 
 .ask-select select {
@@ -1675,6 +1690,10 @@ mark.evidence.positive {
   font-family: var(--mono, ui-monospace, monospace);
   font-size: 12px;
   padding: 0 2px;
+}
+
+.nowrap {
+  white-space: nowrap;
 }
 
 .tool-name {
@@ -1759,12 +1778,12 @@ mark.evidence.positive {
 
 .welcome {
   display: grid;
-  gap: 20px;
-  padding: 8px 0 12px;
+  gap: 16px;
+  padding: 4px 0 8px;
 }
 
 .welcome h2 {
-  font-size: clamp(24px, 3.4vw, 38px);
+  font-size: clamp(23px, 2.7vw, 32px);
   font-weight: 650;
   line-height: 1.15;
   letter-spacing: -0.02em;
@@ -1782,8 +1801,8 @@ mark.evidence.positive {
 
 .welcome p {
   max-width: 62ch;
-  margin-top: 12px;
-  font-size: 16px;
+  margin-top: 8px;
+  font-size: 15px;
   color: var(--ink-2);
 }
 
@@ -1823,5 +1842,141 @@ mark.evidence.positive {
     height: 1px;
     overflow: hidden;
     clip-path: inset(50%);
+  }
+}
+
+/* Counts printed in the heat map, dark or light according to the step under them */
+.cell-count {
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+  fill: var(--on-low);
+}
+
+.cell-count:is(.on-s5, .on-s6, .on-s7) {
+  fill: var(--on-high);
+}
+
+.cell-count.on-s4 {
+  fill: #191919;
+}
+
+.more {
+  margin-top: 16px;
+}
+
+/* Ask: steps and answer side by side */
+@media (min-width: 1000px) {
+  .ask-trace {
+    display: grid;
+    grid-template-columns: minmax(0, 11fr) minmax(0, 9fr);
+    grid-template-rows: var(--rows);
+    column-gap: 40px;
+  }
+  .ask-trace > li {
+    grid-column: 1;
+  }
+  .ask-trace > .ask-answer,
+  .ask-trace.pending::after {
+    grid-column: 2;
+    grid-row: 1 / -1;
+  }
+  .ask-trace:not(.playing) > li:nth-last-child(2)::before {
+    display: none;
+  }
+  .ask-trace.pending::after {
+    content: "The answer appears here once code has checked its evidence";
+    display: grid;
+    place-items: center;
+    min-height: 420px;
+    padding: 24px;
+    border: 1px dashed var(--axis);
+    border-radius: 10px;
+    color: var(--ink-2);
+    font-size: 14px;
+    text-align: center;
+  }
+}
+
+/* Try to fool the check */
+.gate {
+  margin-top: 12px;
+  padding-top: 24px;
+  border-top: 1px solid var(--hairline);
+}
+
+.gate h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 650;
+}
+
+.gate .presets {
+  margin: 14px 0;
+}
+
+.gate .reset {
+  border-color: transparent;
+  color: var(--accent);
+}
+
+.gate .reset:disabled {
+  color: var(--ink-2);
+  cursor: default;
+}
+
+.gate-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 11fr) minmax(0, 9fr);
+  gap: 16px 40px;
+  align-items: start;
+}
+
+.gate .sandbox-input textarea {
+  font-size: 14px;
+}
+
+.verdict {
+  margin-top: 24px;
+  padding: 16px 18px;
+  border-radius: 10px;
+  background: var(--s0);
+}
+
+.verdict.refused {
+  background: var(--critical-wash);
+}
+
+.verdict-title {
+  font-size: 22px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.verdict.refused .verdict-title {
+  color: var(--critical);
+}
+
+.verdict-change {
+  margin: 6px 0 2px;
+  overflow-wrap: anywhere;
+}
+
+.verdict-change ins {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.verdict .checks {
+  margin: 10px 0;
+}
+
+@media (max-width: 760px) {
+  .gate-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .verdict {
+    margin-top: 0;
   }
 }

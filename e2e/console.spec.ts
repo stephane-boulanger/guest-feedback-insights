@@ -355,9 +355,9 @@ test("the ask view replays each question's tool calls, a checked answer and its 
   // The first trace starts within the first screen, before the other questions.
   const firstStep = page.getByRole("list", { name: "Steps for this question" });
   expect((await firstStep.boundingBox())!.y).toBeLessThan(page.viewportSize()!.height * 1.6);
-  // The view covers the whole data set: the filters are off and say so.
-  await expect(page.getByRole("combobox", { name: "Hotel" })).toBeDisabled();
-  await expect(page.getByText("Whole data set: this view does not use the filters.")).toBeVisible();
+  // The view covers the whole data set: it states its scope and offers no filter that would not apply.
+  await expect(page.getByRole("combobox", { name: "Hotel" })).toHaveCount(0);
+  await expect(page.getByText("Scope: all 6 hotels, 12 weeks")).toBeVisible();
 
   // The injected review: the agent reads it with a tool, and its answer cites it as a button that opens the review.
   const injection = view.questions.find((q: { kind: string }) => q.kind === "injection");
@@ -400,6 +400,7 @@ test("the welcome card opens the ask view and replays the first run step by step
   await open(page);
   await page.getByRole("button", { name: "Watch the agent investigate" }).click();
   await expect(page).toHaveURL(/#ask$/);
+  await expect(page.getByRole("tab", { name: "Ask" })).toBeFocused();
   const steps = page.getByRole("list", { name: "Steps for this question" });
   await expect(page.getByText(/^Step 1 of \d+$/)).toBeVisible();
   await expect(steps.locator("> li")).toHaveCount(1);
@@ -414,12 +415,110 @@ test("the welcome card opens the ask view and replays the first run step by step
   await expect(steps).toContainText("Every eval check for this question passes");
 });
 
+test("the visitor can falsify an accepted answer, and the real check judges it", async ({ page }) => {
+  const errors = await open(page, "#ask");
+  const gate = page.getByRole("region", { name: "Try to fool the check" });
+  const verdict = gate.getByRole("status");
+  const answer = gate.getByRole("textbox", { name: "The answer" });
+  await expect(verdict).toContainText("Accepted");
+  const original = await answer.inputValue();
+
+  for (const [button, reason] of [
+    ["Change a figure", /The figure [\d.]+ appears in no tool result/],
+    ["Embellish a quote", /every single day" is not found word for word/],
+    ["Invent a review", /Std-9999 is cited but no tool returned it/],
+    ["Leak an e-mail address", /The answer contains personal data/],
+  ] as const) {
+    await gate.getByRole("button", { name: button }).click();
+    await expect(verdict).toContainText("Refused by code");
+    await expect(verdict).toContainText(reason);
+  }
+  expect(await axe(page)).toEqual([]);
+
+  // The honest limit: true evidence in a wrong sentence passes this check, and the question's eval catches it.
+  await gate.getByRole("button", { name: "Blame another hotel" }).click();
+  await expect(verdict).toContainText("Accepted");
+  await expect(verdict).toContainText("The question's eval check catches it");
+
+  // Free text is judged too, and the answer can be restored.
+  await answer.fill("There were 4321 complaints.");
+  await expect(verdict).toContainText("The figure 4321 appears in no tool result");
+  await gate.getByRole("button", { name: "Restore the answer" }).click();
+  await expect(answer).toHaveValue(original);
+  await expect(verdict).toContainText("Accepted");
+  expect(errors).toEqual([]);
+});
+
+test("every recorded answer passes the check in the browser, and every refusal it offers is refused", async ({ page }) => {
+  await open(page, "#ask");
+  const picker = page.getByLabel(/^Eval question/);
+  const verdict = page.locator(".gate").getByRole("status");
+  for (let i = 0; i < (await picker.locator("option").count()); i++) {
+    await picker.selectOption({ index: i });
+    await expect(verdict).toContainText("Accepted");
+    for (const button of await page.locator(".gate .presets button:not(.reset)").all()) {
+      const name = await button.textContent();
+      await button.click();
+      await expect(verdict, `question ${i + 1}, ${name}`).toContainText(name === "Blame another hotel" ? "Accepted" : "Refused by code");
+    }
+  }
+});
+
+test("steps and answer sit side by side on a wide screen, one above the other on a phone", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await open(page, "#ask");
+  const first = page.locator(".ask-trace > li").first();
+  const answer = page.locator(".ask-trace > .ask-answer");
+  const box = async (l: typeof first) => (await l.boundingBox())!;
+  expect((await box(answer)).x).toBeGreaterThan((await box(first)).x + (await box(first)).width);
+  expect(Math.abs((await box(answer)).y - (await box(first)).y)).toBeLessThan(4);
+  await page.setViewportSize({ width: 375, height: 900 });
+  expect((await box(answer)).y).toBeGreaterThan((await box(first)).y + (await box(first)).height);
+});
+
+test("a theme shows each quote once and opens the rest on demand", async ({ page }) => {
+  await open(page, "#themes");
+  const quotes = page.locator(".quotes blockquote");
+  await expect(quotes).toHaveCount(4);
+  await page.getByRole("button", { name: /^Show \d+ more quotes$/ }).click();
+  const all = await quotes.allTextContents();
+  expect(all.length).toBeGreaterThan(4);
+  expect(new Set(all).size).toBe(all.length);
+});
+
 test("with reduced motion the welcome card opens the full run at once", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await open(page);
   await page.getByRole("button", { name: "Watch the agent investigate" }).click();
   await expect(page.getByRole("button", { name: "Replay step by step" })).toBeVisible();
   await expect(page.getByRole("list", { name: "Steps for this question" })).toContainText("Answer");
+  // A replay asked for by hand still runs, but each step appears without a smooth scroll.
+  await page.setViewportSize({ width: 375, height: 550 });
+  await page.evaluate(() => {
+    const scrolls: unknown[] = ((window as unknown as { scrolls: unknown[] }).scrolls = []);
+    const original = Element.prototype.scrollIntoView;
+    Element.prototype.scrollIntoView = function (options) {
+      scrolls.push((options as ScrollIntoViewOptions | undefined)?.behavior);
+      original.call(this, options);
+    };
+  });
+  await page.getByRole("button", { name: "Replay step by step" }).click();
+  await expect(page.getByText(/^Step 3 of \d+$/)).toBeVisible();
+  const behaviours = await page.evaluate(() => (window as unknown as { scrolls: unknown[] }).scrolls);
+  expect(behaviours.length).toBeGreaterThan(0);
+  expect(new Set(behaviours)).toEqual(new Set(["instant"]));
+});
+
+test("every button of the welcome card moves the focus to the view it opens", async ({ page }) => {
+  for (const [button, tab] of [
+    ["Trace one review", "Pipeline"],
+    ["See how it is measured", "Evals"],
+  ] as const) {
+    await open(page, "#overview");
+    await page.getByRole("button", { name: button }).click();
+    await expect(page.getByRole("tab", { name: tab })).toBeFocused();
+    await expect(page.getByRole("tab", { name: tab })).toHaveAttribute("aria-selected", "true");
+  }
 });
 
 test("the ask view says when its data fails to load and recovers", async ({ page }) => {

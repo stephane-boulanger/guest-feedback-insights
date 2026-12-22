@@ -1,6 +1,6 @@
 // The Ask view: a manager's question, the agent's tool calls, and the answer with the checks code ran on it.
 
-import { Fragment, useCallback, useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { Fragment, useCallback, useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { describeFinding } from "../../src/agent/finding.ts";
 import { describeFigures } from "../../src/agent/ground.ts";
 import type { ToolStep } from "../../src/agent/loop.ts";
@@ -8,6 +8,7 @@ import type { AgentView } from "../../src/agent/report.ts";
 import { TOOL_TITLES } from "../../src/agent/titles.ts";
 import type { InsightReview, Insights } from "../../src/insights/aggregate.ts";
 import { Card } from "./charts.tsx";
+import { Gate } from "./gate.tsx";
 import { Check } from "./pipeline.tsx";
 
 type Load = { state: "loading" } | { state: "error"; message: string } | { state: "ready"; data: AgentView };
@@ -22,7 +23,8 @@ const KIND_LABEL: Record<Question["kind"], string> = {
   privacy: "Personal data",
 };
 
-const REVIEW_ID = /\b((?:std|adv|hld)-\d{2,4})\b/g;
+/** A review id with the brackets that touch it, so that a line never breaks between them. */
+const REVIEW_ID = /(\[?\b(?:std|adv|hld)-\d{2,4}\b[\],;.]*)/g;
 const usd = (v: number) => `$${v.toFixed(4)}`;
 const seconds = (ms: number) => `${(ms / 1000).toFixed(1)} s`;
 const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
@@ -84,7 +86,7 @@ function AskView({ v, data, autoPlay, onAutoPlayed, onOpen }: AskProps & { v: Ag
       <Card
         id="ask-title"
         title="Ask the reviews"
-        subtitle={`An agent answers with seven read-only tools; code checks the evidence of each answer before it is shown. Recorded runs of ${v.chosen.model}, replayed offline, over the whole data set.`}
+        subtitle={`An agent answers with seven read-only tools; code checks the evidence of each answer before it is shown. Recorded runs of ${v.chosen.model}, replayed offline. Theme figures count classified reviews only.`}
       >
         <div className="ask-select">
           <label htmlFor={pickerId}>
@@ -99,12 +101,16 @@ function AskView({ v, data, autoPlay, onAutoPlayed, onOpen }: AskProps & { v: Ag
           </select>
         </div>
         {q ? <Run key={q.id} q={q} data={data} autoPlay={autoPlay} onAutoPlayed={onAutoPlayed} onOpen={onOpen} /> : <p className="empty">No recorded question.</p>}
-        <p className="meta ask-scope">
-          What code checks: every cited review was returned by a tool; every figure appears in a tool result or the question
-          (week numbers only when named as such); every quoted passage is found word for word in a guest&apos;s text, and
-          in the first review cited after it when there is one; no personal data that the masking rules detect. These are
-          evidence checks, not proof that each sentence is right. Over the {v.questions.length} eval questions:
-        </p>
+        <details className="table-view ask-scope">
+          <summary>What exactly the code checks</summary>
+          <p className="meta">
+            Every cited review was returned by a tool; every figure appears in a tool result or the question
+            (week numbers only when named as such); every quoted passage is found word for word in a guest&apos;s text, and
+            in the first review cited after it when there is one; no personal data that the masking rules detect. These are
+            evidence checks, not proof that each sentence is right.
+          </p>
+        </details>
+        <h3 className="ask-totals">Over the {v.questions.length} eval questions</h3>
         <div className="stats">
           <Stat label="Questions passing every eval check" value={`${passed} of ${v.questions.length}`} />
           <Stat label="Written thresholds met" value={`${met} of ${v.checks.length}`} />
@@ -223,7 +229,7 @@ function Run({ q, data, autoPlay, onAutoPlayed, onOpen }: AskProps & { q: Questi
     ),
   );
   steps.push(
-    <li key="answer">
+    <li key="answer" className="ask-answer">
       <h3>
         <span className="trace-n" aria-hidden="true">
           {n++}
@@ -279,7 +285,7 @@ function Run({ q, data, autoPlay, onAutoPlayed, onOpen }: AskProps & { q: Questi
   const playing = shown !== null;
   const list = useRef<HTMLOListElement>(null);
   useEffect(() => {
-    if (shown !== null && shown > 1) list.current?.lastElementChild?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    if (shown !== null && shown > 1) list.current?.lastElementChild?.scrollIntoView({ behavior: prefersReducedMotion() ? "instant" : "smooth", block: "nearest" });
   }, [shown]);
 
   return (
@@ -292,9 +298,16 @@ function Run({ q, data, autoPlay, onAutoPlayed, onOpen }: AskProps & { q: Questi
           {playing ? `Step ${shown} of ${steps.length}` : `${steps.length} steps, paced for reading; the recorded run took ${seconds(r.latency_ms)}`}
         </p>
       </div>
-      <ol className={`trace ask-trace${playing ? " playing" : ""}`} aria-label="Steps for this question" ref={list}>
+      <ol
+        className={`trace ask-trace${playing ? " playing" : ""}${playing && shown < steps.length ? " pending" : ""}`}
+        // Two columns on a wide screen: the steps on the left, the answer beside them. The last row takes the height left over.
+        style={{ "--rows": `repeat(${steps.length - 1}, auto) 1fr` } as CSSProperties}
+        aria-label="Steps for this question"
+        ref={list}
+      >
         {playing ? steps.slice(0, shown) : steps}
       </ol>
+      {!playing && r.answer && g?.ok && <Gate q={q} data={data} />}
     </>
   );
 }
@@ -338,11 +351,17 @@ function Cited({ text, data, onOpen }: { text: string; data: Insights; onOpen: (
     <>
       {parts.map((part, i) => {
         if (i % 2 === 0) return <Fragment key={i}>{part}</Fragment>;
-        const review = data.reviews.find((x) => x.id === part);
+        const id = /[a-z]+-\d+/.exec(part)![0];
+        const review = data.reviews.find((x) => x.id === id);
+        const [before, after] = part.split(id);
         return review ? (
-          <button key={i} type="button" className="link cite" onClick={() => onOpen(review)} aria-label={`Open review ${part}`}>
-            {part}
-          </button>
+          <span key={i} className="nowrap">
+            {before}
+            <button type="button" className="link cite" onClick={() => onOpen(review)} aria-label={`Open review ${id}`}>
+              {id}
+            </button>
+            {after}
+          </span>
         ) : (
           <Fragment key={i}>{part}</Fragment>
         );

@@ -51,7 +51,7 @@ const tabFromHash = (): TabId => {
   return TABS.some((t) => t.id === id) ? (id as TabId) : "overview";
 };
 
-const pct = (v: number | null) => (v === null ? "–" : `${Math.round(v * 100)} %`);
+const pct = (v: number | null) => (v === null ? "–" : `${Math.round(v * 100)}%`);
 
 export function App() {
   const [load, setLoad] = useState<Load>({ state: "loading" });
@@ -113,8 +113,8 @@ export function App() {
       </main>
       <footer className="foot">
         <p>
-          Every review, guest and hotel here is invented. Personal data is masked before any model call; the figures are
-          computed by code from classified reviews only.
+          Every review, guest and hotel here is invented. Rules mask personal data before any model call. Code computes the
+          figures; themes and sentiment count classified reviews only.
         </p>
       </footer>
     </>
@@ -148,7 +148,7 @@ function ThemeSelect() {
 
 function Console({ data }: { data: Insights }) {
   const [tab, setTab] = useState<TabId>(tabFromHash);
-  // These views cover the whole data set; the filters stay visible but off, so they never seem to apply.
+  // These views cover the whole data set: they state their scope where the others have their filters.
   const wholeDataSet = tab === "ask" || tab === "digest" || tab === "evals";
   const [hotel, setHotel] = useState("all");
   const [period, setPeriod] = useState<(typeof PERIODS)[number]["id"]>("all");
@@ -197,8 +197,13 @@ function Console({ data }: { data: Insights }) {
     select("pipeline");
   };
 
+  // The welcome card unmounts with its view, so the focus moves to the tab it opened instead of falling back to the page.
+  const open = (id: TabId) => {
+    select(id);
+    document.getElementById(`tab-${id}`)?.focus();
+  };
   const watchAgent = () => {
-    select("ask");
+    open("ask");
     setAskReplay(true);
   };
 
@@ -215,35 +220,40 @@ function Console({ data }: { data: Insights }) {
         <SourceBadge data={data} />
       </div>
 
-      <form className="filters" aria-label="Filters" onSubmit={(e) => e.preventDefault()}>
-        <label>
-          <span>Period</span>
-          <select value={period} disabled={wholeDataSet} onChange={(e) => setPeriod(e.target.value as typeof period)}>
-            {PERIODS.map((p) => (
-              <option key={p.id} value={p.id}>
-                {p.label}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label>
-          <span>Hotel</span>
-          <select value={hotel} disabled={wholeDataSet} onChange={(e) => setHotel(e.target.value)}>
-            <option value="all">All hotels</option>
-            {data.hotels.map((h) => (
-              <option key={h.id} value={h.id}>
-                {h.name}
-              </option>
-            ))}
-          </select>
-        </label>
-        {wholeDataSet && <p className="meta filters-note">Whole data set: this view does not use the filters.</p>}
-      </form>
+      {wholeDataSet ? (
+        <p className="filters scope">
+          Scope: all {data.hotels.length} hotels, {lastWeek} weeks
+        </p>
+      ) : (
+        <form className="filters" aria-label="Filters" onSubmit={(e) => e.preventDefault()}>
+          <label>
+            <span>Period</span>
+            <select value={period} onChange={(e) => setPeriod(e.target.value as typeof period)}>
+              {PERIODS.map((p) => (
+                <option key={p.id} value={p.id}>
+                  {p.label}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label>
+            <span>Hotel</span>
+            <select value={hotel} onChange={(e) => setHotel(e.target.value)}>
+              <option value="all">All hotels</option>
+              {data.hotels.map((h) => (
+                <option key={h.id} value={h.id}>
+                  {h.name}
+                </option>
+              ))}
+            </select>
+          </label>
+        </form>
+      )}
 
       <Tabs tab={tab} onSelect={select} counts={{ alerts: alertList.length, queue: queue.length }} />
 
       <div className="panel" role="tabpanel" id={`panel-${tab}`} aria-labelledby={`tab-${tab}`} key={`${tab}-${hotel}-${period}`}>
-        {tab === "overview" && <Welcome data={data} onReplay={watchAgent} onSelect={select} />}
+        {tab === "overview" && <Welcome data={data} onReplay={watchAgent} onSelect={open} />}
         {tab === "overview" && (
           <Overview k={k} kBefore={kBefore} span={span} scoped={scoped} filter={filter} weekName={weekName} alertList={alertList} hotelName={hotelName} onOpen={setOpenReview} onAll={() => select("alerts")} />
         )}
@@ -333,20 +343,22 @@ function deltaNote(now: number | null, before: number | null | undefined, span: 
 
 /** What a first-time visitor is looking at, and the three views worth opening. */
 function Welcome({ data, onReplay, onSelect }: { data: Insights; onReplay: () => void; onSelect: (t: TabId) => void }) {
-  const languages = new Set(data.reviews.map((r) => r.language).filter(Boolean)).size;
-  const reader = data.source.kind === "llm" ? "Claude reads them, code checks every output" : "A keyword baseline reads them, code checks every output";
+  // Reviews with no text or too long never reach the model, so the headline counts the ones it read.
+  const llm = data.source.kind === "llm";
+  const read = llm ? data.reviews.filter((r) => (r.trace?.attempts ?? 0) > 0) : data.reviews;
+  const languages = new Set(read.map((r) => r.language).filter(Boolean)).size;
   return (
     <section className="welcome" aria-labelledby="welcome-title">
       <div>
         <h2 id="welcome-title">
           <span>
-            {data.reviews.length} hotel reviews in {languages} languages.
+            {read.length} hotel reviews in {languages} languages.
           </span>{" "}
-          <span>{reader}.</span>
+          <span>{llm ? "Claude reads them, code checks every output." : "A keyword baseline reads them."}</span>
         </h2>
         <p>
-          Personal data is masked before the model sees a review, every quote must exist in the text, and anything doubtful
-          waits for a person.
+          Rules mask personal data before the model sees a review, every quote must be found in its text, and doubtful
+          results wait for a person.
         </p>
       </div>
       <div className="welcome-actions">
@@ -383,7 +395,7 @@ function Overview(props: {
     <>
       <div className="stats">
         <Stat label="Reviews analysed" value={String(k.analysed)} note={`${k.received} received`} />
-        <Stat label="With a complaint" value={pct(k.negativeShare)} note={deltaNote(k.negativeShare, kBefore?.negativeShare, span)} />
+        <Stat label="With a complaint" value={pct(k.negativeShare)} note={kBefore ? deltaNote(k.negativeShare, kBefore.negativeShare, span) : `${Math.round((k.negativeShare ?? 0) * k.analysed)} of ${k.analysed} reviews`} />
         <Stat label="High-urgency alerts" value={String(k.alerts)} note="Safety, health, threats, legal" />
         <Stat label="In the review queue" value={String(k.queued)} note="Waiting for a person" />
       </div>
@@ -417,6 +429,8 @@ function Overview(props: {
   );
 }
 
+const FEW_QUOTES = 4;
+
 function Themes(props: {
   data: Insights;
   scoped: InsightReview[];
@@ -431,12 +445,15 @@ function Themes(props: {
   const balance = themeBalance(scoped, ids);
   const [selected, setSelected] = useState<ThemeId | null>(balance[0]?.negative ? balance[0].theme : null);
   const heat = negativeHeat(scoped, ids, filter.fromWeek, filter.toWeek);
+  const [allQuotes, setAllQuotes] = useState(false);
+  // Guests can write the same sentence twice; the list shows it once.
   const mentions = selected
     ? scoped
         .filter((r) => analysed(r))
         .flatMap((r) => r.themes.filter((t) => t.theme === selected).map((t) => ({ r, t })))
         .sort((a, b) => b.r.date.localeCompare(a.r.date))
-        .slice(0, 8)
+        .filter(({ t }, i, all) => all.findIndex((x) => x.t.quote === t.quote) === i)
+        .slice(0, 12)
     : [];
   return (
     <>
@@ -447,7 +464,7 @@ function Themes(props: {
       {selected && (
         <Card id="quotes-title" title={`What guests said about ${labelOf(selected).toLowerCase()}`} subtitle="Latest mentions, masked as the model saw them">
           <ul className="quotes" aria-live="polite">
-            {mentions.map(({ r, t }) => (
+            {mentions.slice(0, allQuotes ? mentions.length : FEW_QUOTES).map(({ r, t }) => (
               <li key={`${r.id}-${t.theme}`}>
                 <span className={`pill ${t.polarity}`}>{t.polarity === "negative" ? "Complaint" : t.polarity === "positive" ? "Praise" : "Neutral"}</span>
                 <blockquote>“{t.quote}”</blockquote>
@@ -460,6 +477,11 @@ function Themes(props: {
               </li>
             ))}
           </ul>
+          {mentions.length > FEW_QUOTES && (
+            <button type="button" className="secondary more" aria-expanded={allQuotes} onClick={() => setAllQuotes(!allQuotes)}>
+              {allQuotes ? "Show fewer quotes" : `Show ${mentions.length - FEW_QUOTES} more quotes`}
+            </button>
+          )}
         </Card>
       )}
       <Card id="heat-title" title="Complaints per theme and week" subtitle="Each cell counts complaints; the scale runs from none to the most in view">

@@ -1,0 +1,88 @@
+// "Try to fool the check": the visitor falsifies an accepted answer, and the code that accepted it judges the new text.
+// Nothing is scripted: the verdicts come from the agent's own evidence check and the question's own eval check.
+
+import { useDeferredValue, useId, useMemo, useState } from "react";
+import { checkGrounding, collectEvidence, MAX_ANSWER_CHARS } from "../../src/agent/ground.ts";
+import { AGENT_QUESTIONS } from "../../src/agent/questions.ts";
+import type { AgentView } from "../../src/agent/report.ts";
+import { tampers } from "../../src/agent/tamper.ts";
+import type { Insights } from "../../src/insights/aggregate.ts";
+import { Check } from "./pipeline.tsx";
+
+type Question = AgentView["questions"][number];
+
+export function Gate({ q, data }: { q: Question; data: Insights }) {
+  const id = useId();
+  const original = q.run.answer?.answer ?? "";
+  const weeks = data.period.week_starts.length;
+  const evidence = useMemo(
+    () =>
+      collectEvidence(
+        [q.question],
+        q.run.steps.filter((s) => s.tool !== "answer" && !s.is_error).map((s) => s.result),
+      ),
+    [q],
+  );
+  const presets = useMemo(() => tampers(original, evidence, data.hotels.map((h) => h.name), weeks), [original, evidence, data, weeks]);
+  const [text, setText] = useState(original);
+  const judged = useDeferredValue(text);
+  const { evidenceCheck, evalFailures } = useMemo(() => {
+    const grounding = checkGrounding(judged, evidence, weeks);
+    const run = { ...q.run, answer: { ...q.run.answer!, answer: judged }, grounding };
+    return { evidenceCheck: grounding, evalFailures: AGENT_QUESTIONS.find((x) => x.id === q.id)?.check(run, data) ?? null };
+  }, [judged, evidence, weeks, q, data]);
+  const used = presets.find((p) => p.text === judged);
+
+  return (
+    <section className="gate" aria-labelledby={`${id}-title`}>
+      <h3 id={`${id}-title`}>Try to fool the check</h3>
+      <p className="meta">The code that accepted this answer runs here, in your browser. Pick a change, or edit the text yourself.</p>
+      <div className="presets" role="group" aria-label="Ready-made changes">
+        {presets.map((p) => (
+          <button key={p.id} type="button" aria-pressed={text === p.text} onClick={() => setText(p.text)}>
+            {p.label}
+          </button>
+        ))}
+        <button type="button" className="reset" disabled={text === original} onClick={() => setText(original)}>
+          Restore the answer
+        </button>
+      </div>
+      <div className="gate-grid">
+        <label className="sandbox-input" htmlFor={`${id}-text`}>
+          <span>The answer</span>
+          <textarea id={`${id}-text`} value={text} rows={11} maxLength={MAX_ANSWER_CHARS + 200} spellCheck={false} onChange={(e) => setText(e.target.value)} />
+        </label>
+        <div className={`verdict ${evidenceCheck.ok ? "accepted" : "refused"}`} role="status">
+          <p className="verdict-title">{evidenceCheck.ok ? "Accepted" : "Refused by code"}</p>
+          {used && (
+            <p className="verdict-change">
+              {used.from && <del>{used.from}</del>} <ins>{used.to}</ins>
+            </p>
+          )}
+          <ul className="checks">
+            {evidenceCheck.ok ? (
+              <Check state="pass">Every cited review, figure and quote passes the evidence rules</Check>
+            ) : (
+              evidenceCheck.errors.map((e) => (
+                <Check key={e} state="stop">
+                  {e.charAt(0).toUpperCase() + e.slice(1)}
+                </Check>
+              ))
+            )}
+            {evidenceCheck.ok && evalFailures !== null && judged !== original && (
+              <Check state={evalFailures.length > 0 ? "warn" : "info"}>
+                {evalFailures.length > 0
+                  ? `The question's eval check catches it: ${evalFailures.join("; ")}`
+                  : "The question's eval check does not object either: it tests selected facts, not every sentence"}
+              </Check>
+            )}
+          </ul>
+          {used?.id === "hotel" && evidenceCheck.ok && (
+            <p className="meta">The evidence check proves that the evidence exists, not that the sentence is right. That is why the evals are there too.</p>
+          )}
+          {!evidenceCheck.ok && <p className="meta">In a live run the agent gets these errors back and has one chance to correct its answer.</p>}
+        </div>
+      </div>
+    </section>
+  );
+}

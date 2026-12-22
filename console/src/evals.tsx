@@ -8,7 +8,7 @@ import { Card } from "./charts.tsx";
 type Load = { state: "loading" } | { state: "error"; message: string } | { state: "ready"; data: EvalView };
 
 const two = (v: number | null) => (v === null ? "–" : v.toFixed(2));
-const percent = (v: number | null) => (v === null ? "–" : `${Math.round(v * 100)} %`);
+const percent = (v: number | null) => (v === null ? "–" : `${Math.round(v * 100)}%`);
 
 export function Evals() {
   const [load, setLoad] = useState<Load>({ state: "loading" });
@@ -64,7 +64,7 @@ function Report({ v }: { v: EvalView }) {
             <Stat label="Written thresholds met" value={`${met} of ${evaluable.length}`} />
             <Stat label="Cost per review" value={v.operations.mean_usd === null ? "–" : `$${v.operations.mean_usd.toFixed(4)}`} />
             <Stat label="Latency, 95th percentile" value={v.operations.p95_ms === null ? "–" : `${(v.operations.p95_ms / 1000).toFixed(1)} s`} />
-            <Stat label="Sent to a person" value={percent(v.operations.queue_rate)} />
+            <Stat label="Standard reviews sent to a person" value={percent(v.operations.queue_rate)} note={v.checks.find((c) => c.id === "queue_rate")?.detail.replace("/", " of ")} />
           </div>
         )}
         <Compare rows={HEADLINE_METRICS.map((id) => v.metrics.find((m) => m.id === id)!).filter(Boolean)} modelName={modelName} />
@@ -124,7 +124,7 @@ function Report({ v }: { v: EvalView }) {
                       {c.metric}
                       {c.detail && <span className="cell-note">{c.detail}</span>}
                     </th>
-                    <td className="num">{formatCheckValue(c.value, "–")}</td>
+                    <td className="num">{formatCheckValue(c.value, "–", c.threshold)}</td>
                     <td>{c.threshold}</td>
                     <td>
                       <Result pass={c.pass} />
@@ -210,11 +210,12 @@ function Choice({ c }: { c: ModelChoice }) {
   );
 }
 
-function Stat({ label, value }: { label: string; value: string }) {
+function Stat({ label, value, note }: { label: string; value: string; note?: string }) {
   return (
     <div className="stat">
       <p className="stat-label">{label}</p>
       <p className="stat-value">{value}</p>
+      {note && <p className="stat-note">{note}</p>}
     </div>
   );
 }

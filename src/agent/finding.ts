@@ -1,7 +1,10 @@
 // One line per tool call for the Ask view: what the tool found, computed from its result, never written by the model.
+// The theme tools count classified reviews only, so "none found" names that scope: a queued review may still hold one.
 
 const count = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 const list = (xs: (string | number)[]) => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs.at(-1)}`);
+
+const NONE = "No negative mention in the classified reviews";
 
 /** Every item that reaches the highest value above zero, so that a tie names all of its members. */
 function leaders<T>(items: T[], value: (x: T) => number | null) {
@@ -30,21 +33,21 @@ export function describeFinding(tool: string, result: unknown): string | null {
   switch (tool) {
     case "compare_hotels": {
       const { top, items } = leaders((result as { hotels: HotelRow[] }).hotels, (h) => h.negative_share_pct);
-      if (items.length === 0) return "No negative mention at any hotel";
+      if (items.length === 0) return `${NONE}, at any hotel`;
       const detail = items.length === 1 ? `, ${items[0]!.negative} of ${count(items[0]!.mentions, "mention")}` : "";
       return `Highest share of negative mentions: ${list(items.map((h) => h.hotel))} (${top}%${detail})`;
     }
     case "theme_by_week": {
       const { weeks } = result as { weeks: WeekRow[] };
       const { top, items } = leaders(weeks, (w) => w.negative);
-      if (items.length === 0) return `No negative mention in ${count(weeks.length, "week")}`;
+      if (items.length === 0) return `${NONE}, over ${count(weeks.length, "week")}`;
       const total = weeks.reduce((s, w) => s + w.negative, 0);
       const peak = items.length === 1 ? `week ${items[0]!.week} (${top})` : `weeks ${list(items.map((w) => w.week))} (${top} each)`;
       return `${count(total, "negative mention")} in ${count(weeks.length, "week")}, most in ${peak}`;
     }
     case "theme_summary": {
       const { top, items } = leaders((result as { themes: ThemeRow[] }).themes, (t) => t.negative);
-      if (items.length === 0) return "No negative mention";
+      if (items.length === 0) return NONE;
       return `Most negative mentions: ${list(items.map((t) => t.label))} (${top}${items.length === 1 ? ` of ${items[0]!.mentions}` : " each"})`;
     }
     case "find_quotes": {

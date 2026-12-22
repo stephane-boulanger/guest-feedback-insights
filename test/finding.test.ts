@@ -17,9 +17,9 @@ describe("the one-line finding of a tool call", () => {
   });
 
   it("says so when nothing is negative, instead of naming a leader", () => {
-    expect(describeFinding("compare_hotels", { hotels: [hotel("Lyon", 0, 3), hotel("Berlin", 0, 0)] })).toBe("No negative mention at any hotel");
-    expect(describeFinding("theme_by_week", { weeks: [{ week: 1, negative: 0 }] })).toBe("No negative mention in 1 week");
-    expect(describeFinding("theme_summary", { themes: [] })).toBe("No negative mention");
+    expect(describeFinding("compare_hotels", { hotels: [hotel("Lyon", 0, 3), hotel("Berlin", 0, 0)] })).toBe("No negative mention in the classified reviews, at any hotel");
+    expect(describeFinding("theme_by_week", { weeks: [{ week: 1, negative: 0 }] })).toBe("No negative mention in the classified reviews, over 1 week");
+    expect(describeFinding("theme_summary", { themes: [] })).toBe("No negative mention in the classified reviews");
     expect(describeFinding("review_queue", { total: 0, by_reason: [] })).toBe("0 reviews waiting for a person");
   });
 
