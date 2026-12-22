@@ -113,8 +113,8 @@ export function App() {
       </main>
       <footer className="foot">
         <p>
-          Every review, guest and hotel here is invented. Rules mask personal data before any model call. Code computes the
-          figures; themes and sentiment count classified reviews only.
+          Every review, guest and hotel here is invented. Code hides the personal data it recognises before any model call,
+          and computes the figures. Themes and sentiment count classified reviews only.
         </p>
       </footer>
     </>
@@ -157,7 +157,11 @@ function Console({ data }: { data: Insights }) {
   const lastWeek = data.period.week_starts.length;
 
   useEffect(() => {
-    const onHash = () => setTab(tabFromHash());
+    // Back and forward: a dialog belongs to the view it was opened from, so it closes with it.
+    const onHash = () => {
+      setOpenReview(null);
+      setTab(tabFromHash());
+    };
     window.addEventListener("hashchange", onHash);
     return () => window.removeEventListener("hashchange", onHash);
   }, []);
@@ -181,10 +185,14 @@ function Console({ data }: { data: Insights }) {
   // Set by the welcome card, so the first run plays once on arrival; opening the tab itself never starts a replay.
   const [askReplay, setAskReplay] = useState(false);
   const clearAskReplay = useCallback(() => setAskReplay(false), []);
-  const select = (id: TabId) => {
+  // Each view opened is a history entry, so the browser's Back button returns to the one before. Arrow keys pass over
+  // several tabs in a row and replace the entry instead.
+  const select = (id: TabId, passing = false) => {
     setAskReplay(false);
     setTab(id);
-    history.replaceState(null, "", `#${id}`);
+    if (tabFromHash() === id) return;
+    if (passing) history.replaceState(null, "", `#${id}`);
+    else history.pushState(null, "", `#${id}`);
   };
   // Set when a dialog hands a review to the pipeline view; the view moves the focus to its trace once, then clears it,
   // so a later visit or a filter change leaves the focus where the user put it.
@@ -202,7 +210,10 @@ function Console({ data }: { data: Insights }) {
     select(id);
     document.getElementById(`tab-${id}`)?.focus();
   };
+  // Kept here so the Ask view finds the chosen question again after a visit to another one.
+  const [question, setQuestion] = useState<string | null>(null);
   const watchAgent = () => {
+    setQuestion(null);
     open("ask");
     setAskReplay(true);
   };
@@ -213,7 +224,7 @@ function Console({ data }: { data: Insights }) {
         <div>
           <h1>{data.group}</h1>
           <p className="subtitle">
-            {data.hotels.length} hotels · {formatDay(data.period.week_starts[wholeDataSet ? 0 : filter.fromWeek - 1]!)} to{" "}
+            Invented hotel group · {data.hotels.length} hotels · {formatDay(data.period.week_starts[wholeDataSet ? 0 : filter.fromWeek - 1]!)} to{" "}
             {formatDay(addDays(data.period.week_starts[lastWeek - 1]!, 6))}
           </p>
         </div>
@@ -255,12 +266,12 @@ function Console({ data }: { data: Insights }) {
       <div className="panel" role="tabpanel" id={`panel-${tab}`} aria-labelledby={`tab-${tab}`} key={`${tab}-${hotel}-${period}`}>
         {tab === "overview" && <Welcome data={data} onReplay={watchAgent} onSelect={open} />}
         {tab === "overview" && (
-          <Overview k={k} kBefore={kBefore} span={span} scoped={scoped} filter={filter} weekName={weekName} alertList={alertList} hotelName={hotelName} onOpen={setOpenReview} onAll={() => select("alerts")} />
+          <Overview k={k} kBefore={kBefore} span={span} scoped={scoped} filter={filter} weekName={weekName} alertList={alertList} hotelName={hotelName} onOpen={setOpenReview} onAll={() => open("alerts")} />
         )}
         {tab === "pipeline" && (
           <Pipeline data={data} scoped={scoped} traceId={traceId} focusTrace={traceFocus} onTraceFocused={clearTraceFocus} onTrace={setTraceId} labelOf={labelOf} hotelName={hotelName} alerts={alertList.length} />
         )}
-        {tab === "ask" && <Ask data={data} autoPlay={askReplay} onAutoPlayed={clearAskReplay} onOpen={setOpenReview} />}
+        {tab === "ask" && <Ask data={data} question={question} onQuestion={setQuestion} autoPlay={askReplay} onAutoPlayed={clearAskReplay} onOpen={setOpenReview} />}
         {tab === "themes" && <Themes data={data} scoped={scoped} filter={filter} labelOf={labelOf} weekName={weekName} hotelName={hotelName} onOpen={setOpenReview} />}
         {tab === "alerts" && <AlertList list={alertList} hotelName={hotelName} labelOf={labelOf} onOpen={setOpenReview} />}
         {tab === "queue" && <Queue scoped={scoped} queue={queue} hotelName={hotelName} onOpen={setOpenReview} />}
@@ -277,7 +288,13 @@ function SourceBadge({ data }: { data: Insights }) {
   const s = data.source;
   return s.kind === "llm" ? (
     <p className="badge">
-      Classified by <code>{s.model}</code> · effort {s.effort} · prompt {s.prompt_version} · replayed offline
+      <span className="wide-only">Classified by </span>
+      <code>{s.model}</code>
+      <span className="wide-only">
+        {" "}
+        · effort {s.effort} · prompt {s.prompt_version}
+      </span>{" "}
+      · replayed offline
     </p>
   ) : (
     <p className="badge warn">
@@ -286,14 +303,14 @@ function SourceBadge({ data }: { data: Insights }) {
   );
 }
 
-function Tabs({ tab, onSelect, counts }: { tab: TabId; onSelect: (t: TabId) => void; counts: { alerts: number; queue: number } }) {
+function Tabs({ tab, onSelect, counts }: { tab: TabId; onSelect: (t: TabId, passing?: boolean) => void; counts: { alerts: number; queue: number } }) {
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
   const onKey = (e: KeyboardEvent, i: number) => {
     const last = TABS.length - 1;
     const next = e.key === "ArrowRight" ? (i === last ? 0 : i + 1) : e.key === "ArrowLeft" ? (i === 0 ? last : i - 1) : e.key === "Home" ? 0 : e.key === "End" ? last : null;
     if (next === null) return;
     e.preventDefault();
-    onSelect(TABS[next]!.id);
+    onSelect(TABS[next]!.id, true);
     refs.current[next]?.focus();
   };
   return (
@@ -346,19 +363,16 @@ function Welcome({ data, onReplay, onSelect }: { data: Insights; onReplay: () =>
   // Reviews with no text or too long never reach the model, so the headline counts the ones it read.
   const llm = data.source.kind === "llm";
   const read = llm ? data.reviews.filter((r) => (r.trace?.attempts ?? 0) > 0) : data.reviews;
-  const languages = new Set(read.map((r) => r.language).filter(Boolean)).size;
   return (
     <section className="welcome" aria-labelledby="welcome-title">
       <div>
         <h2 id="welcome-title">
-          <span>
-            {read.length} hotel reviews in {languages} languages.
-          </span>{" "}
+          <span>{read.length} hotel reviews.</span>{" "}
           <span>{llm ? "Claude reads them, code checks every output." : "A keyword baseline reads them."}</span>
         </h2>
         <p>
-          Rules mask personal data before the model sees a review, every quote must be found in its text, and doubtful
-          results wait for a person.
+          Before any model sees a review, code hides the personal data it recognises. Every quote must be found in the review.
+          Doubtful results, and reviews in languages other than English, French, German and Spanish, wait for a person.
         </p>
       </div>
       <div className="welcome-actions">

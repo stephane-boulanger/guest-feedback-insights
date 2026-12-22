@@ -95,11 +95,12 @@ export function buildChecks(
   const std = llm.themes.standard.micro;
   add("themes_f1_standard", "Themes micro-F1, standard", std.f1, `P ${fmt(std.precision.value)} R ${fmt(std.recall.value)}`, "≥ 0.85", at((std.f1 ?? 0) >= 0.85, std.f1));
 
-  const weak = THEME_IDS.filter((t) => {
-    const s = llm.themes.standard.perTheme[t];
-    return s.support >= 15 && ((s.precision.value ?? 0) < 0.75 || (s.recall.value ?? 0) < 0.75);
-  });
-  add("themes_per_theme", "Per-theme precision and recall, standard (support ≥ 15)", THEME_IDS.length - weak.length, weak.length ? `below: ${weak.join(", ")}` : "all themes", "≥ 0.75 each", weak.length === 0);
+  // Shown as the lowest score, so the report compares a score with a score.
+  const perTheme = THEME_IDS.map((t) => ({ t, s: llm.themes.standard.perTheme[t] }))
+    .filter(({ s }) => s.support >= 15)
+    .map(({ t, s }) => ({ t, low: Math.min(s.precision.value ?? 0, s.recall.value ?? 0) }));
+  const weak = perTheme.filter((x) => x.low < 0.75).map((x) => x.t);
+  add("themes_per_theme", "Per-theme precision and recall, standard (support ≥ 15)", perTheme.length ? Math.min(...perTheme.map((x) => x.low)) : null, weak.length ? `below: ${weak.join(", ")}` : `lowest of ${perTheme.length} themes`, "≥ 0.75 each", weak.length === 0);
 
   const hold = llm.themes.holdout.micro;
   const holdBase = baseline.themes.holdout.micro;

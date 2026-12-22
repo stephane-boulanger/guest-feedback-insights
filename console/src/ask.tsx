@@ -40,7 +40,13 @@ interface AskProps {
   onOpen: (r: InsightReview) => void;
 }
 
-export function Ask({ data, autoPlay, onAutoPlayed, onOpen }: AskProps) {
+interface ChoiceProps {
+  /** The chosen question, null for the first one. The console keeps it while other views are open. */
+  question: string | null;
+  onQuestion: (id: string) => void;
+}
+
+export function Ask({ data, question, onQuestion, autoPlay, onAutoPlayed, onOpen }: AskProps & ChoiceProps) {
   const [load, setLoad] = useState<Load>({ state: "loading" });
   const fetchAgent = useCallback(() => {
     setLoad({ state: "loading" });
@@ -71,11 +77,11 @@ export function Ask({ data, autoPlay, onAutoPlayed, onOpen }: AskProps) {
       </div>
     );
   }
-  return <AskView v={load.data} data={data} autoPlay={autoPlay} onAutoPlayed={onAutoPlayed} onOpen={onOpen} />;
+  return <AskView v={load.data} data={data} question={question} onQuestion={onQuestion} autoPlay={autoPlay} onAutoPlayed={onAutoPlayed} onOpen={onOpen} />;
 }
 
-function AskView({ v, data, autoPlay, onAutoPlayed, onOpen }: AskProps & { v: AgentView }) {
-  const [selected, setSelected] = useState(v.questions[0]?.id ?? "");
+function AskView({ v, data, question, onQuestion, autoPlay, onAutoPlayed, onOpen }: AskProps & ChoiceProps & { v: AgentView }) {
+  const selected = question ?? v.questions[0]?.id ?? "";
   const q = v.questions.find((x) => x.id === selected) ?? null;
   const pickerId = useId();
   const passed = v.questions.filter((x) => x.passed).length;
@@ -86,13 +92,13 @@ function AskView({ v, data, autoPlay, onAutoPlayed, onOpen }: AskProps & { v: Ag
       <Card
         id="ask-title"
         title="Ask the reviews"
-        subtitle={`An agent answers with seven read-only tools; code checks the evidence of each answer before it is shown. Recorded runs of ${v.chosen.model}, replayed offline. Theme figures count classified reviews only.`}
+        subtitle={`An agent looks for the answer with seven read-only tools, and code checks its evidence before the answer is shown. These are recorded runs of ${v.chosen.model}: pick one of the ${v.questions.length} questions.`}
       >
         <div className="ask-select">
           <label htmlFor={pickerId}>
-            Eval question {v.questions.findIndex((x) => x.id === selected) + 1} of {v.questions.length}
+            Choose a question ({v.questions.findIndex((x) => x.id === selected) + 1} of {v.questions.length})
           </label>
-          <select id={pickerId} value={selected} onChange={(e) => setSelected(e.target.value)}>
+          <select id={pickerId} value={selected} onChange={(e) => onQuestion(e.target.value)}>
             {v.questions.map((x) => (
               <option key={x.id} value={x.id}>
                 {KIND_LABEL[x.kind]}: {x.question}
@@ -178,6 +184,12 @@ function Run({ q, data, autoPlay, onAutoPlayed, onOpen }: AskProps & { q: Questi
   const refused = r.steps.filter((s) => s.tool === "answer" && s.is_error);
   const g = r.grounding;
   const declined = r.status === "cannot_answer";
+  const gated = Boolean(r.answer && g?.ok);
+  const gateTitle = useRef<HTMLHeadingElement>(null);
+  const toGate = () => {
+    gateTitle.current?.scrollIntoView({ behavior: prefersReducedMotion() ? "instant" : "smooth", block: "start" });
+    gateTitle.current?.focus({ preventScroll: true });
+  };
   let n = 1;
   const steps: ReactNode[] = [
     <li key="question">
@@ -278,14 +290,33 @@ function Run({ q, data, autoPlay, onAutoPlayed, onOpen }: AskProps & { q: Questi
       <p className="meta">
         {plural(r.tool_calls, "tool call")} · {plural(r.model_calls, "model call")} · {usd(r.cost_usd)} · {seconds(r.latency_ms)}
       </p>
+      {gated && (
+        <button type="button" className="secondary to-gate" onClick={toGate}>
+          Now try to fool this check
+        </button>
+      )}
     </li>,
   );
 
   const { shown, play, stop } = useReplay(steps.length, autoPlay, onAutoPlayed);
   const playing = shown !== null;
   const list = useRef<HTMLOListElement>(null);
+  // The replay keeps its latest step in view until the visitor scrolls; from then on the page is theirs.
+  const follow = useRef(true);
   useEffect(() => {
-    if (shown !== null && shown > 1) list.current?.lastElementChild?.scrollIntoView({ behavior: prefersReducedMotion() ? "instant" : "smooth", block: "nearest" });
+    if (!playing) return;
+    follow.current = true;
+    const release = () => {
+      follow.current = false;
+    };
+    const events = ["wheel", "touchmove", "keydown"] as const;
+    for (const e of events) window.addEventListener(e, release, { passive: true });
+    return () => {
+      for (const e of events) window.removeEventListener(e, release);
+    };
+  }, [playing]);
+  useEffect(() => {
+    if (shown !== null && shown > 1 && follow.current) list.current?.lastElementChild?.scrollIntoView({ behavior: prefersReducedMotion() ? "instant" : "smooth", block: "nearest" });
   }, [shown]);
 
   return (
@@ -307,7 +338,7 @@ function Run({ q, data, autoPlay, onAutoPlayed, onOpen }: AskProps & { q: Questi
       >
         {playing ? steps.slice(0, shown) : steps}
       </ol>
-      {!playing && r.answer && g?.ok && <Gate q={q} data={data} />}
+      {!playing && gated && <Gate q={q} data={data} titleRef={gateTitle} />}
     </>
   );
 }

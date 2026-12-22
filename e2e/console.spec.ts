@@ -349,7 +349,7 @@ test("the ask view replays each question's tool calls, a checked answer and its 
   }
   const view = await res.json();
   await expect(page.getByRole("heading", { name: "Ask the reviews" })).toBeVisible();
-  const picker = page.getByLabel(/^Eval question/);
+  const picker = page.getByLabel(/^Choose a question/);
   await expect(picker.locator("option")).toHaveCount(view.questions.length);
   await expect(picker).toHaveValue(view.questions[0].id);
   // The first trace starts within the first screen, before the other questions.
@@ -437,7 +437,7 @@ test("the visitor can falsify an accepted answer, and the real check judges it",
 
   // The honest limit: true evidence in a wrong sentence passes this check, and the question's eval catches it.
   await gate.getByRole("button", { name: "Blame another hotel" }).click();
-  await expect(verdict).toContainText("Accepted");
+  await expect(verdict).toContainText("Evidence passes, eval check fails");
   await expect(verdict).toContainText("The question's eval check catches the change");
 
   // Free text is judged too, and the answer can be restored.
@@ -451,7 +451,7 @@ test("the visitor can falsify an accepted answer, and the real check judges it",
 
 test("every recorded answer passes the check in the browser, and every refusal it offers is refused", async ({ page }) => {
   await open(page, "#ask");
-  const picker = page.getByLabel(/^Eval question/);
+  const picker = page.getByLabel(/^Choose a question/);
   const verdict = page.locator(".gate").getByRole("status");
   for (let i = 0; i < (await picker.locator("option").count()); i++) {
     await picker.selectOption({ index: i });
@@ -459,9 +459,71 @@ test("every recorded answer passes the check in the browser, and every refusal i
     for (const button of await page.locator(".gate .presets button:not(.reset)").all()) {
       const name = await button.textContent();
       await button.click();
-      await expect(verdict, `question ${i + 1}, ${name}`).toContainText(name === "Blame another hotel" ? "Accepted" : "Refused by code");
+      await expect(verdict, `question ${i + 1}, ${name}`).toContainText(name === "Blame another hotel" ? /^(Accepted|Evidence passes, eval check fails)/ : "Refused by code");
     }
   }
+});
+
+test("the browser's Back button returns to the previous view and closes an open review", async ({ page }) => {
+  await open(page);
+  const selected = page.getByRole("tab", { selected: true });
+  await page.getByRole("button", { name: "Watch the agent investigate" }).click();
+  await page.getByRole("button", { name: "Show every step" }).click();
+  await page.getByRole("button", { name: /^Open review/ }).first().click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await page.goBack();
+  await expect(page.getByRole("dialog")).toBeHidden();
+  await expect(selected).toHaveText("Overview");
+  await page.goForward();
+  await expect(selected).toHaveText("Ask");
+  // Arrow keys pass over tabs without filling the history: one step back is enough to leave them.
+  await selected.focus();
+  await page.keyboard.press("ArrowRight");
+  await page.keyboard.press("ArrowRight");
+  await page.goBack();
+  await expect(selected).toHaveText("Overview");
+});
+
+test("the link to every alert lands on the top of that view, with the focus on its tab", async ({ page }) => {
+  await open(page);
+  await page.getByRole("button", { name: /^See all \d+ alerts/ }).click();
+  await expect(page.getByRole("tab", { name: /^Alerts/ })).toBeFocused();
+  await expect(page.locator(".panel h2").first()).toBeInViewport();
+});
+
+test("the ask view keeps the chosen question while another view is open", async ({ page }) => {
+  await open(page, "#ask");
+  const picker = page.getByLabel(/^Choose a question/);
+  await picker.selectOption({ index: 5 });
+  const chosen = await picker.inputValue();
+  await page.getByRole("tab", { name: "Pipeline" }).click();
+  await page.getByRole("tab", { name: "Ask" }).click();
+  await expect(picker).toHaveValue(chosen);
+});
+
+test("the replay stops following once the visitor scrolls, then points to the check", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 664 });
+  await open(page);
+  await page.getByRole("button", { name: "Watch the agent investigate" }).click();
+  await expect(page.getByText(/^Step 3 of \d+$/)).toBeVisible();
+  await page.mouse.move(200, 300);
+  await page.mouse.wheel(0, -5000);
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+  await expect(page.getByRole("button", { name: "Replay step by step" })).toBeVisible({ timeout: 15_000 });
+  expect(await page.evaluate(() => window.scrollY)).toBe(0);
+  await page.getByRole("button", { name: "Now try to fool this check" }).click();
+  const title = page.getByRole("heading", { name: "Try to fool the check" });
+  await expect(title).toBeFocused();
+  await expect(title).toBeInViewport();
+});
+
+test("on a phone the verdict sits between the buttons and the text", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 664 });
+  await open(page, "#ask");
+  const y = async (selector: string) => (await page.locator(selector).boundingBox())!.y;
+  await page.getByRole("button", { name: "Embellish a quote" }).click();
+  expect(await y(".gate .presets")).toBeLessThan(await y(".gate .verdict"));
+  expect(await y(".gate .verdict")).toBeLessThan(await y(".gate textarea"));
 });
 
 test("a long unbroken quote does not widen the page on a phone", async ({ page }) => {
@@ -477,7 +539,7 @@ test("a check missed by the original answer is not credited to the visitor's cha
   await open(page, "#ask");
   const view = await (await page.request.get("data/agent.json")).json();
   const missed = view.questions.find((q: { passed: boolean }) => !q.passed);
-  await page.getByLabel(/^Eval question/).selectOption(missed.id);
+  await page.getByLabel(/^Choose a question/).selectOption(missed.id);
   const gate = page.getByRole("region", { name: "Try to fool the check" });
   await expect(gate.getByRole("status")).toContainText("already fails on the original answer");
   const answer = gate.getByRole("textbox", { name: "The answer" });

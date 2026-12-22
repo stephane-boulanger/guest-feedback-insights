@@ -7,7 +7,7 @@ Prompt v1 · model `claude-haiku-5-5`, effort `low` (replayed from recordings).
 | Check | Value | Detail | Threshold | Result |
 |---|---|---|---|---|
 | Themes micro-F1, standard | 0.988 | P 0.999 R 0.977 | ≥ 0.85 | pass |
-| Per-theme precision and recall, standard (support ≥ 15) | 11 | all themes | ≥ 0.75 each | pass |
+| Per-theme precision and recall, standard (support ≥ 15) | 0.928 | lowest of 11 themes | ≥ 0.75 each | pass |
 | Themes micro-F1, independent holdout | 0.974 | support 119 | ≥ 0.80 | pass |
 | Holdout gain over the keyword baseline | 0.268 | baseline 0.706, required 0.147 | ≥ min(0.15, (1 − base) / 2) | pass |
 | Overall sentiment accuracy, standard | 0.961 | 415/432, macro-F1 0.920 | ≥ 0.85 | pass |
