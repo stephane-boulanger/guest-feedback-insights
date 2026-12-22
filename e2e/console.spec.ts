@@ -587,13 +587,19 @@ test("on a phone the evidence opens under the paragraph it belongs to", async ({
   const b = board(page);
   const inline = page.locator(".inline-evidence");
   await expect(inline).toContainText("These words are in std-0302, word for word.");
-  await b.mark(/^5$/).click();
+  // A tap from the top of the page: `click` would scroll first, and hide a value that opens under the verdict.
+  expect(await page.evaluate(() => window.scrollY)).toBe(0);
+  await b.mark(/^5$/).dispatchEvent("click");
   await expect(inline).toContainText("5 is in 6 data fields");
   await expect(inline.locator(".lit")).toHaveText(/negative\s*5/);
   // The value comes right after its hotel, above the verdict that stays at the bottom of the screen.
   await expect(inline.locator("dl > div").nth(1)).toHaveClass("lit");
-  const [value, stuck] = [(await inline.locator(".lit dd").boundingBox())!, (await b.verdict.boundingBox())!];
-  expect(value.y + value.height).toBeLessThanOrEqual(stuck.y);
+  const gap = async () => {
+    const [value, stuck] = [(await inline.locator(".lit dd").boundingBox())!, (await b.verdict.boundingBox())!];
+    return stuck.y - value.y - value.height;
+  };
+  await expect.poll(gap).toBeGreaterThanOrEqual(0);
+  await expect(b.mark(/^5$/)).toBeInViewport({ ratio: 1 });
   await expect(b.threads).toBeHidden();
   await b.mark("std-0302").click();
   await expect(inline).toContainText("std-0302 was returned by Find quotes.");

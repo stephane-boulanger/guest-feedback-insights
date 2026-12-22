@@ -52,7 +52,7 @@ function accepted(g: Grounding, question: string, results: unknown[]): string {
 const noEvidence = (g: Grounding) => g.figures.length + g.quotes.length + g.citations.length === 0;
 
 /** The check's errors also tell the agent what to do next; a visitor reads what is wrong. */
-const forVisitor = (error: string) => sentence(error.replace(/: (copy figures, do not compute them|give the count a tool returned, or quotes as examples|take one from a tool result, or use the status cannot_answer|cite the others too.*|write "among them".*)$/, ""));
+const forVisitor = (error: string) => sentence(error.replace(/: (copy figures, do not compute them|give the count a tool returned, or quotes as examples|take one from a tool result, or use the status cannot_answer|cite the others too.*)$/, ""));
 
 export function Board({ q, data, picker, onReview }: { q: Question; data: Insights; picker: ReactNode; onReview: (id: string) => void }) {
   const id = useId();
@@ -129,6 +129,12 @@ export function Board({ q, data, picker, onReview }: { q: Question; data: Insigh
     if (editing || window.matchMedia(WIDE).matches) return;
     board.current?.querySelector(".inline-evidence.broken, .mark.none, .changed")?.scrollIntoView({ behavior: behavior(), block: "center" });
   }, [judged, editing]);
+  // The value behind a chosen piece can open under the verdict too: scroll just enough to show it.
+  useEffect(() => {
+    if (picked === null || window.matchMedia(WIDE).matches) return;
+    const evidence = board.current?.querySelector(".inline-evidence");
+    (evidence?.querySelector(".lit") ?? evidence)?.scrollIntoView({ behavior: behavior(), block: "nearest" });
+  }, [picked]);
 
   // The replay keeps its latest step in view until the visitor scrolls; from then on the page is theirs.
   const follow = useRef(true);
