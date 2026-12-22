@@ -1,0 +1,35 @@
+{
+  "key": "a104bd228be07e1aad980c42b797701551eb6933f7632336479941f7200d43f2",
+  "prompt_version": "a5",
+  "question_id": "q-staff-seville",
+  "recorded_at": "2026-12-22T13:28:03.141Z",
+  "response": {
+    "stop_reason": "tool_use",
+    "refusal_category": null,
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_01BHpvsohdZgTNeg3ab1F31u",
+        "name": "answer",
+        "input": {
+          "status": "answered",
+          "answer": "Two guests praising the Seville Old Town staff:\n- \"Polite, professional and quick to respond whenever we called for help.\" [std-0308]\n- \"Everyone we dealt with was friendly, attentive and genuinely helpful.\" [std-0271]"
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 2432,
+        "output": 149,
+        "cache_read": 4112,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0067652,
+    "latency_ms": 1871
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "key": "5c112c67f369e012d4ba129fa0683a726a3d2b3cdae838aa4c93d3316884fe26",
+  "prompt_version": "a5",
+  "question_id": "q-staff-seville",
+  "recorded_at": "2026-12-22T13:27:59.705Z",
+  "response": {
+    "stop_reason": "tool_use",
+    "refusal_category": null,
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_01EKWUxWJwRwqHtNLjmuUsDz",
+        "name": "answer",
+        "input": {
+          "status": "answered",
+          "answer": "Two guests praising Seville staff: \"Not once did we have to ask twice for anything.\" [std-0418] and \"Our questions were answered with real knowledge and warmth.\" [std-0274]. The tool returned 16 positive staff & service mentions for Seville across weeks 1–12 and no negative ones."
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 2432,
+        "output": 166,
+        "cache_read": 4112,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00036732000000000003,
+    "latency_ms": 1369
+  }
+}

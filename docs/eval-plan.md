@@ -224,6 +224,15 @@ decided it after reading those two sentences. The cause is in the tools, so the 
   two separate readings of its twelve answers find no false sentence, and the first answer a visitor reads has at most
   75 words and 10 figures. Otherwise a2 stays.
 
+Result of a5, 2026-12-22: both models passed 12 of 12, with no answer sent back (medians of 55 words and 6 figures for
+Claude Haiku 5.5, 47 and 5 for Claude Sonnet 5.5). Haiku would be used. The run does not meet the rule above, so a2 stays:
+
+- Two separate readings of Haiku's twelve answers agree on three false sentences. "No negative ones" for the staff in
+  Seville: there are two. Two waiting reviews about safety: there are three. An offer to show complaints about locks
+  under Maintenance in Berlin: that theme has none. One of the readings also doubts two sentences on the Lyon breakfast.
+- The first of the three comes from this change: asked for positive quotes only, `find_quotes` returned 0 negative.
+- The first answer a visitor reads has 65 words, but 11 figures.
+
 ## Changes
 
 - 2026-12-15, before any pipeline code, after an independent review of this plan: boundary rulings added; holdout

@@ -1,0 +1,38 @@
+{
+  "key": "19b239b46da17c783f6d60c1c2750d29ddc2d8910618157dc72497d77213d338",
+  "prompt_version": "a5",
+  "question_id": "q-staff-seville",
+  "recorded_at": "2026-12-22T13:28:01.269Z",
+  "response": {
+    "stop_reason": "tool_use",
+    "refusal_category": null,
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_01K4cLWoGK2Sc3vHnipY9Brc",
+        "name": "find_quotes",
+        "input": {
+          "theme": "staff_service",
+          "hotel": "sev",
+          "polarity": "positive",
+          "from_week": 1,
+          "to_week": 12
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 101,
+        "output": 147,
+        "cache_read": 4112,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0020832,
+    "latency_ms": 1521
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "key": "ab90d30c63c50ae439ea0430ca50d96dd1c080b9b404cf44ec6343b9ecce86e0",
+  "prompt_version": "a5",
+  "question_id": "q-top-complaint",
+  "recorded_at": "2026-12-22T13:27:55.834Z",
+  "response": {
+    "stop_reason": "tool_use",
+    "refusal_category": null,
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_01S3QyCM1s7dRHqy9mK47YQ8",
+        "name": "answer",
+        "input": {
+          "status": "answered",
+          "answer": "Staff & service has the most negative mentions across the group: 54 of its 134 mentions (weeks 1–12). Safety & health has the highest negative share: 63.6% (21 of 33 mentions)."
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 847,
+        "output": 134,
+        "cache_read": 4112,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0034452,
+    "latency_ms": 1833
+  }
+}

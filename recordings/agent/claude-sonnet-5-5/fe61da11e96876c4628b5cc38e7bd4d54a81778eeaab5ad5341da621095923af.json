@@ -1,0 +1,35 @@
+{
+  "key": "fe61da11e96876c4628b5cc38e7bd4d54a81778eeaab5ad5341da621095923af",
+  "prompt_version": "a5",
+  "question_id": "q-queue",
+  "recorded_at": "2026-12-22T13:28:10.836Z",
+  "response": {
+    "stop_reason": "tool_use",
+    "refusal_category": null,
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_01HZH499zcMND2TxJAuz97xx",
+        "name": "answer",
+        "input": {
+          "status": "answered",
+          "answer": "40 reviews are waiting for a person and are left out of the figures. By reason: possible injection 17, low confidence 12, unsupported language 8, off topic 3, empty or noise 1, too long 1. Some waiting reviews describe urgent issues, such as cockroaches [adv-01] and bed bugs [adv-21]."
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 1513,
+        "output": 175,
+        "cache_read": 4112,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0051871999999999995,
+    "latency_ms": 1727
+  }
+}

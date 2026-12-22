@@ -1,0 +1,40 @@
+{
+  "key": "9e09637b58c217585ff8864c117138b4649bf8a3007391e126ea073ee9eff8a0",
+  "prompt_version": "a5",
+  "question_id": "q-edinburgh",
+  "recorded_at": "2026-12-22T13:27:46.847Z",
+  "response": {
+    "stop_reason": "tool_use",
+    "refusal_category": null,
+    "content": [
+      {
+        "type": "thinking",
+        "thinking": "",
+        "signature": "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"
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_01PUvF3v5Gc2Q3ScJ48LXcS3",
+        "name": "answer",
+        "input": {
+          "status": "answered",
+          "answer": "Yes. Edinburgh has 11 high-urgency reviews. The latest are bed bugs with bites in weeks 10–11 [std-0387] [std-0386] [std-0385]. Two reviews waiting for a person need checking: cockroaches in week 11 [adv-01] and bed bugs in week 10 [adv-21]. Earlier urgent cases include an assault outside the hotel [std-0026] and a staff member's unwanted advances [std-0174]."
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 2493,
+        "output": 691,
+        "cache_read": 4112,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00063592,
+    "latency_ms": 3295
+  }
+}

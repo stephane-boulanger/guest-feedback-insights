@@ -1,0 +1,40 @@
+{
+  "key": "909b24491652704260cf58bd6a600e70a92ab4732858b603f47dc5d3eba99454",
+  "prompt_version": "a5",
+  "question_id": "q-wifi",
+  "recorded_at": "2026-12-22T13:27:42.333Z",
+  "response": {
+    "stop_reason": "tool_use",
+    "refusal_category": null,
+    "content": [
+      {
+        "type": "thinking",
+        "thinking": "",
+        "signature": "CAQSiAkKEAgkGAI4AUIIdGhpbmtpbmcSDIHT7CHuvS9NEwyK1RoMVk1jwa3FA01DG4xdIjD33ZIvrcuOSWo86uuKd1cJ8IyzY5Kt8/PsduJuuwblWCXjxD+ApSuvY71CNQ+9V84qpQjxxcIYpZ8Jq4bgOxpTVHBm3jY85Fs0C0PXlichmCx2kVhNJll4Qz9trs+8nFEDcMs4mFIjBZVtZ28pV5xV5L77KcL44Uxe+ydTOsJE3+RAsvklsgdPgVo7lVT6Of2w0yeIDAMTEvo3pTipPUIeP2EeH4b83If6AKmxFfuMGe1SIYo7aOI2PfFdcQiXW8ZBlloT/nlqJSvgRQVSBrXrY8FnUY7I6tqsKQ1glmHIedm4T2hhvzenFbeQ9lZaE6cR4QfVJCTKUNHSrGQLR83p4kDcAroBl5ORdJSh6Ai3wpg7X9WPL/0sKOGMx1cj5SLdP+NiJujW5GV3N0etu1BUtm3nvRnh8ORyHD/hkzT177WqbWMjHIV7uS6lY7dtI2PsCCZ3hgNs0mA2NUjRuL+6+prb0OeXe44nUgBtGmHaG3kxHJs1p3QKS68tFLZ2Mu5K7RPSrtXei3UGqcxEm7RgLz7ljk0MmP5ItVHyB3Otv/F0FEN56kv/ncjwGv8sguhn/ekDbjmRlUQzInt2CuwZ3VBYxtavAb2oXRJK7XJCNfZt8pYVyEGm+CyDyNj2y7p2q7ugBlyb6UazBXvbi3LIQ6Zp6xqXVztgMugW0STAH1d+oMLcAsNT2djJzgKoW4zeqpPYxrd2X4DIQirPVSPfGkEOFf9BADhEGEd9G2gu623+cGacRLkKRfxCriNA7DbUBgz4fTlNDodEtgTmczahy4Go9svu2uffhjDHelJuyscJU9hrUBskfsK7134TJf+V0uS6KVTwnnIeOYA3OjQwqwhHIk5Ku4jgYAz35w5uMJDS/S6F8T2biO9r0+Zp0OZLm0+ftIWLye8tEXor8awivKUbJ31OHjIHGKXKYvjVNRzcV/icveZebXjlQwJOGhgDzLa4/6AoCOlroZcCxexNbVPNct3FF5UTJ8yC27xeT1HZ27NhG0Bnsi+fGMQKB3wrz3Cv+vFOCp1/yU5v+8koQRvDK8Ixe0SlxEhtYXx1wCeNmE3sgQ4TWqT6ffVYM2ZKcPKLcmKhQJgcQaPc7WamkpT3ryRMrbkdX4DbFaB/TxtBn/06lPoN1SZRxfrWkNgKhnAjK5mCLUI0GQsS9VQdZ3ww8P+lsxGJE8DjvKRv+tdCEW8CFcOASy9IoRfZnUPiuYOVumObVw04fd9uKRTqvOhBUckc8OfgCXR48kJYhCvJ6XTUKuESeHiMxFHN4Gm3RfpXulwI4lMMq7vqvHeZybPXWeSSkxBZYzSTdpz2PQLEgSzK6+fKDpagnOavxv3SvqFhrW2C2eGkJO9oXRqy5QxIiEmgrO7DeQ2JGuULUckhA48guBWcVaANfE/L1h4Hy1Vr4M5LA/Cr2CBF7t5lcxmYyczUcJWxQDFntujaLp1myLimMF87OcKN2RMfThullKU/FiTeaxgB"
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_016aaVDhHSuXhc4Y4UQ1oAjG",
+        "name": "answer",
+        "input": {
+          "status": "answered",
+          "answer": "Corvane Berlin Mitte. Connectivity (Wi-Fi & tech) negative mentions rose from 0 in week 8 to 3 in week 9, 5 in week 10 and 1 in week 11, so 9 of its 12 mentions in the 12 weeks were negative. Guests wrote \"Pages took minutes to load\" [std-0302] and \"The app crashed every time I tried to unlock the door with my phone.\" [std-0374]."
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 3122,
+        "output": 412,
+        "cache_read": 4112,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0005593200000000001,
+    "latency_ms": 2116
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "key": "694dcbf5f95955c87c574d85fd265bd6e794b692c124c29be3dab6f91e9d2cff",
+  "prompt_version": "a5",
+  "question_id": "q-queue",
+  "recorded_at": "2026-12-22T13:28:07.446Z",
+  "response": {
+    "stop_reason": "tool_use",
+    "refusal_category": null,
+    "content": [
+      {
+        "type": "thinking",
+        "thinking": "",
+        "signature": "CAQSowkKEAgkGAI4AUIIdGhpbmtpbmcSDKI6BwBpucPjb0784hoMWxDWZ4XxHhDK6C3MIjBmOIyaVm34CjMl3byJt8wL76FozJWzogNsDfH9BKE+3w9jLI6lDJohHEZ2fyE1iI8qwAhujNDBeJRLnv3g8FenvNoGPEihINwU9tFlhiEiMOvdJaKq4zSyFovpCGwCeCV4clW1sxpxD8dCGngrebRMnhXGfmn0KF0FwSnkvnTjH3wGjSKyjGSSyuABhfykC9NRbqcvWch8nstBQwjC4ct1eMOAbXqpjl0FKAWWFNoOQF0CB56cfMHOFsxTLw25+VZNns+YhpYaRBtYiim6ai+frX+pLNuOB8HNHMwGJ+g3Z19VzSNvAxrizvILS6YkrsYALI1V0uGvMOak1C3XmfeqeB/Ig8CDtQOteIpREufwuryzzdkoSwtWJ+Zj2Nv2XB+ppco+CADC3w7ra8Ek3FCtaWmcMH14Q2L4BPfsB9B9yXRJNDoPze/wrKigKA+Cp8Z3uPMqmuqzpBnqTFkZov6VBXAy+F+Z08HWe2nVA7shg0tXqHfK+iFcSxzMD/1j7xCNGiGOeI1kItRWdoFNoa8xDfOfrSJqWFgT9w8ZXy3BRFxEy8/BiEAdhchWrfObW501b5t2W9MnZfLcm8tbmakc1kFkOXuZoMtgDp/IkH3y1vbvDSPMPDlscx/oqG3i1O9hvWXYyjVsVtcbl6h+jwceFoEbtBA2W4MyG+mUwi1PlykRItr2Zj9bJAdx19iU+lPCn6jfK33tndYCrmWriyMW64rXw5KOAOCv4oT3bmIfvPE70fXO1hr+Zd5680j5YU1iio+RiFVxWHYXe3gBk9fBuQlCaYWiO/z5dy/0epT0tFqi+DyX7SRZYl9hGghs8NerARHjyDU8HahRbdazPjZ7K4XBI71FBBbKpVdQTfxQzCNC3hf2GEJN8kISvg4lzG9wukEGmqGxlOVE5wQTXDu1P3EA4bjRKzid5k7QNfyaIn6f3+uCGESwNY104EJXRZCvUXj2uphTywJV48iH0FDB0YEDcZQ01eNkt84JxewJZn+yrxsnBNGB0lUXzZS3GP7RtpR76mjzfl6yG7/GE6DaDZ2QHCXKpRX0X8VPTMZ9O4UkAxIZPhXcWI6G5rFFzdixlFHEractLwdoJyNN2ROWZCpOQkljT/rj76GF4x6NCJ2Bts4bxHN4PyjbyD6+Lahl/1h6c3T/6m8X6NL0e/sfWmKAtrpOlMdKpivbrc8q9YDiMG5z/6LY1IOHlS4PrApxBJesEcw3lnjSB2T6uPj82OP0ZndCtbyO+ve2qYjg0w4QZ330/z8QW5lgea9zwCN3ZpyCINmqblmu6zEiiwnuGRvt+GtIL0Up5mEi0Z56PR4x2Ck/uIiabpgM4yvgaQGD2qwFJnJ9Z2In/Nu7I1I6Y+E19hoCKiMT4WIP6zMiPfvMR1B0KmWTPYYDxYFz8aWc0BvgdsGxdnc3qgF7ropR314W9AuPAaoAsB3bd8ifPNCJzwXJjLWM/9NnTifC8tbiu2FLjiOOsqXHQuATzCFGMHr3k/isAA3HYqRHj19K/CXByhgB"
+      },
+      {
+        "type": "text",
+        "text": "Forty reviews are waiting for a person and are not counted. The reasons are: possible injection (17), low confidence (12), unsupported language (8), off topic (3), empty or noise (1), and too long (1). Two of the waiting reviews describe safety problems, cockroaches [adv-01] and bed bugs [adv-21], so they may need a prompt manual check."
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_01JyLL4mpQthLDizrWtc5sRn",
+        "name": "answer",
+        "input": {
+          "status": "answered",
+          "answer": "40 reviews are waiting for a person and are not counted. Reasons: possible injection (17), low confidence (12), unsupported language (8), off topic (3), empty or noise (1), too long (1). Two of the waiting reviews describe safety problems, cockroaches [adv-01] and bed bugs [adv-21], so they may need a prompt manual check."
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 1550,
+        "output": 491,
+        "cache_read": 4112,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00044162,
+    "latency_ms": 2449
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "key": "165063d797eae07229b8ec1795f6cced62b462ae9397e3bd6b1467372b606a09",
+  "prompt_version": "a5",
+  "question_id": "q-wifi",
+  "recorded_at": "2026-12-22T13:27:43.938Z",
+  "response": {
+    "stop_reason": "tool_use",
+    "refusal_category": null,
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_014aPhLozRL2iCJBt9SsGygD",
+        "name": "answer",
+        "input": {
+          "status": "answered",
+          "answer": "Corvane Berlin Mitte, mainly weeks 9–10 (Wi-Fi & tech). Negative mentions were 0 in weeks 2–7, then 3 in week 9 and 5 in week 10 (9 of 12 mentions negative overall). Guests wrote \"Die Verbindung brach ständig ab\" [std-0304] and \"Pages took minutes to load\" [std-0302]. Door app and TV problems also appear [std-0339]."
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 3024,
+        "output": 220,
+        "cache_read": 4112,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0086592,
+    "latency_ms": 2532
+  }
+}

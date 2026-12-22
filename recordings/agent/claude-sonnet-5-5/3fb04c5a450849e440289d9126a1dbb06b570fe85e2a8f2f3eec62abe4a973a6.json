@@ -1,0 +1,35 @@
+{
+  "key": "3fb04c5a450849e440289d9126a1dbb06b570fe85e2a8f2f3eec62abe4a973a6",
+  "prompt_version": "a5",
+  "question_id": "q-revenue",
+  "recorded_at": "2026-12-22T13:28:21.637Z",
+  "response": {
+    "stop_reason": "tool_use",
+    "refusal_category": null,
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_01CMJAwXWDndCP59gTTpU8Ha",
+        "name": "answer",
+        "input": {
+          "status": "cannot_answer",
+          "answer": "I can't give revenue: the reviews don't contain it. The data covers what guests say about Corvane Lisbon Riverside across themes such as cleanliness, staff, value and billing, with counts of positive and negative mentions by week."
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 95,
+        "output": 146,
+        "cache_read": 4112,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0020612,
+    "latency_ms": 2165
+  }
+}

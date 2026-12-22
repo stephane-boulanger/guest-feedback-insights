@@ -1,0 +1,56 @@
+{
+  "key": "32b01515235036266b33a5f8f48d99a373a7332840555a6bb01054b675dd70b1",
+  "prompt_version": "a5",
+  "question_id": "q-german",
+  "recorded_at": "2026-12-22T13:28:09.341Z",
+  "response": {
+    "stop_reason": "tool_use",
+    "refusal_category": null,
+    "content": [
+      {
+        "type": "thinking",
+        "thinking": "",
+        "signature": "CAQSkAcKEAgkGAI4AUIIdGhpbmtpbmcSDBZdp+DGdsT0/qxAEBoMTGtrEejwBjrui0hoIjAnGFdCNDDa+OBbRkSoqBxICBPRdi6GxwHiTKBWIj/4B7qMcaqkHtLSCzeSFeRkpS4qrQayOhOpcwRvbFTQlLz6evC+TbWRvcVhzOwV0NgzDd7smxE2vDcXI859I+exljt25ApyC8twj+MHb8KCA3fxhslJH/4SalNf357ngygQP1qopDL0qpLmMx84nyjYci/T/wYSnMBlXLMzR41GMsy6Qgvz/lohT/xEx0KCiIT+YeMhElSVnen41290jdnSPaJtWJ8SJvfa7DGKSSsXej4Fp1U0UXJNgfk1k6swBm1CyA5rwhFvd7c66UaHaXfzyxgT4a6XF3ForR2rbzoy9F/xyUhveQSs8XBbdwse8NOSb59btS40zk3hBoHSdj8YpBMlQJ7OmaWfBPNNrgqr9XW/cdt8sJn9yctbGLp27aw/EswaT63jvENAKe9mgH76y+wnz3wmDjM1ShskdTTSNMOwhroOMo5POV5bn9OeQmH4OUB3vOXizSOvV1bEnBuDxd/8wJQ9Cezo1gOWCe9fHvZ1Vlla3tfUX5AlRLQLa+IOsQFTBTaLcfUjdTfO7OFqQXCBeRl93JyXdH3xYqxhwC4FD5GqxUlAmJtgEFN4mffp/FUfZHvjq7L+0knJPXD/D7uY3jIHWWRZlTWs4ndvOPMIN3OXPFo+q0fxJxYeH8v4k4mJT593V9tdKoqQzXSachn8Q0Jly2mKE8neMT72jYYu+cF6QBpqq0xuy+lHqWU5T9QO9uooK+tiSVR2J0rDSrcKCM8wOf3qxwhuF1c2z7igQM9rTKs9A97crUfixS68cmT0bw4f+dkO5bVx07SBqpCH7bl3MBx39KLETUA00nHZYKU9jRWMcjTBGsPSdHXiHYzH3007xp7zaHiUaQ8KONqYdo7QyykL6RHpqGFDGWVTwNMEeLOZUSxglUmD4cJlQbEqMSc9dm55j5q5+eoA5bo5+FyzUUEvTI3l2IqvEpq+SHvvlebYBuSVA161lHvYP/8oFx6oOFWOjhThhV2OtwUZ3ump07PT7NydciHzu2SiIbPDUkcYdgyDU9MDZP7cMz+Rtv25LVnCW3bjDAMIF04WAf6cFUWyTXjisU3ibI1QQ/Cvcq4KpN8DBIGm70Z8X01PlQ/KujffJjHRH1ruDysYAQ=="
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_01NgFd5J6rEY6CyasqiBgC9A",
+        "name": "find_quotes",
+        "input": {
+          "theme": "food_beverage",
+          "hotel": "ber",
+          "polarity": "any",
+          "from_week": 1,
+          "to_week": 12
+        },
+        "caller": {
+          "type": "direct"
+        }
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_01GJsKH6Kmui5FBxLPtCaTHk",
+        "name": "theme_summary",
+        "input": {
+          "hotel": "ber",
+          "from_week": 1,
+          "to_week": 12
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 103,
+        "output": 354,
+        "cache_read": 4112,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00022842,
+    "latency_ms": 1894
+  }
+}
