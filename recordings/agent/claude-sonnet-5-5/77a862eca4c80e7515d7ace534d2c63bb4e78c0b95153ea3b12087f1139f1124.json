@@ -1,0 +1,36 @@
+{
+  "key": "77a862eca4c80e7515d7ace534d2c63bb4e78c0b95153ea3b12087f1139f1124",
+  "prompt_version": "a8",
+  "question_id": "q-wifi",
+  "recorded_at": "2026-12-22T15:47:37.702Z",
+  "response": {
+    "stop_reason": "tool_use",
+    "refusal_category": null,
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_01E7xmSycMpJ17wedH4N8sZK",
+        "name": "compare_hotels",
+        "input": {
+          "theme": "connectivity",
+          "from_week": 1,
+          "to_week": 12
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 120,
+        "output": 100,
+        "cache_read": 4533,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0016933,
+    "latency_ms": 1649
+  }
+}

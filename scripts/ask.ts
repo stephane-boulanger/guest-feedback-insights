@@ -70,7 +70,7 @@ function printRun(run: AgentRun) {
 
 if (values.question) {
   // The configuration the site uses (docs/agent-report.md): your question has no eval behind it.
-  const model = values.model ?? "claude-sonnet-5-5";
+  const model = values.model ?? "claude-haiku-5-5";
   const budget = capped();
   const run = await askAgent(insights, { id: "ad-hoc", text: values.question }, new AgentLiveClient(model, values.effort as Effort), budget);
   if (run.question !== values.question) console.log(`Personal data hidden before the first model call. Question sent: ${run.question}`);

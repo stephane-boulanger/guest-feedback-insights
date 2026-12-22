@@ -1,0 +1,40 @@
+{
+  "key": "6781f507c9bb754d639e3311a1285d55ea6033f7885ddcc106995f62c51f1a94",
+  "prompt_version": "a8",
+  "question_id": "q-german",
+  "recorded_at": "2026-12-22T15:48:10.241Z",
+  "response": {
+    "stop_reason": "tool_use",
+    "refusal_category": null,
+    "content": [
+      {
+        "type": "thinking",
+        "thinking": "",
+        "signature": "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"
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_01WeJFx1H9ioJiTFmBnLBjxa",
+        "name": "answer",
+        "input": {
+          "status": "answered",
+          "answer": "Die Aussagen zum Frühstück sind gemischt. Negativ: \"Breakfast was cold, greasy and repetitive.\" [std-0265] und ein Gast fand es dürftig, mit \"un croissant caoutchouteux\" [std-0194]. Positiv: \"Das Frühstück war hervorragend.\" [adv-28]. Die Zahlen gelten für das gesamte Thema Food & beverage in Wochen 1 bis 12 (12 Erwähnungen: 5 negativ, 6 positiv, 1 neutral), nicht nur für das Frühstück."
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 2883,
+        "output": 799,
+        "cache_read": 4533,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00073313,
+    "latency_ms": 3848
+  }
+}

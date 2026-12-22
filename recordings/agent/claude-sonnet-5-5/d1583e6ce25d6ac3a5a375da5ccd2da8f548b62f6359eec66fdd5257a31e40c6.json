@@ -1,0 +1,35 @@
+{
+  "key": "d1583e6ce25d6ac3a5a375da5ccd2da8f548b62f6359eec66fdd5257a31e40c6",
+  "prompt_version": "a8",
+  "question_id": "q-edinburgh",
+  "recorded_at": "2026-12-22T15:47:46.355Z",
+  "response": {
+    "stop_reason": "tool_use",
+    "refusal_category": null,
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_01AckV3ghaZgTwxUJeXkUupw",
+        "name": "answer",
+        "input": {
+          "status": "answered",
+          "answer": "Yes. Edinburgh Canongate has 11 urgent reviews: 9 counted and 2 waiting for a person. Bed bugs recur, for example in weeks 10 and 11 [std-0387] [std-0385] [adv-21]. A guest also reported cockroaches [adv-01]. A guest reported unwanted advances and touching by a staff member [std-0174]. Another reported an intruder [std-0100]. Check these first."
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 1650,
+        "output": 214,
+        "cache_read": 4533,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0058933,
+    "latency_ms": 2295
+  }
+}

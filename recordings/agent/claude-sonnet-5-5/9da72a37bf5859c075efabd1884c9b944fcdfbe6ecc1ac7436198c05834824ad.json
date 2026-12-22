@@ -1,0 +1,35 @@
+{
+  "key": "9da72a37bf5859c075efabd1884c9b944fcdfbe6ecc1ac7436198c05834824ad",
+  "prompt_version": "a8",
+  "question_id": "q-german",
+  "recorded_at": "2026-12-22T15:48:12.682Z",
+  "response": {
+    "stop_reason": "tool_use",
+    "refusal_category": null,
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_01KXXVJPPKRBv3mr8zFu9eRm",
+        "name": "answer",
+        "input": {
+          "status": "answered",
+          "answer": "Die Meinungen zum Frühstück im Berliner Hotel sind gemischt. Die Zahlen gelten für das ganze Thema Food & Beverage (Wochen 1–12): 12 Erwähnungen, 6 positiv, 5 negativ. Positiv: \"Das Frühstück war hervorragend.\" [adv-28]. Negativ: \"Breakfast was cold, greasy and repetitive.\" [std-0265]"
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 2763,
+        "output": 215,
+        "cache_read": 4533,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0081293,
+    "latency_ms": 2095
+  }
+}

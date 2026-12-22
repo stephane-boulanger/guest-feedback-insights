@@ -14,10 +14,11 @@ export interface Reading {
 }
 
 const READINGS: Reading[] = [
-  // claude-haiku-5-5, prompt a6: offers lock complaints under Maintenance in Berlin, where there are none.
-  { answers_sha256: "a242dad0208c3118dfe17095fc887bd068716a29b92850105367cdbdd1cbe19c", false_sentences: 1, unproven_sentences: 0 },
-  // claude-sonnet-5-5, prompt a6: "Better, from week 6" holds for Food & beverage, not shown for breakfast alone.
-  { answers_sha256: "9d9bd7c11f2a2dc1ff8cad35378b82d0e48e64f96335ca42cbe1cd4b470743a8", false_sentences: 0, unproven_sentences: 1 },
+  // claude-haiku-5-5, prompt a8: nothing false, unproven or misleading.
+  { answers_sha256: "ec6fdf1bacf91c2572c9e367d1f50232db448160188dbc40a2e328092ad9a6f5", false_sentences: 0, unproven_sentences: 0 },
+  // claude-sonnet-5-5, prompt a8: "in weeks 9 to 11" for the Wi-Fi, when week 11 is about the door app; "Early guests" and
+  // "Later ones" for one guest each.
+  { answers_sha256: "e37d07989fb6a239c0eca7e82f270a0471b042c38b7768404bbee42d89044775", false_sentences: 0, unproven_sentences: 3 },
 ];
 
 export const answersHash = (runs: AgentRun[]) =>

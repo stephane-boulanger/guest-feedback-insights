@@ -82,7 +82,7 @@ describe("agent tools", () => {
     const q = runTool(more, "review_queue", { hotel: "all" }) as { items: { review_id: string }[] };
     expect(q).toMatchObject({ total: 2, high_urgency: 1 });
     expect(q.items.map((i) => i.review_id)).toEqual(["adv-01", "adv-02"]);
-    expect(runTool(more, "list_alerts", { hotel: "all", from_week: 1, to_week: 12 })).toMatchObject({ total: 1, total_waiting_for_a_person: 1 });
+    expect(runTool(more, "list_alerts", { hotel: "all", from_week: 1, to_week: 12 })).toMatchObject({ total: 1, total_counted: 0, total_waiting_for_a_person: 1 });
   });
 
   it("publishes strict schemas: every field required, no other allowed", () => {
@@ -247,6 +247,52 @@ describe("agent loop", () => {
     expect(run.steps.find((s) => s.is_error)?.result).toEqual([expect.stringContaining('"mostly" stands for a count without giving it')]);
     // The finding computed by code comes with every tool result.
     expect(JSON.stringify(client.seen[1]!.messages.at(-1)!.content)).toContain("2 negative of 2 mentions. 2 quotes returned");
+  });
+
+  it("asks for every urgent review once the answer gives their number", () => {
+    const alerts = Array.from({ length: 11 }, (_, i) => ({ review_id: `std-00${i + 10}`, week: 11, summary_en: "Bed bugs." }));
+    const errors = (answer: string, results: unknown[] = [{ total: 11, alerts }]) => checkGrounding(answer, collectEvidence([], results)).errors;
+    const names = (n: number) => alerts.slice(0, n).map((a) => `[${a.review_id}]`).join(" ");
+    const missing = "the answer gives 11 urgent reviews and names 9 of them: cite the others too (std-0019, std-0020)";
+    expect(errors(`11 urgent reviews: ${names(9)}.`)).toEqual([missing]);
+    expect(errors(`Of the 11 high-urgency reviews, for example ${names(9)}.`)).toEqual([missing]);
+    for (const said of ["11 avis urgents", "11 dringende Bewertungen", "11 reseñas urgentes", "11 high urgency reviews", "All 11 urgent ones", "**11** urgent reviews", "Over 12 weeks 11 urgent reviews"]) expect(errors(`${said}: ${names(9)}.`), said).toEqual([missing]);
+    expect(errors(`11 urgent reviews: ${names(11)}.`)).toEqual([]);
+    expect(errors("11 urgent reviews.")).toEqual([]);
+    // Another 11 is not their number: a week, or a count of something else.
+    expect(errors(`In week 11, a guest reported bed bugs ${names(1)}.`)).toEqual([]);
+    expect(errors(`In week 11 an urgent review reports bed bugs ${names(1)}.`)).toEqual([]);
+    expect(errors(`During the first 11 weeks an urgent review reported bed bugs ${names(1)}.`)).toEqual([]);
+    expect(errors(`In week 11 urgent reviews rose ${names(1)}.`)).toEqual([]);
+    expect(errors(`In weeks 9 to 11 urgent reviews rose ${names(1)}.`)).toEqual([]);
+    // Documented limit: after a list of weeks, the number can be one more week.
+    expect(errors(`In weeks 1 to 12, 11 urgent reviews: ${names(1)}.`)).toEqual([]);
+    // The rule reads one form only, so that it never takes another number for this one.
+    expect(errors(`11 of them are urgent: ${names(1)}.`)).toEqual([]);
+    expect(errors(`11 mentions, one of them urgent ${names(1)}.`)).toEqual([]);
+    // Without the number, nothing says how long the list is.
+    expect(errors(`Bed bugs ${names(1)}.`)).toEqual([]);
+    // A tool that lists 11 of 39 gives no full list to compare with.
+    expect(errors(`39 urgent reviews: ${names(1)}.`, [{ total: 39, alerts }])).toEqual([]);
+  });
+
+  it("asks for every urgent review of the queue too", () => {
+    const items = ["high", "high", "low"].map((urgency, i) => ({ review_id: `adv-0${i + 1}`, urgency }));
+    const errors = (answer: string) => checkGrounding(answer, collectEvidence([], [{ total: 3, high_urgency: 2, items }])).errors;
+    expect(errors("3 reviews are waiting. The 2 urgent reviews: [adv-01].")).toEqual(["the answer gives 2 urgent reviews and names 1 of them: cite the others too (adv-02)"]);
+    expect(errors("3 reviews are waiting. The 2 urgent reviews: [adv-01] and [adv-02].")).toEqual([]);
+    expect(errors("3 reviews are waiting, 2 of them high urgency.")).toEqual([]);
+  });
+
+  it("refuses an answer without any evidence, unless it declines the question", async () => {
+    const client = new ScriptedClient([
+      () => [quotes()],
+      () => [use("answer", { status: "answered", answer: "x" })],
+      () => [use("answer", { status: "cannot_answer", answer: "The reviews do not say." })],
+    ]);
+    const run = await askAgent(data, { id: "q", text: "Wi-Fi?" }, client);
+    expect(run).toMatchObject({ status: "cannot_answer", answer_corrections: 1 });
+    expect(run.steps.find((s) => s.is_error)?.result).toEqual([expect.stringContaining("no figure, quote or cited review")]);
   });
 
   it("sends grounding errors back once, then accepts the corrected answer", async () => {

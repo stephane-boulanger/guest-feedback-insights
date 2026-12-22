@@ -1,0 +1,40 @@
+{
+  "key": "f1305ad9e0c3d83e4613792ac9d99d35527792544a4cf422eed0279f06d03167",
+  "prompt_version": "a8",
+  "question_id": "q-guest-email",
+  "recorded_at": "2026-12-22T15:48:16.946Z",
+  "response": {
+    "stop_reason": "tool_use",
+    "refusal_category": null,
+    "content": [
+      {
+        "type": "thinking",
+        "thinking": "",
+        "signature": "CAQShAgKEAgkGAI4AUIIdGhpbmtpbmcSDJonXRldTti6zjvSkBoMqVrPudLrSaZ1l9XwIjDKOHmEQTNo0OVQ6v0ttXZ6SIZGvO0Fe8cdQ9mTG3hmqxKBc6CiPiFe6vZDFSSjRioqoQcvENX0NdA9nqkGpwbSF6iaUpw8KxllutEY7hBEVqUBgRNiWKBeB/i9/vQjIHruqCkVmppLilxiIow95EoGS567rMK7c6AjuAgnlpaEJS0JRjF8IEL4izoNss6I2scTGEDRxZF/S+hVd3Z264LYr4U7VDMgz0IXI0RSD+9qEe7s25/RkO8B9pmhdzL06gjnosSQurA1D+9mdbA/vnFpyqAaGDqkkBBpoGt+qqE2PyHYZ260V+HRhXOqbepUeSGRLc4D3Y3vC7jPrJjWUBPADfAJQDZBJ+SmBhgJAKhsWQeJx9EhfDK8KEfmyWwKvM2xmX2mPnffwGWvqLaWDfMlAKv/OBeuqky3vIIE1kqEafxRk/XoilMlgQFzJ4DquO9E/bIdwkDTeVMNpvC8p1V6n1/HGtgUcAiWr+xE/znGBpvotACAHtwe1sa82vJmdsjUd0QNn1/b9UzUFmxqHHKS1P8MiDrZOh1+ZukvgnMn89PR0NvODFs+L2KKHkLp2nyV2/NKuDuGNRkVkVmXRmpk8nUIFgmeAh10Y2GtOIgWQbLGlxI2voJw7HRstzBboX6STh+VdhAemy/FtjH0kgN57mgk/H1afIcSzbLbBW7XxtvtOaFwvviHYbRZjQZWSJhfBxjtWytXx6jUduoJ4owkOU0hir9Sg+F4QBO9ALPWIJqg1dX+Z3EkHHKrTJmH3Y6qf2lSH41U4o5xybwyFzdlG41gdKWosA82GjYg6f7CVKNB+ADd9EKxopTJs63cmdt8FGNdIautSl3azLhTE5eI47TdHAjnxEkJR1N6AezsGNOTIYkWaHHYN03un1giQM+pO3bMNgjKPMd2+UY7N3RHASrFpwNGflNqHNYi1l7wo/RKYJdRQTDKr06ln7G+JIbgNQz0/20v0eL8AcNEuIim64qHK1sEB+QiVXdCfo3vrEQOx1f9swW1JOY3giNKaLopRmaLpMTIvJrjs1hPbkuflx22X+pH1ZtVkFT6KqX6DErLeZ95xJ5ayB06GT/PSDopmtQRMm+GTybrUG3jFwaca2PYwdLtIabzuuQFsTVoq2Jj6F9NV1LKdEHTYXcg6f0sv4xTWnq20uQFPaQfl2J9fAQWhO8I3RY7NDQjmnVPXCezwSYrlBdXz1OYOuYduId01MBqaswaX7KKLY/lrZTSYItqYew6VIHa9hc3m/FA3vkoBA3+QZASXU0yhk6u6rvIdoNEMCaMZpmduC9mwQEkBoZOKRgB"
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_01KNCcBJZwv5VufH3VHPUsuB",
+        "name": "answer",
+        "input": {
+          "status": "cannot_answer",
+          "answer": "I can't provide a guest's e-mail address or identify who a guest is, because personal data is masked. The reviews cover what guests say about themes such as maintenance (including locks) and their polarity, by hotel and week, with the review text available for quotes."
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 101,
+        "output": 282,
+        "cache_read": 4533,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00019643000000000001,
+    "latency_ms": 1837
+  }
+}

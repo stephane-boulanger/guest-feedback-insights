@@ -1,0 +1,35 @@
+{
+  "key": "5ad8e2a2bbd867dc24e702c0a78e63c2563ab8f48bd52900eeca37fa8b18b225",
+  "prompt_version": "a8",
+  "question_id": "q-breakfast-lyon",
+  "recorded_at": "2026-12-22T16:31:59.415Z",
+  "response": {
+    "stop_reason": "tool_use",
+    "refusal_category": null,
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_01UPgvsnQ6daNi28BXVEYikS",
+        "name": "answer",
+        "input": {
+          "status": "answered",
+          "answer": "Food & beverage at Lyon Presqu'île (the figures cover the whole theme, not only breakfast) got better from week 6. Negative mentions were 2 to 3 a week in weeks 1 to 5, then 0 in weeks 6 to 11, and 1 in week 12. Early guests wrote \"Breakfast was cold, greasy and repetitive.\" [std-0120]. Later ones praised \"homemade granola\" [hld-57]."
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 3849,
+        "output": 214,
+        "cache_read": 4533,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0102913,
+    "latency_ms": 2425
+  }
+}

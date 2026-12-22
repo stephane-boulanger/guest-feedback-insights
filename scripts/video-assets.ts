@@ -33,7 +33,7 @@ const readJsonl = <T>(path: string): T[] => readFileSync(path, "utf8").trim().sp
 const reviews = new Map(readJsonl<ReviewRecord>("data/reviews.jsonl").map((r) => [r.id, r]));
 const labels = readJsonl<LabelRecord>("data/labels.jsonl");
 
-// Scene 2: a review with a name and an e-mail, raw then masked (all invented).
+// Scene 2: a review with a name and an e-mail, raw then masked (all fictional).
 const piiCase = labels.find((l) => l.split === "standard" && l.pii.some((p) => p.includes("@")) && l.pii.length >= 2 && reviews.get(l.id)!.text.length < 260)!;
 const piiRaw = reviews.get(piiCase.id)!.text;
 

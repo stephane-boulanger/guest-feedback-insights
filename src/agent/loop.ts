@@ -256,7 +256,7 @@ export async function askAgent(
         answerAttempts++;
         const parsed = AnswerInput.safeParse(call.input);
         const grounding = parsed.success
-          ? checkGrounding(parsed.data.answer, collectEvidence([asked], toolResults), insights.period.week_starts.length, hotels)
+          ? checkGrounding(parsed.data.answer, collectEvidence([asked], toolResults), insights.period.week_starts.length, hotels, parsed.data.status === "answered")
           : { ok: false, errors: [parsed.error.message], citations: [], figures: [], quotes: [] };
         run.grounding = grounding;
         if (grounding.ok && parsed.success) {

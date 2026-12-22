@@ -263,6 +263,89 @@ Result of a6, first round, 2026-12-22: both models passed 12 of 12 (medians of 5
   are negative about the app" got through. Such a word is now always refused: the answer gives the count a tool
   returned, or quotes as examples. No recorded answer of a6 holds one of these words, so none changed.
 
+Change, written on 2026-12-22 before any recorded run with it (a7). It targets the two weak answers published with a6:
+"Better, from week 6", which gave breakfast the verdict of Food & beverage, and 11 urgent reviews in Edinburgh of which
+10 were named without saying so.
+
+- The instructions ask for the theme's name in the sentence that gives the verdict, when the question is narrower than the
+  theme, and for "among them" or "for example" before a list that is not complete.
+- Two checks are added: the Lyon answer names Food & beverage wherever it says "better" or "improved"; the Edinburgh
+  answer cites every urgent review or says that others exist. Both fail the a6 answers. No other check, threshold, model
+  or effort changes, and the tools stay as they are.
+- Code refuses an answer to a question that holds no figure, quote or cited review: on the trial questions, one answer was
+  the letter "x", and the check let it through.
+- Tried on questions outside this set, then recorded once per round, two rounds at most, under the same 5 USD in all.
+  Published: the cheapest configuration that passes every threshold, readings included, and in which neither of the two
+  answers says more than the data for either reader. Otherwise a6 stays.
+
+First round of a7, both models: the Lyon answer names Food & beverage in its verdict. Edinburgh still fails with Sonnet:
+10 of the 11 urgent reviews named without saying so, and "Two more are waiting for a person" for two of the 11. The
+instructions were not enough, so code takes over. Written before the second round:
+
+- The evidence check refuses an answer that gives the number of urgent reviews and names only some of them without saying
+  that the list is partial. The result of `list_alerts` now says that its total includes the reviews waiting for a person.
+- Edinburgh is the only question whose answer reads the alerts. The requests of the other eleven do not change, so their
+  recordings are kept, and the second round records Edinburgh alone, once per model. It is the last round.
+
+Result of the second round: Sonnet passes 12 of 12, Haiku 11 of 12, and two readings found no false sentence in Sonnet's
+answers. Lyon is fixed. Edinburgh is half fixed: the list says that it is partial, but both readers found that "Two urgent
+reviews wait for a person and are not counted" can still be read as 11 and 2 more. Both also found that the first answer,
+"from week 9 to week 11", gives the Wi-Fi the weeks of Wi-Fi & tech: the only complaint of week 11 is about the door app.
+Every threshold is met, but what this change was for is not done, so this run is not published and a6 stays.
+
+Change, written before any recorded run with it (a8). The project's owner extended the work by one round, the last one.
+
+- `list_alerts` returns the two parts of its total: the urgent reviews counted in the figures, and those waiting for a
+  person. The instructions ask for both parts.
+- The theme is named also in the sentence that gives the weeks, and a total or a share says which weeks it covers.
+- An answer that declines a question offers nothing more.
+- Tried on questions outside this set, then recorded once per model, all twelve questions. Published: the cheapest
+  configuration that passes every threshold, and in which neither reader finds a false, unproven or misleading sentence in
+  the first answer, Lyon or Edinburgh. Otherwise a6 stays.
+
+Result of a8, 2026-12-22: both models pass 12 of 12. Sonnet's first answer has 76 words for a limit of 75, so it does not
+qualify. Haiku meets every threshold, at $0.0071 for the twelve. Neither reader found a false or unproven sentence in its
+answers. One found two passages misleading, the other none:
+
+- First answer: "none negative in weeks 2 to 7" is right, and weeks 1 and 8 have none either.
+- Edinburgh: "for example" stands before the bed bugs only, and "Also check" can be read as the end of the list, when an
+  intruder and a case of discrimination are left out.
+
+By the rule above, a8 does not qualify.
+
+Change, written before the recording it judges. The project's owner extended the work by one more round. Both passages
+come from the code, and the instructions stay as they are (a8):
+
+- The result of `theme_by_week` now says which weeks hold the negative mentions; the model had to work it out.
+- An answer that gives the number of urgent reviews and names some of them must name them all, unless there are more than
+  the tool lists. "For example" is no longer enough.
+- Only the three questions whose answer reads one of these two tools are recorded again, once per model: the first one,
+  Lyon and Edinburgh. The requests of the other nine do not change, and neither do their answers.
+- Same rule as for a8: every threshold, and no false, unproven or misleading sentence for either reader in these three
+  answers. Otherwise a6 stays, and the work stops there.
+
+Result: Haiku meets every threshold, and neither reader found a false, unproven or misleading sentence in its twelve
+answers. Edinburgh names its 11 urgent reviews; Lyon gives its verdict to Food & beverage. It would qualify, with 11
+questions of 12: the first answer no longer gives the 3 complaints of week 9, which its own check asks for, and the site
+opens on that answer. The check stays as it is. Last change, written before its recording:
+
+- When the negative mentions fall in three weeks or fewer, the result of `theme_by_week` gives the number of each.
+- Only the first question is recorded again, once per model: Lyon has six such weeks, so nothing changes for it.
+- Published if the first answer passes its own check and all the rules above. Otherwise a6 stays.
+
+Result, 2026-12-22: both models pass 12 of 12 and every threshold (medians of 55 words and 6.5 figures for Claude Haiku
+5.5, 48.5 and 6 for Claude Sonnet 5.5). Haiku is the cheapest, at $0.0076 for the twelve, and is published: its first
+answer has 73 words and 10 figures, and neither reader found a false, unproven or misleading sentence in the twelve. In
+Sonnet's, they found none false and three unproven.
+
+- The twelve answers do not come from one pass: nine were recorded in the round before, Lyon and Edinburgh one round
+  later, the first question last. Each time, only the requests that a change touched were sent again.
+- After this recording, a review of the code narrowed the rule on urgent reviews. It took "week 11" for the number of
+  urgent reviews in Edinburgh, and missed the urgent reviews of the queue. It now reads one form only, such as "11 urgent
+  reviews", for both tools, and says nothing when a tool does not list them all. No recorded answer changed.
+- Every fix comes from reading these answers. On twenty trial answers outside this set, just before the last change,
+  Haiku had one refused twice, for a quote it had translated: on a new question, an answer can still be refused.
+
 ## Changes
 
 - 2026-12-15, before any pipeline code, after an independent review of this plan: boundary rulings added; holdout

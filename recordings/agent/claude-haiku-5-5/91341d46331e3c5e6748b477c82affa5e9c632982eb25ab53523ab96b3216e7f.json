@@ -1,0 +1,41 @@
+{
+  "key": "91341d46331e3c5e6748b477c82affa5e9c632982eb25ab53523ab96b3216e7f",
+  "prompt_version": "a8",
+  "question_id": "q-cleanliness",
+  "recorded_at": "2026-12-22T15:47:53.832Z",
+  "response": {
+    "stop_reason": "tool_use",
+    "refusal_category": null,
+    "content": [
+      {
+        "type": "thinking",
+        "thinking": "",
+        "signature": "CAQS5AoKEAgkGAI4AUIIdGhpbmtpbmcSDLpuPYhO9xsy81dC3BoMDkqrs/l0GHGquYfVIjA2CgiboaKT7lWEC/4reETQ3cIM29SQK88x3CnWapOyESU8o8oMYx3OduxWNN6BcwsqgQoWiEdFMF5zRmUZE1pdUvaCYQ6dcY7oG5UhnFciUP5EUqd5ixwhDeXHuYGrQNjZOWGKdRl1aUJFsMk+ZKx7dHpUNYgGRZ0S+1v/FOsDGmg1up/AOJFAM6FL+5rGFV9TgwmYXdfZ3mxZZtszhnwHPNB7ZUOnXhRp4C6MpVq2BlxTr9D1OZqFzJE7pV+1pay8yuqg2x91sIvDD6OMuNjmecyS4SMxFpdsS45CvXGM5WJNdJ+v8jT7QO37K4qUwcvwcYn97FygDSbHmbihKR0DmIFfcciGbJ2D+kmZBO0N/YI8zn4e6NgjIDbHXI9Swxkg6Uk6DQZcAxdC/F52PKleDw0K2Yill5OOYJikycv7SxMyweNRG0HuZpR6BL+Q/AM9/q3CWy/WLU+hDVppA9eXgnHr0c0qDbQCFDrPo68A0AG0GvITQwJlNcx6L+PS0tnDfJsLy+PoxRQFlKz/ukPaV2NI2+TuMD91EcziyGGxBRNhSbhjnz2hde9qWh3OKy7SmL72nl2o0f76Ot1Rpuu3mMzXBQNLa0dWTzm4bCPk2zKL8zActf+QT+CY3ujo/DjdTcfRZrXcDeg85BIJoY+MlrJgEEnTasmKSiaitzJYy8RS2uqjLUnmg/Fym5g+NwKQkpNAM8l0552FLpcbxLRmvF7iQlg6OG2O7Hxj8gzwgqf2Bluf5hDiR6qDpjJnMA8Q3zU6kE5OIrxFzGJkifVNNJB1+MVJhjBNj2uHenjiykUcWyT6Y9WxZ3qh+PoZyVadTb5kPuhtcwiNSDkF89nw1H7MW8QJr5K2PDCQXHlWTnw/7MeIt61apQPrMgrxY/xLte+gCzpOsRBofhie17YwI7Or1hJU08TGEl9keDe6s2IO0EGMlW1gve8F8feSTuc0bKBw6KC/oZxGh/JlGM8p7k8tbP1X78uR/MAAh7Z1NHVA3my1qNMUBEW6eSXKQSmSQ0Fd98iK3rZyQX0tl/g/AQijMDpxRe7ToHKC7t5wSuortj9g3xuuJm5SjJo0aoL5TMwwuz4baL/JzmAtesx7888ncAIvzWQaJH0yZ7AVZjCdmvQJMNq2R0lQJAGB6fvGlrswSZyQPRuGomlzXl5a9S5VxcOMFxBba11mnvO7Tvga2dzBnpqvOomqXzhwhhgZ7C9vu27VdP33C7h8UOlhvfcE1npRkXhSxPD1pnGVdSps72thu3NMdjzMhlmBzQLKeZOTnTT0/rVlqCU+4M/3OlXX0QyB/yUQXN/d1dgRy7zYfhoO15iAR2PMOJybZQilFsIDj9/W8hjqhO7oRCkhzZgPzJTYnDO5jRxjS9zmelp0NdUYgbImPvnNrb7D0We5xmKVXh4dLagdxObQpCxNL2xjGpCK6GvvtAHEzbGVLPYIVz2FgGltbc2lBz4f6oWih41l3a9ocjyYW3BpCq3WMX5XTaSgpksRKHxK8BDy8C4yHfSpQffMyyzIth9F3ydLmNGS6VdlpqUXBKgYz5kPdEIfF57nFgkyVSuIZPxZVU1XVQRGn4ZK4PM+uNo+UGU0wlxY5yJdbQ4wnAvLcotxfcqJZhqhSyTTjd93TpSux8563HMw8WShsXo7hXoC36pCAOWOSbzBsR9Qi5rTkDjcfmP9jziuW2hxdYVZ+DAWcIov+EhqXV4nZngAb+qJ6+rTrsQmP4i3NJ/2MbsVnHcUehqlb//EnrDmEC894XZ07U9vNRoYAQ=="
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_018994jumvrNxcNUB2MNSLne",
+        "name": "compare_hotels",
+        "input": {
+          "theme": "cleanliness",
+          "from_week": 1,
+          "to_week": 12
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 98,
+        "output": 351,
+        "cache_read": 4533,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00023063,
+    "latency_ms": 1886
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "key": "601ffc064dc539aed563f91b63714b42af21f955cb14202f496b38c5c78fd241",
+  "prompt_version": "a8",
+  "question_id": "q-top-complaint",
+  "recorded_at": "2026-12-22T15:47:50.807Z",
+  "response": {
+    "stop_reason": "tool_use",
+    "refusal_category": null,
+    "content": [
+      {
+        "type": "thinking",
+        "thinking": "",
+        "signature": "CAQS8gUKEAgkGAI4AUIIdGhpbmtpbmcSDJ+pTclloxRUQ8ezsRoMiq7/zKdfordw0gwVIjDOBLMhX0sjbl+G+wUb4O+6QBimax1DKB4VKBkJkvuFCqmOWxdKgYwtIWsNVUqUN3UqjwXR6yxyBn6GlMYqbIt/9pMDVTd1006SAa29U/hbj5XICRNUtydviFk/GF6jA8cthBrar1VM6cjYM5G2MlryxdpUr8dmHKkYIdL5M2dxhl6RQXodV0eD76uGCGQrZLjN56EGWCzjbUaK9kHXkKiElX5g+StZC/Ac1yvqei3wSK9DL9ekX4Ib5vOoMi8tZyD5ATmMek5/oTaNznYxiN31Wkrl9CHQbxN6fo8XtErcNYHaczYyxsdbgLgJm/z9VsVWYVtYLumMMIZyXbJlkw7zBV69rfmu1peNizqLrkBXadA3rPMeE2xtX6ou2jaoRZk4eebTBb3OxHNKguCLcZFwgTiqCFGvf+ITOTkYdeCfGMFdtb20DnNwO2FgokLVXVuV7t8NCWAzbaCaslYOgLs/2atO5DOXf01FcqUQHYZXBJcaonQYwH1Y+md01ZQO1H2eKCRODJAxl7rDmrHXhm3p0hx1diwYFS4bsYrOBEwu18ih83ALTwwP4hQuPcpTVtwIasXn6VxR6nfnb1vS8NpdWzfhFzahjb+pDZ1m8XTsrA8gX6AM7w5AJDAqSsAjNwCbmlXv8zz6218eCBu5MjJxRhpMSiHvdprf1K57rCH8RFdOIKk70xd4RFwNT7YgNhk61311chfiVNE4qNKeuGWYwK4uAFh6r+Wt02cmNBSsyPnzpJyC9gqdP4TkszDpRZn6U+/UTJppAFN3aF3721MWKeeh015RXy8b9bezbu1CDRseSpJRariEinSdogEbo2inbO3KTYvD/t9SyThIrNmeemY/ziDXJ/1MDxp9nPM+fD55rEI0Ddf8YHmNk2pz2WK1ixcRDCpWJ4Haq/IdgtruQOZfwwpcGHTmLgdaZPiqwgYxGAE="
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_01WEnJxGe3N2SWwrApj9538Q",
+        "name": "theme_summary",
+        "input": {
+          "hotel": "all",
+          "from_week": 1,
+          "to_week": 12
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 94,
+        "output": 144,
+        "cache_read": 4533,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00012673,
+    "latency_ms": 924
+  }
+}

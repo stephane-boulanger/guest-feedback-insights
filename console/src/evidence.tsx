@@ -106,7 +106,7 @@ export function Slip({ n, index, step, lit, open, onToggle, onReview }: SlipProp
 }
 
 /** The single counts of a result, in the order its finding says them. */
-const COUNTS = ["total_matches", "total", "total_waiting_for_a_person", "high_urgency"];
+const COUNTS = ["total_matches", "total", "total_counted", "total_waiting_for_a_person", "high_urgency"];
 
 /** The finding, each single count tied to its field: only the number is lit, not the sentence. */
 function Finding({ text, result, cell }: { text: string; result: Row; cell: Cell }) {

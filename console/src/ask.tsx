@@ -51,7 +51,7 @@ export function Ask(props: AskProps) {
         <h1>
           <span>An AI agent answers.</span> <span>Code checks its evidence.</span>
         </h1>
-        <p className="lead">A demo on invented reviews of {props.data.hotels.length} invented hotels, in {languages} languages.</p>
+        <p className="lead">A demo on fictional reviews of {props.data.hotels.length} fictional hotels, in {languages} languages.</p>
       </div>
       {load.state === "loading" ? (
         <p className="status" role="status">
@@ -99,7 +99,7 @@ function AskView({ v, data, question, onQuestion, onOpen }: AskProps & { v: Agen
   return (
     <>
       <Board key={q.id} q={q} data={data} picker={picker} onReview={openById} />
-      <Card id="run-title" title="This run, and all of them" subtitle={`Recorded once with ${v.chosen.model}, then replayed here. The check runs in your browser.`}>
+      <Card id="run-title" title="This run, and all of them" subtitle={`Recorded with ${v.chosen.model}, then replayed here. The check runs in your browser.`}>
         <ul className="checks">
           {q.passed ? (
             <Check state="pass">Every eval check for this question passes</Check>
@@ -124,8 +124,10 @@ function AskView({ v, data, question, onQuestion, onOpen }: AskProps & { v: Agen
             (except a week named as such, or the 12-week period); every passage of words in double or curly quotes is found word
             for word in a guest&apos;s text, and in the first review cited after it before the next quote or blank line, when
             there is one; no personal data that the masking rules detect; no word from a short list, such as
-            &ldquo;mostly&rdquo;, that stands for a count without giving it. These are evidence checks, not proof that each
-            sentence is right: on a new question, a person still has to read the answer.
+            &ldquo;mostly&rdquo;, that stands for a count without giving it; at least one figure, quote or cited review,
+            unless the agent declines the question; and, when a tool returned every urgent review and the answer gives
+            their number in a form such as &ldquo;11 urgent reviews&rdquo; and names some, all of them. These are evidence checks, not proof that each sentence is right: on a new question, a person still has to
+            read the answer.
           </p>
         </details>
         <p className="meta ask-own">

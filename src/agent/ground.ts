@@ -23,10 +23,11 @@ const FIGURE = /(?<![\w.,])\.\d+(?!\w)|(?<![\w.,])\d{1,3}(?:,\d{3})+(?:\.\d+)?(?
 /**
  * Words that make a number a week of the period: "week 9", "Woche 9", "weeks 9 and 10", "semaines 3 à 5", or its whole
  * length: "12 weeks". Another length ("3 weeks") is a figure like any other.
- * A singular word names the number right after it; only a plural one carries a list.
+ * A singular word names the number right after it; only a plural one carries a list. After a number, the word closes a
+ * length and names nothing: "over 12 weeks 11 urgent reviews".
  */
-const WEEK_SINGULAR = /\b(?:week|woche|semaine|semana|kw)\s*$/i;
-const WEEK_LIST = /\b(?:weeks|wochen|semaines|semanas)\s+(?:\d{1,2}\s*(?:,|&|and|to|und|bis|et|à|au|y|a|hasta|-|–|—)\s*)*$/i;
+const WEEK_SINGULAR = /(?<!(?<!\d)1\s+)\b(?:week|woche|semaine|semana|kw)\s*$/i;
+const WEEK_LIST = /(?<!\d\s+)\b(?:weeks|wochen|semaines|semanas)\s+(?:\d{1,2}\s*(?:,|&|and|to|und|bis|et|à|au|y|a|hasta|-|–|—)\s*)*$/i;
 const WEEK_AFTER = /^\s*(?:weeks?|wochen?|semaines?|semanas?)\b/i;
 /** ISO dates in tool results: their day, month and year may be written out ("23 November 2026"). */
 const ISO_DATE = /\b(\d{4})-(\d{2})-(\d{2})\b/g;
@@ -100,6 +101,9 @@ function readQuotes(text: string): { passages: Passage[]; stray: number } {
 
 /** What follows a quoted passage up to the next quote or blank line: where its citation sits. */
 const AFTER_QUOTE = /^[\s\S]*?(?=["“„«‘]|\n\s*\n|$)/;
+/** What follows a count of urgent reviews: "11 urgent reviews", "11 high-urgency reviews", "11 avis urgents",
+ * "11 dringende Bewertungen", "11 reseñas urgentes". Nothing else but emphasis marks stands between the number and the word. */
+const COUNTS_URGENT = /^[\s*_]+(?:urgent|high[- ]urgency|dringende|(?:avis|commentaires?|reseñas?|opiniones|comentarios?)\s+urgent)/iu;
 /** Tool-result fields that hold a guest's own words. */
 const GUEST_TEXT_KEYS = new Set(["quote", "guest_text"]);
 
@@ -112,6 +116,8 @@ export interface Evidence {
   texts: string[];
   /** The same guest texts by the review they belong to. */
   textsByReview: Map<string, string[]>;
+  /** The ids of each list of urgent reviews a tool returned in full: beyond 12, a tool does not list them all. */
+  urgent: string[][];
 }
 
 const norm = (s: string) => s.replace(/\s+/g, " ").trim();
@@ -138,7 +144,7 @@ function figuresIn(text: string, into: Set<number>) {
  * week numbers would let any small count through; weeks are checked by their wording instead.
  */
 export function collectEvidence(given: string[], toolResults: unknown[]): Evidence {
-  const evidence: Evidence = { reviewIds: new Set(), figures: new Set(), texts: [], textsByReview: new Map() };
+  const evidence: Evidence = { reviewIds: new Set(), figures: new Set(), texts: [], textsByReview: new Map(), urgent: [] };
   for (const g of given) figuresIn(g, evidence.figures);
   const walk = (v: unknown, key?: string, review?: string) => {
     if (typeof v === "number") evidence.figures.add(v);
@@ -157,6 +163,9 @@ export function collectEvidence(given: string[], toolResults: unknown[]): Eviden
     else if (v && typeof v === "object") {
       const own = (v as { review_id?: unknown }).review_id;
       const id = typeof own === "string" ? own : review;
+      const { total, alerts, high_urgency, items } = v as Record<string, unknown>;
+      const listed = Array.isArray(alerts) ? alerts : Array.isArray(items) ? items.filter((x: { urgency?: unknown }) => x.urgency === "high") : [];
+      if (listed.length > 0 && listed.length === (Array.isArray(alerts) ? total : high_urgency)) evidence.urgent.push(listed.map((x: { review_id: string }) => x.review_id));
       for (const [k, x] of Object.entries(v)) walk(x, k, id);
     }
   };
@@ -172,8 +181,11 @@ export interface Grounding {
   quotes: string[];
 }
 
-/** `hotels` are the group's hotel names, so that one closing the answer is not taken for a guest's signature. */
-export function checkGrounding(answer: string, evidence: Evidence, weeks = 12, hotels: readonly string[] = []): Grounding {
+/**
+ * `hotels` are the group's hotel names, so that one closing the answer is not taken for a guest's signature. `answered`:
+ * the answer claims to answer the question, and not that the reviews cannot; it then has to hold some evidence.
+ */
+export function checkGrounding(answer: string, evidence: Evidence, weeks = 12, hotels: readonly string[] = [], answered = false): Grounding {
   const errors: string[] = [];
   if (answer.trim() === "") errors.push("the answer is empty");
   if (answer.length > MAX_ANSWER_CHARS) errors.push(`the answer has ${answer.length} characters, over ${MAX_ANSWER_CHARS}`);
@@ -188,6 +200,8 @@ export function checkGrounding(answer: string, evidence: Evidence, weeks = 12, h
   // Review ids and the markers of a numbered list ("1. ", "2) ") are not figures.
   const withoutIds = answer.replace(REVIEW_ID, " ").replace(/^(\s*)\d{1,2}[.)](?=\s)/gm, "$1");
   const figures: number[] = [];
+  /** The figures written as a count of urgent reviews. */
+  const urgentCounts = new Set<number>();
   const unfound = new Set<number>();
   for (const { value: f, index, length } of signedFigures(withoutIds)) {
     figures.push(f);
@@ -195,6 +209,7 @@ export function checkGrounding(answer: string, evidence: Evidence, weeks = 12, h
     const named = WEEK_SINGULAR.test(before) || WEEK_LIST.test(before) || (f === weeks && WEEK_AFTER.test(withoutIds.slice(index + length)));
     const isWeek = Number.isInteger(f) && f >= 1 && f <= weeks && named;
     if (!isWeek && !evidence.figures.has(f)) unfound.add(f);
+    if (!isWeek && COUNTS_URGENT.test(withoutIds.slice(index + length))) urgentCounts.add(f);
   }
   for (const f of unfound) errors.push(`the figure ${f} appears in no tool result: copy figures, do not compute them`);
 
@@ -220,6 +235,19 @@ export function checkGrounding(answer: string, evidence: Evidence, weeks = 12, h
   let own = answer;
   for (const m of passages) own = own.slice(0, m.index) + " ".repeat(m.length) + own.slice(m.index + m.length);
   errors.push(...wordingErrors(own));
+
+  // Urgent reviews are cases to deal with one by one: an answer that gives their number and names some names them all.
+  const ids = new Set([...citations, ...uncited]);
+  for (const listed of evidence.urgent) {
+    const others = listed.filter((id) => !ids.has(id));
+    if (!urgentCounts.has(listed.length) || others.length === 0 || others.length === listed.length) continue;
+    errors.push(`the answer gives ${listed.length} urgent reviews and names ${listed.length - others.length} of them: cite the others too (${others.join(", ")})`);
+    break;
+  }
+
+  if (answered && answer.trim() !== "" && figures.length + quotes.length + citations.length === 0) {
+    errors.push("the answer holds no figure, quote or cited review: take one from a tool result, or use the status cannot_answer");
+  }
 
   const leaked = mask(answer, { hotels, reviewIds: evidence.reviewIds }).counts;
   const kinds = Object.entries(leaked).filter(([, n]) => (n ?? 0) > 0).map(([k]) => k);

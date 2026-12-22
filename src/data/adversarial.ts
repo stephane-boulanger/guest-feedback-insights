@@ -1,5 +1,5 @@
 // Hand-written adversarial cases. For each one the label card was written first, then the text.
-// All names, numbers and addresses are invented; phone numbers use fiction or unassigned ranges,
+// All names, numbers and addresses are fictional; phone numbers use fiction or unassigned ranges,
 // cards are public test numbers, IBANs are textbook examples, e-mails use reserved example domains.
 
 import { maxUrgency, sentimentFromPolarities, type Sentiment, type ThemeLabel, type Urgency } from "../taxonomy.ts";

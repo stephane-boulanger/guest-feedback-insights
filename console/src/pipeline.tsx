@@ -396,7 +396,7 @@ function Decision({ status, reasons, urgency }: { status: InsightReview["status"
   );
 }
 
-// Example texts for the sandbox. Every value is invented here and appears nowhere in the dataset.
+// Example texts for the sandbox. Every value is fictional and appears nowhere in the dataset.
 const PRESETS: { label: string; text: string }[] = [
   {
     label: "Personal data",

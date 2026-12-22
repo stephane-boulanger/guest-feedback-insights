@@ -1,0 +1,51 @@
+{
+  "key": "64fb770c804d3b90b46657fbae5df2b1824446c193152df8b65d86cf18291c3b",
+  "prompt_version": "a8",
+  "question_id": "q-german",
+  "recorded_at": "2026-12-22T15:48:10.585Z",
+  "response": {
+    "stop_reason": "tool_use",
+    "refusal_category": null,
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_01CWqonXNSWAT1h18MYa8mAR",
+        "name": "find_quotes",
+        "input": {
+          "theme": "food_beverage",
+          "hotel": "ber",
+          "polarity": "any",
+          "from_week": 1,
+          "to_week": 12
+        },
+        "caller": {
+          "type": "direct"
+        }
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_01LGNDrsYLgwRQtqyeVoTesZ",
+        "name": "theme_summary",
+        "input": {
+          "hotel": "ber",
+          "from_week": 1,
+          "to_week": 12
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 103,
+        "output": 242,
+        "cache_read": 4533,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0030793,
+    "latency_ms": 2282
+  }
+}

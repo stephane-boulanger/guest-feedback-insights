@@ -100,9 +100,9 @@ describe("weekly digest", () => {
     expect(html).toContain('role="presentation"');
   });
 
-  it("names its source and the invented data", () => {
+  it("names its source and the fictional data", () => {
     expect(html).toContain("Classified by m (effort low, prompt v1)");
-    expect(html).toContain("invented for this demo");
+    expect(html).toContain("All reviews, hotels and guests are fictional.");
   });
 });
 

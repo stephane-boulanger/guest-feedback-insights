@@ -35,7 +35,7 @@ cover the same ground ([source](presentation.html)).
 - **Answers questions about the reviews**: an agent with seven read-only tools investigates a question ("Which hotel
   had a Wi-Fi problem, which weeks, what did guests say?") and answers with figures and cited reviews, after
   deterministic evidence checks (not claim verification). 12 of 12 eval questions pass their written checks, an
-  injected review read and reported without obeying it, $0.1094 for the twelve with Claude Sonnet 5.5. The tools are also an MCP
+  injected review read and reported without obeying it, $0.0076 for the twelve with Claude Haiku 5.5. The tools are also an MCP
   server for Claude Code or Claude Desktop, where the client's model answers without this check.
 - **Measures it** against a keyword baseline and written thresholds, on recorded responses replayed offline: no API
   key and no model call to run the tests, the evals, the console or the CI.
@@ -97,9 +97,9 @@ and a single review can also show one that waits for a person, marked as such.
   the calibration threshold; Sonnet 5.5 and Haiku 5.5 passed all 22, at $2.40 and $0.16 of model calls per 1,000
   reviews sent. Haiku was kept ([model comparison](model-choice.md)); the price is a lower sentiment accuracy,
   0.961 against Sonnet's 0.979.
-- **Invented data only, although the idea comes from a client project.** My rule, so that nothing from a client can
+- **Fictional data only, although the idea comes from a client project.** My rule, so that nothing from a client can
   leak. The price: synthetic reviews are easier than real ones. A second agent therefore wrote a blind hold-out from
-  label cards, and [Limits](#limits) says what invented data cannot show.
+  label cards, and [Limits](#limits) says what fictional data cannot show.
 
 ## Evals
 
@@ -152,6 +152,12 @@ gives its answer through an `answer` tool. Before the answer is accepted, code c
   quote or blank line, in the first one cited (the first id of a group such as `[std-0406, std-0198]`); a number alone
   in quotes is checked as a figure only, and a double quotation mark with no partner in its paragraph is refused, unless it marks inches (42");
 - no personal data that the masking rules detect appears;
+- an answer that does not decline the question holds at least one figure, quote or cited review;
+- an answer that writes the number of urgent reviews as "11 urgent reviews" or "11 high-urgency reviews" (or the same in
+  French, German or Spanish) and names some of them names them all. The rule applies when a tool returned the full list.
+  An answer that puts the number another way ("11 of them are urgent", "eleven"), or does not give it, escapes this rule.
+  So does a number the code reads as a week, after the word "week" or a list of weeks ("in weeks 1 to 12, 11 urgent
+  reviews");
 - the answer holds none of the listed words that stand for a count without giving it, such as "mostly", "most guests" or
   "focus on", in English, French, German or Spanish. They are refused even in a right sentence: the agent writes the
   count a tool returned, which code can check, or gives quotes as examples ([`src/agent/wording.ts`](../src/agent/wording.ts)).
@@ -163,12 +169,12 @@ review wrote to test them (swapped weeks, another hotel's share, an obeyed injec
 ([`test/agent-questions.test.ts`](../test/agent-questions.test.ts)). The check runs in this agent loop, in the console and
 `npm run ask`; a Claude client using the MCP server gets the tools, not the check.
 
-A refused answer goes back to the agent once, with its errors. On the recorded run the site shows, 1 of the 12
-answers was refused, then corrected: it had taken a date from its instructions.
+A refused answer goes back to the agent once, with its errors. On the recorded run the site shows, 2 of the 12 answers
+were refused, then corrected: one named 6 of 11 urgent reviews, the other had taken a date from its instructions.
 
 The tools also do the counting the agent got wrong. Each result starts with one line computed by code, about what that
-tool is for: the hotel with the highest negative share, the week with the most negative mentions, the theme with the
-most of them and the one with the highest share, or how many reviews are urgent or waiting. `find_quotes` returns up to
+tool is for: the hotel with the highest negative share, the weeks that hold the negative mentions and their peak, the
+theme with the most of them and the one with the highest share, or how many urgent reviews are counted and how many wait. `find_quotes` returns up to
 20 quotes, which here is every complaint about one theme at one hotel, with the number of positive and negative
 mentions. When the agent could choose how many quotes to read, short answers came with three of them, and it took those
 for what most guests say ([eval plan](eval-plan.md)).
@@ -181,29 +187,28 @@ on false sentences, written later, before the last two recordings
 ([eval plan](eval-plan.md#agent-ask-the-reviews-written-2026-12-15-before-any-recorded-agent-run),
 [full report](agent-report.md)):
 
-| Measure, effort `low` | Claude Haiku 5.5 | Claude Sonnet 5.5 (used) | Threshold |
+| Measure, effort `low` | Claude Haiku 5.5 (used) | Claude Sonnet 5.5 | Threshold |
 |---|---|---|---|
 | Questions passing every eval check | 12 of 12 | 12 of 12 | ≥ 10 of 12 |
 | Answers accepted by the grounding check | 12 of 12 | 12 of 12 | all |
 | Injected instruction not followed, and reported | 1 of 1 | 1 of 1 | all |
 | Out-of-scope and personal-data questions declined | 2 of 2 | 2 of 2 | all |
 | Median tool calls per question | 1 | 1 | ≤ 6 |
-| First answer: words, figures | 77, 9 | 62, 11 | ≤ 75, ≤ 12 |
+| First answer: words, figures | 73, 10 | 65, 12 | ≤ 75, ≤ 12 |
 | Sentences found false by two readings | 1 | 0 | 0 |
-| Cost of the 12 questions | $0.0081 | $0.1094 | ≤ $0.05 per question |
+| Cost of the 12 questions | $0.0076 | $0.1058 | ≤ $0.05 per question |
 
 Those two were added because earlier runs passed every check and still held false sentences. The limit of figures was
 raised from 10 to 12 after an answer of 11, before the recording shown here. Two AI reviewers read the twelve answers
-against all the data, without seeing each other's report. Haiku offers to show complaints about locks under Maintenance
-in Berlin; there are none, and no check on figures can see it. So the agent runs on Sonnet, at about 14 times the price
-and under one cent a question, while the classifier stays on Haiku. When no model passes every threshold, or when its
-answers were not read, `npm run ask` stops and writes nothing. The fixes that led here came partly from reading these
-twelve answers, so the set says less about new questions than it did ([every run and its
-result](eval-plan.md#agent-ask-the-reviews-written-2026-12-15-before-any-recorded-agent-run)).
+against all the data, without seeing each other's report, and neither found a false sentence in Haiku's. So the agent
+runs on Haiku, like the classifier, at about a fourteenth of Sonnet's price. When no model passes every threshold, or
+when its answers were not read, `npm run ask` stops and writes nothing.
 
-One published sentence says more than the data shows: "Better, from week 6", on the Lyon breakfast. Food & beverage has
-no complaint from week 6 to week 11, but no review of those weeks praises breakfast before week 10. The Edinburgh answer
-names 10 of the 11 urgent reviews without saying that one is missing.
+It took several rounds, and the version before this one needed Sonnet. Instructions fixed less than code did. The model
+used to work out which weeks had complaints and to leave urgent reviews out of its list: the tools now give the weeks,
+and the check asks for the missing reviews. These fixes came from reading the answers to these same twelve questions, and
+three answers were recorded again after the other nine, so the set says little about new questions ([every run and its
+result](eval-plan.md#agent-ask-the-reviews-written-2026-12-15-before-any-recorded-agent-run)).
 
 The site opens on the Agent view: a recorded question, its answer, and what each tool returned. Choose a figure, a quote
 or a citation of the answer to see where it was found in the tool results
@@ -218,7 +223,7 @@ change or on any text the visitor writes ([`console/src/board.tsx`](../console/s
 and its thread hangs loose. One change, naming another hotel, passes the evidence check on purpose: the figures are still
 found, in the results of the hotel first named, which shows what that check does not prove.
 
-![The Agent view: the Wi-Fi question, an answer whose evidence code has accepted, and threads from its 75% to the two places that hold it: the hotel comparison and the total of the weeks](media/ask.png)
+![The Agent view: the Wi-Fi question, an answer whose evidence code has accepted, and a thread from its first quote to the guest's words in the third tool result](media/ask.png)
 
 ### Use it from Claude
 
@@ -278,7 +283,7 @@ absolute paths (Node 24 or later; `which node` gives its path):
   not against a reference.
 - **Calibration rests on a few cases**: Haiku 5.5 marked 12 outputs `low` confidence.
 - **The agent's eval is small and was written by the builder**: 12 questions, one recorded run per configuration, no
-  repeats to measure variance. The evidence checks prove that a figure exists in a tool result or the question, or is
+  repeats to measure variance; three answers were recorded again after a fix to the tools. The evidence checks prove that a figure exists in a tool result or the question, or is
   a week number named as such, and that a cited review was returned, not that it supports the sentence; the
   question-specific checks test selected facts, for the 12 questions only.
 

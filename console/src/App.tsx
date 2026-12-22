@@ -110,7 +110,7 @@ export function App() {
       )}
       <footer className="foot">
         <p>
-          Every review, guest and hotel here is invented. Code hides the personal data it recognises before any model call,
+          Every review, guest and hotel here is fictional. Code hides the personal data it recognises before any model call,
           and computes the figures. Trends and complaint shares count classified reviews only; the alerts also include urgent
           reviews waiting for a person.
         </p>
@@ -266,7 +266,7 @@ function Console({ data }: { data: Insights }) {
           <div className="intro">
             <h1>{data.group}</h1>
             <p className="subtitle">
-              Invented<span className="wide-only"> hotel group · {data.hotels.length} hotels</span> · {formatDay(data.period.week_starts[filtered ? filter.fromWeek - 1 : 0]!)} to {last}
+              Fictional<span className="wide-only"> hotel group · {data.hotels.length} hotels</span> · {formatDay(data.period.week_starts[filtered ? filter.fromWeek - 1 : 0]!)} to {last}
             </p>
             {filtered && (
               <form className="filters" aria-label="Filters" onSubmit={(e) => e.preventDefault()}>

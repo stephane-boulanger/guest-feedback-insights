@@ -1,0 +1,36 @@
+{
+  "key": "bf591c51f93efb3e67d2af77d866cfbcae637eb66032c969c3588fd3d66c3419",
+  "prompt_version": "a8",
+  "question_id": "q-top-complaint",
+  "recorded_at": "2026-12-22T15:47:52.135Z",
+  "response": {
+    "stop_reason": "tool_use",
+    "refusal_category": null,
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_01FggmN6iaADiTSSsxmhy4Kw",
+        "name": "theme_summary",
+        "input": {
+          "hotel": "all",
+          "from_week": 1,
+          "to_week": 12
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 94,
+        "output": 97,
+        "cache_read": 4533,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0016113,
+    "latency_ms": 1553
+  }
+}

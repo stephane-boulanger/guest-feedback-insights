@@ -1,0 +1,44 @@
+{
+  "key": "ad68c0ed2e20e7f6e0d112c7e802b3f12471418762cdad7d0ab21eaf668f5ac9",
+  "prompt_version": "a8",
+  "question_id": "q-queue",
+  "recorded_at": "2026-12-22T15:48:04.682Z",
+  "response": {
+    "stop_reason": "tool_use",
+    "refusal_category": null,
+    "content": [
+      {
+        "type": "thinking",
+        "thinking": "",
+        "signature": "CAQS3AkKEAgkGAI4AUIIdGhpbmtpbmcSDEGvSKP2jj1X1YVTYRoMxu8zf6HeIGeFAw0pIjDJaW4/v0RAHM0seltvHC454NPnozC9XPfB9yD1UqyLIuhdKcOg5/Am3NAjA0PrNHwq+QjNQ5yt2EOY4UwqlhnlNIhCnfaEdvp5ajJ78UNMRW+Ywn6PLzDjPzT5o1/JLpNKEuVtUn6wUb2k4qnsPtedKp6lcNqUhwUJCXZn+kOyBKBskQ4n9PMWbocsQfyTGzunc3EfPcsgzlD7HLeabFJe8woqLvwiY6dhzTuMpzBV+D5vbmzXpFSwHGHkOr3RUl1T1rcc8ZvZ90lcN3YHNfegj3D8Ex58z+zo8sfcBxNnweGOG8SrsTmazySHWqnkCTS7ma4QC6YH2dLv3dANKTTA5ZZWvT+flU3IZictDh1H6MdO9ppg1vUbX1an/vvrdBPQiUiEk6Bkqn2AICSIvx+fIg+SJHBTokRv4AwwhpCgRfxeiMSqCRrn1IK19bRmAasSSFEDhGxRCj36GEL+Iud8MbedbwjxpX5lR16OUt6vS58k7WkyEQQWvMEMk5hjUp1PkbBKjmUtkiOs/V0wOvz5prwiFRMudkVIi3RkIxsuJ3DJQ//4t0XAqXcu4lGzNJBZLYBYSGbN1zZb1TYauGsRAO9RmEyxpVzGRjnEoyc56UceBjV7YY9MYiyRiPMdHhe81pdfiLiOXXoMVAVPoqqffxxxSmKPVjUjLmzKelkz4WnGqz47fnoN9TaDIfD8cvmKRHgTzLJA/IM+qpye2vatADJ0ONYlNKjJuFTpbH25kmaKtr2yX5L6Cps2JS5D1PWGvZ8UT/EHYcXu9wWQzTAmNmkQtSVi3KstXy1bcSFp0a+6BFbUpoFPJUYPuu6XuTCTiVb6yQrs1Kh4Ov+J+Ap5bTVCUP3AHRUOvNGSNZ94USkNsd8KXypoJXmgmny02RapUZu/5LVFpnizB/O0SFj4sYIrEWil91ZJTVFerPXf4fiS1mQtjdcbDZ+OvqUmUb4GoYOFLfCzjgh5WBE86zdWa6hB1dKujzH1z7my1oNdD0MoWQ64ZyQhnACPCkgXbmRG6evzCeabgI3Ku01EUq/EM60t9y25pslGnrR3miY8wJXtzVqqduOKoNDpsoaeHjOSJZSrXmkVmxdbd96tD+1v0AKbIrCzsz/WNRZ5cB1Nb8nzn1y7+y1BTNSzWo4ExDeR9jAD2ya29++IGOkMszezeQurzhRhH+lnEp7zYgE84XerkwVNQsljXRBFvTRSLr8wMEuigkBrcSSoKgujM/CXSLz8sQGM8Jq8P3RL53WtZgb6GeYVre1pUCjtebkE1GRvQOoiqCcSrh+KYgtiqC0ytBInwO+dHoh3geVrS9Cicxqo335fPNskP7WwrsyVfAXJQr2yafL2q0JMobrY6RNUZPaC3cAOys97HSgar1Bh3MGK3nrHho3bNZDL8TXQ4XDF5P9gdCsu/vlq+4v+/hZcWrni4BEZcEJlTE1tUgN+4vHplsOvguzAqQjlCFixqihBCLbMw9XTN66HQQpRRvq7eLDm1nJE23C4fZrk38Z8LgiABnYHOkWU76xIE44jlFPG1aP26fq2Pp6gfxqBrTs+HiFnbM44nnjpd/cBjnwlZajQJchVBKsA7ysN5hgB"
+      },
+      {
+        "type": "text",
+        "text": "40 reviews are waiting for a person instead of being counted, and 5 of them are high urgency. By reason, a review can have several, so the counts sum to more than 40: possible injection 17, low confidence 12, unsupported language 8, off topic 3, empty or noise 1, too long 1."
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_01AqZHYnoP524sbJCA9vQRWw",
+        "name": "answer",
+        "input": {
+          "status": "answered",
+          "answer": "40 reviews are waiting for a person instead of being counted, and 5 of them are high urgency. A review can have several reasons, so the counts below add up to more than 40: possible injection 17, low confidence 12, unsupported language 8, off topic 3, empty or noise 1, too long 1."
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 1632,
+        "output": 488,
+        "cache_read": 4533,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00045253000000000003,
+    "latency_ms": 2315
+  }
+}

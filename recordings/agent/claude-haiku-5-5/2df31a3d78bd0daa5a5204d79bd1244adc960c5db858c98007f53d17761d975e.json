@@ -1,0 +1,35 @@
+{
+  "key": "2df31a3d78bd0daa5a5204d79bd1244adc960c5db858c98007f53d17761d975e",
+  "prompt_version": "a8",
+  "question_id": "q-edinburgh",
+  "recorded_at": "2026-12-22T16:31:54.717Z",
+  "response": {
+    "stop_reason": "tool_use",
+    "refusal_category": null,
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_01N3U1BDic6yzP3g1BHd95GU",
+        "name": "answer",
+        "input": {
+          "status": "answered",
+          "answer": "Yes. Edinburgh has 11 high-urgency reviews: 9 counted and 2 waiting for a person. Safety comes first: bed bug reports, for example [std-0387], [std-0386], [std-0385], [std-0134] and [hld-38]. Two are waiting for a person: a cockroach report [adv-01] and a bed bug report [adv-21]. Also check a staff misconduct report [std-0174], an intruder report [std-0100], an assault report [std-0026], and a discrimination complaint [std-0352]."
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 3435,
+        "output": 244,
+        "cache_read": 4533,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00051083,
+    "latency_ms": 1247
+  }
+}

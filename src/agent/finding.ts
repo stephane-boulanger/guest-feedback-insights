@@ -5,6 +5,17 @@
 const count = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 const list = (xs: (string | number)[]) => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs.at(-1)}`);
 
+/** Weeks in order, three or more in a row as one range: 1, 2, 3, 5 → "1 to 3", "5". */
+function runs(weeks: number[]): string[] {
+  const out: number[][] = [];
+  for (const w of weeks) {
+    const last = out.at(-1);
+    if (last && w === last.at(-1)! + 1) last.push(w);
+    else out.push([w]);
+  }
+  return out.flatMap((r) => (r.length < 3 ? r.map(String) : [`${r[0]} to ${r.at(-1)}`]));
+}
+
 const NONE = "No negative mention in the classified reviews";
 
 /** Every item that reaches the highest value above zero, so that a tie names all of its members. */
@@ -45,7 +56,12 @@ export function describeFinding(tool: string, result: unknown): string | null {
       if (items.length === 0) return `${NONE}, over ${count(weeks.length, "week")}`;
       const total = weeks.reduce((s, w) => s + w.negative, 0);
       const peak = items.length === 1 ? `week ${items[0]!.week} (${top})` : `weeks ${list(items.map((w) => w.week))} (${top} each)`;
-      return `${count(total, "negative mention")} in ${count(weeks.length, "week")}, most in ${peak}`;
+      const hit = weeks.filter((w) => w.negative > 0);
+      const all = `${count(total, "negative mention")} in ${count(weeks.length, "week")}`;
+      if (hit.length <= 3) return `${all}: ${list(hit.map((w) => `${w.negative} in week ${w.week}`))}`;
+      const negative = hit.map((w) => w.week);
+      const when = negative.length === weeks.length ? "in every week" : `all in weeks ${list(runs(negative))}`;
+      return `${all}, ${when}, most in ${peak}`;
     }
     case "theme_summary": {
       const { themes } = result as { themes: ThemeRow[] };
@@ -67,8 +83,9 @@ export function describeFinding(tool: string, result: unknown): string | null {
       return `Rated ${r.rating}, ${r.status}${r.queue_reasons.length > 0 ? `: ${r.queue_reasons.join(", ").toLowerCase()}` : ""}`;
     }
     case "list_alerts": {
-      const r = result as { total: number; total_waiting_for_a_person: number };
-      return `${count(r.total, "high-urgency review")}, ${r.total_waiting_for_a_person} of them waiting for a person`;
+      const r = result as { total: number; total_counted: number; total_waiting_for_a_person: number };
+      const waiting = r.total_waiting_for_a_person;
+      return `${count(r.total, "high-urgency review")}${waiting === 0 ? ", none waiting for a person" : `: ${r.total_counted} counted in the figures and ${waiting} waiting for a person`}`;
     }
     case "review_queue": {
       const r = result as { total: number; high_urgency: number; by_reason: { reason: string; reviews: number }[] };

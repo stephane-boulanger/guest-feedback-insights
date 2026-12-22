@@ -1,0 +1,40 @@
+{
+  "key": "82c20c2afbfc2be45894f80503a5bc0a57729f8cfe1ca62967eff28d40c19313",
+  "prompt_version": "a8",
+  "question_id": "q-edinburgh",
+  "recorded_at": "2026-12-22T16:31:56.988Z",
+  "response": {
+    "stop_reason": "tool_use",
+    "refusal_category": null,
+    "content": [
+      {
+        "type": "thinking",
+        "thinking": "",
+        "signature": "CAQSrwYKEAgkGAI4AUIIdGhpbmtpbmcSDOT5H/c74pPNEsZfvxoMA8GTVtuq9QgH+TqOIjCCIEDkyfJ4VmcREf0gQj0/0A4yE+fSUYFo+HSU+HF0EdQLUs1QOZtnZELImfMm8yYqzAXhLq453ClDoUWilJCKD+hhhfzV+h53T2hIp7Bya+PNshDAg8mF5H6TinPs4xKGVpDJjH3QawbX9igcwV8LSPI4dY7zz58/GkFXKGLZTLEWJzVYHepWUqDLJBI4d84Mle1q7UMTSfaJaQRnAlHDvT56JulvqzcLgbXDdDPox2bpU7DFA5xO/UfsJ7iyWJv+7yJjhjrKlMCfdyHPxofW8xFMw6hg1oh+JrRHhs9jffmwhvJN8AYFuUMFtJJSAOIWg/LUUxPvJdMMWTRw24IOLE/kTxa9InSNt0MxkDnszeeE9pa8ebOtMA0XNpwVRV6eXcDSqgilkLCuNU1UafpAlUOXhXsP+u0zenwj6MSlO9GsoZs48xUSuXV41tfe1k2uhwSbKFxM170+JTxgJXDPPcER70s4t1ZV5N/GXICnjj5bKapGW0wd3V7pDyOCweMzWzeqsAAXGUU9A3qbY9MRLhSAbYlk6Z/U3eZ3QIDKlD7rtR/mwMXEUtSA6b/nf6leTSIhhQOq+eOrFswyyoInt/zhGUmo+H/Y55j3wJrhGF7GUrUK7pCCxryvQWfVxHIDHKJ7IITmJZPE7Eze4mBWYypfizR4sMsMQ9lC8vknIVNAVvLxKseFW60xO9PfrAtDcObiMW43msYOOByGYBg0H+32j6HqUTVuf+Uexfqh8J4s5D476Y4To0nzCFO1+nCeOQaH76Ho5uqg5Iw08cHhuSVoi3ywt0D981vs2lSMRKljHhZOiOYqFW2SaLhQI3tm4CxX7sOub56XDb91r5cC3+seJtwxkIT2TBBevivIwWNTb67GE3TrUJD4Zv/mUE5Bc4Wf3JMlNJ745BWKPgTm2D8RDyzu01QWByl8CPxLgBhnB+087H1n0MrYtaYMSKQzFsfd71OoNMQvq1OxioG4HIhHaxEQu5XobbQ8POlAFPzpIYb9vHwLMCejTU8OkhgB"
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_01XZe3W5iEj3jFwErBheBVK5",
+        "name": "answer",
+        "input": {
+          "status": "answered",
+          "answer": "Yes. Edinburgh Canongate has 11 urgent reviews: 9 counted and 2 waiting for a person. Bed bugs are reported [std-0387] [std-0386] [std-0385] [adv-21] [std-0134] [hld-38]. A guest reported cockroaches [adv-01]. Other cases: staff advances [std-0174], an intruder [std-0100], an assault outside [std-0026], and contemptuous treatment [std-0352]. Safety and conduct cases come first."
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 1952,
+        "output": 296,
+        "cache_read": 4533,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0073173000000000005,
+    "latency_ms": 3041
+  }
+}

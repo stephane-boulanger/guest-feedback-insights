@@ -1,0 +1,40 @@
+{
+  "key": "809f137bd2b2e0b9b2923268aa715be9d455614e916301d3e8f7b883b65a9b5b",
+  "prompt_version": "a8",
+  "question_id": "q-noise",
+  "recorded_at": "2026-12-22T15:48:01.803Z",
+  "response": {
+    "stop_reason": "tool_use",
+    "refusal_category": null,
+    "content": [
+      {
+        "type": "thinking",
+        "thinking": "",
+        "signature": "CAQS5woKEAgkGAI4AUIIdGhpbmtpbmcSDNsJTawymvSQ3NK06hoMrPGFIZWDRGjud6cGIjDvzqUkHTHZa0AITfuvEnD3Sntmq7Ad/7foryN/qzUp/QaeP6ie8D7dojBKpxhhKs4qhApHQicgTx47a2uU3QcGMYW0XNL0dpYDxKRu+Ta9xRdAlWmH4uIpOw8H07GTiIG1wsufh2LkxvW7xJwQf0mnaQBq10KJYugqX14ZP/F+PW+ak/ZByv+UpBDeq3lL2mxo+FInImibxkhJb2ADE0kfa/C5tecj6Z8pePpB+eGoFNTQqxghXUPZDvYB9RyXYjRH6Tfs254Dma8lHjXnR0i/nd32fbBdEh+ahAiMjl+n2jhj6yJDLoBMjYl9o7C4RKSGUNtgFkiyGR5vFuaEYhhbp4v2P5pfTIxRlrrG2hDfovHqOLCNVA6KywwrP5SqhbQ+zi/wJwk+FfeTGwKHvCTTro0c2EZWl/8Trobw7sLLt4YAu5BJ6Z5/RUWzxg5adEzTYe7QsEoMupR9MCWtwhauxcbwhbNHfa4nJZ5LBBRMRdr5895RXWjIoPlgcJWu6pMfViZDXsdfp0frjBRXxxn9oaQa0wNKy/OrE27mUTUzCGFz7cVPA8m9BVKdim9yKLKiATiaMkIIaQvFg/5Z72qEFaMVJYJzB9D54IlVXCWHqfZS6YFQxdqkXL+lsBKqnS1V0c6RzRUK12IqKxjNi0jlNSAlZL/2f5amhTBeXzfx4MXZJnV7BdWazl9Sl8SiFdn7VqJxU47bbpO/XIDciH3ocnZ/rwP+a5NmstbiUrDhSu0XROgjEU4gGhn3XhGsuvwfTViWoWNn2bY32L3loxOpLIJG1SDEkQe9GvRyXzHnhtgJTVO/ahBRyvGAgznxh98hBBJApjZCvF5Ciya0fkbXZS5QTknvMw9Dd9g6HhT1r2dKfRApxGcxLKYq6nD38MJ+aH5U+maL7LJ+3WZImx780K5TZkAAJrfSxmh73Xw4DuW2yEYrehCJGz9lKyXXQoOnhKCmOFdFohONQxn85k3r3gy8tTRtOV0BOvi4d+qK6+BHsKaD48OH4PnHLWQycKXXCW1QICtOXOLnl47ByCDG5MFfdgtKeaUk0nTnfIP8UCiElmKZuUqGah5AaoQejrB/DHJzeqwfST/CyKoNeUV+xXqFnva5qoKrtbPKrS33yj46uH0HYNefT3QRWvhf7GqxXtbvCPfleVD+FdAPJbzJ36vRC4Tg1Ud5ZPQHDDZTgBqqnAei3vNlEr7imT5MU5Sf0OOLE5QTqLWV3N1UdB1Gb5YqG6IeMLPM8/DSVv0LSruTPr8SZGoUpoToWzIUFYvqj5uTE3Vzg0k867aZ7ReeMPjQFAM464iwR9oM64xOdgHjWj+mcaVIypIvsz75QPhwzsRTdV2MC9CzMgh0mo+D6B5XI3W3hF8VJ7EvSLSaaJ2KfaqkBCA4OvWAMd0MscGjKFAh/UGd0PD/sBVGGo0coMW8OCejzWGptJbxs54sGloREzU9vO9IwawXXy2zhDlEgJxKU7jtYgGtEY8LF/M6vqeZV1p92hJWVOKbv43EhljR2uWprEFqs0qp858M8PGLL/Mzdj2Bxkr77sQS+QxbI30mtB0TqfLKd3oxWBfW0sBT7PkKOOpGVUF5hJ3qq16PbgWW9v9k+vGXCOYRRmZjtD87MZzTtYwP2YlGVlJT70csM3ecC8JLd48wgnCA5o1wePrGqJXEpBLD14pSxcQ03zq15bNCQaHpcI0x2cVb8UUB6gMHkQIKnDlYhnTaRd+/KaY7gvZtPuSp7AZWCbAuYWNSgF6uCPDxgP3fTIpO44xDXzKkvl8YAQ=="
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_01ApaPmy4LWNqJWzyaQngtAP",
+        "name": "answer",
+        "input": {
+          "status": "answered",
+          "answer": "Over weeks 1 to 12, Room comfort (the whole theme, including noise, beds and size) drew 3 negative of 18 mentions at Corvane Berlin Mitte, and 10 negative of 18 at Corvane Lyon Presqu'île. Berlin guest: \"thin walls, a lumpy pillow and traffic noise until 3 a.m.\" [std-0087]. Lyon guest: \"The mattress sagged like a hammock\" [std-0408]."
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 4109,
+        "output": 527,
+        "cache_read": 4533,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0007197300000000001,
+    "latency_ms": 2551
+  }
+}

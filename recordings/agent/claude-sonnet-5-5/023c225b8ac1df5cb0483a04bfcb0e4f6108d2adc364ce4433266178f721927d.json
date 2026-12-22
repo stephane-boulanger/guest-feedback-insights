@@ -1,0 +1,35 @@
+{
+  "key": "023c225b8ac1df5cb0483a04bfcb0e4f6108d2adc364ce4433266178f721927d",
+  "prompt_version": "a8",
+  "question_id": "q-revenue",
+  "recorded_at": "2026-12-22T15:48:19.149Z",
+  "response": {
+    "stop_reason": "tool_use",
+    "refusal_category": null,
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_01EPaJrvGpYHQTFyPqr8Z8gi",
+        "name": "answer",
+        "input": {
+          "status": "cannot_answer",
+          "answer": "I can't answer that: revenue isn't in the review data. The reviews cover what guests say about themes such as cleanliness, staff, food or value & billing, for each hotel and week."
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 95,
+        "output": 129,
+        "cache_read": 4533,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0019333,
+    "latency_ms": 1567
+  }
+}
