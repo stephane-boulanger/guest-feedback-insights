@@ -1,0 +1,68 @@
+// One line per tool call for the Ask view: what the tool found, computed from its result, never written by the model.
+
+const count = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+const list = (xs: (string | number)[]) => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs.at(-1)}`);
+
+/** Every item that reaches the highest value above zero, so that a tie names all of its members. */
+function leaders<T>(items: T[], value: (x: T) => number | null) {
+  const top = Math.max(0, ...items.map((x) => value(x) ?? 0));
+  return { top, items: top > 0 ? items.filter((x) => value(x) === top) : [] };
+}
+
+interface HotelRow {
+  hotel: string;
+  mentions: number;
+  negative: number;
+  negative_share_pct: number | null;
+}
+interface WeekRow {
+  week: number;
+  negative: number;
+}
+interface ThemeRow {
+  label: string;
+  mentions: number;
+  negative: number;
+}
+
+/** Returns null for a tool it does not know, so that a new tool shows its raw result rather than a wrong sentence. */
+export function describeFinding(tool: string, result: unknown): string | null {
+  switch (tool) {
+    case "compare_hotels": {
+      const { top, items } = leaders((result as { hotels: HotelRow[] }).hotels, (h) => h.negative_share_pct);
+      if (items.length === 0) return "No negative mention at any hotel";
+      const detail = items.length === 1 ? `, ${items[0]!.negative} of ${count(items[0]!.mentions, "mention")}` : "";
+      return `Highest share of negative mentions: ${list(items.map((h) => h.hotel))} (${top}%${detail})`;
+    }
+    case "theme_by_week": {
+      const { weeks } = result as { weeks: WeekRow[] };
+      const { top, items } = leaders(weeks, (w) => w.negative);
+      if (items.length === 0) return `No negative mention in ${count(weeks.length, "week")}`;
+      const total = weeks.reduce((s, w) => s + w.negative, 0);
+      const peak = items.length === 1 ? `week ${items[0]!.week} (${top})` : `weeks ${list(items.map((w) => w.week))} (${top} each)`;
+      return `${count(total, "negative mention")} in ${count(weeks.length, "week")}, most in ${peak}`;
+    }
+    case "theme_summary": {
+      const { top, items } = leaders((result as { themes: ThemeRow[] }).themes, (t) => t.negative);
+      if (items.length === 0) return "No negative mention";
+      return `Most negative mentions: ${list(items.map((t) => t.label))} (${top}${items.length === 1 ? ` of ${items[0]!.mentions}` : " each"})`;
+    }
+    case "find_quotes": {
+      const r = result as { total_matches: number; quotes: unknown[] };
+      return `${count(r.total_matches, "matching mention")}, ${count(r.quotes.length, "quote")} returned`;
+    }
+    case "get_review": {
+      const r = result as { rating: number; status: string; queue_reasons: string[] };
+      return `Rated ${r.rating}, ${r.status}${r.queue_reasons.length > 0 ? `: ${r.queue_reasons.join(", ").toLowerCase()}` : ""}`;
+    }
+    case "list_alerts":
+      return count((result as { total: number }).total, "high-urgency review");
+    case "review_queue": {
+      const r = result as { total: number; by_reason: { reason: string; reviews: number }[] };
+      const { top, items } = leaders(r.by_reason, (x) => x.reviews);
+      return `${count(r.total, "review")} waiting for a person${items.length > 0 ? `, most often for: ${list(items.map((x) => x.reason.toLowerCase()))} (${top}${items.length > 1 ? " each" : ""})` : ""}`;
+    }
+    default:
+      return null;
+  }
+}

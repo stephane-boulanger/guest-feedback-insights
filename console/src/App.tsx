@@ -35,6 +35,8 @@ const TABS = [
 ] as const;
 type TabId = (typeof TABS)[number]["id"];
 
+const REPO_URL = "https://github.com/stephane-boulanger/guest-feedback-insights";
+
 const PERIODS = [
   { id: "all", label: "All 12 weeks", weeks: 12 },
   { id: "8", label: "Last 8 weeks", weeks: 8 },
@@ -86,7 +88,12 @@ export function App() {
             <p className="tagline">Multilingual guest reviews: masked, classified, checked</p>
           </div>
         </div>
-        <ThemeSelect />
+        <div className="top-actions">
+          <a className="source-link" href={REPO_URL}>
+            Source on GitHub
+          </a>
+          <ThemeSelect />
+        </div>
       </header>
       <main id="main" tabIndex={-1}>
         {load.state === "loading" && (
@@ -171,7 +178,11 @@ function Console({ data }: { data: Insights }) {
   const alertList = alerts(scoped);
   const queue = reviewQueue(scoped);
 
+  // Set by the welcome card, so the first run plays once on arrival; opening the tab itself never starts a replay.
+  const [askReplay, setAskReplay] = useState(false);
+  const clearAskReplay = useCallback(() => setAskReplay(false), []);
   const select = (id: TabId) => {
+    setAskReplay(false);
     setTab(id);
     history.replaceState(null, "", `#${id}`);
   };
@@ -184,6 +195,11 @@ function Console({ data }: { data: Insights }) {
     setTraceId(id);
     setTraceFocus(true);
     select("pipeline");
+  };
+
+  const watchAgent = () => {
+    select("ask");
+    setAskReplay(true);
   };
 
   return (
@@ -227,13 +243,14 @@ function Console({ data }: { data: Insights }) {
       <Tabs tab={tab} onSelect={select} counts={{ alerts: alertList.length, queue: queue.length }} />
 
       <div className="panel" role="tabpanel" id={`panel-${tab}`} aria-labelledby={`tab-${tab}`} key={`${tab}-${hotel}-${period}`}>
+        {tab === "overview" && <Welcome data={data} onReplay={watchAgent} onSelect={select} />}
         {tab === "overview" && (
           <Overview k={k} kBefore={kBefore} span={span} scoped={scoped} filter={filter} weekName={weekName} alertList={alertList} hotelName={hotelName} onOpen={setOpenReview} onAll={() => select("alerts")} />
         )}
         {tab === "pipeline" && (
           <Pipeline data={data} scoped={scoped} traceId={traceId} focusTrace={traceFocus} onTraceFocused={clearTraceFocus} onTrace={setTraceId} labelOf={labelOf} hotelName={hotelName} alerts={alertList.length} />
         )}
-        {tab === "ask" && <Ask data={data} onOpen={setOpenReview} />}
+        {tab === "ask" && <Ask data={data} autoPlay={askReplay} onAutoPlayed={clearAskReplay} onOpen={setOpenReview} />}
         {tab === "themes" && <Themes data={data} scoped={scoped} filter={filter} labelOf={labelOf} weekName={weekName} hotelName={hotelName} onOpen={setOpenReview} />}
         {tab === "alerts" && <AlertList list={alertList} hotelName={hotelName} labelOf={labelOf} onOpen={setOpenReview} />}
         {tab === "queue" && <Queue scoped={scoped} queue={queue} hotelName={hotelName} onOpen={setOpenReview} />}
@@ -312,6 +329,39 @@ function deltaNote(now: number | null, before: number | null | undefined, span: 
   const pts = Math.round((now - before) * 100);
   const window = span === 1 ? "the week before" : `the ${span} weeks before`;
   return pts === 0 ? `Unchanged vs ${window}` : `${pts > 0 ? "▲ +" : "▼ −"}${Math.abs(pts)} pts vs ${window}`;
+}
+
+/** What a first-time visitor is looking at, and the three views worth opening. */
+function Welcome({ data, onReplay, onSelect }: { data: Insights; onReplay: () => void; onSelect: (t: TabId) => void }) {
+  const languages = new Set(data.reviews.map((r) => r.language).filter(Boolean)).size;
+  const reader = data.source.kind === "llm" ? "Claude reads them, code checks every output" : "A keyword baseline reads them, code checks every output";
+  return (
+    <section className="welcome" aria-labelledby="welcome-title">
+      <div>
+        <h2 id="welcome-title">
+          <span>
+            {data.reviews.length} hotel reviews in {languages} languages.
+          </span>{" "}
+          <span>{reader}.</span>
+        </h2>
+        <p>
+          Personal data is masked before the model sees a review, every quote must exist in the text, and anything doubtful
+          waits for a person.
+        </p>
+      </div>
+      <div className="welcome-actions">
+        <button type="button" className="primary" onClick={onReplay}>
+          <span aria-hidden="true">▶ </span>Watch the agent investigate
+        </button>
+        <button type="button" className="secondary" onClick={() => onSelect("pipeline")}>
+          Trace one review
+        </button>
+        <button type="button" className="secondary" onClick={() => onSelect("evals")}>
+          See how it is measured
+        </button>
+      </div>
+    </section>
+  );
 }
 
 function Overview(props: {

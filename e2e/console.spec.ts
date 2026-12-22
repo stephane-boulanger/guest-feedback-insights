@@ -396,6 +396,32 @@ test("the ask view replays each question's tool calls, a checked answer and its 
   expect(errors).toEqual([]);
 });
 
+test("the welcome card opens the ask view and replays the first run step by step", async ({ page }) => {
+  await open(page);
+  await page.getByRole("button", { name: "Watch the agent investigate" }).click();
+  await expect(page).toHaveURL(/#ask$/);
+  const steps = page.getByRole("list", { name: "Steps for this question" });
+  await expect(page.getByText(/^Step 1 of \d+$/)).toBeVisible();
+  await expect(steps.locator("> li")).toHaveCount(1);
+  // The replay can be cut short, and then every step is on the page.
+  await page.getByRole("button", { name: "Show every step" }).click();
+  await expect(steps).toContainText("Answer");
+  await expect(page.getByRole("button", { name: "Replay step by step" })).toBeFocused();
+  // It also runs to the end on its own.
+  await page.getByRole("button", { name: "Replay step by step" }).click();
+  await expect(steps.locator("> li")).toHaveCount(1);
+  await expect(page.getByRole("button", { name: "Replay step by step" })).toBeVisible({ timeout: 15_000 });
+  await expect(steps).toContainText("Every eval check for this question passes");
+});
+
+test("with reduced motion the welcome card opens the full run at once", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await open(page);
+  await page.getByRole("button", { name: "Watch the agent investigate" }).click();
+  await expect(page.getByRole("button", { name: "Replay step by step" })).toBeVisible();
+  await expect(page.getByRole("list", { name: "Steps for this question" })).toContainText("Answer");
+});
+
 test("the ask view says when its data fails to load and recovers", async ({ page }) => {
   let fail = true;
   await page.route("**/data/agent.json", (route) => (fail ? route.fulfill({ status: 503, body: "" }) : route.continue()));

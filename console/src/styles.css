@@ -1717,3 +1717,111 @@ mark.evidence.positive {
 .pill.plain::before {
   display: none;
 }
+
+/* Welcome card, buttons and the Ask replay */
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.source-link {
+  font-size: 13px;
+  color: var(--accent);
+  text-underline-offset: 2px;
+}
+
+.primary,
+.secondary {
+  min-height: 40px;
+  padding: 8px 16px;
+  border: 1px solid var(--axis);
+  border-radius: 8px;
+  background: var(--surface);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.primary {
+  border-color: transparent;
+  background: var(--accent);
+  color: var(--surface);
+}
+
+.secondary:hover {
+  border-color: var(--ink-2);
+}
+
+.primary:hover {
+  background: color-mix(in srgb, var(--accent) 86%, var(--ink));
+}
+
+.welcome {
+  display: grid;
+  gap: 20px;
+  padding: 8px 0 12px;
+}
+
+.welcome h2 {
+  font-size: clamp(24px, 3.4vw, 38px);
+  font-weight: 650;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.welcome h2 span {
+  display: block;
+}
+
+.finding {
+  margin: 4px 0 6px;
+  font-weight: 600;
+}
+
+.welcome p {
+  max-width: 62ch;
+  margin-top: 12px;
+  font-size: 16px;
+  color: var(--ink-2);
+}
+
+.welcome-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.replay {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin: 0 0 20px;
+}
+
+/* A replayed step arrives on its own beat, so the staggered entrance of a full trace does not apply. */
+.ask-trace.playing > li {
+  animation-delay: 0ms;
+  scroll-margin-block: 24px;
+}
+
+.ask-trace.playing > li:last-child .trace-n {
+  background: var(--accent);
+  color: var(--surface);
+}
+
+@media (max-width: 560px) {
+  .top-actions {
+    gap: 12px;
+  }
+  /* Hidden from view only: it still names the select. */
+  .theme-select span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}

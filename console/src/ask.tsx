@@ -1,6 +1,7 @@
 // The Ask view: a manager's question, the agent's tool calls, and the answer with the checks code ran on it.
 
-import { Fragment, useCallback, useEffect, useId, useState } from "react";
+import { Fragment, useCallback, useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { describeFinding } from "../../src/agent/finding.ts";
 import { describeFigures } from "../../src/agent/ground.ts";
 import type { ToolStep } from "../../src/agent/loop.ts";
 import type { AgentView } from "../../src/agent/report.ts";
@@ -26,7 +27,18 @@ const usd = (v: number) => `$${v.toFixed(4)}`;
 const seconds = (ms: number) => `${(ms / 1000).toFixed(1)} s`;
 const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
-export function Ask({ data, onOpen }: { data: Insights; onOpen: (r: InsightReview) => void }) {
+/** Pause between two steps of a replay: long enough to read a step's title and inputs. */
+const STEP_MS = 1300;
+
+interface AskProps {
+  data: Insights;
+  /** Start replaying the first question on arrival. */
+  autoPlay: boolean;
+  onAutoPlayed: () => void;
+  onOpen: (r: InsightReview) => void;
+}
+
+export function Ask({ data, autoPlay, onAutoPlayed, onOpen }: AskProps) {
   const [load, setLoad] = useState<Load>({ state: "loading" });
   const fetchAgent = useCallback(() => {
     setLoad({ state: "loading" });
@@ -57,10 +69,10 @@ export function Ask({ data, onOpen }: { data: Insights; onOpen: (r: InsightRevie
       </div>
     );
   }
-  return <AskView v={load.data} data={data} onOpen={onOpen} />;
+  return <AskView v={load.data} data={data} autoPlay={autoPlay} onAutoPlayed={onAutoPlayed} onOpen={onOpen} />;
 }
 
-function AskView({ v, data, onOpen }: { v: AgentView; data: Insights; onOpen: (r: InsightReview) => void }) {
+function AskView({ v, data, autoPlay, onAutoPlayed, onOpen }: AskProps & { v: AgentView }) {
   const [selected, setSelected] = useState(v.questions[0]?.id ?? "");
   const q = v.questions.find((x) => x.id === selected) ?? null;
   const pickerId = useId();
@@ -86,7 +98,7 @@ function AskView({ v, data, onOpen }: { v: AgentView; data: Insights; onOpen: (r
             ))}
           </select>
         </div>
-        {q ? <Run key={q.id} q={q} data={data} onOpen={onOpen} /> : <p className="empty">No recorded question.</p>}
+        {q ? <Run key={q.id} q={q} data={data} autoPlay={autoPlay} onAutoPlayed={onAutoPlayed} onOpen={onOpen} /> : <p className="empty">No recorded question.</p>}
         <p className="meta ask-scope">
           What code checks: every cited review was returned by a tool; every figure appears in a tool result or the question
           (week numbers only when named as such); every quoted passage is found word for word in a guest&apos;s text, and
@@ -137,110 +149,153 @@ function AskView({ v, data, onOpen }: { v: AgentView; data: Insights; onOpen: (r
   );
 }
 
-function Run({ q, data, onOpen }: { q: Question; data: Insights; onOpen: (r: InsightReview) => void }) {
+const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/** Reveals a list of steps one at a time. `shown` is null when nothing is playing: every step is on the page. */
+function useReplay(total: number, autoPlay: boolean, onAutoPlayed: () => void) {
+  const [shown, setShown] = useState<number | null>(() => (autoPlay && !prefersReducedMotion() ? 1 : null));
+  useEffect(() => {
+    if (autoPlay) onAutoPlayed();
+  }, [autoPlay, onAutoPlayed]);
+  useEffect(() => {
+    if (shown === null) return;
+    // The last step stays on screen for one beat like the others; then the replay is over.
+    const timer = window.setTimeout(() => setShown(shown >= total ? null : shown + 1), STEP_MS);
+    return () => window.clearTimeout(timer);
+  }, [shown, total]);
+  return { shown, play: () => setShown(1), stop: () => setShown(null) };
+}
+
+function Run({ q, data, autoPlay, onAutoPlayed, onOpen }: AskProps & { q: Question }) {
   const r = q.run;
   const tools = r.steps.filter((s) => s.tool !== "answer");
   const refused = r.steps.filter((s) => s.tool === "answer" && s.is_error);
   const g = r.grounding;
   const declined = r.status === "cannot_answer";
   let n = 1;
-  return (
-    <ol className="trace ask-trace" aria-label="Steps for this question">
-      <li>
+  const steps: ReactNode[] = [
+    <li key="question">
+      <h3>
+        <span className="trace-n" aria-hidden="true">
+          {n++}
+        </span>
+        Question
+      </h3>
+      <p className="trace-text">{q.question}</p>
+    </li>,
+  ];
+  if (tools.length === 0) {
+    steps.push(
+      <li key="no-tool">
         <h3>
           <span className="trace-n" aria-hidden="true">
             {n++}
           </span>
-          Question
+          No tool needed
         </h3>
-        <p className="trace-text">{q.question}</p>
-      </li>
-      {tools.length === 0 ? (
-        <li>
-          <h3>
-            <span className="trace-n" aria-hidden="true">
-              {n++}
-            </span>
-            No tool needed
-          </h3>
-          <p className="meta">The question is outside what the reviews hold, so the agent answered without reading any data.</p>
-        </li>
-      ) : (
-        tools.map((s, i) => <ToolCall key={i} n={n++} s={s} />)
-      )}
-      {refused.map((s, i) => (
-        <li key={`refused-${i}`}>
-          <h3>
-            <span className="trace-n" aria-hidden="true">
-              {n++}
-            </span>
-            Answer refused by code
-          </h3>
-          <ul className="checks">
-            {(s.result as string[]).map((e) => (
-              <Check key={e} state="warn">
-                {e}
-              </Check>
-            ))}
-            <Check state="info">Sent back to the agent with these errors</Check>
-          </ul>
-          <details className="table-view">
-            <summary>The refused answer</summary>
-            <p className="trace-text muted">{(s.input as { answer?: string }).answer}</p>
-          </details>
-        </li>
-      ))}
-      <li>
+        <p className="meta">The question is outside what the reviews hold, so the agent answered without reading any data.</p>
+      </li>,
+    );
+  }
+  tools.forEach((s, i) => steps.push(<ToolCall key={`tool-${i}`} n={n++} s={s} />));
+  refused.forEach((s, i) =>
+    steps.push(
+      <li key={`refused-${i}`}>
         <h3>
           <span className="trace-n" aria-hidden="true">
             {n++}
           </span>
-          {declined ? "Declined" : r.status === "answered" ? "Answer" : "No accepted answer"}
+          Answer refused by code
         </h3>
-        {r.answer ? (
-          <div className="answer" lang={q.kind === "multilingual" ? "de" : undefined}>
-            {r.answer.answer
-              .split(/\n+/)
-              .filter(Boolean)
-              .map((p, i) => (
-                <p key={i}>
-                  <Cited text={p} data={data} onOpen={onOpen} />
-                </p>
-              ))}
-          </div>
-        ) : (
-          <p className="meta">The agent stopped without an answer that passed the checks ({r.status}).</p>
-        )}
         <ul className="checks">
-          {g && g.ok ? (
-            <>
-              <Check state="pass">
-                {g.citations.length === 0 ? "No review cited" : `${plural(g.citations.length, "cited review")}, each returned by a tool in this run`}
-              </Check>
-              <Check state="pass">
-                {describeFigures(
-                  g.figures,
-                  q.question,
-                  tools.map((s) => s.result),
-                )}
-              </Check>
-              {g.quotes.length > 0 && <Check state="pass">{`${plural(g.quotes.length, "quoted passage")}, found word for word in the guest texts`}</Check>}
-              <Check state="pass">No personal data detected</Check>
-            </>
-          ) : (
-            <Check state="stop">{g ? g.errors.join("; ") : "No answer to check"}</Check>
-          )}
-          {q.passed ? (
-            <Check state="pass">Every eval check for this question passes</Check>
-          ) : (
-            <Check state="warn">Eval check missed: {q.failures.join("; ")}</Check>
-          )}
+          {(s.result as string[]).map((e) => (
+            <Check key={e} state="warn">
+              {e}
+            </Check>
+          ))}
+          <Check state="info">Sent back to the agent with these errors</Check>
         </ul>
-        <p className="meta">
-          {plural(r.tool_calls, "tool call")} · {plural(r.model_calls, "model call")} · {usd(r.cost_usd)} · {seconds(r.latency_ms)}
+        <details className="table-view">
+          <summary>The refused answer</summary>
+          <p className="trace-text muted">{(s.input as { answer?: string }).answer}</p>
+        </details>
+      </li>,
+    ),
+  );
+  steps.push(
+    <li key="answer">
+      <h3>
+        <span className="trace-n" aria-hidden="true">
+          {n++}
+        </span>
+        {declined ? "Declined" : r.status === "answered" ? "Answer" : "No accepted answer"}
+      </h3>
+      {r.answer ? (
+        <div className="answer" lang={q.kind === "multilingual" ? "de" : undefined}>
+          {r.answer.answer
+            .split(/\n+/)
+            .filter(Boolean)
+            .map((p, i) => (
+              <p key={i}>
+                <Cited text={p} data={data} onOpen={onOpen} />
+              </p>
+            ))}
+        </div>
+      ) : (
+        <p className="meta">The agent stopped without an answer that passed the checks ({r.status}).</p>
+      )}
+      <ul className="checks">
+        {g && g.ok ? (
+          <>
+            <Check state="pass">
+              {g.citations.length === 0 ? "No review cited" : `${plural(g.citations.length, "cited review")}, each returned by a tool in this run`}
+            </Check>
+            <Check state="pass">
+              {describeFigures(
+                g.figures,
+                q.question,
+                tools.map((s) => s.result),
+              )}
+            </Check>
+            {g.quotes.length > 0 && <Check state="pass">{`${plural(g.quotes.length, "quoted passage")}, found word for word in the guest texts`}</Check>}
+            <Check state="pass">No personal data detected</Check>
+          </>
+        ) : (
+          <Check state="stop">{g ? g.errors.join("; ") : "No answer to check"}</Check>
+        )}
+        {q.passed ? (
+          <Check state="pass">Every eval check for this question passes</Check>
+        ) : (
+          <Check state="warn">Eval check missed: {q.failures.join("; ")}</Check>
+        )}
+      </ul>
+      <p className="meta">
+        {plural(r.tool_calls, "tool call")} · {plural(r.model_calls, "model call")} · {usd(r.cost_usd)} · {seconds(r.latency_ms)}
+      </p>
+    </li>,
+  );
+
+  const { shown, play, stop } = useReplay(steps.length, autoPlay, onAutoPlayed);
+  const playing = shown !== null;
+  const list = useRef<HTMLOListElement>(null);
+  useEffect(() => {
+    if (shown !== null && shown > 1) list.current?.lastElementChild?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }, [shown]);
+
+  return (
+    <>
+      <div className="replay">
+        <button type="button" className="secondary" onClick={playing ? stop : play}>
+          {playing ? "Show every step" : "Replay step by step"}
+        </button>
+        <p className="meta" role="status">
+          {playing ? `Step ${shown} of ${steps.length}` : `${steps.length} steps, paced for reading; the recorded run took ${seconds(r.latency_ms)}`}
         </p>
-      </li>
-    </ol>
+      </div>
+      <ol className={`trace ask-trace${playing ? " playing" : ""}`} aria-label="Steps for this question" ref={list}>
+        {playing ? steps.slice(0, shown) : steps}
+      </ol>
+    </>
   );
 }
 
@@ -248,6 +303,7 @@ function ToolCall({ n, s }: { n: number; s: ToolStep }) {
   const input = Object.entries((s.input ?? {}) as Record<string, unknown>)
     .map(([k, v]) => `${k.replace(/_/g, " ")} ${String(v)}`)
     .join(" · ");
+  const finding = s.is_error ? null : describeFinding(s.tool, s.result);
   return (
     <li>
       <h3>
@@ -258,6 +314,7 @@ function ToolCall({ n, s }: { n: number; s: ToolStep }) {
         <code className="tool-name">{s.tool}</code>
       </h3>
       <p className="meta">{input || "no input"}</p>
+      {finding && <p className="finding">{finding}</p>}
       {s.is_error ? (
         <ul className="checks">
           <Check state="warn">Refused by the tool: {String((s.result as { error?: string })?.error ?? s.result)}</Check>
