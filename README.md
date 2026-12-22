@@ -16,12 +16,13 @@ reviews are invented.
 <a href="https://stephane-boulanger.github.io/guest-feedback-insights/">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/media/demo-dark.gif">
-    <img src="docs/media/demo-light.gif" alt="The agent investigates a Wi-Fi problem: it compares hotels, finds the weeks, reads the quotes and answers. A quote is then embellished, and the evidence check refuses the answer" width="100%">
+    <img src="docs/media/demo-light.gif" alt="The agent investigates a Wi-Fi problem: it compares hotels, finds the weeks, reads the quotes and answers. A thread ties a figure, then a quote, to the tool result that holds it. A figure is then changed: its thread breaks, and the evidence check refuses the answer" width="100%">
   </picture>
 </a>
 
-*A manager asks what went wrong with the Wi-Fi. The agent finds the hotel, the weeks and the quotes. In the demo, change
-a figure, a quote or a hotel name in the answer, and see what the check refuses and what it misses.*
+*A manager asks what went wrong with the Wi-Fi. The agent finds the hotel, the weeks and the quotes. In the demo, choose a
+figure or a quote to see where code found it; then change one, or the hotel's name, and see what the check refuses and
+what it misses.*
 
 ## What it demonstrates
 

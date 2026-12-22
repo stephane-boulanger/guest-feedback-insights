@@ -22,7 +22,7 @@ const browser = await chromium.launch();
 
 async function record(colorScheme: "light" | "dark") {
   const dir = mkdtempSync(join(tmpdir(), "gfi-demo-"));
-  const page = await browser.newPage({ viewport: { width: 1120, height: 680 }, deviceScaleFactor: 1.5, colorScheme });
+  const page = await browser.newPage({ viewport: { width: 1250, height: 850 }, deviceScaleFactor: 1.5, colorScheme });
   const frames: { file: string; seconds: number }[] = [];
   const shoot = async (seconds: number) => {
     const file = join(dir, `${frames.length}.png`);
@@ -30,30 +30,34 @@ async function record(colorScheme: "light" | "dark") {
     frames.push({ file, seconds });
   };
   await page.goto(`http://localhost:${PORT}/`);
-  await page.getByRole("button", { name: "Watch the agent investigate" }).waitFor();
-  await page.waitForTimeout(500);
-  await page.evaluate(() => window.scrollTo(0, 0));
-  await shoot(2);
-  await page.getByRole("button", { name: "Watch the agent investigate" }).click();
-  const status = page.locator(".replay").getByRole("status");
+  const thread = page.locator(".threads .held");
+  await thread.first().waitFor();
+  // The thread draws itself for half a second.
+  await page.waitForTimeout(700);
+  await shoot(2.5);
+  // The recorded run, one tool call after the other, then the answer.
+  await page.getByRole("button", { name: "Replay step by step" }).click();
+  await page.mouse.move(0, 0);
+  const status = page.locator(".slips-head").getByRole("status");
   const stepCount = Number(/of (\d+)/.exec((await status.textContent()) ?? "")![1]);
-  // The steps and the answer fit one screen from here, so the frames do not scroll.
-  const pin = (selector: string) =>
-    page.locator(selector).evaluate((el) => window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 14, behavior: "instant" }));
-  for (let n = 1; n <= stepCount; n++) {
+  for (let n = 1; n < stepCount; n++) {
     await status.filter({ hasText: `Step ${n} of ${stepCount}` }).waitFor();
     // Lets the step's entrance finish before the capture.
     await page.waitForTimeout(600);
-    await pin(".replay");
-    await shoot(n === stepCount ? 3 : 1.4);
+    await shoot(n === 1 ? 0.8 : 1.4);
   }
-  // The same panel before and after one click: accepted, then refused.
-  await page.locator(".gate").waitFor();
-  await pin(".gate");
-  await shoot(2);
-  await page.getByRole("button", { name: "Embellish a quote" }).click();
+  await page.getByRole("button", { name: "Replay step by step" }).waitFor();
+  await page.waitForTimeout(700);
+  await shoot(2.5);
+  // One quote, back to the guest's words; then one changed figure, and its thread breaks.
+  await page.locator(".answer .mark.quote").first().click();
   await page.mouse.move(0, 0);
-  await page.waitForTimeout(300);
+  await page.waitForTimeout(700);
+  await shoot(2.5);
+  await page.getByRole("button", { name: "Change a figure" }).click();
+  await page.mouse.move(0, 0);
+  await page.locator(".threads .hang").waitFor();
+  await page.waitForTimeout(800);
   await shoot(4);
   await page.close();
   const listFile = join(dir, "frames.txt");

@@ -1,4 +1,4 @@
-// One line per tool call for the Ask view: what the tool found, computed from its result, never written by the model.
+// One line per tool call for the Agent view: what the tool found, computed from its result, never written by the model.
 // The theme tools count classified reviews only, so "none found" names that scope: a queued review may still hold one.
 
 const count = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;

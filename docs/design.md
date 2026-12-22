@@ -29,8 +29,9 @@ cover the same ground ([source](presentation.html)).
   e-mail, a phone, card or IBAN number or a booking reference.
 - **Routes what a model should not decide alone** to a review queue: possible injection, unexpected language, off-topic,
   low confidence, refusal, invalid output, text over 8,000 characters.
-- **Shows it**: a console with trends per theme and hotel, high-urgency alerts, the queue, a step-by-step trace of any
-  review and a sandbox that masks and routes your own text in the browser; a weekly e-mail digest; Ask and Evals views.
+- **Shows it** in two areas. The demo: the agent's answers tied to their evidence, a step-by-step trace of any review with
+  a sandbox that masks and routes your own text in the browser, and the evals. The hotel console: trends per theme and
+  hotel, high-urgency alerts, the queue and a weekly e-mail digest.
 - **Answers questions about the reviews**: an agent with seven read-only tools investigates a question ("Which hotel
   had a Wi-Fi problem, which weeks, what did guests say?") and answers with figures and cited reviews, after
   deterministic evidence checks (not claim verification). 11 of 12 eval questions pass their written checks, an
@@ -184,12 +185,18 @@ Haiku's miss: asked which theme guests complain about most, it led with Room com
 Two accepted answers are looser than their checks. The Edinburgh answer dates the three counted bed-bug reviews "weeks
 10–11": all three are from week 11, and the week-10 report is the one waiting for a person. The room-comfort answer
 reads the overall gap (Lyon 10 complaints, Berlin 3) as a gap in noise, which its two quotes alone do not show.
-The console's Ask view replays each question step by step, with its tool calls, the answer and the checks. Under the answer,
-"Try to fool the check" runs the same evidence check, and the question's own eval check, on any text the visitor writes
-([`console/src/gate.tsx`](../console/src/gate.tsx)). One ready-made change, naming another hotel, passes the evidence check on
-purpose: it shows what that check does not prove.
+The site opens on the Agent view: a recorded question, its answer, and what each tool returned. Choose a figure, a quote or a
+citation of the answer, and a thread leads to every place in the tool results where it was
+found ([`src/agent/locate.ts`](../src/agent/locate.ts)). The places are for display only: the verdict comes from the check itself,
+and a test compares the two on every recorded answer and its falsifications. A figure is often in several places; the screen
+says so, because the check needs one and does not know which one the sentence means.
 
-![The Wi-Fi question in the console's Ask view: three tool calls, then an answer whose citations, figures and quotes code has checked](media/ask.png)
+Under the answer, "Try to fool the check" runs the same evidence check, and the question's own eval check, on a ready-made
+change or on any text the visitor writes ([`console/src/board.tsx`](../console/src/board.tsx)). A piece found nowhere loses its
+thread. One change, naming another hotel, passes the evidence check on purpose, and its thread still holds: it leads to the
+first hotel's row, which shows what that check does not prove.
+
+![The Agent view: the Wi-Fi question, an answer whose evidence code has accepted, and a thread from its 75% to the row of the hotel comparison that holds it](media/ask.png)
 
 ### Use it from Claude
 
