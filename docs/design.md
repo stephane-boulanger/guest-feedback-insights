@@ -177,7 +177,7 @@ The [12 eval questions](../src/agent/questions.ts) are checked by code against t
 generator (a Wi-Fi outage in Berlin, bed bugs in Edinburgh, a breakfast turnaround in Lyon), two rankings, the queue,
 two evidence requests, a question in German, a review carrying an injection, an out-of-scope question and a request
 for a guest's e-mail. The thresholds were committed before the first agent run, except the two on the first answer and
-on false sentences, written on 2026-12-22 before the last two recordings
+on false sentences, written later, before the last two recordings
 ([eval plan](eval-plan.md#agent-ask-the-reviews-written-2026-12-15-before-any-recorded-agent-run),
 [full report](agent-report.md)):
 

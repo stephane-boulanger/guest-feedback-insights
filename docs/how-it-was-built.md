@@ -1,6 +1,6 @@
 # How it was built
 
-Built in December 2026 by AI agents in separate roles, with one person deciding.
+Built by AI agents in separate roles, with one person deciding.
 
 - **One agent builds, another verifies.** Claude Code (Claude Opus 5.5, then Opus 5.6) wrote the code. Codex reviewed the delivered
   commit of each lot on a fresh clone, against a written brief, and answered pass or fail with file and line; the
@@ -21,10 +21,8 @@ Built in December 2026 by AI agents in separate roles, with one person deciding.
 
 ## Where this comes from
 
-From September 2024 to February 2025, as a Voice of Customer consultant at Accor Digital, I helped design an automated
-insights newsletter combining KPIs and a classification of verbatims, built with Make, Supabase, Looker and OpenAI.
-This repository rebuilds that idea from scratch in 2026, as an independent project on invented
-hotel reviews, and takes it further:
-recognised personal data masked before any model call, structured output checked against the review, evals against a baseline,
-a review queue, a console and a weekly e-mail. Nothing here comes from Accor: no code, data, template, taxonomy or
-figure.
+As a Voice of Customer consultant at Accor Digital, I helped design an automated insights newsletter combining KPIs and
+a classification of verbatims, built with Make, Supabase, Looker and OpenAI. This repository rebuilds that idea from
+scratch, as an independent project on invented hotel reviews, and takes it further: recognised personal data masked
+before any model call, structured output checked against the review, evals against a baseline, a review queue, a console
+and a weekly e-mail. Nothing here comes from Accor: no code, data, template, taxonomy or figure.

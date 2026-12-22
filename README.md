@@ -100,8 +100,8 @@ claude mcp add --transport stdio guest-reviews -- node "$PWD/scripts/mcp-server.
 
 ## Background
 
-I helped design an automated insights newsletter at Accor Digital (2024–2025). This project rebuilds the idea from
-scratch, with invented data; nothing in it comes from Accor. Claude Code wrote the code, a second agent reviewed each
+At Accor Digital, I helped design an automated insights newsletter. This project rebuilds the idea from scratch,
+with invented data; nothing in it comes from Accor. Claude Code wrote the code, a second agent reviewed each
 delivery on a fresh clone, and I set the scope, the rules and the budget: [how it was built](docs/how-it-was-built.md).
 
 [MIT license](LICENSE). The data set is invented and may be reused under the same terms.
