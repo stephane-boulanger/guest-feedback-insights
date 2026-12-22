@@ -498,6 +498,17 @@ test("Back closes an open review after the arrow keys returned to the first view
   await expect(selected).toHaveText("Themes");
 });
 
+test("after Back, the arrow keys start from the view shown", async ({ page }) => {
+  await open(page, "#ask");
+  const selected = page.getByRole("tab", { selected: true });
+  await page.getByRole("tab", { name: "Themes" }).click();
+  await page.goBack();
+  await expect(selected).toHaveText("Ask");
+  await expect(selected).toBeFocused();
+  await page.keyboard.press("ArrowLeft");
+  await expect(selected).toHaveText("Pipeline");
+});
+
 test("a link to a view changed by hand in the address bar opens it", async ({ page }) => {
   await open(page, "#ask");
   await page.evaluate(() => {
@@ -587,7 +598,8 @@ test("steps and answer sit side by side on a wide screen, one above the other on
   const answer = page.locator(".ask-trace > .ask-answer");
   const box = async (l: typeof first) => (await l.boundingBox())!;
   expect((await box(answer)).x).toBeGreaterThan((await box(first)).x + (await box(first)).width);
-  expect(Math.abs((await box(answer)).y - (await box(first)).y)).toBeLessThan(4);
+  // Both boxes slide in for a moment: measured once they have settled.
+  await expect.poll(async () => Math.abs((await box(answer)).y - (await box(first)).y)).toBeLessThan(4);
   await page.setViewportSize({ width: 375, height: 900 });
   expect((await box(answer)).y).toBeGreaterThan((await box(first)).y + (await box(first)).height);
 });

@@ -114,7 +114,8 @@ export function App() {
       <footer className="foot">
         <p>
           Every review, guest and hotel here is invented. Code hides the personal data it recognises before any model call,
-          and computes the figures. Themes and sentiment count classified reviews only.
+          and computes the figures. Trends and complaint shares count classified reviews only; the alerts also include urgent
+          reviews waiting for a person.
         </p>
       </footer>
     </>
@@ -159,8 +160,12 @@ function Console({ data }: { data: Insights }) {
   useEffect(() => {
     // Back and forward: a dialog belongs to the view it was opened from, so it closes with it.
     const onHash = () => {
+      const id = tabFromHash();
+      // The focus follows the view shown, once an open dialog has closed: the next arrow key starts from its tab.
+      const inside = document.activeElement?.closest("[role=tab], [role=tabpanel], dialog");
       setOpenReview(null);
-      setTab(tabFromHash());
+      setTab(id);
+      if (inside) requestAnimationFrame(() => document.getElementById(`tab-${id}`)?.focus({ preventScroll: true }));
     };
     window.addEventListener("popstate", onHash);
     return () => window.removeEventListener("popstate", onHash);
@@ -189,7 +194,11 @@ function Console({ data }: { data: Insights }) {
   const select = (id: TabId) => {
     setAskReplay(false);
     setTab(id);
-    if (tabFromHash() !== id) history.pushState(null, "", `#${id}`);
+    try {
+      if (tabFromHash() !== id) history.pushState(null, "", `#${id}`);
+    } catch {
+      /* Safari refuses more than 100 entries in 10 seconds (an arrow key held down): the view still changes. */
+    }
   };
   // Set when a dialog hands a review to the pipeline view; the view moves the focus to its trace once, then clears it,
   // so a later visit or a filter change leaves the focus where the user put it.
@@ -544,7 +553,7 @@ function Queue({ scoped, queue, hotelName, onOpen }: { scoped: InsightReview[]; 
   const reasons = queueReasonCounts(scoped);
   const skipped = scoped.filter((r) => r.status === "skipped").length;
   return (
-    <Card id="queue-title" title={`${queue.length} review${queue.length === 1 ? "" : "s"} waiting for a person`} subtitle={`Queued reviews stay out of the trends and complaint shares; an urgent one still shows in the alerts.${skipped ? ` ${skipped} empty review${skipped === 1 ? " was" : "s were"} skipped without a model call.` : ""}`}>
+    <Card id="queue-title" title={`${queue.length} review${queue.length === 1 ? "" : "s"} waiting for a person`} subtitle={`Queued reviews stay out of the trends and complaint shares; one marked high urgency still shows in the alerts.${skipped ? ` ${skipped} empty review${skipped === 1 ? " was" : "s were"} skipped without a model call.` : ""}`}>
       {reasons.length > 0 && (
         <ul className="reason-chips" aria-label="Queue reasons">
           {reasons.map(([q, n]) => (
@@ -606,7 +615,7 @@ function Digest({ data }: { data: Insights }) {
     };
   }, [file, week, check.attempt]);
   return (
-    <Card id="digest-title" title="Weekly digest" subtitle="The e-mail the guest-experience team receives every Monday, built from the same figures">
+    <Card id="digest-title" title="Weekly digest" subtitle="The e-mail a guest-experience team would receive every Monday, built from the same figures">
       <div className="digest-bar">
         <label>
           <span>Week</span>
