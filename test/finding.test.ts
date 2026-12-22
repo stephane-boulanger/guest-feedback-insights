@@ -31,7 +31,8 @@ describe("the one-line finding of a tool call", () => {
       theme_summary: range,
       theme_by_week: { theme: "connectivity", hotel: "all" },
       compare_hotels: { theme: "connectivity", from_week: 1, to_week: 12 },
-      find_quotes: { ...range, theme: "connectivity", polarity: "any" },
+      // More matches than quotes returned: both numbers are in the line.
+      find_quotes: { ...range, theme: "cleanliness", polarity: "any" },
       get_review: { review_id: data.reviews[0]!.id },
       list_alerts: range,
       review_queue: { hotel: "all" },
@@ -42,7 +43,7 @@ describe("the one-line finding of a tool call", () => {
       expect(line, name).not.toMatch(/undefined|null|NaN/);
       // The agent reads this line and may copy its figures: the evidence check must find each of them in the result.
       const { figures } = collectEvidence([], [runTool(ctx, name, inputs[name])]);
-      const said = collectEvidence([line!.replace(/\d+ quotes? returned|in \d+ weeks?/, "")], []).figures;
+      const said = collectEvidence([line!.replace(/in \d+ weeks?/, "")], []).figures;
       expect([...said].filter((f) => !figures.has(f)), `${name}: ${line}`).toEqual([]);
     }
     expect(describeFinding("unknown_tool", {})).toBeNull();

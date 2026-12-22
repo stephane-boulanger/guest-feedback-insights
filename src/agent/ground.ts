@@ -149,7 +149,11 @@ export function collectEvidence(given: string[], toolResults: unknown[]): Eviden
         evidence.texts.push(norm(v));
         if (review) evidence.textsByReview.set(review, [...(evidence.textsByReview.get(review) ?? []), norm(v)]);
       }
-    } else if (Array.isArray(v)) v.forEach((x) => walk(x, undefined, review));
+    } else if (Array.isArray(v)) {
+      // The finding sent with the result says how many quotes it holds.
+      if (key === "quotes") evidence.figures.add(v.length);
+      v.forEach((x) => walk(x, undefined, review));
+    }
     else if (v && typeof v === "object") {
       const own = (v as { review_id?: unknown }).review_id;
       const id = typeof own === "string" ? own : review;

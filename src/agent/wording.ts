@@ -25,8 +25,9 @@ const MOSTLY = new RegExp(String.raw`(?<!\p{L})(?:${MOST})(?!\p{L})(?!(?:\s+(?:$
 /** A tag such as </answer>, left over from the model's own formatting. */
 const TAG = /<\/?[a-z][a-z_-]*>/i;
 
-/** Empty when the wording follows both rules. `own` is the answer without its quotes: a guest's words are not judged. */
-export function wordingErrors(own: string): string[] {
+/** Empty when the wording follows both rules. `answer` comes without its quotes: a guest's words are not judged. */
+export function wordingErrors(answer: string): string[] {
+  const own = answer.replace(/\s+/g, " ");
   const said = [...new Set([...own.matchAll(MOSTLY)].map((m) => m[0].toLowerCase()))];
   const tag = TAG.exec(own)?.[0];
   return [

@@ -1,6 +1,6 @@
 // What reading the recorded answers found. No code can tell whether a sentence is true, so each run of the twelve answers
 // is read twice, against all the data, by two AI reviewers that do not see each other's report (docs/eval-plan.md § Agent).
-// A reading counts only for the exact answers it read: any new recording has to be read again.
+// A reading counts only for the exact text it read: once one answer changes, all twelve have to be read again.
 
 import { createHash } from "node:crypto";
 import type { AgentRun } from "./loop.ts";

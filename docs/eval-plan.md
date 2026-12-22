@@ -210,8 +210,9 @@ decided it after reading those two sentences. The cause is in the tools, so the 
 - `find_quotes` no longer lets the model choose how many quotes it reads. It returns up to 20, spread over the matches
   when there are more, with the count of each polarity. In these reviews, that is every complaint about one theme at
   one hotel.
-- Each tool result starts with its one-line finding, computed by code: what is highest, by count and by share. The
-  console already showed that line to the reader.
+- Each tool result starts with its one-line finding, computed by code: for a comparison of hotels the highest negative
+  share, for the themes of a hotel the highest count and the highest share, for the weeks the peak. The console already
+  showed that line to the reader.
 - Code refuses an answer that says what guests "mostly" report or "focus on", in the four languages, or that holds a
   leftover tag, and sends it back like an evidence error. This is a rule on words, not meaning.
 - The instructions say what the tools do not count (subjects inside a theme), and put urgent cases before the most
@@ -256,7 +257,8 @@ Result of a6, first round, 2026-12-22: both models passed 12 of 12 (medians of 5
   $0.0091 per question. One reading found a sentence that says more than the data shows: "Better, from week 6", on the
   Lyon breakfast, holds for Food & beverage as a whole.
 - The readers are AI models with all the data (Claude Opus 5.6 and Codex), not people. Code keeps what they found
-  (`src/agent/readings.ts`) for the exact answers they read: a new recording counts as not read.
+  (`src/agent/readings.ts`) for the exact text of the twelve answers: once one of them changes, the run counts as not
+  read, and it cannot be chosen.
 
 ## Changes
 

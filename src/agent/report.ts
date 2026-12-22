@@ -47,6 +47,9 @@ export function agentView(reports: AgentReport[], chosen: AgentReport): AgentVie
   };
 }
 
+/** The first report, cheapest first, that passes every threshold; null when none does, and then nothing is published. */
+export const chooseReport = (reports: AgentReport[]): AgentReport | null => reports.find((r) => r.checks.every((c) => c.pass)) ?? null;
+
 const median = (xs: number[]) => {
   const s = [...xs].sort((a, b) => a - b);
   return s.length === 0 ? 0 : s.length % 2 ? s[(s.length - 1) / 2]! : (s[s.length / 2 - 1]! + s[s.length / 2]!) / 2;

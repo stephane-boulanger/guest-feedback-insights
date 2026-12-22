@@ -19,7 +19,7 @@
     "compare": "node scripts/compare-models.ts",
     "ask": "node scripts/ask.ts",
     "mcp": "node scripts/mcp-server.ts",
-    "console:data": "node scripts/eval.ts --report out/eval-report.md && node scripts/compare-models.ts --report out/model-choice.md && node scripts/build-insights.ts && node scripts/ask.ts --strict --report out/agent-report.md",
+    "console:data": "node scripts/eval.ts --report out/eval-report.md && node scripts/compare-models.ts --report out/model-choice.md && node scripts/build-insights.ts && node scripts/ask.ts --report out/agent-report.md",
     "console:dev": "npm run console:data && vite --config console/vite.config.ts",
     "console:build": "npm run console:data && vite build --config console/vite.config.ts && cp docs/presentation.html dist/slides.html",
     "console:preview": "vite preview --config console/vite.config.ts",

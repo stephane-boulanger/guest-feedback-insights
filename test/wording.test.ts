@@ -42,6 +42,13 @@ describe("rules on the wording of an answer", () => {
     expect(wordingErrors(answer)).toEqual([]);
   });
 
+  it.each(["Guests focus on the app.", "Les critiques se concentrent sur le bruit.", "Die Beschwerden konzentrieren sich auf Lärm.", "Las quejas se centran en el ruido."])(
+    "refuses the same words whatever the blanks between them: %s",
+    (answer) => {
+      for (const blanks of [" ", "  ", "\n", "\u00a0"]) expect(wordingErrors(answer.replaceAll(" ", blanks)), JSON.stringify(blanks)).toHaveLength(1);
+    },
+  );
+
   it("is part of the evidence check, and leaves a guest's own words alone", () => {
     const evidence = collectEvidence([], [{ review_id: "std-0001", quote: "it was mostly fine, mainly quiet" }]);
     expect(checkGrounding('One guest wrote "it was mostly fine" [std-0001].', evidence).errors).toEqual([]);

@@ -15,7 +15,7 @@ const words = (key: string) => key.replace(/_/g, " ").replace(/ pct$/, " %");
 const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
 /** A column is as narrow as its numbers: the longest names are shortened. The tool's own names are in the JSON. */
-const HEAD: Record<string, string> = { classified_reviews: "reviews", negative_share_pct: "negative %", label: "theme", week_start: "starts" };
+const HEAD: Record<string, string> = { classified_reviews: "reviews", negative_share_pct: "negative %", length: "quotes returned", label: "theme", week_start: "starts" };
 
 /** The element that shows a place, or the nearest one around it: a value the slip leaves out belongs to its card. */
 export function elementAt(board: ParentNode, p: Place): HTMLElement | null {
@@ -112,19 +112,20 @@ const COUNTS = ["total_matches", "total", "total_waiting_for_a_person", "high_ur
 function Finding({ text, result, cell }: { text: string; result: Row; cell: Cell }) {
   const out: ReactNode[] = [];
   let at = 0;
-  for (const key of COUNTS) {
-    if (typeof result[key] !== "number") continue;
-    const found = new RegExp(`\\b${result[key]}\\b`).exec(text.slice(at));
-    if (!found) continue;
+  const tie = (number: RegExp, ...path: string[]) => {
+    const found = number.exec(text.slice(at));
+    if (!found) return;
     const start = at + found.index;
-    at = start + found[0].length;
     out.push(
-      <Fragment key={key}>
-        {text.slice(at - found[0].length - found.index, start)}
-        <span {...cell(key)}>{found[0]}</span>
+      <Fragment key={path.join("/")}>
+        {text.slice(at, start)}
+        <span {...cell(...path)}>{found[0]}</span>
       </Fragment>,
     );
-  }
+    at = start + found[0].length;
+  };
+  for (const key of COUNTS) if (typeof result[key] === "number") tie(new RegExp(`\\b${result[key]}\\b`), key);
+  if (Array.isArray(result.quotes)) tie(/\b\d+(?= quotes? returned)/, "quotes", "length");
   return (
     <>
       {out}
