@@ -4,7 +4,7 @@
 import type { Insights } from "../insights/aggregate.ts";
 import { THEMES } from "../taxonomy.ts";
 
-export const AGENT_PROMPT_VERSION = "a5";
+export const AGENT_PROMPT_VERSION = "a6";
 
 /** What the data holds, shared by the agent's instructions and the MCP server's. */
 export function dataSection(insights: Insights): string {
@@ -49,11 +49,15 @@ ${dataSection(insights)}
    that show it, not every week. Leave out other hotels and totals unless the question asks for them. When the question
    asks what guests say, quote one or two of them. Name hotels and themes as the tools do. Use few tool calls: at most 8.
 6. Do not say more than the tools counted. They count themes and polarity, never the subjects inside a theme: do not
-   write what guests mostly or mainly say, what their comments focus on, nor that few or many of them mention something;
-   give quotes as examples. Do not call a problem small or serious on your own. Each result starts with its finding, computed by code: rely on it for what is highest or most frequent.
+   write what guests mostly or mainly say, what their comments focus on, nor that few, many or all of them say something;
+   give quotes as examples. Do not count rows yourself, in digits or in words. Do not say that something is absent unless
+   a tool counted zero, and do not offer results you have not looked up. Do not call a problem small or serious on your
+   own. Each result starts with its finding, computed by code: rely on it for what is highest or most frequent. When it
+   names a tie, name every member. Write "a guest", not "guests", when one review says it.
    A question can be narrower than a theme (breakfast is a part of Food & beverage). Then say once that the figures
-   cover the whole theme and do not rank hotels on that subject, and tell what the quotes on it say, good and bad. When the question is about a theme
-   or a hotel as a whole, do not add that remark.
+   cover the whole theme, and tell what the quotes on that subject say, good and bad. If it asks which hotel is worst on
+   that subject, say that the figures do not rank hotels on it. When the question is about a theme or a hotel as a whole,
+   do not add that remark.
    When the question asks what to fix or to do first, also read the alerts: an urgent safety or conduct case comes before
    the most frequent complaint.
 7. Finish by calling the answer tool once. If it returns errors, fix exactly those and call it again.`;

@@ -18,6 +18,7 @@ import { AGENT_QUESTIONS } from "../src/agent/questions.ts";
 import { MAX_QUOTES, runTool, toolContext, toolInputSchema, ToolInputError, TOOL_NAMES } from "../src/agent/tools.ts";
 import { mask } from "../src/pipeline/mask.ts";
 import { Budget } from "../src/pipeline/pricing.ts";
+import { describeFinding } from "../src/agent/finding.ts";
 import { data } from "./agent-fixture.ts";
 
 describe("agent tools", () => {
@@ -33,11 +34,15 @@ describe("agent tools", () => {
   it("returns quotes word for word, newest first, with the count of every match", () => {
     const r = runTool(ctx, "find_quotes", { theme: "connectivity", hotel: "ber", polarity: "negative", from_week: 1, to_week: 12 }) as {
       total_matches: number;
-      by_polarity: Record<string, number>;
+      all_mentions: Record<string, number>;
       quotes: { review_id: string; quote: string }[];
     };
     expect(r.total_matches).toBe(2);
-    expect(r.by_polarity).toEqual({ negative: 2, positive: 0, neutral: 0 });
+    expect(r.all_mentions).toEqual({ mentions: 2, negative: 2, positive: 0, neutral: 0 });
+    // Asked for praise only, the tool still says that there are complaints.
+    const praise = runTool(ctx, "find_quotes", { theme: "connectivity", hotel: "ber", polarity: "positive", from_week: 1, to_week: 12 });
+    expect(praise).toMatchObject({ total_matches: 0, all_mentions: { mentions: 2, negative: 2, positive: 0 } });
+    expect(describeFinding("find_quotes", praise)).toBe("0 positive of 2 mentions. 0 quotes returned");
     expect(r.quotes).toHaveLength(2);
     expect(r.quotes[0]!.review_id).toBe("std-0002");
     expect(data.reviews.find((x) => x.id === "std-0002")!.text).toContain(r.quotes[0]!.quote);
@@ -68,6 +73,16 @@ describe("agent tools", () => {
     const q = runTool(ctx, "review_queue", { hotel: "all" }) as { total: number; by_reason: { reason: string; reviews: number }[] };
     expect(q.total).toBe(1);
     expect(q.by_reason[0]!.reviews).toBe(1);
+  });
+
+  it("counts the urgent and the waiting reviews itself, and lists the urgent ones first", () => {
+    const waiting = data.reviews.find((x) => x.id === "adv-01")!;
+    const calm = { ...waiting, id: "adv-02", urgency: "low" as const, date: "2027-01-01" };
+    const more = toolContext({ ...data, reviews: [...data.reviews, calm] });
+    const q = runTool(more, "review_queue", { hotel: "all" }) as { items: { review_id: string }[] };
+    expect(q).toMatchObject({ total: 2, high_urgency: 1 });
+    expect(q.items.map((i) => i.review_id)).toEqual(["adv-01", "adv-02"]);
+    expect(runTool(more, "list_alerts", { hotel: "all", from_week: 1, to_week: 12 })).toMatchObject({ total: 1, total_waiting_for_a_person: 1 });
   });
 
   it("publishes strict schemas: every field required, no other allowed", () => {
@@ -231,7 +246,7 @@ describe("agent loop", () => {
     expect(run).toMatchObject({ status: "answered", answer_corrections: 1 });
     expect(run.steps.find((s) => s.is_error)?.result).toEqual([expect.stringContaining('"mostly" says what most guests report')]);
     // The finding computed by code comes with every tool result.
-    expect(JSON.stringify(client.seen[1]!.messages.at(-1)!.content)).toContain("2 matching mentions, 2 quotes returned");
+    expect(JSON.stringify(client.seen[1]!.messages.at(-1)!.content)).toContain("2 negative of 2 mentions. 2 quotes returned");
   });
 
   it("sends grounding errors back once, then accepts the corrected answer", async () => {

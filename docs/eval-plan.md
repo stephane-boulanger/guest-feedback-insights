@@ -233,6 +233,19 @@ Claude Haiku 5.5, 47 and 5 for Claude Sonnet 5.5). Haiku would be used. The run 
 - The first of the three comes from this change: asked for positive quotes only, `find_quotes` returned 0 negative.
 - The first answer a visitor reads has 65 words, but 11 figures.
 
+Change, written before any recorded run with it (a6). The project's owner extended the work by two rounds, under the same
+5 USD in all. These fixes come from reading the twelve answers above, so this set is no longer blind to them: its result
+says less about new questions than the earlier ones did.
+
+- `find_quotes` counts every mention of the theme, whatever the polarity asked. `review_queue` and `list_alerts` count
+  the urgent and the waiting reviews themselves, and the queue lists urgent reviews first.
+- The instructions forbid counting rows, in digits or in words, claiming an absence no tool counted, and offering a
+  result the agent has not looked up.
+- Unchanged: the questions, their checks, the thresholds, the two models and their effort.
+- Each configuration is recorded once per round. Published: the cheapest one that passes every threshold and in whose
+  twelve answers two separate readings find no false sentence. Its first answer has at most 75 words and 12 figures (the
+  owner raised the limit from 10 after seeing 11). If none qualifies after the second round, a2 stays.
+
 ## Changes
 
 - 2026-12-15, before any pipeline code, after an independent review of this plan: boundary rulings added; holdout
