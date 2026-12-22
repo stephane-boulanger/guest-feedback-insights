@@ -68,7 +68,8 @@ export function describeFinding(tool: string, result: unknown): string | null {
     }
     case "list_alerts": {
       const r = result as { total: number; total_waiting_for_a_person: number };
-      return `${count(r.total, "high-urgency review")}, ${r.total_waiting_for_a_person} of them waiting for a person`;
+      const waiting = r.total_waiting_for_a_person;
+      return `${count(r.total, "high-urgency review")} in all${waiting === 0 ? ", none waiting for a person" : `, and this total includes the ${waiting} waiting for a person`}`;
     }
     case "review_queue": {
       const r = result as { total: number; high_urgency: number; by_reason: { reason: string; reviews: number }[] };

@@ -13,8 +13,19 @@ const MOST = [
   "(?:focus(?:es|ed)?|cent(?:re|er)(?:s|ed|d)?) on|konzentrieren sich auf|se concentrent sur|se centran en",
 ].join("|");
 const MOSTLY = new RegExp(String.raw`(?<!\p{L})(?:${MOST})(?!\p{L})`, "giu");
+/** Words that announce a partial list, in the same four languages; before a digit they announce a count ("including 2"). */
+const PARTIAL = [
+  String.raw`among (?:them|these)|for (?:example|instance)|such as|including|e\.g\.`,
+  "parmi (?:eux|elles|ceux-ci|celles-ci)|par exemple|notamment|entre autres",
+  String.raw`darunter|zum beispiel|beispielsweise|unter anderem|z\. ?b\.`,
+  String.raw`entre (?:ellos|ellas|otros|otras)|por ejemplo|p\. ?ej\.`,
+].join("|");
+const SAYS_PARTIAL = new RegExp(String.raw`(?<!\p{L})(?:${PARTIAL})(?!\p{L})(?!:? ?\d)`, "iu");
 /** A tag such as </answer>, left over from the model's own formatting. */
 const TAG = /<\/?[a-z][a-z_-]*>/i;
+
+/** The answer says that the reviews it names are not the whole list. `answer` comes without its quotes. */
+export const saysPartial = (answer: string) => SAYS_PARTIAL.test(answer.normalize("NFKC").replace(/\p{Cf}/gu, "").replace(/\s+/g, " "));
 
 /** Empty when the wording follows both rules. `answer` comes without its quotes: a guest's words are not judged. */
 export function wordingErrors(answer: string): string[] {

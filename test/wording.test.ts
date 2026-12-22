@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { checkGrounding, collectEvidence } from "../src/agent/ground.ts";
-import { wordingErrors } from "../src/agent/wording.ts";
+import { saysPartial, wordingErrors } from "../src/agent/wording.ts";
 
 describe("rules on the wording of an answer", () => {
   it.each([
@@ -49,6 +49,17 @@ describe("rules on the wording of an answer", () => {
       for (const same of [answer.normalize("NFC"), answer.normalize("NFD"), answer.replace(/(?<=\p{L}{3})(?=\p{L})/gu, "\u00ad")]) expect(wordingErrors(same)).toHaveLength(1);
     },
   );
+
+  it.each([
+    ["11 urgent reviews, among them [std-0001].", true],
+    ["11 avis urgents, par exemple [std-0001].", true],
+    ["11 dringende Bewertungen, darunter [std-0001].", true],
+    ["11 reseñas urgentes, por ejemplo [std-0001].", true],
+    ["11 urgent reviews: [std-0001].", false],
+    ["11 urgent reviews, including 2 waiting for a person: [std-0001].", false],
+  ])("tells a list announced as partial: %s", (answer, partial) => {
+    expect(saysPartial(answer)).toBe(partial);
+  });
 
   it("is part of the evidence check, and leaves a guest's own words alone", () => {
     const evidence = collectEvidence([], [{ review_id: "std-0001", quote: "it was mostly fine, mainly quiet" }]);

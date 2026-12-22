@@ -7,7 +7,7 @@
 // Deterministic evidence checks, not claim verification.
 
 import { mask } from "../pipeline/mask.ts";
-import { wordingErrors } from "./wording.ts";
+import { saysPartial, wordingErrors } from "./wording.ts";
 
 export const MAX_ANSWER_CHARS = 1200;
 
@@ -112,6 +112,8 @@ export interface Evidence {
   texts: string[];
   /** The same guest texts by the review they belong to. */
   textsByReview: Map<string, string[]>;
+  /** The lists of urgent reviews the tools returned: how many there are, and the ids listed. */
+  alerts: { total: number; ids: string[] }[];
 }
 
 const norm = (s: string) => s.replace(/\s+/g, " ").trim();
@@ -138,7 +140,7 @@ function figuresIn(text: string, into: Set<number>) {
  * week numbers would let any small count through; weeks are checked by their wording instead.
  */
 export function collectEvidence(given: string[], toolResults: unknown[]): Evidence {
-  const evidence: Evidence = { reviewIds: new Set(), figures: new Set(), texts: [], textsByReview: new Map() };
+  const evidence: Evidence = { reviewIds: new Set(), figures: new Set(), texts: [], textsByReview: new Map(), alerts: [] };
   for (const g of given) figuresIn(g, evidence.figures);
   const walk = (v: unknown, key?: string, review?: string) => {
     if (typeof v === "number") evidence.figures.add(v);
@@ -157,6 +159,8 @@ export function collectEvidence(given: string[], toolResults: unknown[]): Eviden
     else if (v && typeof v === "object") {
       const own = (v as { review_id?: unknown }).review_id;
       const id = typeof own === "string" ? own : review;
+      const { total, alerts } = v as { total?: unknown; alerts?: unknown };
+      if (typeof total === "number" && Array.isArray(alerts)) evidence.alerts.push({ total, ids: alerts.map((a: { review_id: string }) => a.review_id) });
       for (const [k, x] of Object.entries(v)) walk(x, k, id);
     }
   };
@@ -223,6 +227,19 @@ export function checkGrounding(answer: string, evidence: Evidence, weeks = 12, h
   let own = answer;
   for (const m of passages) own = own.slice(0, m.index) + " ".repeat(m.length) + own.slice(m.index + m.length);
   errors.push(...wordingErrors(own));
+
+  // Urgent reviews are cases to deal with one by one: a list that leaves some out has to say so.
+  const ids = new Set([...citations, ...uncited]);
+  for (const { total, ids: listed } of evidence.alerts) {
+    const named = listed.filter((id) => ids.has(id)).length;
+    if (named === 0 || named === total || !figures.includes(total) || saysPartial(own)) continue;
+    const others = listed.filter((id) => !ids.has(id));
+    errors.push(
+      `the answer gives ${total} urgent reviews and names ${named} of them without saying that the list is partial: ` +
+        `cite the others too${others.length <= 3 ? ` (${others.join(", ")})` : ""}, or write "among them" or "for example" before those it names`,
+    );
+    break;
+  }
 
   if (answered && answer.trim() !== "" && figures.length + quotes.length + citations.length === 0) {
     errors.push("the answer holds no figure, quote or cited review: take one from a tool result, or use the status cannot_answer");

@@ -52,7 +52,7 @@ function accepted(g: Grounding, question: string, results: unknown[]): string {
 const noEvidence = (g: Grounding) => g.figures.length + g.quotes.length + g.citations.length === 0;
 
 /** The check's errors also tell the agent what to do next; a visitor reads what is wrong. */
-const forVisitor = (error: string) => sentence(error.replace(/: (copy figures, do not compute them|give the count a tool returned, or quotes as examples|take one from a tool result, or use the status cannot_answer)$/, ""));
+const forVisitor = (error: string) => sentence(error.replace(/: (copy figures, do not compute them|give the count a tool returned, or quotes as examples|take one from a tool result, or use the status cannot_answer|cite the others too.*)$/, ""));
 
 export function Board({ q, data, picker, onReview }: { q: Question; data: Insights; picker: ReactNode; onReview: (id: string) => void }) {
   const id = useId();

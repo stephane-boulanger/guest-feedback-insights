@@ -278,6 +278,15 @@ Change, written on 2026-12-22 before any recorded run with it (a7). It targets t
   Published: the cheapest configuration that passes every threshold, readings included, and in which neither of the two
   answers says more than the data for either reader. Otherwise a6 stays.
 
+First round of a7, both models: the Lyon answer names Food & beverage in its verdict. Edinburgh still fails with Sonnet:
+10 of the 11 urgent reviews named without saying so, and "Two more are waiting for a person" for two of the 11. The
+instructions were not enough, so code takes over. Written before the second round:
+
+- The evidence check refuses an answer that gives the number of urgent reviews and names only some of them without saying
+  that the list is partial. The result of `list_alerts` now says that its total includes the reviews waiting for a person.
+- Edinburgh is the only question whose answer reads the alerts. The requests of the other eleven do not change, so their
+  recordings are kept, and the second round records Edinburgh alone, once per model. It is the last round.
+
 ## Changes
 
 - 2026-12-15, before any pipeline code, after an independent review of this plan: boundary rulings added; holdout

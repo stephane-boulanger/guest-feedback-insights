@@ -249,6 +249,20 @@ describe("agent loop", () => {
     expect(JSON.stringify(client.seen[1]!.messages.at(-1)!.content)).toContain("2 negative of 2 mentions. 2 quotes returned");
   });
 
+  it("refuses a list of urgent reviews that leaves some out without saying so", () => {
+    const alerts = [1, 2, 3].map((n) => ({ review_id: `std-000${n}`, summary_en: "Bed bugs." }));
+    const told = collectEvidence([], [{ total: 3, alerts }]);
+    const errors = (answer: string) => checkGrounding(answer, told).errors;
+    expect(errors("3 urgent reviews: [std-0001] and [std-0002].")).toEqual([
+      'the answer gives 3 urgent reviews and names 2 of them without saying that the list is partial: cite the others too (std-0003), or write "among them" or "for example" before those it names',
+    ]);
+    expect(errors("3 urgent reviews, among them [std-0001] and [std-0002].")).toEqual([]);
+    expect(errors("3 urgent reviews: [std-0001], [std-0002] and [std-0003].")).toEqual([]);
+    expect(errors("3 urgent reviews.")).toEqual([]);
+    // Without the total, nothing says how long the list is.
+    expect(errors("Bed bugs [std-0001].")).toEqual([]);
+  });
+
   it("refuses an answer without any evidence, unless it declines the question", async () => {
     const client = new ScriptedClient([
       () => [quotes()],
