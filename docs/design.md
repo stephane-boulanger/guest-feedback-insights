@@ -186,15 +186,16 @@ Two accepted answers are looser than their checks. The Edinburgh answer dates th
 10–11": all three are from week 11, and the week-10 report is the one waiting for a person. The room-comfort answer
 reads the overall gap (Lyon 10 complaints, Berlin 3) as a gap in noise, which its two quotes alone do not show.
 The site opens on the Agent view: a recorded question, its answer, and what each tool returned. Choose a figure, a quote or a
-citation of the answer, and a thread leads to every place in the tool results where it was
-found ([`src/agent/locate.ts`](../src/agent/locate.ts)). The places are for display only: the verdict comes from the check itself,
-and a test compares the two on every recorded answer and its falsifications. A figure is often in several places; the screen
-says so, because the check needs one and does not know which one the sentence means.
+citation of the answer to see where it was found in the tool results ([`src/agent/locate.ts`](../src/agent/locate.ts)). On a
+wide screen, threads lead to the places that hold it, one for each row or card. On a narrow screen no thread is drawn: the first place opens
+under the paragraph, and the tool results that hold the piece are open further down. The places are for display only: the
+verdict comes from the check itself, and a test compares the two on every recorded answer and its falsifications. A figure is
+often in several places; the screen says so, because the check needs one and does not know which one the sentence means.
 
 Under the answer, "Try to fool the check" runs the same evidence check, and the question's own eval check, on a ready-made
-change or on any text the visitor writes ([`console/src/board.tsx`](../console/src/board.tsx)). A piece found nowhere loses its
-thread. One change, naming another hotel, passes the evidence check on purpose, and its thread still holds: it leads to the
-first hotel's row, which shows what that check does not prove.
+change or on any text the visitor writes ([`console/src/board.tsx`](../console/src/board.tsx)). A piece found nowhere turns red,
+and its thread hangs loose. One change, naming another hotel, passes the evidence check on purpose: the figures are still
+found, in the results of the hotel first named, which shows what that check does not prove.
 
 ![The Agent view: the Wi-Fi question, an answer whose evidence code has accepted, and a thread from its 75% to the row of the hotel comparison that holds it](media/ask.png)
 
