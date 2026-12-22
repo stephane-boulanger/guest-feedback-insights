@@ -109,7 +109,7 @@ function keyFacts(answer: string): NonNullable<VideoData["agent"]>["facts"] {
   const sentence = first.split(/(?<=[.!?])\s+/).find((s) => /\d+ in week \d+/.test(s));
   if (!hotel || !sentence) return null;
   const weeks = [...sentence.matchAll(/(\d+) in week (\d+)/g)].map((m) => ({ week: Number(m[2]), n: Number(m[1]) }));
-  return { hotel, measure: /negative mentions/i.test(sentence) ? "Negative mentions" : "Mentions", weeks };
+  return { hotel, measure: /\bnegatives?\b/i.test(sentence) ? "Negative mentions" : "Mentions", weeks };
 }
 const agent: VideoData["agent"] =
   agentView && firstQuestion?.run.answer && firstQuestion.run.grounding

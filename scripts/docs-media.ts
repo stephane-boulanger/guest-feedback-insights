@@ -38,7 +38,7 @@ await page.goto("http://localhost:4178/#evals");
 await page.waitForSelector(".choice-table");
 await page.locator(".card", { hasText: "models, one rule" }).screenshot({ path: "docs/media/models.png" });
 await page.goto("http://localhost:4178/#ask");
-await page.locator(".threads .held").waitFor();
+await page.locator(".threads .held").first().waitFor();
 await page.screenshot({ path: "docs/media/ask.png" });
 await browser.close();
 server.httpServer.close();
