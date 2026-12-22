@@ -1,0 +1,35 @@
+{
+  "key": "ba9c62f6b2244233f803e9496668dad5c4051aac913dd2ba103f7c8b13089e26",
+  "prompt_version": "a7",
+  "question_id": "q-edinburgh",
+  "recorded_at": "2026-12-22T15:25:23.866Z",
+  "response": {
+    "stop_reason": "tool_use",
+    "refusal_category": null,
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_01YKQFofeTk9ZdnHgCyUiJmZ",
+        "name": "answer",
+        "input": {
+          "status": "answered",
+          "answer": "Yes. Edinburgh Canongate has 11 high-urgency reviews. Among them, bed bugs with bites are reported in week 11 [std-0387], [std-0386], [std-0385] and earlier [std-0134]. Two urgent reviews wait for a person and are not counted: cockroaches [adv-01] and bed bugs [adv-21]. Also among them: staff unwanted touching [std-0174], an intruder [std-0100], and an assault outside the entrance [std-0026]."
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 2865,
+        "output": 232,
+        "cache_read": 4407,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0084907,
+    "latency_ms": 2192
+  }
+}

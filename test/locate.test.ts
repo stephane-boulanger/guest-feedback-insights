@@ -124,7 +124,7 @@ describe("agreement with the check on the recorded runs", () => {
     const [haiku, sonnet] = MODELS.map((m) => report(m));
     expect(chooseReport([haiku!, sonnet!])).toBe(sonnet);
     // One comma less: the same facts, but nobody read this text.
-    const unread = report(MODELS[1]!, (a) => a.replace("Better, from week 6", "Better from week 6"));
+    const unread = report(MODELS[1]!, (a) => a.replace(", ", " "));
     expect(unread.checks.filter((c) => !c.pass)).toMatchObject([{ value: "not read" }]);
     expect(chooseReport([haiku!, unread])).toBeNull();
   });

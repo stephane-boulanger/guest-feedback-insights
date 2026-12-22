@@ -1,0 +1,35 @@
+{
+  "key": "a223e80e56f788ea7056b570040c681d6af1d5d9485867b6bb05322182f21512",
+  "prompt_version": "a7",
+  "question_id": "q-edinburgh",
+  "recorded_at": "2026-12-22T15:25:07.906Z",
+  "response": {
+    "stop_reason": "tool_use",
+    "refusal_category": null,
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_01PCX9ptG1AiaPaBmeayNDnr",
+        "name": "answer",
+        "input": {
+          "status": "answered",
+          "answer": "Yes. Edinburgh has 11 high-urgency reviews, 2 of them waiting for a person: for example, [adv-01] reports cockroaches every night, and [adv-21] reports a group bitten by bed bugs. Counted urgent cases include bed bugs with bites [std-0387], an assault outside the hotel [std-0026], and a staff member's unwanted advances [std-0174]."
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 3191,
+        "output": 199,
+        "cache_read": 4407,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00046267000000000004,
+    "latency_ms": 1040
+  }
+}

@@ -14,10 +14,12 @@ export interface Reading {
 }
 
 const READINGS: Reading[] = [
-  // claude-haiku-5-5, prompt a6: offers lock complaints under Maintenance in Berlin, where there are none.
-  { answers_sha256: "a242dad0208c3118dfe17095fc887bd068716a29b92850105367cdbdd1cbe19c", false_sentences: 1, unproven_sentences: 0 },
-  // claude-sonnet-5-5, prompt a6: "Better, from week 6" holds for Food & beverage, not shown for breakfast alone.
-  { answers_sha256: "9d9bd7c11f2a2dc1ff8cad35378b82d0e48e64f96335ca42cbe1cd4b470743a8", false_sentences: 0, unproven_sentences: 1 },
+  // claude-haiku-5-5, prompt a7: offers "the Berlin lock complaints", and there are none; says which urgent reviews to check
+  // first, when three others are just as urgent.
+  { answers_sha256: "70ab614ba93c1c35ac29a2032eb4ae3d3818ea1efbd2f23286038270d4d0a602", false_sentences: 1, unproven_sentences: 1 },
+  // claude-sonnet-5-5, prompt a7: "from week 9 to week 11" holds for Wi-Fi & tech, and week 11 is about the door app; offers
+  // Maintenance complaints in Berlin to a question on locks, and the only one is about a safe.
+  { answers_sha256: "dbeae13548b36e57908fbfe9c267168fe1ef69cc7a34f465b7ac1ce6de5c78ee", false_sentences: 0, unproven_sentences: 2 },
 ];
 
 export const answersHash = (runs: AgentRun[]) =>

@@ -287,6 +287,12 @@ instructions were not enough, so code takes over. Written before the second roun
 - Edinburgh is the only question whose answer reads the alerts. The requests of the other eleven do not change, so their
   recordings are kept, and the second round records Edinburgh alone, once per model. It is the last round.
 
+Result of the second round: Sonnet passes 12 of 12, Haiku 11 of 12, and two readings found no false sentence in Sonnet's
+answers. Lyon is fixed. Edinburgh is half fixed: the list says that it is partial, but both readers found that "Two urgent
+reviews wait for a person and are not counted" can still be read as 11 and 2 more. Both also found that the first answer,
+"from week 9 to week 11", gives the Wi-Fi the weeks of Wi-Fi & tech: the only complaint of week 11 is about the door app.
+Every threshold is met, but what this change was for is not done, so this run is not published and a6 stays.
+
 ## Changes
 
 - 2026-12-15, before any pipeline code, after an independent review of this plan: boundary rulings added; holdout
