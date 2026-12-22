@@ -160,5 +160,8 @@ describe("check values", () => {
   it("print counts whole and small costs with two significant digits", async () => {
     const { formatCheckValue } = await import("../src/evals/format.ts");
     expect([11, 1268, 0.000156, 0.986, 0, null].map((v) => formatCheckValue(v))).toEqual(["11", "1268", "0.00016", "0.986", "0", "n/a"]);
+    // A value takes the unit of its threshold: a share held to "100%" reads as a percentage.
+    expect(formatCheckValue(1, "n/a", "100%")).toBe("100%");
+    expect(formatCheckValue(0.9875, "n/a", "100%")).toBe("98.8%");
   });
 });

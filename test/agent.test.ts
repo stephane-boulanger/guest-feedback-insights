@@ -2,7 +2,7 @@ import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { checkGrounding, collectEvidence, describeFigures } from "../src/agent/ground.ts";
+import { checkGrounding, collectEvidence, describeFigures, quotedPassages } from "../src/agent/ground.ts";
 import {
   AgentRecordingClient,
   AgentReplayClient,
@@ -14,7 +14,9 @@ import {
   type Params,
   type StepResponse,
 } from "../src/agent/loop.ts";
+import { AGENT_QUESTIONS } from "../src/agent/questions.ts";
 import { runTool, toolContext, toolInputSchema, ToolInputError, TOOL_NAMES } from "../src/agent/tools.ts";
+import { mask } from "../src/pipeline/mask.ts";
 import { Budget } from "../src/pipeline/pricing.ts";
 import { data } from "./agent-fixture.ts";
 
@@ -218,6 +220,18 @@ describe("agent loop", () => {
     expect(run.grounding?.citations).toEqual(["std-0001", "std-0002"]);
   });
 
+  it("masks the personal data of a typed question before anything is sent or kept", async () => {
+    const client = new ScriptedClient([() => [use("answer", { status: "cannot_answer", answer: "I cannot look up a guest." })]]);
+    const run = await askAgent(data, { id: "q", text: "Find alex@example.com, phone +33 6 12 34 56 78" }, client);
+    expect(client.seen[0]!.messages[0]).toEqual({ role: "user", content: "Find [EMAIL], phone [PHONE]" });
+    expect(run.question).toBe("Find [EMAIL], phone [PHONE]");
+    expect(JSON.stringify([client.seen, run])).not.toMatch(/alex@example|12 34 56/);
+  });
+
+  it("sends the eval questions as they are written: masking changes none of them", () => {
+    for (const q of AGENT_QUESTIONS) expect(mask(q.text).text).toBe(q.text);
+  });
+
   it("stops at the second refused answer", async () => {
     const client = new ScriptedClient([() => [use("answer", { status: "answered", answer: "Berlin had 7 complaints." })]]);
     const run = await askAgent(data, { id: "q", text: "Wi-Fi?" }, client);
@@ -266,5 +280,71 @@ describe("agent loop", () => {
     const r = runTool(toolContext(data), "get_review", { review_id: "adv-01" }) as { guest_text: string; status: string };
     expect(r.status).toBe("waiting for a person");
     expect(r.guest_text).toBe(data.reviews[3]!.text);
+  });
+});
+
+describe("the reader of quoted passages", () => {
+  const contents = (text: string) => quotedPassages(text).map((p) => p.content);
+
+  it("reads double and curly single quotes, keeps apostrophes, skips numbers and blank lines", () => {
+    expect(contents('"one" “two” „drei“ « quatre » ‘it’s five’')).toEqual(["one", "two", "drei", "quatre", "it’s five"]);
+    expect(contents('"75%"')).toEqual([]);
+    expect(contents('"first\n\nsecond"')).toEqual([]);
+    expect(contents('"over\na line"')).toEqual(["over\na line"]);
+    expect(contents("it's a straight 'quote'")).toEqual([]);
+    expect(contents('"never closed')).toEqual([]);
+  });
+
+  it("finds the invented quote behind a quoted number, and refuses a quotation mark with no partner", () => {
+    const none = collectEvidence(["9"], []);
+    expect(contents('A guest rated us "9" and "the lobby was full of sharks".')).toEqual(["the lobby was full of sharks"]);
+    expect(checkGrounding('A guest rated us "9" and "the lobby was full of sharks".', none).errors.join()).toContain("full of sharks");
+    for (const text of ['One said "the lobby was full of sharks.', "One said “the lobby was full of sharks.", 'So "bad\n\nroom" and "full of sharks"', '"\n\nroom"', '"room\n\n"', '""the lobby was full of sharks""']) {
+      expect(checkGrounding(text, none).errors.join(), text).toContain("a quotation mark has no partner");
+    }
+  });
+
+  it("reads past the marks a guest wrote inside the quoted passage", () => {
+    const guests = collectEvidence([], [
+      { review_id: "std-0039", quote: "la douche était encore « décorée » des cheveux des précédents occupants" },
+      { review_id: "hld-03", quote: "Auf meine Frage kam nur ein genervtes „Was denn noch?“." },
+    ]);
+    for (const [open, close] of [['"', '"'], ["“", "”"], ["« ", " »"], ["„", "“"]] as const) {
+      expect(checkGrounding(`${open}la douche était encore « décorée » des cheveux des précédents occupants${close} [std-0039]`, guests).errors).toEqual([]);
+      expect(checkGrounding(`${open}Auf meine Frage kam nur ein genervtes „Was denn noch?“.${close} [hld-03]`, guests).errors).toEqual([]);
+      expect(checkGrounding(`${open}the lobby was full of « décorée » sharks${close} [std-0039]`, guests).errors.join()).toContain("not found word for word in std-0039");
+    }
+  });
+
+  it("reads an inch mark as one, and still finds the quote after it", () => {
+    const tv = collectEvidence([], [{ review_id: "std-0001", quote: 'The TV measures 42".' }]);
+    expect(checkGrounding('The TV measures 42". [std-0001]', tv).ok).toBe(true);
+    expect(checkGrounding('The TV measures 42" and "the lobby was full of sharks".', tv).errors.join()).toContain("full of sharks");
+    expect(checkGrounding('The TV measures 42"the lobby was full of sharks".', tv).errors.join()).toContain("full of sharks");
+  });
+
+  it("reads a decimal with no zero before the point", () => {
+    expect(checkGrounding("The bill was .99 euros.", collectEvidence([], [])).errors.join()).toContain("the figure 0.99 appears in no tool result");
+    expect(checkGrounding("The bill was .99 euros.", collectEvidence([], [{ price: 0.99 }])).ok).toBe(true);
+  });
+
+  it("reads a length of time as a figure, unless it is the whole period", () => {
+    const none = collectEvidence([], []);
+    expect(checkGrounding("The problem lasted 3 weeks.", none).errors.join()).toContain("the figure 3 appears in no tool result");
+    expect(checkGrounding("Over the 12 weeks, week 9 was the worst.", none).ok).toBe(true);
+  });
+
+  it("does not take a hotel's name at the end of an answer for a guest's", () => {
+    const text = "The hotel with the problem: Corvane Berlin Mitte.";
+    expect(checkGrounding(text, collectEvidence([], []), 12, ["Corvane Berlin Mitte"]).ok).toBe(true);
+    expect(checkGrounding("Thanks, Marta Ruiz", collectEvidence([], []), 12, ["Corvane Berlin Mitte"]).errors.join()).toContain("personal data (NAME)");
+  });
+
+  it("stays fast on an unclosed quote full of spaces, which a visitor can paste in the Ask view", () => {
+    const text = `"${" ".repeat(300)}${"a".repeat(600)}${" ".repeat(499)}`;
+    const start = performance.now();
+    checkGrounding(text, collectEvidence([], []));
+    // Milliseconds in practice; the pattern this replaced took seconds.
+    expect(performance.now() - start).toBeLessThan(500);
   });
 });

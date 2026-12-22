@@ -35,6 +35,8 @@ const TABS = [
 ] as const;
 type TabId = (typeof TABS)[number]["id"];
 
+const REPO_URL = "https://github.com/stephane-boulanger/guest-feedback-insights";
+
 const PERIODS = [
   { id: "all", label: "All 12 weeks", weeks: 12 },
   { id: "8", label: "Last 8 weeks", weeks: 8 },
@@ -49,7 +51,7 @@ const tabFromHash = (): TabId => {
   return TABS.some((t) => t.id === id) ? (id as TabId) : "overview";
 };
 
-const pct = (v: number | null) => (v === null ? "–" : `${Math.round(v * 100)} %`);
+const pct = (v: number | null) => (v === null ? "–" : `${Math.round(v * 100)}%`);
 
 export function App() {
   const [load, setLoad] = useState<Load>({ state: "loading" });
@@ -86,7 +88,12 @@ export function App() {
             <p className="tagline">Multilingual guest reviews: masked, classified, checked</p>
           </div>
         </div>
-        <ThemeSelect />
+        <div className="top-actions">
+          <a className="source-link" href={REPO_URL}>
+            Source on GitHub
+          </a>
+          <ThemeSelect />
+        </div>
       </header>
       <main id="main" tabIndex={-1}>
         {load.state === "loading" && (
@@ -106,8 +113,9 @@ export function App() {
       </main>
       <footer className="foot">
         <p>
-          Every review, guest and hotel here is invented. Personal data is masked before any model call; the figures are
-          computed by code from classified reviews only.
+          Every review, guest and hotel here is invented. Code hides the personal data it recognises before any model call,
+          and computes the figures. Trends and complaint shares count classified reviews only; the alerts also include urgent
+          reviews waiting for a person.
         </p>
       </footer>
     </>
@@ -141,7 +149,7 @@ function ThemeSelect() {
 
 function Console({ data }: { data: Insights }) {
   const [tab, setTab] = useState<TabId>(tabFromHash);
-  // These views cover the whole data set; the filters stay visible but off, so they never seem to apply.
+  // These views cover the whole data set: they state their scope where the others have their filters.
   const wholeDataSet = tab === "ask" || tab === "digest" || tab === "evals";
   const [hotel, setHotel] = useState("all");
   const [period, setPeriod] = useState<(typeof PERIODS)[number]["id"]>("all");
@@ -150,9 +158,17 @@ function Console({ data }: { data: Insights }) {
   const lastWeek = data.period.week_starts.length;
 
   useEffect(() => {
-    const onHash = () => setTab(tabFromHash());
-    window.addEventListener("hashchange", onHash);
-    return () => window.removeEventListener("hashchange", onHash);
+    // Back and forward: a dialog belongs to the view it was opened from, so it closes with it.
+    const onHash = () => {
+      const id = tabFromHash();
+      // The focus follows the view shown, once an open dialog has closed: the next arrow key starts from its tab.
+      const inside = document.activeElement?.closest("[role=tab], [role=tabpanel], dialog");
+      setOpenReview(null);
+      setTab(id);
+      if (inside) requestAnimationFrame(() => document.getElementById(`tab-${id}`)?.focus({ preventScroll: true }));
+    };
+    window.addEventListener("popstate", onHash);
+    return () => window.removeEventListener("popstate", onHash);
   }, []);
 
   const span = PERIODS.find((p) => p.id === period)!.weeks;
@@ -171,9 +187,18 @@ function Console({ data }: { data: Insights }) {
   const alertList = alerts(scoped);
   const queue = reviewQueue(scoped);
 
+  // Set by the welcome card, so the first run plays once on arrival; opening the tab itself never starts a replay.
+  const [askReplay, setAskReplay] = useState(false);
+  const clearAskReplay = useCallback(() => setAskReplay(false), []);
+  // Each view shown is a history entry, however it was opened, so the browser's Back button returns to the one before.
   const select = (id: TabId) => {
+    setAskReplay(false);
     setTab(id);
-    history.replaceState(null, "", `#${id}`);
+    try {
+      if (tabFromHash() !== id) history.pushState(null, "", `#${id}`);
+    } catch {
+      /* Safari refuses more than 100 entries in 10 seconds (an arrow key held down): the view still changes. */
+    }
   };
   // Set when a dialog hands a review to the pipeline view; the view moves the focus to its trace once, then clears it,
   // so a later visit or a filter change leaves the focus where the user put it.
@@ -186,54 +211,73 @@ function Console({ data }: { data: Insights }) {
     select("pipeline");
   };
 
+  // The welcome card unmounts with its view, so the focus moves to the tab it opened instead of falling back to the page.
+  const open = (id: TabId) => {
+    select(id);
+    document.getElementById(`tab-${id}`)?.focus();
+  };
+  // Kept here so the Ask view finds the chosen question again after a visit to another one.
+  const [question, setQuestion] = useState<string | null>(null);
+  const watchAgent = () => {
+    setQuestion(null);
+    open("ask");
+    setAskReplay(true);
+  };
+
   return (
     <>
       <div className="intro">
         <div>
           <h1>{data.group}</h1>
           <p className="subtitle">
-            {data.hotels.length} hotels · {formatDay(data.period.week_starts[filter.fromWeek - 1]!)} to{" "}
+            Invented hotel group · {data.hotels.length} hotels · {formatDay(data.period.week_starts[wholeDataSet ? 0 : filter.fromWeek - 1]!)} to{" "}
             {formatDay(addDays(data.period.week_starts[lastWeek - 1]!, 6))}
           </p>
         </div>
         <SourceBadge data={data} />
       </div>
 
-      <form className="filters" aria-label="Filters" onSubmit={(e) => e.preventDefault()}>
-        <label>
-          <span>Period</span>
-          <select value={period} disabled={wholeDataSet} onChange={(e) => setPeriod(e.target.value as typeof period)}>
-            {PERIODS.map((p) => (
-              <option key={p.id} value={p.id}>
-                {p.label}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label>
-          <span>Hotel</span>
-          <select value={hotel} disabled={wholeDataSet} onChange={(e) => setHotel(e.target.value)}>
-            <option value="all">All hotels</option>
-            {data.hotels.map((h) => (
-              <option key={h.id} value={h.id}>
-                {h.name}
-              </option>
-            ))}
-          </select>
-        </label>
-        {wholeDataSet && <p className="meta filters-note">Whole data set: this view does not use the filters.</p>}
-      </form>
+      {wholeDataSet ? (
+        <p className="filters scope">
+          Scope: all {data.hotels.length} hotels, {lastWeek} weeks
+        </p>
+      ) : (
+        <form className="filters" aria-label="Filters" onSubmit={(e) => e.preventDefault()}>
+          <label>
+            <span>Period</span>
+            <select value={period} onChange={(e) => setPeriod(e.target.value as typeof period)}>
+              {PERIODS.map((p) => (
+                <option key={p.id} value={p.id}>
+                  {p.label}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label>
+            <span>Hotel</span>
+            <select value={hotel} onChange={(e) => setHotel(e.target.value)}>
+              <option value="all">All hotels</option>
+              {data.hotels.map((h) => (
+                <option key={h.id} value={h.id}>
+                  {h.name}
+                </option>
+              ))}
+            </select>
+          </label>
+        </form>
+      )}
 
       <Tabs tab={tab} onSelect={select} counts={{ alerts: alertList.length, queue: queue.length }} />
 
       <div className="panel" role="tabpanel" id={`panel-${tab}`} aria-labelledby={`tab-${tab}`} key={`${tab}-${hotel}-${period}`}>
+        {tab === "overview" && <Welcome data={data} onReplay={watchAgent} onSelect={open} />}
         {tab === "overview" && (
-          <Overview k={k} kBefore={kBefore} span={span} scoped={scoped} filter={filter} weekName={weekName} alertList={alertList} hotelName={hotelName} onOpen={setOpenReview} onAll={() => select("alerts")} />
+          <Overview k={k} kBefore={kBefore} span={span} scoped={scoped} filter={filter} weekName={weekName} alertList={alertList} hotelName={hotelName} onOpen={setOpenReview} onAll={() => open("alerts")} />
         )}
         {tab === "pipeline" && (
           <Pipeline data={data} scoped={scoped} traceId={traceId} focusTrace={traceFocus} onTraceFocused={clearTraceFocus} onTrace={setTraceId} labelOf={labelOf} hotelName={hotelName} alerts={alertList.length} />
         )}
-        {tab === "ask" && <Ask data={data} onOpen={setOpenReview} />}
+        {tab === "ask" && <Ask data={data} question={question} onQuestion={setQuestion} autoPlay={askReplay} onAutoPlayed={clearAskReplay} onOpen={setOpenReview} />}
         {tab === "themes" && <Themes data={data} scoped={scoped} filter={filter} labelOf={labelOf} weekName={weekName} hotelName={hotelName} onOpen={setOpenReview} />}
         {tab === "alerts" && <AlertList list={alertList} hotelName={hotelName} labelOf={labelOf} onOpen={setOpenReview} />}
         {tab === "queue" && <Queue scoped={scoped} queue={queue} hotelName={hotelName} onOpen={setOpenReview} />}
@@ -250,7 +294,13 @@ function SourceBadge({ data }: { data: Insights }) {
   const s = data.source;
   return s.kind === "llm" ? (
     <p className="badge">
-      Classified by <code>{s.model}</code> · effort {s.effort} · prompt {s.prompt_version} · replayed offline
+      <span className="wide-only">Classified by </span>
+      <code>{s.model}</code>
+      <span className="wide-only">
+        {" "}
+        · effort {s.effort} · prompt {s.prompt_version}
+      </span>{" "}
+      · replayed offline
     </p>
   ) : (
     <p className="badge warn">
@@ -314,6 +364,38 @@ function deltaNote(now: number | null, before: number | null | undefined, span: 
   return pts === 0 ? `Unchanged vs ${window}` : `${pts > 0 ? "▲ +" : "▼ −"}${Math.abs(pts)} pts vs ${window}`;
 }
 
+/** What a first-time visitor is looking at, and the three views worth opening. */
+function Welcome({ data, onReplay, onSelect }: { data: Insights; onReplay: () => void; onSelect: (t: TabId) => void }) {
+  // Reviews with no text or too long never reach the model, so the headline counts the ones it read.
+  const llm = data.source.kind === "llm";
+  const read = llm ? data.reviews.filter((r) => (r.trace?.attempts ?? 0) > 0) : data.reviews;
+  return (
+    <section className="welcome" aria-labelledby="welcome-title">
+      <div>
+        <h2 id="welcome-title">
+          <span>{read.length} hotel reviews.</span>{" "}
+          <span>{llm ? "Claude reads them, code checks every output." : "A keyword baseline reads them."}</span>
+        </h2>
+        <p>
+          Before any model sees a review, code hides the personal data it recognises. Every quote must be found in the review.
+          Doubtful results, and reviews in languages other than English, French, German and Spanish, wait for a person.
+        </p>
+      </div>
+      <div className="welcome-actions">
+        <button type="button" className="primary" onClick={onReplay}>
+          <span aria-hidden="true">▶ </span>Watch the agent investigate
+        </button>
+        <button type="button" className="secondary" onClick={() => onSelect("pipeline")}>
+          Trace one review
+        </button>
+        <button type="button" className="secondary" onClick={() => onSelect("evals")}>
+          See how it is measured
+        </button>
+      </div>
+    </section>
+  );
+}
+
 function Overview(props: {
   k: ReturnType<typeof kpis>;
   kBefore: ReturnType<typeof kpis> | null;
@@ -333,7 +415,7 @@ function Overview(props: {
     <>
       <div className="stats">
         <Stat label="Reviews analysed" value={String(k.analysed)} note={`${k.received} received`} />
-        <Stat label="With a complaint" value={pct(k.negativeShare)} note={deltaNote(k.negativeShare, kBefore?.negativeShare, span)} />
+        <Stat label="With a complaint" value={pct(k.negativeShare)} note={kBefore ? deltaNote(k.negativeShare, kBefore.negativeShare, span) : `${Math.round((k.negativeShare ?? 0) * k.analysed)} of ${k.analysed} reviews`} />
         <Stat label="High-urgency alerts" value={String(k.alerts)} note="Safety, health, threats, legal" />
         <Stat label="In the review queue" value={String(k.queued)} note="Waiting for a person" />
       </div>
@@ -367,6 +449,8 @@ function Overview(props: {
   );
 }
 
+const FEW_QUOTES = 4;
+
 function Themes(props: {
   data: Insights;
   scoped: InsightReview[];
@@ -381,12 +465,15 @@ function Themes(props: {
   const balance = themeBalance(scoped, ids);
   const [selected, setSelected] = useState<ThemeId | null>(balance[0]?.negative ? balance[0].theme : null);
   const heat = negativeHeat(scoped, ids, filter.fromWeek, filter.toWeek);
+  const [allQuotes, setAllQuotes] = useState(false);
+  // Guests can write the same sentence twice; the list shows it once.
   const mentions = selected
     ? scoped
         .filter((r) => analysed(r))
         .flatMap((r) => r.themes.filter((t) => t.theme === selected).map((t) => ({ r, t })))
         .sort((a, b) => b.r.date.localeCompare(a.r.date))
-        .slice(0, 8)
+        .filter(({ t }, i, all) => all.findIndex((x) => x.t.quote === t.quote) === i)
+        .slice(0, 12)
     : [];
   return (
     <>
@@ -397,7 +484,7 @@ function Themes(props: {
       {selected && (
         <Card id="quotes-title" title={`What guests said about ${labelOf(selected).toLowerCase()}`} subtitle="Latest mentions, masked as the model saw them">
           <ul className="quotes" aria-live="polite">
-            {mentions.map(({ r, t }) => (
+            {mentions.slice(0, allQuotes ? mentions.length : FEW_QUOTES).map(({ r, t }) => (
               <li key={`${r.id}-${t.theme}`}>
                 <span className={`pill ${t.polarity}`}>{t.polarity === "negative" ? "Complaint" : t.polarity === "positive" ? "Praise" : "Neutral"}</span>
                 <blockquote>“{t.quote}”</blockquote>
@@ -410,6 +497,11 @@ function Themes(props: {
               </li>
             ))}
           </ul>
+          {mentions.length > FEW_QUOTES && (
+            <button type="button" className="secondary more" aria-expanded={allQuotes} onClick={() => setAllQuotes(!allQuotes)}>
+              {allQuotes ? "Show fewer quotes" : `Show ${mentions.length - FEW_QUOTES} more quotes`}
+            </button>
+          )}
         </Card>
       )}
       <Card id="heat-title" title="Complaints per theme and week" subtitle="Each cell counts complaints; the scale runs from none to the most in view">
@@ -461,7 +553,7 @@ function Queue({ scoped, queue, hotelName, onOpen }: { scoped: InsightReview[]; 
   const reasons = queueReasonCounts(scoped);
   const skipped = scoped.filter((r) => r.status === "skipped").length;
   return (
-    <Card id="queue-title" title={`${queue.length} review${queue.length === 1 ? "" : "s"} waiting for a person`} subtitle={`Queued reviews stay out of the trends and complaint shares; an urgent one still shows in the alerts.${skipped ? ` ${skipped} empty review${skipped === 1 ? " was" : "s were"} skipped without a model call.` : ""}`}>
+    <Card id="queue-title" title={`${queue.length} review${queue.length === 1 ? "" : "s"} waiting for a person`} subtitle={`Queued reviews stay out of the trends and complaint shares; one marked high urgency still shows in the alerts.${skipped ? ` ${skipped} empty review${skipped === 1 ? " was" : "s were"} skipped without a model call.` : ""}`}>
       {reasons.length > 0 && (
         <ul className="reason-chips" aria-label="Queue reasons">
           {reasons.map(([q, n]) => (
@@ -523,7 +615,7 @@ function Digest({ data }: { data: Insights }) {
     };
   }, [file, week, check.attempt]);
   return (
-    <Card id="digest-title" title="Weekly digest" subtitle="The e-mail the guest-experience team receives every Monday, built from the same figures">
+    <Card id="digest-title" title="Weekly digest" subtitle="The e-mail a guest-experience team would receive every Monday, built from the same figures">
       <div className="digest-bar">
         <label>
           <span>Week</span>

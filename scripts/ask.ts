@@ -63,6 +63,7 @@ function capped(): Budget {
 
 function printRun(run: AgentRun) {
   for (const s of run.steps) console.log(`  → ${s.tool} ${JSON.stringify(s.input)}${s.is_error ? `  ✗ ${JSON.stringify(s.result)}` : ""}`);
+  if (run.status === "rejected") console.log("\nNo accepted answer: code refused both attempts. The last one:");
   console.log(`\n${run.answer?.answer ?? "(no answer)"}\n`);
   console.log(`${run.status} · ${run.tool_calls} tool calls · ${run.model_calls} model calls · $${run.cost_usd.toFixed(4)} · ${(run.latency_ms / 1000).toFixed(1)} s`);
 }
@@ -71,6 +72,7 @@ if (values.question) {
   const model = values.model ?? AGENT_CANDIDATES[0]!.model;
   const budget = capped();
   const run = await askAgent(insights, { id: "ad-hoc", text: values.question }, new AgentLiveClient(model, values.effort as Effort), budget);
+  if (run.question !== values.question) console.log(`Personal data hidden before the first model call. Question sent: ${run.question}`);
   printRun(run);
   process.exit(0);
 }

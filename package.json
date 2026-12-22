@@ -25,7 +25,8 @@
     "console:preview": "vite preview --config console/vite.config.ts",
     "e2e": "playwright test",
     "video:assets": "npm run console:build && node scripts/video-assets.ts",
-    "docs:media": "node scripts/docs-media.ts"
+    "docs:media": "node scripts/docs-media.ts",
+    "docs:demo": "node scripts/docs-demo.ts"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

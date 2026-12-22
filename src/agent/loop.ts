@@ -9,6 +9,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import Anthropic from "@anthropic-ai/sdk";
 import { z } from "zod";
 import type { Insights } from "../insights/aggregate.ts";
+import { mask } from "../pipeline/mask.ts";
 import { tokenUsageByModel, usesServerFallback, type Effort } from "../pipeline/model.ts";
 import { costOf, maxRequestCost, type Budget, type TokenUsage } from "../pipeline/pricing.ts";
 import { checkGrounding, collectEvidence, type Grounding } from "./ground.ts";
@@ -184,11 +185,14 @@ export async function askAgent(
   const ctx = toolContext(insights);
   const system = agentSystemPrompt(insights);
   const tools = agentTools();
-  const messages: Anthropic.Beta.BetaMessageParam[] = [{ role: "user", content: question.text }];
+  // A question typed by a person can carry personal data: it is masked like a review, before anything is sent or kept.
+  const hotels = insights.hotels.map((h) => h.name);
+  const asked = mask(question.text, { hotels, reviewIds: insights.reviews.map((r) => r.id) }).text;
+  const messages: Anthropic.Beta.BetaMessageParam[] = [{ role: "user", content: asked }];
   const withFallback = usesServerFallback(client.model);
   const run: AgentRun = {
     question_id: question.id,
-    question: question.text,
+    question: asked,
     model: client.model,
     effort: client.effort,
     status: "no_answer",
@@ -251,7 +255,7 @@ export async function askAgent(
         answerAttempts++;
         const parsed = AnswerInput.safeParse(call.input);
         const grounding = parsed.success
-          ? checkGrounding(parsed.data.answer, collectEvidence([question.text], toolResults), insights.period.week_starts.length)
+          ? checkGrounding(parsed.data.answer, collectEvidence([asked], toolResults), insights.period.week_starts.length, hotels)
           : { ok: false, errors: [parsed.error.message], citations: [], figures: [], quotes: [] };
         run.grounding = grounding;
         if (grounding.ok && parsed.success) {

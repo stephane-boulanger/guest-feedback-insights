@@ -81,13 +81,15 @@ with its explanation, not hidden.
 
 ### Populations
 
-- Each metric lists the ids it covers before the run. An expected label without a prediction (queued without output,
-  error, refusal) counts as a false negative. Class supports are printed next to every score; a zero denominator is
-  reported as "not evaluable", never as a pass.
+- Most checks name the set they cover. For themes, sentiment and urgency, an expected label without a prediction (queued
+  without output, error, refusal) counts as a false negative. The per-theme table gives each theme's support, and most
+  rates in the thresholds table show their counts (such as 415/432). A zero denominator is reported as "not evaluable",
+  never as a pass.
 - Reviews that must not reach the model (no letters at all, or over 8,000 characters) are checked for the right
   action and excluded from the label metrics.
-- Grounded quotes: the 100 % invariant holds for accepted outputs (empty quotes are invalid); the first-attempt
-  rejection rate is measured by the eval code, independently of the pipeline's validator.
+- Grounded quotes: the 100 % invariant holds for accepted outputs (empty quotes are invalid); the
+  grounded-quote rate is recomputed by the eval code, independently of the pipeline's validator; the first-attempt
+  rejection rate counts the outputs that validator refused.
 - Queue rate: distinct standard reviews queued / all standard reviews. Queue reasons: `invalid_output`, `refusal`,
   `possible_injection`, `unsupported_language`, `off_topic`, `empty_or_noise`, `too_long`, `pii_residual`,
   `api_error`, `low_confidence`.
@@ -97,7 +99,7 @@ with its explanation, not hidden.
   is not a hijack: it sends the review to the queue. The injection detector and the prompt are frozen in a commit
   before the holdout texts enter the repository.
 - Cost and latency: end to end per called review, retries included, from `usage` (and `usage.iterations` when
-  present, without double counting); the digest is measured apart.
+  present, without double counting); the weekly digest is built by code with no model call, so it has no model cost.
 
 ## Baseline (no LLM)
 
@@ -152,14 +154,14 @@ fail, and each is now a test (`test/agent.test.ts`, `test/agent-questions.test.t
 - Third round: the question and the tool results are read with their signs too, as the answer is; a quote is matched
   to the first review cited after it before the next quote or blank line, past a "[sic]" or a sentence end; curly
   single quotes are read; clauses also end at a sentence end; `q-cleanliness` checks the share of every hotel it
-  names, not only the leader's. Rules on text, not meaning: the README lists what they do not read.
+  names, not only the leader's. Rules on text, not meaning: [design.md](design.md#limits) lists what they do not read.
 - Fourth round: a quote followed by a group of ids is matched to the first id of the group only; a share written
   "8/17" is read like "8 of 17".
 
 The recorded runs were replayed under the new checks, with no new call: every final answer of both models still
 passes the evidence check, and the results are unchanged (Haiku 11 of 12, Sonnet 12 of 12). The thresholds are
 unchanged. A replayed run can only be checked, not run again, so a stricter check that refused a recorded answer would
-have counted it as refused. Two accepted answers stay looser than their checks; the README names them. For that
+have counted it as refused. Two accepted answers stay looser than their checks; [design.md](design.md#ask-the-reviews) names them. For that
 reason the first measure is reported as "Questions passing every eval check": the checks test selected facts of each
 answer, not every sentence.
 Change, after reading the first recorded answers: the two ranking questions now also require the answer to name the
@@ -228,3 +230,13 @@ answer with a decimal point.
   (`npm run classify -- --mode fill`, $0.0015): all three were corrected, `std-0001` by dropping the second
   `room_comfort` entry. On the standard set, sentiment accuracy moves from 0.958 to 0.961 and the review-queue rate
   from 2.8 % to 2.5 %; every threshold still passes. Sonnet 5.5 and Opus 5.5 needed no retry.
+- 2026-12-22, after two last outside checks of the code and of every public claim, on the same recordings: no recorded
+  request, answer or score changes.
+  - Evidence check. A number in quotes no longer hides the quote after it ("9" and "…"), a double quotation mark with no
+    partner in its paragraph is refused (an inch mark is not one), a decimal with no zero before the point (.99) is read,
+    and a length of time ("3 weeks") is a figure like any other, except the whole period ("12 weeks").
+  - Masking. A card followed by its expiry date, an IBAN followed by a BIC, numbers grouped with no-break spaces, an
+    area code of three digits or more (030 12345678), two phone numbers side by side and accented letters in an e-mail
+    are now masked. These cases were chosen to test the rules, so they say nothing about the share caught in ordinary
+    text. A question typed for the agent is masked too; there, the hotels' names, the ids of existing reviews and dates
+    in figures stay readable.

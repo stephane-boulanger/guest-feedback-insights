@@ -25,6 +25,8 @@
   --s5: #2370cd;
   --s6: #1757ac;
   --s7: #0e3d7e;
+  --on-low: #191919;
+  --on-high: #ffffff;
   --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
@@ -55,6 +57,8 @@
     --s5: #6aabf1;
     --s6: #9dc8f7;
     --s7: #cce3fd;
+    --on-low: #ffffff;
+    --on-high: #191919;
   }
 }
 
@@ -84,6 +88,8 @@
   --s5: #6aabf1;
   --s6: #9dc8f7;
   --s7: #cce3fd;
+  --on-low: #ffffff;
+  --on-high: #191919;
 }
 
 * {
@@ -243,6 +249,13 @@ h1 {
   color: var(--ink-2);
 }
 
+@media (max-width: 560px) {
+  .badge {
+    border-radius: 12px;
+    text-wrap: balance;
+  }
+}
+
 .badge code {
   color: var(--ink);
   font-size: 12px;
@@ -260,14 +273,11 @@ h1 {
   margin-bottom: 16px;
 }
 
-.filters select:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
-}
-
-.filters-note {
-  align-self: center;
-  margin: 0;
+.filters.scope {
+  min-height: 36px;
+  align-items: center;
+  font-size: 14px;
+  color: var(--ink-2);
 }
 
 /* Tabs */
@@ -1650,7 +1660,12 @@ mark.evidence.positive {
 
 .ask-scope {
   max-width: 80ch;
-  margin: 24px 0 12px;
+  margin: 24px 0 20px;
+}
+
+.ask-totals {
+  margin: 0 0 10px;
+  font-size: 15px;
 }
 
 .ask-select select {
@@ -1675,6 +1690,10 @@ mark.evidence.positive {
   font-family: var(--mono, ui-monospace, monospace);
   font-size: 12px;
   padding: 0 2px;
+}
+
+.nowrap {
+  white-space: nowrap;
 }
 
 .tool-name {
@@ -1716,4 +1735,325 @@ mark.evidence.positive {
 
 .pill.plain::before {
   display: none;
+}
+
+/* Welcome card, buttons and the Ask replay */
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.source-link {
+  font-size: 13px;
+  color: var(--accent);
+  text-underline-offset: 2px;
+}
+
+.primary,
+.secondary {
+  min-height: 40px;
+  padding: 8px 16px;
+  border: 1px solid var(--axis);
+  border-radius: 8px;
+  background: var(--surface);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.primary {
+  border-color: transparent;
+  background: var(--accent);
+  color: var(--surface);
+}
+
+.secondary:hover {
+  border-color: var(--ink-2);
+}
+
+.primary:hover {
+  background: color-mix(in srgb, var(--accent) 86%, var(--ink));
+}
+
+.welcome {
+  display: grid;
+  gap: 16px;
+  padding: 4px 0 8px;
+}
+
+.welcome h2 {
+  font-size: clamp(23px, 2.7vw, 32px);
+  font-weight: 650;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.welcome h2 span {
+  display: block;
+}
+
+.finding {
+  margin: 4px 0 6px;
+  font-weight: 600;
+}
+
+.welcome p {
+  max-width: 62ch;
+  margin-top: 8px;
+  font-size: 15px;
+  color: var(--ink-2);
+}
+
+.welcome-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.replay {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin: 0 0 20px;
+}
+
+/* A replayed step arrives on its own beat, so the staggered entrance of a full trace does not apply. */
+.ask-trace.playing > li {
+  animation-delay: 0ms;
+  scroll-margin-block: 24px;
+}
+
+.ask-trace.playing > li:last-child .trace-n {
+  background: var(--accent);
+  color: var(--surface);
+}
+
+@media (max-width: 560px) {
+  .top-actions {
+    gap: 12px;
+  }
+  /* Hidden from view only: they still name the selects. */
+  .theme-select span,
+  .filters label span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .filters:not(.scope) {
+    flex-wrap: nowrap;
+    gap: 10px;
+  }
+  .filters label {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .filters select {
+    width: 100%;
+    min-width: 0;
+  }
+  .badge .wide-only {
+    display: none;
+  }
+}
+
+/* Counts printed in the heat map, dark or light according to the step under them */
+.cell-count {
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+  fill: var(--on-low);
+}
+
+.cell-count:is(.on-s5, .on-s6, .on-s7) {
+  fill: var(--on-high);
+}
+
+.cell-count.on-s4 {
+  fill: #191919;
+}
+
+.more {
+  margin-top: 16px;
+}
+
+/* Ask: steps and answer side by side */
+@media (min-width: 1000px) {
+  .ask-trace {
+    display: grid;
+    grid-template-columns: minmax(0, 11fr) minmax(0, 9fr);
+    grid-template-rows: var(--rows);
+    column-gap: 40px;
+  }
+  .ask-trace > li {
+    grid-column: 1;
+  }
+  .ask-trace > .ask-answer,
+  .ask-trace.pending::after {
+    grid-column: 2;
+    grid-row: 1 / -1;
+  }
+  .ask-trace:not(.pending) > li:nth-last-child(2)::before {
+    display: none;
+  }
+  .ask-trace.pending::after {
+    content: "The answer appears here once code has checked its evidence";
+    display: grid;
+    place-items: center;
+    min-height: 420px;
+    padding: 24px;
+    border: 1px dashed var(--axis);
+    border-radius: 10px;
+    color: var(--ink-2);
+    font-size: 14px;
+    text-align: center;
+  }
+}
+
+/* Try to fool the check */
+.gate {
+  margin-top: 12px;
+  padding-top: 24px;
+  border-top: 1px solid var(--hairline);
+}
+
+.gate h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 650;
+}
+
+.gate .presets {
+  margin: 14px 0;
+}
+
+.gate .reset {
+  border-color: transparent;
+  color: var(--accent);
+}
+
+.gate .reset:disabled {
+  color: var(--ink-2);
+  cursor: default;
+}
+
+.gate-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 11fr) minmax(0, 9fr);
+  gap: 16px 40px;
+  align-items: start;
+}
+
+.gate-grid > * {
+  min-width: 0;
+}
+
+.gate h3:focus {
+  outline: none;
+}
+
+/* As tall as its text where the browser can do it, so the changed words are never cut; "rows" is the fallback. */
+.gate .sandbox-input textarea {
+  font-size: 14px;
+  field-sizing: content;
+  min-height: 200px;
+}
+
+.to-gate {
+  margin-top: 14px;
+}
+
+.ask-trace.playing .to-gate {
+  display: none;
+}
+
+.verdict {
+  margin-top: 24px;
+  padding: 16px 18px;
+  border-radius: 10px;
+  background: var(--s0);
+  overflow-wrap: anywhere;
+}
+
+.verdict.refused {
+  background: var(--critical-wash);
+}
+
+.verdict-title {
+  font-size: 22px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.verdict.refused .verdict-title {
+  color: var(--critical);
+}
+
+.verdict.caught {
+  background: var(--warn-wash);
+}
+
+.verdict.caught .verdict-title {
+  color: var(--warn-ink);
+}
+
+/* On a panel of its own colour, the icon is filled so that it keeps its circle. */
+.verdict.refused .check-icon {
+  background: var(--critical);
+  color: var(--surface);
+}
+
+.verdict.caught .check.warn .check-icon {
+  background: var(--warn-ink);
+  color: var(--surface);
+}
+
+.verdict-change {
+  margin: 6px 0 2px;
+  overflow-wrap: anywhere;
+}
+
+.verdict-change ins {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.verdict .checks {
+  margin: 10px 0;
+}
+
+@media (max-width: 760px) {
+  .gate-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* Right under the buttons: the effect of a tap stays on screen. */
+  .verdict {
+    margin-top: 0;
+    order: -1;
+  }
+}
+
+/* A number column followed by a text column: they are aligned on facing edges, so they need a wider gap */
+.num + :is(th, td):not(.num) {
+  padding-left: 28px;
+}
+
+.card h2 + .alert-list {
+  margin-top: 14px;
+}
+
+.alert-list + .link {
+  margin-top: 12px;
+}
+
+/* The dashed line stops at the last of the six steps */
+@media (min-width: 901px) {
+  .flow::before {
+    right: calc((100% - 80px) / 6 - 14px);
+  }
 }

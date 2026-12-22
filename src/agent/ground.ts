@@ -1,5 +1,6 @@
 // The evidence check on the agent's final answer, run by code before the answer is accepted. Every cited review was
-// returned by a tool; every figure appears in the question or a tool result, or is a week number named as such; every
+// returned by a tool; every figure appears in the question or a tool result, or is a week number named as such or the
+// length of the period; every
 // quoted passage is found word for word in a guest text a tool returned, and in the first review cited after it, before
 // the next quote or blank line, when there is one; no personal data the masking rules detect is written out.
 // Deterministic evidence checks, not claim verification.
@@ -13,12 +14,13 @@ const REVIEW_ID = /(?<![A-Za-z0-9])(?:std|adv|hld)-\d{2,4}(?![0-9])/gi;
 /** A bracketed citation, one or more ids: [std-0042] or [std-0042, std-0107]. */
 const CITATION = /\[([^\]]*)\]/g;
 /**
- * A figure: 12, 3.5, 1,025, 40 %, and a decimal comma as German, French or Spanish write it (41,7). Digits inside a
+ * A figure: 12, 3.5, .5, 1,025, 40 %, and a decimal comma as German, French or Spanish write it (41,7). Digits inside a
  * review id or a masked token are not figures.
  */
-const FIGURE = /(?<![\w.,])\d{1,3}(?:,\d{3})+(?:\.\d+)?(?!\w)|(?<![\w.,])\d+,\d{1,2}(?![\w,])|(?<![\w.])\d+(?:\.\d+)?(?!\w)/g;
+const FIGURE = /(?<![\w.,])\.\d+(?!\w)|(?<![\w.,])\d{1,3}(?:,\d{3})+(?:\.\d+)?(?!\w)|(?<![\w.,])\d+,\d{1,2}(?![\w,])|(?<![\w.])\d+(?:\.\d+)?(?!\w)/g;
 /**
- * Words that make a number a week of the period: "week 9", "Woche 9", "weeks 9 and 10", "semaines 3 à 5", "12 weeks".
+ * Words that make a number a week of the period: "week 9", "Woche 9", "weeks 9 and 10", "semaines 3 à 5", or its whole
+ * length: "12 weeks". Another length ("3 weeks") is a figure like any other.
  * A singular word names the number right after it; only a plural one carries a list.
  */
 const WEEK_SINGULAR = /\b(?:week|woche|semaine|semana|kw)\s*$/i;
@@ -26,13 +28,74 @@ const WEEK_LIST = /\b(?:weeks|wochen|semaines|semanas)\s+(?:\d{1,2}\s*(?:,|&|and
 const WEEK_AFTER = /^\s*(?:weeks?|wochen?|semaines?|semanas?)\b/i;
 /** ISO dates in tool results: their day, month and year may be written out ("23 November 2026"). */
 const ISO_DATE = /\b(\d{4})-(\d{2})-(\d{2})\b/g;
+const OPENING = /["“„«]/g;
+const ANY_DOUBLE = /["“”„«»]/g;
+/** A pair the guest wrote inside the passage: „so“ or «so». */
+const NESTED = /„[^"“”„«»]*[“”]|«[^"“”„«»]*»/y;
+const LETTER = /\p{L}/u;
+const LETTER_NEXT = /^\p{L}/u;
+const BLANK_LINE = /\n\s*\n/;
+/** A straight mark right after a digit, with no word glued to it, is an inch mark (a 42" TV), not an opening quote. */
+const INCH = /^\d"(?![\p{L}\p{N}])/u;
+
+interface Passage {
+  index: number;
+  length: number;
+  content: string;
+}
+
 /**
- * A quoted passage, in double quotes (" ", “ ”, „ “, « ») or curly single quotes (‘ ’, an apostrophe inside a word does
- * not close them); it may run over a line break, not a blank line. Straight single quotes are not read: they are
- * apostrophes too often.
+ * The quoted passages of a text: in double quotes (" ", “ ”, „ “, « ») or curly single quotes (‘ ’, an apostrophe inside
+ * a word does not close them), with at least one letter; one may run over a line break, not a blank line. Straight
+ * single quotes are not read: they are apostrophes too often. Each opening mark is followed to the next mark, past the
+ * pairs written inside the passage, so the time grows with the length of the text: a single pattern for all this took
+ * seconds on an unclosed quote.
  */
-const QUOTED = /["“„«]\s*((?:(?!\n\s*\n)[^"“”„«»])*?\p{L}(?:(?!\n\s*\n)[^"“”„«»])*?)\s*["”“»]/gu;
-const QUOTED_SINGLE = /‘\s*((?:(?!\n\s*\n)(?:[^‘’]|’(?=\p{L})))*?\p{L}(?:(?!\n\s*\n)(?:[^‘’]|’(?=\p{L})))*?)\s*’(?!\p{L})/gu;
+export function quotedPassages(text: string): Passage[] {
+  return readQuotes(text).passages;
+}
+
+/** The passages, and how many double quotation marks have no partner: a passage could hide behind one of them. */
+function readQuotes(text: string): { passages: Passage[]; stray: number } {
+  const found: Passage[] = [];
+  let matched = 0;
+  // A pair around a number ("9") is read and passed over: its closing mark must not open the next passage. Two marks
+  // with nothing between them (""doubled"") are not a pair.
+  const pair = (open: number, close: number) => {
+    const inside = text.slice(open + 1, close);
+    if (BLANK_LINE.test(inside) || !/[\p{L}\p{N}]/u.test(inside)) return false;
+    const content = inside.trim();
+    if (LETTER.test(content)) found.push({ index: open, length: close - open + 1, content });
+    return true;
+  };
+  const nextMatch = (pattern: RegExp, from: number) => {
+    pattern.lastIndex = from;
+    return pattern.exec(text)?.index ?? -1;
+  };
+  for (let open = nextMatch(OPENING, 0); open >= 0; ) {
+    if (INCH.test(text.slice(Math.max(0, open - 1), open + 2))) {
+      matched++;
+      open = nextMatch(OPENING, open + 1);
+      continue;
+    }
+    let close = nextMatch(ANY_DOUBLE, open + 1);
+    if (close < 0) break;
+    // Marks the guest wrote inside the passage belong to it: read past them, to the mark that closes it.
+    for (NESTED.lastIndex = close; close >= 0 && NESTED.test(text); NESTED.lastIndex = close) close = nextMatch(ANY_DOUBLE, NESTED.lastIndex);
+    // A mark that only opens („ or «) does not close; the search then resumes from the next opening mark.
+    const read = close >= 0 && !"„«".includes(text[close]!) && pair(open, close);
+    if (read) matched += text.slice(open, close + 1).match(ANY_DOUBLE)!.length;
+    open = nextMatch(OPENING, read ? close + 1 : open + 1);
+  }
+  for (let open = text.indexOf("‘"); open >= 0; ) {
+    let close = open + 1;
+    while (close < text.length && text[close] !== "‘" && !(text[close] === "’" && !LETTER_NEXT.test(text.slice(close + 1, close + 3)))) close++;
+    const read = text[close] === "’" && pair(open, close);
+    open = text.indexOf("‘", read ? close + 1 : open + 1);
+  }
+  return { passages: found.sort((x, y) => x.index - y.index), stray: (text.match(ANY_DOUBLE) ?? []).length - matched };
+}
+
 /** What follows a quoted passage up to the next quote or blank line: where its citation sits. */
 const AFTER_QUOTE = /^[\s\S]*?(?=["“„«‘]|\n\s*\n|$)/;
 /** Tool-result fields that hold a guest's own words. */
@@ -103,7 +166,8 @@ export interface Grounding {
   quotes: string[];
 }
 
-export function checkGrounding(answer: string, evidence: Evidence, weeks = 12): Grounding {
+/** `hotels` are the group's hotel names, so that one closing the answer is not taken for a guest's signature. */
+export function checkGrounding(answer: string, evidence: Evidence, weeks = 12, hotels: readonly string[] = []): Grounding {
   const errors: string[] = [];
   if (answer.trim() === "") errors.push("the answer is empty");
   if (answer.length > MAX_ANSWER_CHARS) errors.push(`the answer has ${answer.length} characters, over ${MAX_ANSWER_CHARS}`);
@@ -122,7 +186,7 @@ export function checkGrounding(answer: string, evidence: Evidence, weeks = 12): 
   for (const { value: f, index, length } of signedFigures(withoutIds)) {
     figures.push(f);
     const before = withoutIds.slice(0, index);
-    const named = WEEK_SINGULAR.test(before) || WEEK_LIST.test(before) || WEEK_AFTER.test(withoutIds.slice(index + length));
+    const named = WEEK_SINGULAR.test(before) || WEEK_LIST.test(before) || (f === weeks && WEEK_AFTER.test(withoutIds.slice(index + length)));
     const isWeek = Number.isInteger(f) && f >= 1 && f <= weeks && named;
     if (!isWeek && !evidence.figures.has(f)) unfound.add(f);
   }
@@ -131,12 +195,13 @@ export function checkGrounding(answer: string, evidence: Evidence, weeks = 12): 
   // A quoted passage must be a guest's words, found word for word; when a review is cited after it before the next
   // quote or blank line, whatever stands between them (a dash, a comment, "[sic]", a line break), in the first one cited.
   const quotes: string[] = [];
-  const passages = [...answer.matchAll(QUOTED), ...answer.matchAll(QUOTED_SINGLE)].sort((a, b) => a.index - b.index);
+  const { passages, stray } = readQuotes(answer);
+  if (stray > 0) errors.push("a quotation mark has no partner: write each quote between two marks, in one paragraph");
   for (const m of passages) {
-    const q = norm(m[1]!);
+    const q = norm(m.content);
     quotes.push(q);
     const bare = q.replace(/[.,;:!?…]+$/, "");
-    const after = AFTER_QUOTE.exec(answer.slice(m.index + m[0].length))?.[0] ?? "";
+    const after = AFTER_QUOTE.exec(answer.slice(m.index + m.length))?.[0] ?? "";
     // The first review id cited after the passage, even in a group such as [std-0406, std-0198]: the passage must be
     // in that review. Every id in the group is still checked for provenance above.
     const first = [...after.matchAll(CITATION)].map((b) => idsIn(b[1]!)[0]).find((id) => id !== undefined);
@@ -146,7 +211,7 @@ export function checkGrounding(answer: string, evidence: Evidence, weeks = 12): 
     }
   }
 
-  const leaked = mask(answer).counts;
+  const leaked = mask(answer, { hotels, reviewIds: evidence.reviewIds }).counts;
   const kinds = Object.entries(leaked).filter(([, n]) => (n ?? 0) > 0).map(([k]) => k);
   if (kinds.length > 0) errors.push(`the answer contains personal data (${kinds.join(", ")})`);
 

@@ -85,7 +85,7 @@ export function TableView({ caption, head, rows }: { caption: string; head: stri
   );
 }
 
-const pct = (v: number | null) => (v === null ? "no review" : `${Math.round(v * 100)} %`);
+const pct = (v: number | null) => (v === null ? "no review" : `${Math.round(v * 100)}%`);
 const niceMax = (v: number) => {
   if (v <= 0) return 1;
   const step = 10 ** Math.floor(Math.log10(v));
@@ -126,7 +126,7 @@ export function WeeklyChart({ points, weekName }: { points: WeekPoint[]; weekNam
             <g key={t} aria-hidden="true">
               <line className="grid" x1={m.left} x2={width - m.right} y1={y(t)} y2={y(t)} />
               <text className="tick" x={m.left - 6} y={y(t)} textAnchor="end" dominantBaseline="middle">
-                {Math.round(t * 100)} %
+                {Math.round(t * 100)}%
               </text>
             </g>
           ))}
@@ -333,6 +333,14 @@ export function Heatmap({
                   }
                 />
               ))}
+              {cellW >= 26 &&
+                row.counts.map((v, i) =>
+                  v === 0 ? null : (
+                    <text key={i} className={`cell-count on-s${step(v)}`} x={labelW + i * cellW + cellW / 2} y={top + r * cellH + cellH / 2} dy="0.35em" textAnchor="middle">
+                      {v}
+                    </text>
+                  ),
+                )}
             </g>
           ))}
         </svg>

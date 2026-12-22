@@ -7,6 +7,7 @@
     "studio": "remotion studio src/index.ts",
     "render": "remotion render src/index.ts Explainer out/guest-feedback-insights.mp4 --codec=h264 --crf=18 --concurrency=4",
     "still": "remotion still src/index.ts Explainer",
+    "social": "remotion still src/index.ts SocialCard ../console/public/media/social-preview.png",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

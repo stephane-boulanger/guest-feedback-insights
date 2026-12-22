@@ -77,6 +77,68 @@ class FakeClient implements ModelClient {
 }
 
 describe("masking", () => {
+  it("finds a number when something else is written right after it, and with no-break spaces", () => {
+    const masked = (t: string) => mask(t).text as string;
+    expect(masked("Card 4111 1111 1111 1111 12/27 was charged twice.")).toBe("Card [CARD] 12/27 was charged twice.");
+    expect(masked("My IBAN is DE89370400440532013000 BIC COBADEFFXXX.")).toBe("My IBAN is [IBAN] BIC COBADEFFXXX.");
+    expect(masked("Rappelez-moi au 06\u00a012\u00a034\u00a056\u00a078.")).toBe("Rappelez-moi au [PHONE].");
+    expect(masked("Karte 4111\u202f1111\u202f1111\u202f1111")).toBe("Karte [CARD]");
+    expect(masked("Meine Nummer ist 030 12345678.")).toBe("Meine Nummer ist [PHONE].");
+    // Groups of two, a room before the card, and two phone numbers side by side.
+    expect(masked("Card 41 11 11 11 11 11 11 11\u00a012/27")).toBe("Card [CARD]\u00a012/27");
+    expect(masked("Room 412 4111 1111 1111 1111 was charged.")).toBe("Room 412 [CARD] was charged.");
+    expect(masked("Tél. 0612345678\u00a00712345678")).toBe("Tél. [PHONE]\u00a0[PHONE]");
+    expect(masked("Tél. 0612345678 0712345678")).toBe("Tél. [PHONE] [PHONE]");
+    expect(masked("Écrivez à hélène.dupré@exemple.fr")).toBe("Écrivez à [EMAIL]");
+  });
+
+  it("keeps a booking number followed by a phone number apart from a card", () => {
+    expect(mask("Réservation 4199870009 06 12 34 56 78, merci de me rappeler.").text).toBe("Réservation [BOOKING_REF] [PHONE], merci de me rappeler.");
+    expect(mask("Booking 39399007 07700 900123, please call me back.").text).toBe("Booking [BOOKING_REF] [PHONE], please call me back.");
+    expect(mask("Reserva 39399003 0034 612 345 678, llámenme.").text).toBe("Reserva [BOOKING_REF] [PHONE], llámenme.");
+    expect(mask("Card 3782 822463 10005 12/28 and 3782 8224 6310 005 12/28").text).toBe("Card [CARD] 12/28 and [CARD] 12/28");
+    expect(mask("Tel 030 12345678-15 oder (030) 12345678").text).toBe("Tel [PHONE]-15 oder [PHONE]");
+    expect(mask("Bitte auf DE89 3704 0044 0532 0130 00 Jürgen Müller").text).toBe("Bitte auf [IBAN] [NAME]");
+  });
+
+  it("leaves the text around an e-mail written with no space", () => {
+    expect(mask("房间很脏请联系li.wei@example.com退款谢谢").text).toBe("房间很脏请联系[EMAIL]退款谢谢");
+    expect(mask("部屋が汚い。連絡先はtanaka@example.jpです。").text).toBe("部屋が汚い。連絡先は[EMAIL]です。");
+  });
+
+  it("does not take a room and a date or opening hours for a phone number", () => {
+    for (const t of ["Room 030 2026-10-01 was cold.", "Room 030 1400-1600 was noisy.", "Open 0800-1200 1400-1800", "KW12 La chambre était équipée, avec de vrais poids"]) expect(mask(t).text).toBe(t);
+  });
+
+  it("keeps every exception made for a question out of the reviews", () => {
+    const about = { hotels: ["Corvane Berlin Mitte", "Corvane Lyon Presqu'île"], reviewIds: ["std-0185"] };
+    // Only an existing review's id is one: any other code after "booking" is a booking, and so is this one in a review.
+    expect(mask("Booking reference: STD-1234", about).text).toBe("Booking reference: [BOOKING_REF]");
+    expect(mask("Booking reference: STD-0185").text).toBe("Booking reference: [BOOKING_REF]");
+    // A date is one only when it is the whole match.
+    expect(mask("Tél. 06.12.2024.78").text).toBe("Tél. [PHONE]");
+    expect(mask("Tél. 06.12.2024.78", about).text).toBe("Tél. [PHONE]");
+    // Words of two hotels are not one hotel, and a name given as one's own is a person's.
+    expect(mask("My name is Berlin Lyon.", about).text).toBe("My name is [NAME].");
+    expect(mask("My name is Berlin Mitte.", about).text).toBe("My name is [NAME].");
+  });
+
+  it("leaves dates, review ids and the hotels' own names in a question", () => {
+    const about = { hotels: ["Corvane Berlin Mitte", "Corvane Seville Old Town"], reviewIds: ["std-0185"] };
+    for (const q of [
+      "Summarise the alerts from 01/10/26-31/10/26.",
+      "What happened between 01/10/2026 and 31/10/2026?",
+      "What did the booking review std-0185 say?",
+      "¿Qué dice la reserva std-0185?",
+      "Tell me about one hotel: Corvane Berlin Mitte.",
+      "Wi-Fi was worst in week 9 — Corvane Berlin Mitte's guests complained",
+      "Wi-Fi in week 9, Seville Old Town",
+      "Top 3 themes in weeks 9 to 12, 2026?",
+    ]) expect(mask(q, about).text).toBe(q);
+    // A guest's name is still hidden, next to a hotel's or not.
+    expect(mask("My name is Marta Ruiz, at Corvane Berlin Mitte", about).text).toBe("My name is [NAME], at Corvane Berlin Mitte");
+  });
+
   it("removes every personal-data string of the local dataset before any model call", () => {
     for (const r of local) {
       const masked = mask(r.text).text;
