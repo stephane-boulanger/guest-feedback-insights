@@ -1,7 +1,8 @@
-/* Roles, not raw colours: light values here, dark values chosen (not inverted) below. */
+/* Roles, not raw colours: light values here, dark values chosen (not inverted) below. The look is the video's: sheets of
+   paper with square corners, blue for what holds, red for what the visitor breaks. */
 :root {
   color-scheme: light;
-  --page: #f6f6f4;
+  --page: #eef0f3;
   --surface: #ffffff;
   --ink: #191919;
   --ink-2: #5c5c5c;
@@ -27,6 +28,14 @@
   --s7: #0e3d7e;
   --on-low: #191919;
   --on-high: #ffffff;
+  --paper: #e2eefc;
+  --paper-line: #b5d0f1;
+  --held: #cfe2fa;
+  --cut: #c62a20;
+  --cut-wash: #fbe4e2;
+  --shadow: 0 1px 2px rgba(20, 30, 50, 0.12), 0 10px 24px -14px rgba(20, 30, 50, 0.3);
+  --r: 3px;
+  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
   --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
@@ -59,6 +68,12 @@
     --s7: #cce3fd;
     --on-low: #ffffff;
     --on-high: #191919;
+    --paper: #10233c;
+    --paper-line: #274a76;
+    --held: #17375f;
+    --cut: #ff7a6e;
+    --cut-wash: #3a1d1b;
+    --shadow: 0 0 0 1px rgba(255, 255, 255, 0.07);
   }
 }
 
@@ -90,6 +105,12 @@
   --s7: #cce3fd;
   --on-low: #ffffff;
   --on-high: #191919;
+  --paper: #10233c;
+  --paper-line: #274a76;
+  --held: #17375f;
+  --cut: #ff7a6e;
+  --cut-wash: #3a1d1b;
+  --shadow: 0 0 0 1px rgba(255, 255, 255, 0.07);
 }
 
 * {
@@ -148,46 +169,13 @@ select {
 }
 
 /* Layout */
-.top,
 main,
 .foot {
-  max-width: 1200px;
+  max-width: 1264px;
   margin: 0 auto;
   padding-inline: 24px;
 }
 
-.top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding-block: 20px 8px;
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.logo {
-  width: 28px;
-  height: 28px;
-  border-radius: 8px;
-  background:
-    linear-gradient(to top, var(--pos) 0 45%, transparent 45%) 5px 100% / 5px 100% no-repeat,
-    linear-gradient(to top, var(--pos) 0 75%, transparent 75%) 12px 100% / 5px 100% no-repeat,
-    linear-gradient(to top, var(--neg) 0 95%, transparent 95%) 19px 100% / 5px 100% no-repeat;
-  background-color: var(--surface);
-  box-shadow: inset 0 0 0 1px var(--ring);
-  padding: 4px;
-}
-
-.product {
-  font-weight: 650;
-}
-
-.tagline,
 .subtitle,
 .meta,
 .stat-note,
@@ -197,7 +185,6 @@ main,
 }
 
 .theme-select,
-.filters label,
 .digest-bar label {
   display: inline-flex;
   align-items: center;
@@ -210,7 +197,7 @@ select {
   min-height: 36px;
   padding: 4px 32px 4px 10px;
   border: 1px solid var(--ring);
-  border-radius: 8px;
+  border-radius: var(--r);
   background: var(--surface)
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23888' stroke-width='1.5'/%3E%3C/svg%3E")
     no-repeat right 12px center;
@@ -220,17 +207,8 @@ select {
 }
 
 main {
-  padding-block: 12px 32px;
+  padding-block: 10px 32px;
   outline: none;
-}
-
-.intro {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: end;
-  justify-content: space-between;
-  gap: 12px;
-  margin: 12px 0 16px;
 }
 
 h1 {
@@ -240,100 +218,9 @@ h1 {
   letter-spacing: -0.01em;
 }
 
-.badge {
-  font-size: 13px;
-  padding: 6px 10px;
-  border-radius: 999px;
-  background: var(--surface);
-  box-shadow: inset 0 0 0 1px var(--ring);
-  color: var(--ink-2);
-}
-
-@media (max-width: 560px) {
-  .badge {
-    border-radius: 12px;
-    text-wrap: balance;
-  }
-}
-
-.badge code {
-  color: var(--ink);
-  font-size: 12px;
-}
-
-.badge.warn {
-  background: var(--warn-wash);
-  color: var(--warn-ink);
-}
-
-.filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px 20px;
-  margin-bottom: 16px;
-}
-
-.filters.scope {
-  min-height: 36px;
-  align-items: center;
-  font-size: 14px;
-  color: var(--ink-2);
-}
-
-/* Tabs */
-.tabs {
-  display: flex;
-  gap: 4px;
-  overflow-x: auto;
-  border-bottom: 1px solid var(--hairline);
-  margin-bottom: 20px;
-  scrollbar-width: none;
-}
-
-.tabs [role="tab"] {
-  position: relative;
-  border: 0;
-  background: none;
-  padding: 10px 12px 12px;
-  color: var(--ink-2);
-  cursor: pointer;
-  white-space: nowrap;
-  font-size: 14px;
-  min-height: 44px;
-}
-
-.tabs [role="tab"][aria-selected="true"] {
-  color: var(--ink);
-  font-weight: 600;
-}
-
-.tabs [role="tab"]::after {
-  content: "";
-  position: absolute;
-  inset: auto 8px -1px;
-  height: 2px;
-  border-radius: 2px;
-  background: var(--accent);
-  transform: scaleX(0);
-  transition: transform 180ms ease;
-}
-
-.tabs [role="tab"][aria-selected="true"]::after {
-  transform: scaleX(1);
-}
-
-.count {
-  margin-left: 6px;
-  padding: 0 7px;
-  border-radius: 999px;
-  background: var(--s0);
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--ink);
-}
-
 .panel {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 20px;
   animation: enter 220ms ease both;
 }
@@ -348,10 +235,14 @@ h1 {
 /* Cards and figures */
 .card {
   background: var(--surface);
-  border-radius: 14px;
+  border-radius: var(--r);
   box-shadow: 0 0 0 1px var(--ring);
   padding: 20px;
   min-width: 0;
+}
+
+.card > h1 {
+  font-size: 24px;
 }
 
 .card h2 {
@@ -372,7 +263,7 @@ h1 {
 
 .stat {
   background: var(--surface);
-  border-radius: 14px;
+  border-radius: var(--r);
   box-shadow: 0 0 0 1px var(--ring);
   padding: 16px;
 }
@@ -512,7 +403,7 @@ h1 {
   display: grid;
   gap: 1px;
   padding: 6px 10px;
-  border-radius: 8px;
+  border-radius: var(--r);
   background: var(--surface);
   box-shadow: 0 0 0 1px var(--ring), 0 6px 20px rgba(0, 0, 0, 0.12);
   font-size: 12px;
@@ -935,7 +826,7 @@ a {
 .review-dialog button[type="submit"] {
   min-height: 40px;
   padding: 6px 16px;
-  border-radius: 8px;
+  border-radius: var(--r);
   border: 1px solid var(--ring);
   background: var(--accent);
   color: var(--surface);
@@ -957,7 +848,7 @@ a {
   width: 100%;
   height: 1060px;
   border: 0;
-  border-radius: 10px;
+  border-radius: var(--r);
   box-shadow: 0 0 0 1px var(--ring);
   background: #f4f4f4;
 }
@@ -966,7 +857,7 @@ a {
 .review-dialog {
   width: min(640px, calc(100vw - 32px));
   border: 0;
-  border-radius: 14px;
+  border-radius: var(--r);
   padding: 24px;
   background: var(--surface);
   color: var(--ink);
@@ -994,14 +885,14 @@ a {
 
 /* Pipeline: the run as a flow */
 .flow-card {
-  border-radius: 18px;
+  border-radius: var(--r);
   padding: 24px;
-  background: linear-gradient(160deg, var(--surface) 55%, color-mix(in srgb, var(--surface) 88%, var(--accent)));
+  background: var(--surface);
   box-shadow: 0 0 0 1px var(--ring);
 }
 
-.flow-head h2 {
-  font-size: 20px;
+.flow-head h1 {
+  font-size: 24px;
   font-weight: 650;
   letter-spacing: -0.01em;
 }
@@ -1134,7 +1025,7 @@ a {
   gap: 2px;
   padding: 10px 12px;
   border: 1px solid var(--hairline);
-  border-radius: 10px;
+  border-radius: var(--r);
   background: var(--surface);
   text-align: left;
   cursor: pointer;
@@ -1230,7 +1121,7 @@ a {
 .trace-text {
   margin: 8px 0;
   padding: 12px 14px;
-  border-radius: 10px;
+  border-radius: var(--r);
   background: var(--page);
   box-shadow: inset 0 0 0 1px var(--hairline);
   white-space: pre-wrap;
@@ -1349,7 +1240,7 @@ mark.evidence.positive {
 
 .facts div {
   padding: 8px 10px;
-  border-radius: 8px;
+  border-radius: var(--r);
   background: var(--page);
   box-shadow: inset 0 0 0 1px var(--hairline);
 }
@@ -1389,7 +1280,7 @@ mark.evidence.positive {
   padding: 12px 14px;
   max-height: 320px;
   overflow: auto;
-  border-radius: 10px;
+  border-radius: var(--r);
   background: var(--page);
   box-shadow: inset 0 0 0 1px var(--hairline);
   font: 12px/1.55 ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -1398,7 +1289,7 @@ mark.evidence.positive {
 .decision {
   margin-top: 4px;
   padding: 10px 14px;
-  border-radius: 10px;
+  border-radius: var(--r);
   font-size: 14px;
 }
 
@@ -1450,7 +1341,7 @@ mark.evidence.positive {
   min-height: 96px;
   padding: 10px 12px;
   border: 1px solid var(--ink-2);
-  border-radius: 10px;
+  border-radius: var(--r);
   background: var(--page);
   color: var(--ink);
   font: 15px/1.5 var(--font);
@@ -1513,13 +1404,9 @@ mark.evidence.positive {
 }
 
 @media (max-width: 560px) {
-  .top,
   main,
-  .foot {
+.foot {
     padding-inline: 14px;
-  }
-  .tagline {
-    display: none;
   }
   h1 {
     font-size: 22px;
@@ -1582,12 +1469,6 @@ mark.evidence.positive {
   .digest-frame {
     height: 1240px;
   }
-  .tabs {
-    flex-wrap: wrap;
-  }
-  .tabs [role="tab"] {
-    padding-inline: 8px;
-  }
 }
 
 /* Motion is decoration here: none of it carries meaning. */
@@ -1649,15 +1530,6 @@ mark.evidence.positive {
   white-space: nowrap;
 }
 
-/* Ask view */
-.ask-select {
-  display: grid;
-  gap: 6px;
-  margin: 16px 0;
-  font-size: 13px;
-  color: var(--ink-2);
-}
-
 .ask-scope {
   max-width: 80ch;
   margin: 24px 0 20px;
@@ -1668,46 +1540,12 @@ mark.evidence.positive {
   font-size: 15px;
 }
 
-.ask-select select {
-  width: 100%;
-  max-width: 72ch;
-  text-overflow: ellipsis;
-}
-
-.ask-trace .answer {
-  max-width: 72ch;
-  padding: 12px 14px;
-  border-radius: 10px;
-  background: var(--s0);
-  box-shadow: inset 3px 0 0 var(--accent);
-}
-
-.ask-trace .answer p + p {
-  margin-top: 8px;
-}
-
-.cite {
-  font-family: var(--mono, ui-monospace, monospace);
-  font-size: 12px;
-  padding: 0 2px;
-}
-
-.nowrap {
-  white-space: nowrap;
-}
-
-.tool-name {
-  font-size: 12px;
-  font-weight: 400;
-  color: var(--ink-2);
-}
-
 .tool-result {
   max-height: 260px;
   overflow: auto;
   margin: 8px 0 0;
   padding: 10px 12px;
-  border-radius: 8px;
+  border-radius: var(--r);
   background: var(--s0);
   font-size: 12px;
   line-height: 1.45;
@@ -1718,10 +1556,6 @@ mark.evidence.positive {
 .tool-result:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
-}
-
-.trace-text.muted {
-  color: var(--ink-2);
 }
 
 .ask-own {
@@ -1737,25 +1571,12 @@ mark.evidence.positive {
   display: none;
 }
 
-/* Welcome card, buttons and the Ask replay */
-.top-actions {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-}
-
-.source-link {
-  font-size: 13px;
-  color: var(--accent);
-  text-underline-offset: 2px;
-}
-
 .primary,
 .secondary {
   min-height: 40px;
   padding: 8px 16px;
   border: 1px solid var(--axis);
-  border-radius: 8px;
+  border-radius: var(--r);
   background: var(--surface);
   font-size: 14px;
   font-weight: 600;
@@ -1776,88 +1597,14 @@ mark.evidence.positive {
   background: color-mix(in srgb, var(--accent) 86%, var(--ink));
 }
 
-.welcome {
-  display: grid;
-  gap: 16px;
-  padding: 4px 0 8px;
-}
-
-.welcome h2 {
-  font-size: clamp(23px, 2.7vw, 32px);
-  font-weight: 650;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-  text-wrap: balance;
-}
-
-.welcome h2 span {
-  display: block;
-}
-
-.finding {
-  margin: 4px 0 6px;
-  font-weight: 600;
-}
-
-.welcome p {
-  max-width: 62ch;
-  margin-top: 8px;
-  font-size: 15px;
-  color: var(--ink-2);
-}
-
-.welcome-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.replay {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 14px;
-  margin: 0 0 20px;
-}
-
-/* A replayed step arrives on its own beat, so the staggered entrance of a full trace does not apply. */
-.ask-trace.playing > li {
-  animation-delay: 0ms;
-  scroll-margin-block: 24px;
-}
-
-.ask-trace.playing > li:last-child .trace-n {
-  background: var(--accent);
-  color: var(--surface);
-}
-
 @media (max-width: 560px) {
-  .top-actions {
-    gap: 12px;
-  }
   /* Hidden from view only: they still name the selects. */
-  .theme-select span,
-  .filters label span {
+  .theme-select span {
     position: absolute;
     width: 1px;
     height: 1px;
     overflow: hidden;
     clip-path: inset(50%);
-  }
-  .filters:not(.scope) {
-    flex-wrap: nowrap;
-    gap: 10px;
-  }
-  .filters label {
-    flex: 1 1 0;
-    min-width: 0;
-  }
-  .filters select {
-    width: 100%;
-    min-width: 0;
-  }
-  .badge .wide-only {
-    display: none;
   }
 }
 
@@ -1880,162 +1627,6 @@ mark.evidence.positive {
 
 .more {
   margin-top: 16px;
-}
-
-/* Ask: steps and answer side by side */
-@media (min-width: 1000px) {
-  .ask-trace {
-    display: grid;
-    grid-template-columns: minmax(0, 11fr) minmax(0, 9fr);
-    grid-template-rows: var(--rows);
-    column-gap: 40px;
-  }
-  .ask-trace > li {
-    grid-column: 1;
-  }
-  .ask-trace > .ask-answer,
-  .ask-trace.pending::after {
-    grid-column: 2;
-    grid-row: 1 / -1;
-  }
-  .ask-trace:not(.pending) > li:nth-last-child(2)::before {
-    display: none;
-  }
-  .ask-trace.pending::after {
-    content: "The answer appears here once code has checked its evidence";
-    display: grid;
-    place-items: center;
-    min-height: 420px;
-    padding: 24px;
-    border: 1px dashed var(--axis);
-    border-radius: 10px;
-    color: var(--ink-2);
-    font-size: 14px;
-    text-align: center;
-  }
-}
-
-/* Try to fool the check */
-.gate {
-  margin-top: 12px;
-  padding-top: 24px;
-  border-top: 1px solid var(--hairline);
-}
-
-.gate h3 {
-  margin: 0;
-  font-size: 18px;
-  font-weight: 650;
-}
-
-.gate .presets {
-  margin: 14px 0;
-}
-
-.gate .reset {
-  border-color: transparent;
-  color: var(--accent);
-}
-
-.gate .reset:disabled {
-  color: var(--ink-2);
-  cursor: default;
-}
-
-.gate-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 11fr) minmax(0, 9fr);
-  gap: 16px 40px;
-  align-items: start;
-}
-
-.gate-grid > * {
-  min-width: 0;
-}
-
-.gate h3:focus {
-  outline: none;
-}
-
-/* As tall as its text where the browser can do it, so the changed words are never cut; "rows" is the fallback. */
-.gate .sandbox-input textarea {
-  font-size: 14px;
-  field-sizing: content;
-  min-height: 200px;
-}
-
-.to-gate {
-  margin-top: 14px;
-}
-
-.ask-trace.playing .to-gate {
-  display: none;
-}
-
-.verdict {
-  margin-top: 24px;
-  padding: 16px 18px;
-  border-radius: 10px;
-  background: var(--s0);
-  overflow-wrap: anywhere;
-}
-
-.verdict.refused {
-  background: var(--critical-wash);
-}
-
-.verdict-title {
-  font-size: 22px;
-  font-weight: 650;
-  letter-spacing: -0.01em;
-}
-
-.verdict.refused .verdict-title {
-  color: var(--critical);
-}
-
-.verdict.caught {
-  background: var(--warn-wash);
-}
-
-.verdict.caught .verdict-title {
-  color: var(--warn-ink);
-}
-
-/* On a panel of its own colour, the icon is filled so that it keeps its circle. */
-.verdict.refused .check-icon {
-  background: var(--critical);
-  color: var(--surface);
-}
-
-.verdict.caught .check.warn .check-icon {
-  background: var(--warn-ink);
-  color: var(--surface);
-}
-
-.verdict-change {
-  margin: 6px 0 2px;
-  overflow-wrap: anywhere;
-}
-
-.verdict-change ins {
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.verdict .checks {
-  margin: 10px 0;
-}
-
-@media (max-width: 760px) {
-  .gate-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  /* Right under the buttons: the effect of a tap stays on screen. */
-  .verdict {
-    margin-top: 0;
-    order: -1;
-  }
 }
 
 /* A number column followed by a text column: they are aligned on facing edges, so they need a wider gap */

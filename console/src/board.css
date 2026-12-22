@@ -1,0 +1,796 @@
+/* The first screen: the question and the answer on the left, what the tools returned on the right, a thread between. */
+.claim {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.claim h1 {
+  font-size: 34px;
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.022em;
+}
+
+.claim h1 span {
+  display: inline-block;
+}
+
+.papers {
+  position: relative;
+  flex: none;
+  width: 380px;
+  height: 44px;
+}
+
+.papers i {
+  position: absolute;
+  width: 26px;
+  height: 16px;
+  background: var(--pos);
+}
+
+.papers i:nth-child(3n + 1) {
+  background: var(--neg);
+}
+
+.papers i:nth-child(1) { left: 0%; top: 24px; transform: perspective(200px) rotateY(38deg) rotate(-12deg); opacity: 0.35; }
+.papers i:nth-child(2) { left: 9%; top: 2px; transform: perspective(200px) rotateY(-30deg) rotate(9deg); opacity: 0.4; }
+.papers i:nth-child(3) { left: 17%; top: 27px; transform: rotate(4deg) scale(0.8); opacity: 0.55; }
+.papers i:nth-child(4) { left: 26%; top: 8px; transform: perspective(200px) rotateX(44deg) rotate(-8deg); opacity: 0.6; }
+.papers i:nth-child(5) { left: 34%; top: 26px; transform: perspective(200px) rotateY(42deg) rotate(14deg); opacity: 0.7; }
+.papers i:nth-child(6) { left: 42%; top: 0; transform: rotate(-6deg) scale(0.9); opacity: 0.75; }
+.papers i:nth-child(7) { left: 51%; top: 22px; transform: perspective(200px) rotateY(-36deg) rotate(7deg); opacity: 0.85; }
+.papers i:nth-child(8) { left: 58%; top: 5px; transform: perspective(200px) rotateX(36deg) rotate(11deg); opacity: 0.85; }
+.papers i:nth-child(9) { left: 66%; top: 25px; transform: rotate(-10deg); }
+.papers i:nth-child(10) { left: 74%; top: 3px; transform: perspective(200px) rotateY(30deg) rotate(6deg); }
+.papers i:nth-child(11) { left: 81%; top: 23px; transform: perspective(200px) rotateX(30deg) rotate(-5deg); }
+.papers i:nth-child(12) { left: 87%; top: 2px; transform: rotate(12deg) scale(1.1); }
+.papers i:nth-child(13) { left: 93%; top: 25px; transform: perspective(200px) rotateY(-24deg) rotate(-7deg); }
+
+.board {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 520px) minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr;
+  column-gap: 76px;
+  align-items: start;
+  margin-bottom: 12px;
+}
+
+.board .label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.asked-head,
+.sheet-head,
+.slips-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 16px;
+}
+
+.question {
+  margin: 2px 0 14px;
+  font-size: 19px;
+  line-height: 1.34;
+  font-weight: 620;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+/* A plain line of text with the native list over it: the closed list would show a question cut short. */
+.question-picker {
+  position: relative;
+  margin-left: auto;
+  font-size: 13px;
+  color: var(--accent);
+}
+
+.question-picker span::after {
+  content: " ▾";
+}
+
+.question-picker select {
+  position: absolute;
+  inset: -6px 0;
+  width: 100%;
+  min-height: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.question-picker:has(select:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.question-picker:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* The answer */
+.sheet {
+  padding: 12px 20px 14px;
+  border-radius: var(--r) var(--r) 0 0;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.sheet .label:focus {
+  outline: none;
+}
+
+.sheet-actions {
+  display: flex;
+  gap: 14px;
+  margin-left: auto;
+}
+
+.sheet-actions .link {
+  padding: 0;
+}
+
+.answer {
+  margin-top: 4px;
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.answer > p ~ p {
+  margin-top: 8px;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.answer .mark {
+  display: inline;
+  margin: 0;
+  padding: 1px 2px;
+  border: 0;
+  border-radius: 2px;
+  background: var(--held);
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.answer .mark.citation {
+  font: 13px var(--mono);
+  background: none;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.answer .mark:hover {
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.answer .mark[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--surface);
+}
+
+.answer .mark.none {
+  background: var(--cut-wash);
+  color: var(--cut);
+  font-weight: 650;
+  text-decoration: underline wavy 1.5px;
+  text-underline-offset: 3px;
+}
+
+.changed {
+  padding: 1px 3px;
+  background: var(--warn-wash);
+  color: var(--warn-ink);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.changed.refused {
+  background: var(--cut-wash);
+  color: var(--cut);
+}
+
+.sheet textarea {
+  display: block;
+  width: 100%;
+  min-height: 250px;
+  margin: 6px 0 2px;
+  padding: 10px 12px;
+  border: 1px solid var(--ink-2);
+  border-radius: var(--r);
+  background: var(--page);
+  color: var(--ink);
+  font: 15px/1.55 var(--font);
+  field-sizing: content;
+  resize: vertical;
+}
+
+.searching {
+  display: grid;
+  place-items: center;
+  min-height: 300px;
+  color: var(--ink-2);
+  text-align: center;
+}
+
+.inline-evidence {
+  display: none;
+}
+
+/* The verdict closes the sheet; the changes to try sit right under it. */
+.check-panel[hidden] {
+  display: none;
+}
+
+.verdict {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 2px 16px;
+  align-items: baseline;
+  padding: 10px 20px 11px;
+  border-radius: 0 0 var(--r) var(--r);
+  background: var(--paper);
+  font-size: 13.5px;
+  line-height: 1.42;
+  overflow-wrap: anywhere;
+}
+
+.verdict-title {
+  max-width: 10em;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--accent);
+}
+
+.verdict .aside {
+  color: var(--ink-2);
+}
+
+.refused .verdict {
+  background: var(--cut-wash);
+}
+
+.refused .verdict-title {
+  color: var(--cut);
+}
+
+.caught .verdict {
+  background: var(--warn-wash);
+}
+
+.caught .verdict-title,
+.caught .verdict .aside {
+  color: var(--warn-ink);
+}
+
+.check-panel h2 {
+  margin: 14px 0 8px;
+  font-size: 17px;
+  font-weight: 680;
+  letter-spacing: -0.01em;
+}
+
+.check-panel .presets {
+  gap: 8px;
+  margin: 0;
+}
+
+.check-panel .presets button {
+  min-height: 40px;
+  padding: 0 13px;
+  border: 1px solid var(--cut);
+  border-radius: var(--r);
+  background: var(--surface);
+  color: var(--cut);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.check-panel .presets button:hover {
+  background: var(--cut-wash);
+}
+
+.check-panel .presets button[aria-pressed="true"] {
+  background: var(--cut);
+  color: var(--surface);
+}
+
+.check-panel .presets .own {
+  border-style: dashed;
+}
+
+/* What the tools returned */
+.slips {
+  grid-column: 2;
+  grid-row: 1 / -1;
+  font-size: 13px;
+}
+
+.slips-head .link {
+  margin-left: auto;
+  padding: 0;
+}
+
+.where {
+  min-height: 20px;
+  margin-bottom: 6px;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.where.broken {
+  color: var(--cut);
+}
+
+.where .link {
+  padding: 0;
+  font-weight: 400;
+}
+
+.slips ol,
+.slips ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.slips > ol {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+
+.slip {
+  /* Less than the page margin: a slip on its way in never widens the page. */
+  --deal-x: 18px;
+  --deal-turn: 1.2deg;
+  position: relative;
+  padding: 8px 14px 10px;
+  border-radius: var(--r);
+  background: var(--paper);
+  animation: deal 380ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.slip:nth-child(2) {
+  animation-delay: 110ms;
+}
+
+.slip:nth-child(n + 3) {
+  animation-delay: 220ms;
+}
+
+.playing .slip {
+  animation-delay: 0ms;
+}
+
+@keyframes deal {
+  from {
+    opacity: 0;
+    transform: translate(var(--deal-x), -8px) rotate(var(--deal-turn));
+  }
+}
+
+.slip.refused {
+  background: var(--cut-wash);
+}
+
+.slip h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 7px;
+  margin: 0 0 3px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--paper-line);
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.slip.refused h3 {
+  border-color: var(--cut);
+}
+
+.slip-n {
+  color: var(--accent);
+}
+
+.slip small {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 12px;
+  margin-left: auto;
+  padding-right: 122px;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--ink-2);
+}
+
+.finding {
+  margin: 0 0 2px;
+  font-weight: 600;
+}
+
+.slip-scroll {
+  overflow-x: auto;
+}
+
+.slip table {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.slip th,
+.slip td {
+  padding: 1.5px 6px;
+  border: 0;
+  white-space: nowrap;
+}
+
+.slip th:first-child {
+  padding-left: 0;
+}
+
+.slip thead th {
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.slip tbody th {
+  font-weight: 400;
+}
+
+.slip td,
+.slip thead th + th {
+  text-align: right;
+}
+
+.slip td {
+  font-family: var(--mono);
+}
+
+.slip .weeks th {
+  color: var(--ink-2);
+  font-size: 12px;
+}
+
+.slip .weeks td {
+  padding-inline: 2px;
+  font-size: 11.5px;
+  text-align: center;
+}
+
+.slip .lit:not(li) {
+  border-radius: 2px;
+  background: var(--accent);
+  color: var(--surface);
+  font-weight: 700;
+}
+
+.slip-reviews {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 6px !important;
+}
+
+.slip-reviews > li {
+  padding: 5px 9px 6px;
+  border-radius: 2px;
+  background: var(--surface);
+  line-height: 1.36;
+}
+
+.slip-reviews > li.lit {
+  outline: 2px solid var(--accent);
+}
+
+.slip-reviews .lit:is(q, p) {
+  padding: 0;
+  background: none;
+  color: inherit;
+  font-weight: 600;
+}
+
+.slip-id {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--ink-2);
+}
+
+.slip-id .link {
+  padding: 0;
+  font: 12px var(--mono);
+}
+
+.slip-id > span:last-child {
+  margin-left: auto;
+}
+
+/* A small sheet, blue for praise and red for a complaint, as in the video. */
+.paper {
+  flex: none;
+  width: 12px;
+  height: 8px;
+  background: var(--neutral);
+  transform: rotate(-9deg);
+}
+
+.paper.negative {
+  background: var(--neg);
+}
+
+.paper.positive {
+  background: var(--pos);
+}
+
+.slip-notes {
+  color: var(--ink-2);
+  font-size: 12px;
+}
+
+.slip-review dl,
+.inline-evidence dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin: 6px 0;
+}
+
+.slip-review dt,
+.inline-evidence dt {
+  font-size: 12px;
+  color: var(--ink-2);
+}
+
+.slip-review dd,
+.inline-evidence dd {
+  margin: 0;
+}
+
+.slip-review dd.lit {
+  width: fit-content;
+  padding-inline: 5px;
+}
+
+.slip-review q {
+  display: block;
+  padding: 8px 10px;
+  background: var(--surface);
+  white-space: pre-line;
+}
+
+.raw summary {
+  width: fit-content;
+  padding: 2px 0;
+  color: var(--ink-2);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+/* In the corner of the slip while it is closed: the tool's own name opens the call as JSON. */
+.slip:not(.refused) > .raw > summary {
+  position: absolute;
+  top: 8px;
+  right: 14px;
+}
+
+.refused-text {
+  padding: 6px 0;
+}
+
+/* The threads: over the paper, never in the way of a click */
+.threads {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.threads path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  animation: thread 520ms cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+.threads circle {
+  fill: var(--accent);
+}
+
+@keyframes thread {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+.threads :is(.cut, .hang, .stub) path {
+  stroke: var(--cut);
+  stroke-width: 3;
+  animation: none;
+}
+
+.threads :is(.hang, .stub) {
+  transform-box: fill-box;
+  transform-origin: 0 0;
+  animation: snap 620ms cubic-bezier(0.3, 1.5, 0.5, 1) both;
+}
+
+.threads .stub {
+  transform-origin: 100% 0;
+  animation-name: snap-back;
+}
+
+@keyframes snap {
+  from {
+    transform: rotate(-52deg);
+  }
+}
+
+@keyframes snap-back {
+  from {
+    transform: rotate(5deg);
+  }
+}
+
+@media (min-width: 1100px) and (max-width: 1240px) {
+  .board {
+    grid-template-columns: minmax(0, 460px) minmax(0, 1fr);
+    column-gap: 60px;
+  }
+}
+
+/* One column: the verdict and the changes stay at the bottom of the screen, under the thumb, while the answer is read. */
+@media (max-width: 1099.98px) {
+  html {
+    scroll-padding-bottom: 210px;
+  }
+  .papers {
+    display: none;
+  }
+  .board {
+    display: block;
+  }
+  .threads {
+    display: none;
+  }
+  .where {
+    display: none;
+  }
+  .slips {
+    margin-top: 28px;
+  }
+  .slip {
+    --deal-x: 0;
+    --deal-turn: 0deg;
+  }
+  .inline-evidence {
+    display: block;
+    margin: 8px 0 10px;
+    padding: 8px 12px 9px;
+    border-radius: var(--r);
+    background: var(--paper);
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  .inline-evidence > p {
+    font-weight: 600;
+    color: var(--accent);
+  }
+  .inline-evidence dl {
+    gap: 4px 14px;
+    margin: 6px 0 0;
+  }
+  .inline-evidence dd {
+    font-family: var(--mono);
+  }
+  .inline-evidence .lit {
+    margin: -2px 0;
+    padding: 2px 6px;
+    background: var(--accent);
+    color: var(--surface);
+  }
+  .inline-evidence .lit dt {
+    color: inherit;
+  }
+  .inline-evidence q {
+    display: block;
+    margin-top: 4px;
+  }
+  .inline-evidence mark {
+    background: var(--accent);
+    color: var(--surface);
+  }
+  .inline-evidence.broken {
+    background: var(--cut-wash);
+  }
+  .inline-evidence.broken > p,
+  .inline-evidence.broken dd {
+    color: var(--cut);
+  }
+  .check-panel {
+    z-index: 3;
+    margin-inline: -14px;
+    padding-bottom: 10px;
+    background: var(--page);
+    box-shadow: 0 -10px 22px -14px rgba(10, 20, 40, 0.45);
+  }
+  .check-panel h2 {
+    margin: 8px 14px 6px;
+    font-size: 15px;
+  }
+  .verdict {
+    padding: 8px 14px;
+    border-radius: 0;
+    font-size: 13px;
+  }
+  .check-panel .presets {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding: 2px 14px 4px;
+    scrollbar-width: none;
+  }
+  .check-panel .presets button {
+    flex: none;
+  }
+}
+
+@media (max-width: 1099.98px) and (min-height: 600px) {
+  .check-panel {
+    position: sticky;
+    bottom: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .claim h1 {
+    font-size: 26px;
+  }
+  .question {
+    font-size: 17px;
+  }
+  .asked {
+    margin-top: 10px;
+  }
+  .sheet {
+    padding: 10px 14px 12px;
+  }
+  .verdict {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .verdict-title {
+    max-width: none;
+  }
+  .slip small {
+    flex: 1 0 100%;
+    margin: 0;
+    padding: 0;
+  }
+  .slip-reviews {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (forced-colors: active) {
+  .answer .mark {
+    outline: 1px solid;
+  }
+}

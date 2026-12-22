@@ -357,10 +357,12 @@ export function Heatmap({
   );
 }
 
-export function Card({ title, subtitle, children, id }: { title: string; subtitle?: string; children: ReactNode; id?: string }) {
+/** `main` makes its title the page's: a view of the demonstration has no other heading above it. */
+export function Card({ title, subtitle, children, id, main = false }: { title: string; subtitle?: string; children: ReactNode; id?: string; main?: boolean }) {
+  const Title = main ? "h1" : "h2";
   return (
     <section className="card" aria-labelledby={id}>
-      <h2 id={id}>{title}</h2>
+      <Title id={id}>{title}</Title>
       {subtitle && <p className="subtitle">{subtitle}</p>}
       {children}
     </section>
