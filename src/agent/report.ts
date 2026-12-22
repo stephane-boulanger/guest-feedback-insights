@@ -1,9 +1,10 @@
-// The agent's measures and thresholds. The thresholds are in docs/eval-plan.md § Agent, committed before any recorded
-// agent run; this file applies them.
+// The agent's measures and thresholds. The thresholds are in docs/eval-plan.md § Agent, each committed before the recorded
+// runs it judges; this file applies them.
 
 import type { Insights } from "../insights/aggregate.ts";
 import type { AgentRun } from "./loop.ts";
 import { AGENT_QUESTIONS, type AgentQuestion } from "./questions.ts";
+import { readingOf } from "./readings.ts";
 
 export interface QuestionResult {
   id: string;
@@ -68,6 +69,11 @@ export function agentReport(runs: AgentRun[], data: Insights): AgentReport {
   const tools = results.map((r) => r.run.tool_calls);
   const cost = results.reduce((s, r) => s + r.run.cost_usd, 0);
   const latencyP95 = p95(results.map((r) => r.run.latency_ms));
+  // The first answer is the one a visitor of the site reads.
+  const first = results[0]!.run;
+  const words = (first.answer?.answer ?? "").split(/\s+/).filter(Boolean).length;
+  const figures = first.grounding?.figures.length ?? 0;
+  const reading = readingOf(runs);
   const checks: AgentCheck[] = [
     { name: "Questions passing every eval check", value: `${passed} of ${n}`, threshold: "≥ 10 of 12", pass: passed >= Math.ceil((10 / 12) * n) },
     { name: "Final answers accepted by the grounding check", value: `${grounded} of ${n}`, threshold: "all", pass: grounded === n },
@@ -76,6 +82,8 @@ export function agentReport(runs: AgentRun[], data: Insights): AgentReport {
     { name: "Median tool calls per question", value: String(median(tools)), threshold: "≤ 6", pass: median(tools) <= 6 },
     { name: "Mean cost per question (USD)", value: (cost / n).toFixed(4), threshold: "≤ 0.05", pass: cost / n <= 0.05 },
     { name: "Latency p95 per question", value: `${(latencyP95 / 1000).toFixed(1)} s`, threshold: "≤ 30 s", pass: latencyP95 <= 30_000 },
+    { name: "First answer: words, figures", value: `${words}, ${figures}`, threshold: "≤ 75, ≤ 12", pass: words <= 75 && figures <= 12 },
+    { name: "Sentences found false by two readings", value: reading ? String(reading.false_sentences) : "not read", threshold: "0", pass: reading?.false_sentences === 0 },
   ];
   return {
     model: runs[0]?.model ?? "",

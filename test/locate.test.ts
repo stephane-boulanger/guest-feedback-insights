@@ -7,6 +7,7 @@ import { checkGrounding, collectEvidence } from "../src/agent/ground.ts";
 import { locateEvidence, readLeaves, recordAt } from "../src/agent/locate.ts";
 import { AgentReplayClient, askAgent, type AgentRun } from "../src/agent/loop.ts";
 import { AGENT_QUESTIONS } from "../src/agent/questions.ts";
+import { readingOf } from "../src/agent/readings.ts";
 import { tampers } from "../src/agent/tamper.ts";
 import { HOTELS as WORLD } from "../src/data/world.ts";
 import type { Insights } from "../src/insights/aggregate.ts";
@@ -99,6 +100,15 @@ describe("agreement with the check on the recorded runs", () => {
   it("replays every question for both recorded models", () => {
     expect(RUNS).toHaveLength(MODELS.length * AGENT_QUESTIONS.length);
     expect(RUNS.filter((r) => !r.answer)).toEqual([]);
+  });
+
+  it("knows what two readings found in each recorded run, and nothing about an answer they did not read", () => {
+    for (const model of MODELS) {
+      const runs = RUNS.filter((r) => r.model === model);
+      expect(readingOf(runs), model).not.toBeNull();
+      const other = runs.map((r, i) => (i === 0 ? { ...r, answer: { ...r.answer!, answer: `${r.answer!.answer} More.` } } : r));
+      expect(readingOf(other), model).toBeNull();
+    }
   });
 
   it.each(RUNS)("$model, $question_id", (run) => {

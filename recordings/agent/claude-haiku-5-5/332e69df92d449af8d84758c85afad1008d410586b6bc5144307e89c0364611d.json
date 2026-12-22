@@ -1,0 +1,40 @@
+{
+  "key": "332e69df92d449af8d84758c85afad1008d410586b6bc5144307e89c0364611d",
+  "prompt_version": "a6",
+  "question_id": "q-breakfast-lyon",
+  "recorded_at": "2026-12-22T13:43:21.924Z",
+  "response": {
+    "stop_reason": "tool_use",
+    "refusal_category": null,
+    "content": [
+      {
+        "type": "thinking",
+        "thinking": "",
+        "signature": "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"
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_0125enB8zTr37dkMtiPyhAAR",
+        "name": "answer",
+        "input": {
+          "status": "answered",
+          "answer": "Lyon's Food & beverage theme improved from week 6. Negative mentions were 2 in week 1, 3 in each of weeks 3 to 5, then 0 in weeks 6 to 11 and 1 in week 12. The figures cover the whole theme, not breakfast alone. Early breakfast complaints include \"Breakfast was cold, greasy and repetitive.\" [std-0120]. Later praise includes \"Les œufs étaient cuits à la demande\" [std-0405]."
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 3894,
+        "output": 835,
+        "cache_read": 4255,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0008494500000000001,
+    "latency_ms": 3931
+  }
+}

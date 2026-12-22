@@ -1,0 +1,32 @@
+{
+  "key": "575e3c82a8060b59fdc2fe2b82c8671c93f0883f4c68159431003a47aad8b713",
+  "prompt_version": "a6",
+  "question_id": "q-noise",
+  "recorded_at": "2026-12-22T13:43:33.143Z",
+  "response": {
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "content": [
+      {
+        "type": "thinking",
+        "thinking": "",
+        "signature": "CAQSjQkKEAgkGAI4AUIIdGhpbmtpbmcSDEgiPJSbQ2KZbMDQGBoMFVbZAvF4yifvMcskIjASZ8wcl5vsqf1j+VIq0LRdWUTlcse5xADz69qYlwLPcHrZ0dmXOIcGSut3GV2TYqEqqgi4Xg4Mneo7MRZVBxabummNYbEMzkVPyXMGF9lG38tupNtk0vApd8l+raiiaLYUKpyDbzC+OlhK8Q2OdyvdOlrQ58VZlR0DYxhzXoBwJMZgCxkaF6JlIRXRsHBp/R5KPGAQ2JPLRS/Sy62yuWI4obcZ4us3LsHNqPakB2yIa2prXDWRbbb99ANiU9YlPqJecl9Bzs9EViNTMgo9VIARjl6sijE6LfoPtrcZwmAc1nm9jn9kbqFravC9+NyXQ6BoE9++RAzLUNX1x7q6DV5CmsZs5kOGxld+1QUKaYXrRlEugHXtbl1vKo5/HY/uRJq0kyF+MGA+dZl7MUKaZ4v4/FBAe+NxKMFhG1qyYkEa/GCjKBnosORZGOKBTZwCTP5nQq+mm8swmwjmHpmODgbQzMBi08ScBXMzYsUgE5oSZVtglHcCd+toAxcqJ6yGz6/EnWR7A6NJRl4LfTdtNLfVY9tBBTcmsUZKVj9sXktIuSLTRPB2q5b1QtL1193pfhKC+HQjKTIXj85hH5biGccYDkb/tM52Ik+Oljf75d93CTzotFco+ZnbEcnMvGsJyb2wgc8ppWWAx9WwJOxIakkaE5BXZ7MggaZS5InOXRmC1oklHtByNgotpWXsoTGhHzUbyVt6Ebe2lkD6A3aur3TO+qE00/BId1r4hPK/2naOVrQ6W1XJx839RsmGPZ9kk8HnxFo5POfb40gib9vk8Dbu/uqa7tsF2FFxIR8fCT7r/0AuFqiwcaxJos3Je03y7ZrizKXX4AWTUrhHx9tiInce08hQ0Jfpj22FkkSiQSTKMDw6xlqa5a/A3qzcOs7cb3t0NycrJlWm7HKPfRBrUmdLDEtogceUXNJ98W/dNpGBWB1Gyd4L3U1PV2dUa+z5xaymMMZkQZ1PMnYCyKF4ehi72fT1d8zNthwEk6b9fPkkGKLq440AnMGFJvKGxGD/rwvC20jt0icf9N0mEdOtc83W9ECgV1qzwCh/0xz0MvLSA4TfEIKILRkJ0RGRov0brMUO/XFHejHXG1KSQNq4dTWFS/VPFuqdrje25fPCSJ0DNusu6CH1+pDMnYFv8jCVsQwx1jXe3kG5v/8y2bqNgLdHHBoaR2eE3dlNRlDsCrw2O6fwLo9VqHClsQENQfYWXf/zvs5zqhscjVDB1FfTkhmPuPGGQIBo6ABw59UOESTgaFc/13TMSYYq4/P0YV7uq63WSepVraMdWhuxuOLln+oLuIbPAz9kIejZ8h3r5YdW1QYo7NDvd6gvAealjWB1Ui/OZsY5+KnS/uwiCZMfvh22DRyxz0FJVFWqOcnnReThU2KJwneWupuhkJmlWOA/sne6BCXWf8KT1lLiIs6hRI0owcYEg+ZvB+WvTeaKMf5WZHgwu0Hu6YtvgP9mXgITYFdMZy29CuF3MWC1fd5qGAE="
+      },
+      {
+        "type": "text",
+        "text": "Berlin Mitte had 3 negative room comfort mentions out of 18 (16.7%), while Lyon Presqu'île had 10 out of 18 (55.6%), over weeks 1 to 12. A Berlin guest wrote \"thin walls, a lumpy pillow and traffic noise until 3 a.m.\" [std-0087]. A Lyon guest wrote \"It was stifling at night, even with the window wide open.\" [std-0370]"
+      }
+    ],
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 3047,
+        "output": 382,
+        "cache_read": 4255,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00053825,
+    "latency_ms": 2345
+  }
+}

@@ -246,6 +246,18 @@ says less about new questions than the earlier ones did.
   twelve answers two separate readings find no false sentence. Its first answer has at most 75 words and 12 figures (the
   owner raised the limit from 10 after seeing 11). If none qualifies after the second round, a2 stays.
 
+Result of a6, first round, 2026-12-22: both models passed 12 of 12 (medians of 55 words and 5.5 figures for Claude Haiku
+5.5, 45.5 and 5 for Claude Sonnet 5.5). The second round was not needed.
+
+- Haiku does not qualify: both readings found one false sentence (lock complaints under Maintenance in Berlin, again),
+  and its first answer has 77 words. On the seventeen other questions, a reader found 4 false sentences of 100 in its
+  answers, and none of 60 in Sonnet's.
+- Sonnet qualifies and is published: no false sentence in either reading, a first answer of 62 words and 11 figures,
+  $0.0091 per question. One reading found a sentence that says more than the data shows: "Better, from week 6", on the
+  Lyon breakfast, holds for Food & beverage as a whole.
+- The readers are AI models with all the data (Claude Opus 5.6 and Codex), not people. Code keeps what they found
+  (`src/agent/readings.ts`) for the exact answers they read: a new recording counts as not read.
+
 ## Changes
 
 - 2026-12-15, before any pipeline code, after an independent review of this plan: boundary rulings added; holdout

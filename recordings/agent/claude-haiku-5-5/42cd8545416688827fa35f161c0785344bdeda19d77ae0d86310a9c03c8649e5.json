@@ -1,0 +1,35 @@
+{
+  "key": "42cd8545416688827fa35f161c0785344bdeda19d77ae0d86310a9c03c8649e5",
+  "prompt_version": "a6",
+  "question_id": "q-top-complaint",
+  "recorded_at": "2026-12-22T13:43:24.015Z",
+  "response": {
+    "stop_reason": "tool_use",
+    "refusal_category": null,
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_01JeZCVqcvSiGCyxNui6jgNQ",
+        "name": "answer",
+        "input": {
+          "status": "answered",
+          "answer": "Across all six hotels over weeks 1 to 12, Staff & service has the most negative mentions: 54 of 134 mentions. Room comfort follows with 52 negative mentions of 123. Safety & health has the highest negative share, 21 of 33 (63.6%)."
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 911,
+        "output": 157,
+        "cache_read": 4255,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00021215000000000003,
+    "latency_ms": 1049
+  }
+}

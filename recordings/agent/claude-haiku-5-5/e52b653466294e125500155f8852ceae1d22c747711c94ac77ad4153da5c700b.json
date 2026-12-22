@@ -1,0 +1,55 @@
+{
+  "key": "e52b653466294e125500155f8852ceae1d22c747711c94ac77ad4153da5c700b",
+  "prompt_version": "a6",
+  "question_id": "q-breakfast-lyon",
+  "recorded_at": "2026-12-22T13:43:17.991Z",
+  "response": {
+    "stop_reason": "tool_use",
+    "refusal_category": null,
+    "content": [
+      {
+        "type": "thinking",
+        "thinking": "",
+        "signature": "CAQSkgYKEAgkGAI4AUIIdGhpbmtpbmcSDEl6jVLccHHD1R3T3BoMaewSW6HEwtEGlKl9IjAr3aTvwm6oNIui8FYwrnzcRLv+MP07QY3N9utzjfuBQx4quJ3X+6BlOV1AUSluQcQqrwWUbcOCsXI0PI3BfSKV+k1p1zsXsarAfkQcyfCoJpgnzlnZklk/0OCoGQH5HJA5t/SCftn4vUb2coTBBbDyBLI2HdJF5y73QOMsxrXUoj8VGSe+Hsczsc4TnrJyKnZ2BRtIRS4LdSrQZjc8chcVuGZ98j00OnXRYE7XHb8osA/Xpm7is9fUm8xt0NJqQ+YjH1YM7fZrRxu3vLphFqnVpS3nX9ikY8kD2djsxLNyB0xII5NdhdH13XnzEMcjBHCnfeoW+OfF90QRoAtvKz8PGAFtSfmyOe1a8SwqwvfNOHk1QwiU4WU0Sr43t+1iajsWaBnX+L4S3Im+ZxgrjlGxrj9ftSP5C1ZtPqMAAKTLyxp+hotD7UogQ05WZ/XYu7CHTIHB+28onVvieyL144ZMdg4wez1kdp6PzPr//ofICo27m/Pb8d5dCWzuXtiH+/E3asyWqHOEM4c/Q6O3ZTa6HLvV7TQb3WxfIVd4zsjyF22CPbuqqQBeLJ4R5P4uiu9ecMJEfoDWs1e6zN+lOr/vS7RVDym/gk0G6JbS+tRP4VrkMz+XXPXuEniw9GEQLirwRoyT+SfI6xZlcSD11s3uErCelt5mgmIa2htZhwmLWLuJrvVXDAYlhEQqZFanEeENZw5ZqJAVDxodnh3WLr6dr7eoyC52tbEVlPXZIz4iFwkaK8lVMl6m5VIq2EcUs7a8g0YgJACg83kGhj7PzsjQKgEokh2HsyUoytNfzRdqqAQtNmiW3E2MdbRukS5cNj3pEipRL2lfY1qEgPlNOt4rgZx+4vKtzKnYJSlHGE1smrTjoBo3GZxa3bS+kHJ5fPNnNqm/2Uw0l/aeAOCucGgtp/l+jxG01DOuBtrEA5sVHzx0HzexkdVpJsU/up6FflaplBLFKJ0UKFIySGJgaZnL6C8YAQ=="
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_01H52g81pAfkLaQEF9Dy8ZCt",
+        "name": "theme_by_week",
+        "input": {
+          "theme": "food_beverage",
+          "hotel": "lyo"
+        },
+        "caller": {
+          "type": "direct"
+        }
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_01GfiaEMcxTJi7397DoA4Zqh",
+        "name": "find_quotes",
+        "input": {
+          "theme": "food_beverage",
+          "hotel": "lyo",
+          "polarity": "any",
+          "from_week": 1,
+          "to_week": 12
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 109,
+        "output": 286,
+        "cache_read": 4255,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00019645,
+    "latency_ms": 1456
+  }
+}
