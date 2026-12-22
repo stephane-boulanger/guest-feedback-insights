@@ -71,6 +71,7 @@ if (values.question) {
   const model = values.model ?? AGENT_CANDIDATES[0]!.model;
   const budget = capped();
   const run = await askAgent(insights, { id: "ad-hoc", text: values.question }, new AgentLiveClient(model, values.effort as Effort), budget);
+  if (run.question !== values.question) console.log(`Personal data hidden before the first model call. Question sent: ${run.question}`);
   printRun(run);
   process.exit(0);
 }

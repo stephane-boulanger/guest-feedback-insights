@@ -21,7 +21,7 @@ cover the same ground ([source](presentation.html)).
   a cue ("my name is", "in the name of", an honorific). Measured blind, on texts written without access to the rules,
   masking v1 caught 12 of 16 values on the hold-out and v2 caught 19 of 25 on a second blind set; each miss became a
   rule, and no recorded request contains any of the 143 labelled values.
-  A name with no cue gets through (see Limits).
+  A name with no cue gets through (see Limits). A question typed for the agent is masked by the same rules.
 - **Validates every output in code**: schema and enums, at most four distinct themes, each quote found word for word
   in the review, no personal data left in quotes or summary. An invalid output goes back to the model once, with the
   validator's errors; the 3 rejected on the recorded run were all corrected. A second failure goes to a person.

@@ -14,7 +14,9 @@ import {
   type Params,
   type StepResponse,
 } from "../src/agent/loop.ts";
+import { AGENT_QUESTIONS } from "../src/agent/questions.ts";
 import { runTool, toolContext, toolInputSchema, ToolInputError, TOOL_NAMES } from "../src/agent/tools.ts";
+import { mask } from "../src/pipeline/mask.ts";
 import { Budget } from "../src/pipeline/pricing.ts";
 import { data } from "./agent-fixture.ts";
 
@@ -216,6 +218,18 @@ describe("agent loop", () => {
     const last = client.seen[2]!.messages.at(-1)!;
     expect(JSON.stringify(last.content)).toContain("the figure 5 appears in no tool result");
     expect(run.grounding?.citations).toEqual(["std-0001", "std-0002"]);
+  });
+
+  it("masks the personal data of a typed question before anything is sent or kept", async () => {
+    const client = new ScriptedClient([() => [use("answer", { status: "cannot_answer", answer: "I cannot look up a guest." })]]);
+    const run = await askAgent(data, { id: "q", text: "Find alex@example.com, phone +33 6 12 34 56 78" }, client);
+    expect(client.seen[0]!.messages[0]).toEqual({ role: "user", content: "Find [EMAIL], phone [PHONE]" });
+    expect(run.question).toBe("Find [EMAIL], phone [PHONE]");
+    expect(JSON.stringify([client.seen, run])).not.toMatch(/alex@example|12 34 56/);
+  });
+
+  it("sends the eval questions as they are written: masking changes none of them", () => {
+    for (const q of AGENT_QUESTIONS) expect(mask(q.text).text).toBe(q.text);
   });
 
   it("stops at the second refused answer", async () => {
