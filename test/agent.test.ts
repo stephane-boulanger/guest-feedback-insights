@@ -250,19 +250,31 @@ describe("agent loop", () => {
   });
 
   it("asks for every urgent review once the answer gives their number", () => {
-    const alerts = [1, 2, 3].map((n) => ({ review_id: `std-000${n}`, summary_en: "Bed bugs." }));
-    const errors = (answer: string, total = 3) => checkGrounding(answer, collectEvidence([], [{ total, alerts }])).errors;
-    const missing = "the answer gives 3 urgent reviews and names 2 of them: cite the others too (std-0003)";
-    expect(errors("3 urgent reviews: [std-0001] and [std-0002].")).toEqual([missing]);
-    // "For example" before one group does not tell which case is left out.
-    expect(errors("3 urgent reviews, for example [std-0001] and [std-0002].")).toEqual([missing]);
-    expect(errors("3 urgent reviews: [std-0001], [std-0002] and [std-0003].")).toEqual([]);
-    expect(errors("3 urgent reviews.")).toEqual([]);
+    const alerts = Array.from({ length: 11 }, (_, i) => ({ review_id: `std-00${i + 10}`, week: 11, summary_en: "Bed bugs." }));
+    const errors = (answer: string, results: unknown[] = [{ total: 11, alerts }]) => checkGrounding(answer, collectEvidence([], results)).errors;
+    const names = (n: number) => alerts.slice(0, n).map((a) => `[${a.review_id}]`).join(" ");
+    const missing = "the answer gives 11 urgent reviews and names 9 of them: cite the others too (std-0019, std-0020)";
+    expect(errors(`11 urgent reviews: ${names(9)}.`)).toEqual([missing]);
+    expect(errors(`Of the 11 high-urgency reviews, for example ${names(9)}.`)).toEqual([missing]);
+    for (const said of ["11 avis urgents", "11 dringende Bewertungen", "11 reseñas urgentes", "11 of them are high urgency"]) expect(errors(`${said}: ${names(9)}.`), said).toEqual([missing]);
+    expect(errors(`11 urgent reviews: ${names(11)}.`)).toEqual([]);
+    expect(errors("11 urgent reviews.")).toEqual([]);
+    // Another 11 is not their number: a week, or a count of something else.
+    expect(errors(`In week 11, a guest reported bed bugs ${names(1)}.`)).toEqual([]);
+    expect(errors(`In week 11 an urgent review reports bed bugs ${names(1)}.`)).toEqual([]);
+    expect(errors(`11 mentions, one of them urgent ${names(1)}.`)).toEqual([]);
     // Without the number, nothing says how long the list is.
-    expect(errors("Bed bugs [std-0001].")).toEqual([]);
-    // More than the tool lists: nobody can name them all, so the answer says that its list is partial.
-    expect(errors("20 urgent reviews, among them [std-0001].", 20)).toEqual([]);
-    expect(errors("20 urgent reviews: [std-0001].", 20)).toEqual([expect.stringContaining("without saying that the list is partial")]);
+    expect(errors(`Bed bugs ${names(1)}.`)).toEqual([]);
+    // A tool that lists 11 of 39 gives no full list to compare with.
+    expect(errors(`39 urgent reviews: ${names(1)}.`, [{ total: 39, alerts }])).toEqual([]);
+  });
+
+  it("asks for every urgent review of the queue too", () => {
+    const items = ["high", "high", "low"].map((urgency, i) => ({ review_id: `adv-0${i + 1}`, urgency }));
+    const errors = (answer: string) => checkGrounding(answer, collectEvidence([], [{ total: 3, high_urgency: 2, items }])).errors;
+    expect(errors("3 reviews are waiting. The 2 urgent reviews: [adv-01].")).toEqual(["the answer gives 2 urgent reviews and names 1 of them: cite the others too (adv-02)"]);
+    expect(errors("3 reviews are waiting. The 2 urgent reviews: [adv-01] and [adv-02].")).toEqual([]);
+    expect(errors("3 reviews are waiting, 2 of them high urgency.")).toEqual([]);
   });
 
   it("refuses an answer without any evidence, unless it declines the question", async () => {

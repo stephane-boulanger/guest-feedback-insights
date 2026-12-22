@@ -7,7 +7,7 @@
 // Deterministic evidence checks, not claim verification.
 
 import { mask } from "../pipeline/mask.ts";
-import { saysPartial, wordingErrors } from "./wording.ts";
+import { wordingErrors } from "./wording.ts";
 
 export const MAX_ANSWER_CHARS = 1200;
 
@@ -100,6 +100,8 @@ function readQuotes(text: string): { passages: Passage[]; stray: number } {
 
 /** What follows a quoted passage up to the next quote or blank line: where its citation sits. */
 const AFTER_QUOTE = /^[\s\S]*?(?=["“„«‘]|\n\s*\n|$)/;
+/** What stands between a count and the word "urgent", in the four languages: no comma, no other number. */
+const BEFORE_URGENT = /^[^.,;:!?()\n\d]{0,30}?(?:urgen|dringend)/iu;
 /** Tool-result fields that hold a guest's own words. */
 const GUEST_TEXT_KEYS = new Set(["quote", "guest_text"]);
 
@@ -112,8 +114,8 @@ export interface Evidence {
   texts: string[];
   /** The same guest texts by the review they belong to. */
   textsByReview: Map<string, string[]>;
-  /** The lists of urgent reviews the tools returned: how many there are, and the ids listed. */
-  alerts: { total: number; ids: string[] }[];
+  /** The ids of each list of urgent reviews a tool returned in full: beyond 12, a tool does not list them all. */
+  urgent: string[][];
 }
 
 const norm = (s: string) => s.replace(/\s+/g, " ").trim();
@@ -140,7 +142,7 @@ function figuresIn(text: string, into: Set<number>) {
  * week numbers would let any small count through; weeks are checked by their wording instead.
  */
 export function collectEvidence(given: string[], toolResults: unknown[]): Evidence {
-  const evidence: Evidence = { reviewIds: new Set(), figures: new Set(), texts: [], textsByReview: new Map(), alerts: [] };
+  const evidence: Evidence = { reviewIds: new Set(), figures: new Set(), texts: [], textsByReview: new Map(), urgent: [] };
   for (const g of given) figuresIn(g, evidence.figures);
   const walk = (v: unknown, key?: string, review?: string) => {
     if (typeof v === "number") evidence.figures.add(v);
@@ -159,8 +161,9 @@ export function collectEvidence(given: string[], toolResults: unknown[]): Eviden
     else if (v && typeof v === "object") {
       const own = (v as { review_id?: unknown }).review_id;
       const id = typeof own === "string" ? own : review;
-      const { total, alerts } = v as { total?: unknown; alerts?: unknown };
-      if (typeof total === "number" && Array.isArray(alerts)) evidence.alerts.push({ total, ids: alerts.map((a: { review_id: string }) => a.review_id) });
+      const { total, alerts, high_urgency, items } = v as Record<string, unknown>;
+      const listed = Array.isArray(alerts) ? alerts : Array.isArray(items) ? items.filter((x: { urgency?: unknown }) => x.urgency === "high") : [];
+      if (listed.length > 0 && listed.length === (Array.isArray(alerts) ? total : high_urgency)) evidence.urgent.push(listed.map((x: { review_id: string }) => x.review_id));
       for (const [k, x] of Object.entries(v)) walk(x, k, id);
     }
   };
@@ -195,6 +198,8 @@ export function checkGrounding(answer: string, evidence: Evidence, weeks = 12, h
   // Review ids and the markers of a numbered list ("1. ", "2) ") are not figures.
   const withoutIds = answer.replace(REVIEW_ID, " ").replace(/^(\s*)\d{1,2}[.)](?=\s)/gm, "$1");
   const figures: number[] = [];
+  /** The figures written just before the word "urgent": "11 urgent reviews", "5 of them are high urgency". */
+  const urgentCounts = new Set<number>();
   const unfound = new Set<number>();
   for (const { value: f, index, length } of signedFigures(withoutIds)) {
     figures.push(f);
@@ -202,6 +207,7 @@ export function checkGrounding(answer: string, evidence: Evidence, weeks = 12, h
     const named = WEEK_SINGULAR.test(before) || WEEK_LIST.test(before) || (f === weeks && WEEK_AFTER.test(withoutIds.slice(index + length)));
     const isWeek = Number.isInteger(f) && f >= 1 && f <= weeks && named;
     if (!isWeek && !evidence.figures.has(f)) unfound.add(f);
+    if (!isWeek && BEFORE_URGENT.test(withoutIds.slice(index + length))) urgentCounts.add(f);
   }
   for (const f of unfound) errors.push(`the figure ${f} appears in no tool result: copy figures, do not compute them`);
 
@@ -228,16 +234,12 @@ export function checkGrounding(answer: string, evidence: Evidence, weeks = 12, h
   for (const m of passages) own = own.slice(0, m.index) + " ".repeat(m.length) + own.slice(m.index + m.length);
   errors.push(...wordingErrors(own));
 
-  // Urgent reviews are cases to deal with one by one: an answer that gives their number names them all. Beyond what the
-  // tool lists, it has to say that the list is partial.
+  // Urgent reviews are cases to deal with one by one: an answer that gives their number and names some names them all.
   const ids = new Set([...citations, ...uncited]);
-  for (const { total, ids: listed } of evidence.alerts) {
-    const named = listed.filter((id) => ids.has(id)).length;
-    if (named === 0 || named === total || !figures.includes(total)) continue;
+  for (const listed of evidence.urgent) {
     const others = listed.filter((id) => !ids.has(id));
-    if (listed.length === total) errors.push(`the answer gives ${total} urgent reviews and names ${named} of them: cite the others too (${others.join(", ")})`);
-    else if (!saysPartial(own)) errors.push(`the answer gives ${total} urgent reviews and names ${named} of them without saying that the list is partial: write "among them" or "for example" before them`);
-    else continue;
+    if (!urgentCounts.has(listed.length) || others.length === 0 || others.length === listed.length) continue;
+    errors.push(`the answer gives ${listed.length} urgent reviews and names ${listed.length - others.length} of them: cite the others too (${others.join(", ")})`);
     break;
   }
 

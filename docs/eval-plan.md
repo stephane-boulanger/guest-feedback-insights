@@ -340,6 +340,9 @@ Sonnet's, they found none false and three unproven.
 
 - The twelve answers do not come from one pass: nine were recorded in the round before, Lyon and Edinburgh one round
   later, the first question last. Each time, only the requests that a change touched were sent again.
+- After this recording, a review of the code narrowed the rule on urgent reviews. It took "week 11" for the number of
+  urgent reviews in Edinburgh, and missed the urgent reviews of the queue. It now reads the number written just before the
+  word "urgent", for both tools, and says nothing when a tool does not list them all. No recorded answer changed.
 - Every fix comes from reading these answers. On twenty trial answers outside this set, just before the last change,
   Haiku had one refused twice, for a quote it had translated: on a new question, an answer can still be refused.
 
