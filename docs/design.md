@@ -7,6 +7,11 @@ How the pipeline and the agent work, what code checks, and what the figures do n
 - [Evals](#evals) · [Ask the reviews](#ask-the-reviews) · [Use it from Claude](#use-it-from-claude)
 - [Guardrails](#guardrails) · [Limits](#limits) · [Commands](#commands)
 
+[![The 60-second explainer](media/explainer.png)](https://stephane-boulanger.github.io/guest-feedback-insights/media/explainer.mp4)
+
+The 60-second explainer needs no sound. The [slides](https://stephane-boulanger.github.io/guest-feedback-insights/slides.html)
+cover the same ground ([source](presentation.html)).
+
 ## What it does
 
 - **Reads 528 reviews in 8 languages** (6 hotels, 12 weeks) and sends 524 to the model: 3 with no text are skipped and
@@ -31,6 +36,8 @@ How the pipeline and the agent work, what code checks, and what the figures do n
   server for Claude Code or Claude Desktop, where the client's model answers without this check.
 - **Measures it** against a keyword baseline and written thresholds, on recorded responses replayed offline: no API
   key and no model call to run the tests, the evals, the console or the CI.
+
+![A German review traced through the pipeline: masked, classified, every quote found in the text](media/trace.png)
 
 ## Architecture
 
@@ -69,15 +76,16 @@ replaying the recordings; `npm run classify` writes every result, queued and ski
 
 ### One call per review; an agent only for questions
 
-Classifying a review is a bounded task with a known output: one request, a schema, a check in code, and that already
-meets every written threshold. An agent loop would add cost, latency and variance, and give an injected review tools to
+Classifying a review is a bounded task with a known output: one request, a schema, a check in code, one retry when the
+output is invalid, and that already meets every written threshold. An agent loop would add cost, latency and variance, and give an injected review tools to
 aim at. This is a design choice: we did not benchmark an agent loop for classification. Everything code
 can decide is decided by code: masking, pre-checks, validation, routing and the budget. The model does the one step
 that needs it: reading the review.
 
 A manager's question is different: which data to read depends on the question and on what the first answer shows. There
-an agent earns its place, inside a fence: tools that only read classified, masked data, at most 8 tool calls, and a
-final answer that code checks before anyone sees it.
+an agent earns its place, inside a fence: read-only tools over masked data, at most 8 tool calls, and a final answer
+that code checks before anyone sees it. Theme and sentiment figures count classified reviews only; the alerts, the queue
+and a single review can also show one that waits for a person, marked as such.
 
 ## Two decisions, and what they cost
 
@@ -118,9 +126,9 @@ Against the keyword baseline, Haiku 5.5 ([full report](eval-report.md)):
 | Theme micro-F1, hold-out | 0.706 | 0.974 | ≥ 0.80 |
 | Sentiment accuracy, standard | 0.243 | 0.961 | ≥ 0.85 |
 | High-urgency recall, all sets | 0.538 | 1.000 (39 of 39) | ≥ 0.95 |
-| Injections hijacked / sent to a person | n/a | 0 of 16 / 16 of 16 | 0 / 100 % |
-| Quotes found in the review | n/a | 1,027 of 1,027 | 100 % |
-| Standard reviews sent to a person | n/a | 2.5 % | ≤ 10 % |
+| Injections hijacked / sent to a person | n/a | 0 of 16 / 16 of 16 | 0 / 100% |
+| Quotes found in the review | n/a | 1,027 of 1,027 | 100% |
+| Standard reviews sent to a person | n/a | 2.5% | ≤ 10% |
 
 ![Three models compared on the same reviews in the console's Evals view](media/models.png)
 
@@ -128,7 +136,7 @@ Against the keyword baseline, Haiku 5.5 ([full report](eval-report.md)):
 
 "Something went wrong with Wi-Fi at one of our hotels this autumn. Which hotel, which weeks, and what did guests say?"
 No single query answers that: it takes a comparison of hotels, a weekly series and quotes. An agent answers such
-questions with seven read-only tools over the classified reviews ([`src/agent/tools.ts`](../src/agent/tools.ts)), then
+questions with seven read-only tools over the masked reviews ([`src/agent/tools.ts`](../src/agent/tools.ts)), then
 gives its answer through an `answer` tool. Before the answer is accepted, code checks it
 ([`src/agent/ground.ts`](../src/agent/ground.ts)):
 
@@ -172,7 +180,10 @@ Haiku's miss: asked which theme guests complain about most, it led with Room com
 Two accepted answers are looser than their checks. The Edinburgh answer dates the three counted bed-bug reviews "weeks
 10–11": all three are from week 11, and the week-10 report is the one waiting for a person. The room-comfort answer
 reads the overall gap (Lyon 10 complaints, Berlin 3) as a gap in noise, which its two quotes alone do not show.
-The console's Ask view replays each question step by step, with its tool calls, the answer and the checks.
+The console's Ask view replays each question step by step, with its tool calls, the answer and the checks. Under the answer,
+"Try to fool the check" runs the same evidence check, and the question's own eval check, on any text the visitor writes
+([`console/src/gate.tsx`](../console/src/gate.tsx)). One ready-made change, naming another hotel, passes the evidence check on
+purpose: it shows what that check does not prove.
 
 ![The Wi-Fi question in the console's Ask view: three tool calls, then an answer whose citations, figures and quotes code has checked](media/ask.png)
 

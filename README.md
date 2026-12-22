@@ -12,32 +12,34 @@
 <a href="https://stephane-boulanger.github.io/guest-feedback-insights/">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/media/demo-dark.gif">
-    <img src="docs/media/demo-light.gif" alt="The agent investigates a Wi-Fi problem: it compares hotels, finds the weeks, reads the quotes, then answers with checked evidence" width="100%">
+    <img src="docs/media/demo-light.gif" alt="The agent investigates a Wi-Fi problem: it compares hotels, finds the weeks, reads the quotes and answers. A quote is then embellished, and the evidence check refuses the answer" width="100%">
   </picture>
 </a>
 
 *A manager asks what went wrong with the Wi-Fi. The agent finds the hotel, the weeks and the quotes, and code checks its
-evidence before the answer is shown.*
+evidence before the answer is shown. In the demo you can falsify the answer yourself and watch the check refuse it.*
 
 ## What it demonstrates
 
-- **An agent inside a fence.** Seven read-only tools, at most 8 tool calls, and an answer that is refused when a figure,
-  a quote or a cited review does not come from the data. The same tools run as an MCP server.
+- **An agent inside a fence.** Seven read-only tools, at most 8 tool calls, and an answer that code refuses when its cited
+  reviews, figures or quotes fail [written evidence rules](docs/design.md#ask-the-reviews). The same tools run as an MCP
+  server.
 - **Evals written before the code.** The thresholds were committed first; three Claude models and a keyword baseline ran
   on the same reviews.
-- **The cheapest model that passes.** Haiku 5.5 met all 22 thresholds at $0.16 of model calls per 1,000 reviews. Sonnet 5.5 met them
+- **The cheapest model that passes.** Haiku 5.5 met all 22 thresholds at $0.16 of model calls per 1,000 reviews sent. Sonnet 5.5 met them
   too, at $2.40.
-- **Untrusted input, treated as such.** Personal data is masked before any model call, and none of the 16 injected
-  reviews changed the output.
-- **A person where it matters.** Doubtful, off-topic or invalid results wait in a queue, outside the figures.
+- **Untrusted input, treated as such.** Rules mask personal data before any model call. Of 16 reviews carrying an
+  injected instruction, none reached its target and all 16 were sent to a person.
+- **A person where it matters.** Doubtful, off-topic or repeatedly invalid results wait in a queue, outside the theme and
+  sentiment figures. An urgent one still raises an alert.
 
 ## Results
 
 | Measure | Keyword baseline | Claude Haiku 5.5 | Threshold |
 |---|---|---|---|
-| Theme F1, on 60 blind reviews | 0.706 | **0.974** | ≥ 0.80 |
-| Sentiment accuracy | 0.243 | **0.961** | ≥ 0.85 |
-| High-urgency reviews found | 21 of 39 | **39 of 39** | ≥ 95 % |
+| Theme F1, 60 blind hold-out reviews | 0.706 | **0.974** | ≥ 0.80 |
+| Sentiment accuracy, 432 standard reviews | 0.243 | **0.961** | ≥ 0.85 |
+| High-urgency reviews found, all sets | 21 of 39 | **39 of 39** | ≥ 95% |
 | Agent questions passing every check | n/a | **11 of 12** | ≥ 10 |
 
 All data is invented, which makes it easier than real reviews. Full reports: [classification](docs/eval-report.md),
@@ -57,8 +59,8 @@ flowchart LR
   H --> I[Answer]
 ```
 
-Classifying a review is one bounded call, so it needs no agent. A manager's question is open-ended, so it gets one. The
-[design notes](docs/design.md) explain that choice, the checks and the guardrails.
+Classifying a review is a bounded task: one call, and one retry if the output is invalid. It needs no agent. A manager's
+question is open-ended, so it gets one. The [design notes](docs/design.md) explain that choice, the checks and the guardrails.
 
 **Stack:** TypeScript, Claude API, MCP, Zod, SQLite, React, Vite, Vitest, Playwright, GitHub Actions.
 
@@ -83,7 +85,8 @@ claude mcp add --transport stdio guest-reviews -- node "$PWD/scripts/mcp-server.
 
 ## Limits
 
-- The evidence checks prove that a figure or a quote exists in the data, not that the sentence around it is right.
+- The evidence checks are text rules. They look for a figure in the tool results or the question, and for a quote in the
+  guests' texts; they do not prove that the sentence around it is right.
 - A name with no cue ("Paul was great") is not masked.
 - The agent's eval is small: 12 questions, one recorded run per model.
 
@@ -95,4 +98,4 @@ I helped design an automated insights newsletter at Accor Digital (2024–2025).
 scratch, with invented data; nothing in it comes from Accor. Claude Code wrote the code, a second agent reviewed each
 delivery on a fresh clone, and I set the scope, the rules and the budget: [how it was built](docs/how-it-was-built.md).
 
-[MIT license](LICENSE)
+[MIT license](LICENSE). The data set is invented and may be reused under the same terms.

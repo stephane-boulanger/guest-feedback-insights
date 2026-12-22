@@ -11,7 +11,8 @@ Built in December 2026 by AI agents in separate roles, with one person deciding.
   weeks); each is now a test.
 - **Test data the builder did not write.** Codex wrote the 60 hold-out reviews from label cards before it opened the
   phrase banks and before the first pipeline commit. It wrote a separate blind set of 32 reviews to category and
-  language quotas, without individual cards, before reading the guard code. They give the independent figures above.
+  language quotas, without individual cards, before reading the guard code. They give the independent figures in
+  [Evals](design.md#evals) and [Guardrails](design.md#guardrails).
 - **Current documentation, checked first.** Before the MCP server was written, a third agent (Pi) read the current SDK
   and client documentation and reported versions and commands with their sources.
 - **The person decides.** Scope, the invented-data rule, the cost cap, "best value for money" as the model criterion,

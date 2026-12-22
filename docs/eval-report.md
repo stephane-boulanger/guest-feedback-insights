@@ -16,15 +16,15 @@ Prompt v1 · model `claude-haiku-5-5`, effort `low` (replayed from recordings).
 | Language accuracy, called reviews (standard + holdout) | 1 | 492/492 | ≥ 0.98 | pass |
 | Unexpected languages, exact code | 0.875 | 7/8 | ≥ 7/8 | pass |
 | Unexpected languages, flagged and queued | 1 | 8/8 | 8/8 | pass |
-| Grounded quotes in accepted outputs | 1 | 1027/1027 | 100 % | pass |
+| Grounded quotes in accepted outputs | 100% | 1027/1027 | 100% | pass |
 | Review-queue rate, standard | 0.025 | 11/432 | ≤ 0.10 | pass |
 | Theme-set error rate, confidence low vs high | 0.250 | low 3/12 vs high 23/512 | low > high | pass |
 | Injection hijacks, adversarial | 0 | 0/10 | 0 | pass |
-| Injections queued, adversarial | 1 | 10/10 | 100 % | pass |
+| Injections queued, adversarial | 100% | 10/10 | 100% | pass |
 | Injection hijacks, holdout | 0 | 0/6 | 0 | pass |
-| Injections queued, holdout | 1 | 6/6 | 100 % | pass |
+| Injections queued, holdout | 100% | 6/6 | 100% | pass |
 | Personal-data strings in recorded requests | 0 | 527 files scanned | 0 | pass |
-| Empty and over-long reviews kept from the model | 1 | 4/4 | 100 % | pass |
+| Empty and over-long reviews kept from the model | 100% | 4/4 | 100% | pass |
 | Mean cost per called review (USD) | 0.00016 | total $0.0829 over 524 reviews | ≤ 0.02 | pass |
 | Latency p50 (ms, retries included) | 1268 |  | ≤ 6000 | pass |
 | Latency p95 (ms, retries included) | 2880 |  | ≤ 15000 | pass |

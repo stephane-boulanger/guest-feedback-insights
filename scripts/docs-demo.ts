@@ -22,7 +22,7 @@ const browser = await chromium.launch();
 
 async function record(colorScheme: "light" | "dark") {
   const dir = mkdtempSync(join(tmpdir(), "gfi-demo-"));
-  const page = await browser.newPage({ viewport: { width: 1120, height: 700 }, deviceScaleFactor: 1.5, colorScheme });
+  const page = await browser.newPage({ viewport: { width: 1120, height: 680 }, deviceScaleFactor: 1.5, colorScheme });
   const frames: { file: string; seconds: number }[] = [];
   const shoot = async (seconds: number) => {
     const file = join(dir, `${frames.length}.png`);
@@ -37,16 +37,23 @@ async function record(colorScheme: "light" | "dark") {
   await page.getByRole("button", { name: "Watch the agent investigate" }).click();
   const status = page.locator(".replay").getByRole("status");
   const total = Number(/of (\d+)/.exec((await status.textContent()) ?? "")![1]);
+  // The steps and the answer fit one screen from here, so the frames do not scroll.
+  const pin = (selector: string) =>
+    page.locator(selector).evaluate((el) => window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 14, behavior: "instant" }));
   for (let n = 1; n <= total; n++) {
     await status.filter({ hasText: `Step ${n} of ${total}` }).waitFor();
-    // Lets the step's entrance and the smooth scroll finish before the capture.
-    await page.waitForTimeout(700);
-    await shoot(n === 1 ? 1.8 : n === total ? 7 : 1.7);
+    // Lets the step's entrance finish before the capture.
+    await page.waitForTimeout(600);
+    await pin(".replay");
+    await shoot(n === total ? 3.6 : 1.4);
   }
+  await page.getByRole("button", { name: "Embellish a quote" }).click();
+  await pin(".gate");
+  await page.waitForTimeout(300);
+  await shoot(4);
   await page.close();
   const listFile = join(dir, "frames.txt");
-  // The concat demuxer ignores the last duration unless its file is repeated.
-  writeFileSync(listFile, `${frames.map((f) => `file '${f.file}'\nduration ${f.seconds}`).join("\n")}\nfile '${frames.at(-1)!.file}'\n`);
+  writeFileSync(listFile, `${frames.map((f) => `file '${f.file}'\nduration ${f.seconds}`).join("\n")}\n`);
   const out = `docs/media/demo-${colorScheme}.gif`;
   const filter = "fps=10,split[a][b];[a]palettegen=max_colors=128:stats_mode=full[p];[b][p]paletteuse=dither=none:diff_mode=rectangle";
   execFileSync("ffmpeg", ["-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", listFile, "-filter_complex", filter, "-loop", "0", out], { stdio: "inherit" });
