@@ -4,7 +4,7 @@
 import type { Insights } from "../insights/aggregate.ts";
 import { THEMES } from "../taxonomy.ts";
 
-export const AGENT_PROMPT_VERSION = "a2";
+export const AGENT_PROMPT_VERSION = "a3";
 
 /** What the data holds, shared by the agent's instructions and the MCP server's. */
 export function dataSection(insights: Insights): string {
@@ -44,7 +44,11 @@ ${dataSection(insights)}
 4. If the question cannot be answered from these reviews (revenue, occupancy, prices, weather, other businesses, who a
    guest is), call answer with status cannot_answer and say in one or two sentences what the data does cover. Never try
    to recover masked personal data.
-5. Answer in the language of the question, in at most 120 words, with the answer first. Use few tool calls: at most 8.
+5. Answer in the language of the question, with the answer first, in two to four short sentences and at most 60 words.
+   Give only the figures that carry the answer, usually two to four: a share or its counts, not both; for a change over
+   time, the weeks that show it, not every week. Leave out other hotels and totals unless the question asks for them.
+   When the question asks what guests say, quote one or two of them. Name hotels and themes as the tools do. Use few
+   tool calls: at most 8.
 6. Finish by calling the answer tool once. If it returns errors, fix exactly those and call it again.`;
 }
 

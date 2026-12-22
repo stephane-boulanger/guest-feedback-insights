@@ -172,6 +172,17 @@ their wording), to match what the check accepts (prompt a2; the a1 runs were dis
 comma ("41,7 %") is read as the answer's language writes it: the check had made Claude Sonnet 5.5 rewrite a German
 answer with a decimal point.
 
+Change, 2026-12-22, written before any recorded run with it: the instructions ask for shorter answers (prompt a3). The
+first answer a visitor reads held 16 figures in 113 words. Only rule 5 changes: at most 60 words instead of 120, only
+the figures that carry the answer, and one or two quotes when the question asks what guests say. The wording was tuned
+on seven other questions, in three versions; none of them was run on the twelve questions of this set.
+
+- Unchanged: the twelve questions, their checks, the thresholds, the two models and their effort.
+- Aim, not a threshold: fewer words and figures per answer. With a2, the medians over the twelve answers were 90 words
+  and 8 figures for Claude Haiku 5.5, 74 words and 7 figures for Claude Sonnet 5.5.
+- Each configuration is recorded once and that run is published, whatever it says, if the chosen configuration passes
+  every threshold. If none does, a2 stays. Any other recorded run is listed here with its result.
+
 ## Changes
 
 - 2026-12-15, before any pipeline code, after an independent review of this plan: boundary rulings added; holdout
