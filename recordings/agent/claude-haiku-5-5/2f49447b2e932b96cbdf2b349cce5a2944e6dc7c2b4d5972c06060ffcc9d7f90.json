@@ -1,0 +1,84 @@
+{
+  "key": "2f49447b2e932b96cbdf2b349cce5a2944e6dc7c2b4d5972c06060ffcc9d7f90",
+  "prompt_version": "a8",
+  "question_id": "q-noise",
+  "recorded_at": "2026-12-22T15:47:59.250Z",
+  "response": {
+    "stop_reason": "tool_use",
+    "refusal_category": null,
+    "content": [
+      {
+        "type": "thinking",
+        "thinking": "",
+        "signature": "CAQSvgcKEAgkGAI4AUIIdGhpbmtpbmcSDKIJVLTN15I2a86GgBoMqU9JwDJ2SR6LB5NaIjB3Ml5MlOj0oeYFekRLXzWPqkLovHpGBV7zrAyeDgTBSziIezYRTJEjpj74tUfDpCIq2wbo/NtJog1/W91c1NHGKRVcZjtUOG/kdmXZkofezTBGKnV6pJynr1uXFBWPM4UYjwRQ1J2D/2crmPVYKUyxWpn+GQTOu8GItLgFtnBGJWeyiCr1/jG40ksHtv1CCzlRpM5kqOzQpcusvKy265SRrP3zZhNUu/z5pZsKj5mOFy9HFfP+4eFTjFUBZBH9MrG4myNmAQYu2wap9fZuLmkrpGmSyiUegfWnZ+urTLalQzrG6tVRTqYGJrd6LmItUI6mRhjOnHT7nLVpt0MW2frF+UGTxoVVecNFETiWAddsApKnz1vSOc9th/3bnNIQXNIaqD9RIwLbpGzmCUZ+Z3OPFK0NXXb2yjhy3+93iuOFNwrsrUv2UfVfsfGNDoQOnOJb1FEaEJ5gxiqJd63se4yfYWntLT7SDjxHTDexNIg8pCD59r9hp0hunpS8gyJS0mpwkUBDvM/ADJh9T0udVBgK6gfYoQug8ghTIygTChEarHKx2WrQ6HtnrIhgntCrXNEPLLF+HjUOHSIcpU3BTcC6Afw2/kUSgv3GcLTLmg7ZsJHVvdLS00czOmWP1yySgmuxvR1sATQJHCMzy7OB+eYhHAw9h6CxfjzeeHFzz6F+szustw1CF2hKHimbtI/1WVN22pvr97L2Tm5HF7JPuDZfs8yDBkaToB5wgFnim9Ydeqp8dhpAfgTDj4UemaVDqUxpVOu+MsccFfBxxSIMeejP3jAuVVxuu3dFNSd/OSaGhepNGFPHwooyiGDhZMXvPaN4tcZ+jzbUQYxCpwJ4JLGUDOivkNqvcYDyBQkwbTkoGxQqyDcOzS9WI+vRkOWINYLWsGyutqSL4UVGbal9GYnUijx/u1h4S0hiFfRxGypkIbbepV5G9Sj4w2WoZbXyD3MeLgzfZJvApnlIlsBMumGndI43C3j8DCu2i2obYrNKHCQ81dwbuvVeRJMBaylSuEAQnMrCSkk9B1F63RLwC2OTtKpqNX1Z45css/HLvakllQFJfB545y5gxnz47jbiVCvOWYG3uQDXYlADO2USi+zppw0pgxORPHdPTvOzzGq37LAmMr0y1VhcoWRRBa+rs+cSSyOrVpyKceTLPkD/RcBu0ZLxigBnrtgKTlctxxNRQR7FDglA2wF+FJ0JwEe+GAE="
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_01MT6NCsrKAH6FqUvCvzGwu4",
+        "name": "theme_summary",
+        "input": {
+          "hotel": "ber",
+          "from_week": 1,
+          "to_week": 12
+        },
+        "caller": {
+          "type": "direct"
+        }
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_01EbCkKe4K5WUEGgSf3zFXc5",
+        "name": "theme_summary",
+        "input": {
+          "hotel": "lyo",
+          "from_week": 1,
+          "to_week": 12
+        },
+        "caller": {
+          "type": "direct"
+        }
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_019XQXYUNbsWMe8K4ydQCMaY",
+        "name": "find_quotes",
+        "input": {
+          "theme": "room_comfort",
+          "hotel": "ber",
+          "polarity": "negative",
+          "from_week": 1,
+          "to_week": 12
+        },
+        "caller": {
+          "type": "direct"
+        }
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_012Eu25jrqEQkPb6Pq5D5bGs",
+        "name": "find_quotes",
+        "input": {
+          "theme": "room_comfort",
+          "hotel": "lyo",
+          "polarity": "negative",
+          "from_week": 1,
+          "to_week": 12
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 110,
+        "output": 618,
+        "cache_read": 4533,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00036533,
+    "latency_ms": 2364
+  }
+}

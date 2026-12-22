@@ -1,0 +1,50 @@
+{
+  "key": "60c83398b591e1aefdad2b823e69e9e442d5478fa2a7e2b4b4380e1003a31bba",
+  "prompt_version": "a8",
+  "question_id": "q-breakfast-lyon",
+  "recorded_at": "2026-12-22T15:47:48.427Z",
+  "response": {
+    "stop_reason": "tool_use",
+    "refusal_category": null,
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_011JZqv61my8itpwAjt9U5Ho",
+        "name": "theme_by_week",
+        "input": {
+          "theme": "food_beverage",
+          "hotel": "lyo"
+        },
+        "caller": {
+          "type": "direct"
+        }
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_01Lw8udqqudKmeWaNPP5qpf8",
+        "name": "find_quotes",
+        "input": {
+          "theme": "food_beverage",
+          "hotel": "lyo",
+          "polarity": "any",
+          "from_week": 1,
+          "to_week": 12
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 109,
+        "output": 225,
+        "cache_read": 4533,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0029213000000000004,
+    "latency_ms": 2068
+  }
+}

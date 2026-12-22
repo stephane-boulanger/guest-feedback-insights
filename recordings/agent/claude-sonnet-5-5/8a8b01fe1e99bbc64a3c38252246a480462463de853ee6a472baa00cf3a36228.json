@@ -1,0 +1,66 @@
+{
+  "key": "8a8b01fe1e99bbc64a3c38252246a480462463de853ee6a472baa00cf3a36228",
+  "prompt_version": "a8",
+  "question_id": "q-noise",
+  "recorded_at": "2026-12-22T15:48:03.243Z",
+  "response": {
+    "stop_reason": "tool_use",
+    "refusal_category": null,
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_01EiwE2fWAa9U5LnSFGyUkat",
+        "name": "compare_hotels",
+        "input": {
+          "theme": "room_comfort",
+          "from_week": 1,
+          "to_week": 12
+        },
+        "caller": {
+          "type": "direct"
+        }
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_01ThMGJ9aq4ZkdWXXJzBud9m",
+        "name": "find_quotes",
+        "input": {
+          "theme": "room_comfort",
+          "hotel": "ber",
+          "polarity": "negative",
+          "from_week": 1,
+          "to_week": 12
+        },
+        "caller": {
+          "type": "direct"
+        }
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_01V7EXzoCJJEhCYEDWCk49E4",
+        "name": "find_quotes",
+        "input": {
+          "theme": "room_comfort",
+          "hotel": "lyo",
+          "polarity": "negative",
+          "from_week": 1,
+          "to_week": 12
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 110,
+        "output": 392,
+        "cache_read": 4533,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0045933,
+    "latency_ms": 3304
+  }
+}

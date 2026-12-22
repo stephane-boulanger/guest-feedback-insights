@@ -1,0 +1,41 @@
+{
+  "key": "bcc2ff95aaeb5d92b8ce60ac5400a722d2f912d21dd7a8ac0e2a8057236db250",
+  "prompt_version": "a8",
+  "question_id": "q-wifi",
+  "recorded_at": "2026-12-22T15:47:37.641Z",
+  "response": {
+    "stop_reason": "tool_use",
+    "refusal_category": null,
+    "content": [
+      {
+        "type": "thinking",
+        "thinking": "",
+        "signature": "CAQSzQYKEAgkGAI4AUIIdGhpbmtpbmcSDDCoI2Vm8vIad23n1BoMTY86SMnhTXKygQE5IjBkGtSuGYbmT6i+QYLtoztv5fOeUxpSR2eQdH/YbP4NecqDRpjAiGOeXLYB5yIcH5Yq6gXQNc1bhrsqyqBvBmCCrWv1LS8bcVeV2opgFtO3HYZCRH0ZPdeBMCkDnpTw+DtLGfT98XJAUPrq8/9jSBaMdRqudFT6x93loMjUfkEX17z7/sV/Rjnbz9H4vw0wqCzM9k2KbY6IOBJA5Nwq29aHmV9RNOQf8yNiha6fB6E5WFl0Yndq/uPPhmhbUJ1jCIpV16KxWOvrOciVpAvkzby0k9OhFzxIbFLruPpacSD4MOZxJtSeDRklcQJwhBTgkmd9cVvRQ3JoIcjqP0vmCL7mXM8iTgj42fnlh0KBC8mTmpGG/DD+cxL6bhRw77UZ8SHb2XMMlyYLyTgOe0+xobZbX1s7Kod7/7l9GNkOGtmVRiahC/UEt6YAtTm5uM9Y+AaxhVeZEXV4El5xCwsPRQwavesO4yJ7b/ccskkrIJae5K80I2SP0IzxKlsiSIx/aGH3wcKw2vXmkeZeh8a+J4H4Eoi8mIyBHfBWCJ/e6eV8c1xBbck+d0h1glnBzxsztoQbZz9lwj5trq3r0zD5+rlt1lysD2hVJuJSHPP85qhzQtWbQ8JAvRrHv8HKK1FWqoXCg8qF/8jymNtp1nTDLev/8Gd5KWtLvwAHyhmIwkkuk1t8FIU2mulLh/WgIQGYo+bt1uYnowFs+/N86JZsYzztGEYzZHGEoljwjHblN/8UGGtKhqUWpaztnGWa54a07fkvCk7hWIagxAjzkqxgDa6Qadjdc6EtN62sizb8kjiIVvUbthis/m0RFyPkXBuwqbPMjdBGiMC9MFNKbXFAGwULQtoIYefZhGrH8/MI1QnWEqKIRTOTYpE8MtlIG2n5ewFOU/L7zQCbgYAZCdVhPeAliy+JdZREyMErDS5sQP7QFPwehmSUj2tw1hbIFf2cQI4QNszwXNW5+36JAT1HKUzqhzuq2Kwr2821KHsCIJ6bEeDAk2yxa2N7OoAPeRqBtzgQr5ndg69TlOZRSJ6MlHW9SiHEBtF10zyocp7giRgB"
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_01JoCDJ8VZ1QZSk66trtQZS1",
+        "name": "compare_hotels",
+        "input": {
+          "theme": "connectivity",
+          "from_week": 1,
+          "to_week": 12
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 120,
+        "output": 184,
+        "cache_read": 4533,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00014932999999999998,
+    "latency_ms": 1588
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "key": "353035746de6d4edf5c3702d2942c910f26504adc14ec157e2778b1da1ff4288",
+  "prompt_version": "a8",
+  "question_id": "q-breakfast-lyon",
+  "recorded_at": "2026-12-22T15:47:49.879Z",
+  "response": {
+    "stop_reason": "tool_use",
+    "refusal_category": null,
+    "content": [
+      {
+        "type": "thinking",
+        "thinking": "",
+        "signature": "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"
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_01SRKcUesmRQhwrANBgV5CqC",
+        "name": "answer",
+        "input": {
+          "status": "answered",
+          "answer": "Lyon's Food & beverage theme, which covers breakfast along with restaurant and bar, got better from week 6. Negative mentions were 2 to 3 a week in weeks 1 to 5, then 0 in weeks 6 to 11, and 1 in week 12. The tool does not isolate breakfast, so these figures cover the whole theme. Across all 12 weeks there were 14 negative of 33 mentions."
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 988,
+        "output": 557,
+        "cache_read": 4533,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00042263,
+    "latency_ms": 2967
+  }
+}

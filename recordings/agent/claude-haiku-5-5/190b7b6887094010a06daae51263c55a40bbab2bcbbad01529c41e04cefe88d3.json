@@ -1,0 +1,40 @@
+{
+  "key": "190b7b6887094010a06daae51263c55a40bbab2bcbbad01529c41e04cefe88d3",
+  "prompt_version": "a8",
+  "question_id": "q-wifi",
+  "recorded_at": "2026-12-22T15:47:40.878Z",
+  "response": {
+    "stop_reason": "tool_use",
+    "refusal_category": null,
+    "content": [
+      {
+        "type": "thinking",
+        "thinking": "",
+        "signature": "CAQSvAgKEAgkGAI4AUIIdGhpbmtpbmcSDIVWklHb96bDoxg12hoM1OWrgNXPakboNh2CIjD0nrkc77qJozyd+0aCu3UtF44WWMCSwe86KI/mWg/kt40mOLsm1rLdR5yXHriGPBYq2QcVMNNq80O2WxZQ5Hm5iXA4rtGHDLAyG8I9g0SQTg4ifnWqDj3w1sD6c7A7yVV49DP90ob1j7wH6qLXUFO9hZDxe6wDxWpsttWWOPjG2gqUK1AAuxn2yRk0W4do5HE0bswswed501cZLV8qbuSMWYmCPHgDal3lrXzcVvhY/avDuf7zs83Oa4YEN7X6RbqeyoeUqtFV1n82b7zqeSsknoLBbY3CmTwxw0/KZ4P3skRCQ+vu55OM7uA9RB7os16KZpnZtwJo8zfMJLeLjyo5FQQRGepvp367gacIk205DKGprTM9+foSZ1qE9IMJ7DHAT7oUYPlP1N17kN5vQZhd8MhI+rE0FjB5l0s5TyXLqJVYIEvUFW2+7+s3JmkWgtfWOn1HPDQbaqluE+mQick3Zo7SuMC93hXO4NWy5u436hpICYmEv/ivXWxB6t1XYnks26JEm/xyVYoz7uEYN3x4NV8zyjyosmc1izrjinwsBdvMzfj+jA6ZHWECKSKipshRaR/pZFeBlqB/DR74WZNFMhUcK5I8i8JfVhRUu0Ch2KLtjgDv1SpgjDv3BRlFzE8MeUdRSYeo4zvJmYu4x2MoUz2i80KarOv1PqugAgsPOZcbP2a44d3XBrFwP3ZJXUzjPsroHFO67fAAEQl4Sn22CYvtCxvW4YEnI4uDFWheIi2zzhGF/rdqIGDIxV3C8YZBgI5GeC1H55iT2af3ttmfbFz81ZBCZD6Udn3sU6R/QS3A4GYgM0RFFXOVq6duqA4SaqZVWP1c1geU5EZaTV9VAHCdrP7lDxT4G2gGrqL/g3QwkyuezPjowd4/BLEhLLq1HjoTtuSbCB4ZKsl5Q9ztWGKGib0Z6CQ5JMrIHCJmPy8KFTdV9RXXG1CGVBeO82c7RGaH2X5ypWFCKvM6yf+s954WT/RqGT4nnPamokP49avi1QKtXstrs3ZBNqQ8x/+JPa9lk+qtOakdGtEpfOrijqEmPRxYTCMl1P0Sr0I11Y9wpMaR/+CdswqpXXo+2Fz5rqanz48yNcKIRTqXm0ufNKgxXRGBHlplauDHPdIU5F7gYJGbrNJkITdNaDYYDFj+FNqR4xUFww7MnjNl1s3NXK1zHlco0AIyxkoPZPZoons157ncsKDLPRx8eptFObFN07P1rBXvQLyxoWPzgGq5ZiDUMJ0PIit7kJp6MEW3WhpEzqiuiaux8KctvnvVOdIL930xDrMobMqBhtMJIwvFREukFhEfd6aUcZYigpU9mGfAKcT3PwLUmyBMA0QEVe+dva72nc7thsYoDxqheCNvolPrSoj0lw0/vsF+GAE="
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_01H9nr8BwSGzXzW9UynntY2F",
+        "name": "answer",
+        "input": {
+          "status": "answered",
+          "answer": "Corvane Berlin Mitte. Wi-Fi & tech had 9 negative of 12 mentions over weeks 1 to 12, with none negative in weeks 2 to 7. Negatives rose in week 9 (3), peaked in week 10 (5) and fell to 1 in week 11. Guests reported slow or dropping connections and app door-unlock failures, for example \"Pages took minutes to load\" [std-0302] and \"The app crashed every time I tried to unlock the door\" [std-0374]."
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 3127,
+        "output": 404,
+        "cache_read": 4533,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0005600300000000001,
+    "latency_ms": 2086
+  }
+}

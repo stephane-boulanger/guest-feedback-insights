@@ -14,12 +14,11 @@ export interface Reading {
 }
 
 const READINGS: Reading[] = [
-  // claude-haiku-5-5, prompt a7: offers "the Berlin lock complaints", and there are none; says which urgent reviews to check
-  // first, when three others are just as urgent.
-  { answers_sha256: "70ab614ba93c1c35ac29a2032eb4ae3d3818ea1efbd2f23286038270d4d0a602", false_sentences: 1, unproven_sentences: 1 },
-  // claude-sonnet-5-5, prompt a7: "from week 9 to week 11" holds for Wi-Fi & tech, and week 11 is about the door app; offers
-  // Maintenance complaints in Berlin to a question on locks, and the only one is about a safe.
-  { answers_sha256: "dbeae13548b36e57908fbfe9c267168fe1ef69cc7a34f465b7ac1ce6de5c78ee", false_sentences: 0, unproven_sentences: 2 },
+  // claude-haiku-5-5, prompt a8: nothing false or unproven. One reader found two passages misleading (docs/eval-plan.md).
+  { answers_sha256: "3153b54fb31ca015e1b08e7259e515821bd25fe3b375a254ce4b101e2ec05c80", false_sentences: 0, unproven_sentences: 0 },
+  // claude-sonnet-5-5, prompt a8: "weeks 9 to 11" for the Wi-Fi, when week 11 is about the door app; "Early guests wrote" for
+  // one guest; "Maintenance (locks)" in Berlin, where no review speaks of a lock.
+  { answers_sha256: "7b0963574d85e4ea9e15d1134b32e9f11e0a6a095a7dc7a61abcf1a18dd3ad95", false_sentences: 0, unproven_sentences: 3 },
 ];
 
 export const answersHash = (runs: AgentRun[]) =>

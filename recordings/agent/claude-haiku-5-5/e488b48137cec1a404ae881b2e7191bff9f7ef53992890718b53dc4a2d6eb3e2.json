@@ -1,0 +1,40 @@
+{
+  "key": "e488b48137cec1a404ae881b2e7191bff9f7ef53992890718b53dc4a2d6eb3e2",
+  "prompt_version": "a8",
+  "question_id": "q-breakfast-lyon",
+  "recorded_at": "2026-12-22T15:47:46.911Z",
+  "response": {
+    "stop_reason": "tool_use",
+    "refusal_category": null,
+    "content": [
+      {
+        "type": "thinking",
+        "thinking": "",
+        "signature": "CAQShwcKEAgkGAI4AUIIdGhpbmtpbmcSDAZ1RvuEUgV8mo/xTxoMpW/eiMpRRPHcOwB5IjDzu2yl5kteGthgHUIdy/QRQ7ZSLj1AbLwmtyFMgra6WZhSXwna0C5CBMuBN5DrWrUqpAbqU75+ZcS8fehA4MAd0SFnozN8Lkc/0e62zLqtJA6fC1nJjA4vpl+qMUanYwJfWvvSLjwBiu0co1+TxJvJm5SgTO3o5SI9kyQjJoN+TTLb8kNUioejrQ+z8bfpp+VujxPNRG2l3m2DoZlLqnnSQ98iDQQf6peSOBk+pVzbK2dfAx3YjewqFi6EIXZWdwnBWh+ws0IfyyYZwXUI5EJYS67kZXLSTznq1RZFx8ttlq0K7Pl6CuYYwYMPYCEGWWth+zGWNytm6yWbPC2UsrcRkUciDZvebGNIMZqj6yh8X9ec1wP0kV/Cc8f6nOzNTBaU7YpgKmMo6sxsZgOjvBxxUuCWUyM5zYIpX3ShJrt2npk2PwXHn56uG2kM+1rrGw5UDNQiD01BXmbzF2crDjkWRNG4r3nd1q5zUwQIyfcBiAerMEwdGMqrd3Uc4a2jORdIRSPLwkAYVu5Z97matMfAt/O0TUS9qyYdJmNM2dsd4rrRNZX7Cr4nQkH9mNqU/kNDwKgW47JIFuHEYbnDq2IE+GbVj4ONzpBDZr89OHkZgK+bUG1TPn/NvtRuccNt5CrQ3UexlvHqVwKq3fdl1LDHZUlO5vmhIkX+fUaVEF7DJ90Kq27N5gLn6YqZzm2YsDz0bkh2AruF6oAVtpT1Te6F5W4Le4KLycSY0zLe+NtiG1yn26pRC7GwJt/nPOeDQL8o0bex9RkYPD87ytrvpR+PNIDH0LALtfU03PMRe9W4aEjZmj9qF67WGdSkYCsMAOC0O6viPO9CkkTzu/WUTRpJFJHyidU5dLXL8mhZLAsdeihUndD352DCfAZ8BjZX05xBxLxsOXfqYgUrC4/APKz09As79bSm5xaj2rgRyWt8tG93ceYp8/ZQUXM0LuOZHsS5Gr2SRphixXXFM+mIb8+djkAjvWQf950Izz7020hun+IkbO7tFNk5D+P0Qzb4UuiGXqQ6FTVlz/qd5TTxqKzD5vOeX19X1d/NLdlBapGuAG2qwf7QrgtxkGLutc7Vxmz5ScCeI127DFTw0f4Qe1ITr6rndn5ytpD8/8uAwQHGjEbBs4CEnwwYAQ=="
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_013Tj6affrhQgmBtedYXW5ZB",
+        "name": "theme_by_week",
+        "input": {
+          "theme": "food_beverage",
+          "hotel": "lyo"
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 109,
+        "output": 181,
+        "cache_read": 4533,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00014673000000000003,
+    "latency_ms": 1281
+  }
+}

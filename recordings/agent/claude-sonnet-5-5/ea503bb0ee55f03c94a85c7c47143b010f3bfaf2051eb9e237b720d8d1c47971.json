@@ -1,0 +1,35 @@
+{
+  "key": "ea503bb0ee55f03c94a85c7c47143b010f3bfaf2051eb9e237b720d8d1c47971",
+  "prompt_version": "a8",
+  "question_id": "q-noise",
+  "recorded_at": "2026-12-22T15:48:05.584Z",
+  "response": {
+    "stop_reason": "tool_use",
+    "refusal_category": null,
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_011Fxh1HyPzqt96ECqtuyRiK",
+        "name": "answer",
+        "input": {
+          "status": "answered",
+          "answer": "Room comfort draws more negative mentions at Lyon Presqu'île than at Berlin Mitte over weeks 1 to 12: 10 of 18 mentions (55.6%) against 3 of 18 (16.7%). Figures cover the whole Room comfort theme.\nBerlin: \"thin walls, a lumpy pillow and traffic noise until 3 a.m.\" [std-0087]\nLyon: \"The mattress sagged like a hammock and I woke up with a sore back.\" [std-0408]"
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 3047,
+        "output": 235,
+        "cache_read": 4533,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.008897299999999999,
+    "latency_ms": 2340
+  }
+}

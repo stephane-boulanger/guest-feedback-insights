@@ -303,6 +303,16 @@ Change, written before any recorded run with it (a8). The project's owner extend
   configuration that passes every threshold, and in which neither reader finds a false, unproven or misleading sentence in
   the first answer, Lyon or Edinburgh. Otherwise a6 stays.
 
+Result of a8, 2026-12-22: both models pass 12 of 12. Sonnet's first answer has 76 words for a limit of 75, so it does not
+qualify. Haiku meets every threshold, at $0.0071 for the twelve. Neither reader found a false or unproven sentence in its
+answers. One found two passages misleading, the other none:
+
+- First answer: "none negative in weeks 2 to 7" is right, and weeks 1 and 8 have none either.
+- Edinburgh: "for example" stands before the bed bugs only, and "Also check" can be read as the end of the list, when an
+  intruder and a case of discrimination are left out.
+
+By the rule above, a8 does not qualify.
+
 ## Changes
 
 - 2026-12-15, before any pipeline code, after an independent review of this plan: boundary rulings added; holdout
