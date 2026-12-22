@@ -42,7 +42,7 @@ describe("MCP server", () => {
 
   it("returns what the agent's tool returns", async () => {
     const client = await connected();
-    const input = { theme: "connectivity", hotel: "ber", polarity: "negative", from_week: 1, to_week: 12, limit: 2 };
+    const input = { theme: "connectivity", hotel: "ber", polarity: "negative", from_week: 1, to_week: 12 };
     const r = await client.callTool({ name: "find_quotes", arguments: input });
     expect(r.isError).toBeFalsy();
     expect(JSON.parse(text(r))).toEqual(runTool(toolContext(data), "find_quotes", input));

@@ -1,4 +1,5 @@
-// One line per tool call for the Agent view: what the tool found, computed from its result, never written by the model.
+// One line per tool call: what the tool found, computed from its result, never written by the model. The agent reads this
+// line with the result, and the Agent view shows the same one.
 // The theme tools count classified reviews only, so "none found" names that scope: a queued review may still hold one.
 
 const count = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
@@ -26,6 +27,7 @@ interface ThemeRow {
   label: string;
   mentions: number;
   negative: number;
+  negative_share_pct: number | null;
 }
 
 /** Returns null for a tool it does not know, so that a new tool shows its raw result rather than a wrong sentence. */
@@ -46,24 +48,33 @@ export function describeFinding(tool: string, result: unknown): string | null {
       return `${count(total, "negative mention")} in ${count(weeks.length, "week")}, most in ${peak}`;
     }
     case "theme_summary": {
-      const { top, items } = leaders((result as { themes: ThemeRow[] }).themes, (t) => t.negative);
+      const { themes } = result as { themes: ThemeRow[] };
+      const { top, items } = leaders(themes, (t) => t.negative);
       if (items.length === 0) return NONE;
-      return `Most negative mentions: ${list(items.map((t) => t.label))} (${top}${items.length === 1 ? ` of ${items[0]!.mentions}` : " each"})`;
+      const share = leaders(themes, (t) => t.negative_share_pct);
+      const detail = share.items.length === 1 ? `, ${share.items[0]!.negative} of ${share.items[0]!.mentions}` : "";
+      return `Most negative mentions: ${list(items.map((t) => t.label))} (${top}${items.length === 1 ? ` of ${items[0]!.mentions}` : " each"}). Highest negative share: ${list(share.items.map((t) => t.label))} (${share.top}%${detail})`;
     }
     case "find_quotes": {
-      const r = result as { total_matches: number; quotes: unknown[] };
-      return `${count(r.total_matches, "matching mention")}, ${count(r.quotes.length, "quote")} returned`;
+      const r = result as { polarity: string; total_matches: number; all_mentions: Record<string, number>; quotes: unknown[] };
+      const { mentions, ...kinds } = r.all_mentions;
+      const split = list(Object.entries(kinds).filter(([, n]) => n > 0).map(([k, n]) => `${n} ${k}`));
+      const found = r.polarity === "any" ? `${count(r.total_matches, "mention")}${split && `: ${split}`}` : `${r.total_matches} ${r.polarity} of ${count(mentions!, "mention")}`;
+      return `${found}. ${count(r.quotes.length, "quote")} returned`;
     }
     case "get_review": {
       const r = result as { rating: number; status: string; queue_reasons: string[] };
       return `Rated ${r.rating}, ${r.status}${r.queue_reasons.length > 0 ? `: ${r.queue_reasons.join(", ").toLowerCase()}` : ""}`;
     }
-    case "list_alerts":
-      return count((result as { total: number }).total, "high-urgency review");
+    case "list_alerts": {
+      const r = result as { total: number; total_waiting_for_a_person: number };
+      return `${count(r.total, "high-urgency review")}, ${r.total_waiting_for_a_person} of them waiting for a person`;
+    }
     case "review_queue": {
-      const r = result as { total: number; by_reason: { reason: string; reviews: number }[] };
+      const r = result as { total: number; high_urgency: number; by_reason: { reason: string; reviews: number }[] };
       const { top, items } = leaders(r.by_reason, (x) => x.reviews);
-      return `${count(r.total, "review")} waiting for a person${items.length > 0 ? `, most often for: ${list(items.map((x) => x.reason.toLowerCase()))} (${top}${items.length > 1 ? " each" : ""})` : ""}`;
+      if (r.total === 0) return "0 reviews waiting for a person";
+      return `${count(r.total, "review")} waiting for a person, ${r.high_urgency} of them high urgency${items.length > 0 ? `, most often for: ${list(items.map((x) => x.reason.toLowerCase()))} (${top}${items.length > 1 ? " each" : ""})` : ""}`;
     }
     default:
       return null;

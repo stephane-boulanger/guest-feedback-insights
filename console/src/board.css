@@ -232,6 +232,14 @@
   overflow-wrap: anywhere;
 }
 
+/* Three lines, so that the buttons stay under the pointer when the verdict gets shorter. */
+@media (min-width: 1100px) {
+  .verdict {
+    min-height: 82px;
+    align-content: start;
+  }
+}
+
 .verdict-title {
   max-width: 10em;
   font-size: 16px;
@@ -458,6 +466,12 @@
 .finding {
   margin: 1px 0 0;
   font-size: 14px;
+}
+
+.slip-total {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: var(--ink-2);
 }
 
 .slip-scroll {

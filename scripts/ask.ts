@@ -2,7 +2,7 @@
 //
 //   node scripts/ask.ts                      replay the eval set for every candidate, write docs/agent-report.md and
 //                                            console/public/data/agent.json (needs console/public/data/insights.json)
-//   node scripts/ask.ts --strict             exit 1 when the chosen configuration misses a threshold
+//                                            when no candidate passes every threshold, writes nothing and exits 1
 //   node scripts/ask.ts --mode fill --model claude-haiku-5-5 --effort low --max-usd 2
 //                                            record the steps not yet recorded (ANTHROPIC_API_KEY or `ant auth login`)
 //   node scripts/ask.ts --question "Which hotel has the most noise complaints?" --max-usd 0.2
@@ -14,7 +14,8 @@ import { parseArgs } from "node:util";
 import type { Insights } from "../src/insights/aggregate.ts";
 import { AgentLiveClient, AgentRecordingClient, AgentReplayClient, askAgent, type AgentClient, type AgentRun } from "../src/agent/loop.ts";
 import { AGENT_QUESTIONS } from "../src/agent/questions.ts";
-import { agentReport, agentReportMarkdown, agentView } from "../src/agent/report.ts";
+import { answersHash } from "../src/agent/readings.ts";
+import { agentReport, agentReportMarkdown, agentView, chooseReport } from "../src/agent/report.ts";
 import type { Effort } from "../src/pipeline/model.ts";
 import { Budget, PRICES } from "../src/pipeline/pricing.ts";
 
@@ -31,7 +32,6 @@ const { values } = parseArgs({
     effort: { type: "string", default: "low" },
     "max-usd": { type: "string" },
     question: { type: "string" },
-    strict: { type: "boolean", default: false },
     insights: { type: "string", default: "console/public/data/insights.json" },
     recordings: { type: "string", default: "recordings/agent" },
     report: { type: "string", default: "docs/agent-report.md" },
@@ -45,7 +45,7 @@ if (!existsSync(values.insights)) {
 const insights = JSON.parse(readFileSync(values.insights, "utf8")) as Insights;
 if (insights.source.kind !== "llm") {
   // A build without the classifier's recordings has nothing for the agent to read; the console says so. A missing input
-  // is not a failed threshold, so --strict does not stop the build here.
+  // is not a failed threshold, so it does not stop the build here.
   console.error("The agent reads the model's classifications: these insights come from the keyword baseline. No agent data written.");
   // An agent.json left by an earlier build would show answers over other data: the console shows the empty state instead.
   rmSync("console/public/data/agent.json", { force: true });
@@ -69,7 +69,8 @@ function printRun(run: AgentRun) {
 }
 
 if (values.question) {
-  const model = values.model ?? AGENT_CANDIDATES[0]!.model;
+  // The configuration the site uses (docs/agent-report.md): your question has no eval behind it.
+  const model = values.model ?? "claude-sonnet-5-5";
   const budget = capped();
   const run = await askAgent(insights, { id: "ad-hoc", text: values.question }, new AgentLiveClient(model, values.effort as Effort), budget);
   if (run.question !== values.question) console.log(`Personal data hidden before the first model call. Question sent: ${run.question}`);
@@ -100,17 +101,25 @@ if (values.mode !== "replay") {
 }
 
 const reports = [];
+const hashes: string[] = [];
 for (const c of AGENT_CANDIDATES) {
   const client: AgentClient = new AgentReplayClient(values.recordings, c.model, c.effort);
   const runs: AgentRun[] = [];
   for (const q of AGENT_QUESTIONS) runs.push(await askAgent(insights, { id: q.id, text: q.text }, client));
   reports.push(agentReport(runs, insights));
+  hashes.push(answersHash(runs));
 }
-const chosen = reports.find((r) => r.checks.every((c) => c.pass)) ?? reports[reports.length - 1]!;
+for (const [i, r] of reports.entries()) {
+  console.log(`${r.model} · ${r.effort}: ${r.checks.filter((c) => c.pass).length} of ${r.checks.length} checks, $${r.totals.cost_usd.toFixed(4)}`);
+  for (const c of r.checks) if (!c.pass) console.log(`  ✗ ${c.name}: ${c.value} (threshold ${c.threshold})${c.value === "not read" ? `, answers ${hashes[i]}` : ""}`);
+}
+const chosen = chooseReport(reports);
+if (!chosen) {
+  console.error("No candidate passes every threshold: the report and the site keep the last run that did.");
+  process.exit(1);
+}
 mkdirSync(dirname(values.report), { recursive: true });
 writeFileSync(values.report, agentReportMarkdown(reports, chosen));
 mkdirSync("console/public/data", { recursive: true });
 writeFileSync("console/public/data/agent.json", JSON.stringify(agentView(reports, chosen)));
-for (const r of reports) console.log(`${r.model} · ${r.effort}: ${r.checks.filter((c) => c.pass).length} of ${r.checks.length} checks, $${r.totals.cost_usd.toFixed(4)}`);
 console.log(`Chosen: ${chosen.model} · ${chosen.effort}. Report: ${values.report}`);
-if (values.strict && !chosen.checks.every((c) => c.pass)) process.exit(1);

@@ -1,0 +1,35 @@
+{
+  "key": "6d41136c39a7a6891eee36e756b9b65aaa3366ecc0e8569778a9a3fad4041a7e",
+  "prompt_version": "a6",
+  "question_id": "q-breakfast-lyon",
+  "recorded_at": "2026-12-22T13:43:19.511Z",
+  "response": {
+    "stop_reason": "tool_use",
+    "refusal_category": null,
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_01WvL69nme82MydMmJc8DSPU",
+        "name": "answer",
+        "input": {
+          "status": "answered",
+          "answer": "Better, from week 6. At Lyon Presqu'île, Food & beverage had 3 negative mentions in each of weeks 3, 4 and 5, then none in weeks 6 to 11, and 1 in week 12 (with 3 positive). Figures cover the whole theme, not only breakfast. Early: \"Breakfast was cold, greasy and repetitive.\" [std-0120]. Later: \"Les œufs étaient cuits à la demande et le café vraiment très bon.\" [std-0405]"
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 3833,
+        "output": 232,
+        "cache_read": 4255,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0104115,
+    "latency_ms": 1933
+  }
+}

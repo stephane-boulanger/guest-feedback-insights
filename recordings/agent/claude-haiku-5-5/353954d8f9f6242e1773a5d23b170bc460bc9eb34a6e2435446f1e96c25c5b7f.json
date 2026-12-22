@@ -1,0 +1,34 @@
+{
+  "key": "353954d8f9f6242e1773a5d23b170bc460bc9eb34a6e2435446f1e96c25c5b7f",
+  "prompt_version": "a6",
+  "question_id": "q-queue",
+  "recorded_at": "2026-12-22T13:43:34.947Z",
+  "response": {
+    "stop_reason": "tool_use",
+    "refusal_category": null,
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_01NiNXGKhJWxEELcKWdRur6Q",
+        "name": "review_queue",
+        "input": {
+          "hotel": "all"
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 98,
+        "output": 50,
+        "cache_read": 4255,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00007735,
+    "latency_ms": 753
+  }
+}

@@ -15,9 +15,10 @@ import {
   type StepResponse,
 } from "../src/agent/loop.ts";
 import { AGENT_QUESTIONS } from "../src/agent/questions.ts";
-import { runTool, toolContext, toolInputSchema, ToolInputError, TOOL_NAMES } from "../src/agent/tools.ts";
+import { MAX_QUOTES, runTool, toolContext, toolInputSchema, ToolInputError, TOOL_NAMES } from "../src/agent/tools.ts";
 import { mask } from "../src/pipeline/mask.ts";
 import { Budget } from "../src/pipeline/pricing.ts";
+import { describeFinding } from "../src/agent/finding.ts";
 import { data } from "./agent-fixture.ts";
 
 describe("agent tools", () => {
@@ -30,15 +31,33 @@ describe("agent tools", () => {
     expect(r.themes.some((t) => t.theme === "safety")).toBe(false);
   });
 
-  it("returns quotes word for word, newest first, and never more than asked", () => {
-    const r = runTool(ctx, "find_quotes", { theme: "connectivity", hotel: "ber", polarity: "negative", from_week: 1, to_week: 12, limit: 1 }) as {
+  it("returns quotes word for word, newest first, with the count of every match", () => {
+    const r = runTool(ctx, "find_quotes", { theme: "connectivity", hotel: "ber", polarity: "negative", from_week: 1, to_week: 12 }) as {
       total_matches: number;
+      all_mentions: Record<string, number>;
       quotes: { review_id: string; quote: string }[];
     };
     expect(r.total_matches).toBe(2);
-    expect(r.quotes).toHaveLength(1);
+    expect(r.all_mentions).toEqual({ mentions: 2, negative: 2, positive: 0, neutral: 0 });
+    // Asked for praise only, the tool still says that there are complaints.
+    const praise = runTool(ctx, "find_quotes", { theme: "connectivity", hotel: "ber", polarity: "positive", from_week: 1, to_week: 12 });
+    expect(praise).toMatchObject({ total_matches: 0, all_mentions: { mentions: 2, negative: 2, positive: 0 } });
+    expect(describeFinding("find_quotes", praise)).toBe("0 positive of 2 mentions. 0 quotes returned");
+    expect(r.quotes).toHaveLength(2);
     expect(r.quotes[0]!.review_id).toBe("std-0002");
     expect(data.reviews.find((x) => x.id === "std-0002")!.text).toContain(r.quotes[0]!.quote);
+  });
+
+  it("spreads the quotes over every match when there are more than it returns", () => {
+    const one = data.reviews.find((x) => x.id === "std-0002")!;
+    const many = Array.from({ length: 30 }, (_, i) => ({ ...one, id: `std-${1000 + i}`, week: 1 + Math.floor(i / 3), date: `2026-10-${String(i + 1).padStart(2, "0")}` }));
+    const r = runTool(toolContext({ ...data, reviews: many }), "find_quotes", { theme: "connectivity", hotel: "all", polarity: "any", from_week: 1, to_week: 12 }) as { total_matches: number; quotes: { review_id: string }[] };
+    expect(r.total_matches).toBe(30);
+    const ids = r.quotes.map((q) => q.review_id);
+    expect(ids).toHaveLength(MAX_QUOTES);
+    expect(new Set(ids).size).toBe(MAX_QUOTES);
+    expect(ids).toEqual([...ids].sort().reverse());
+    expect([ids[0], ids.at(-1)]).toEqual(["std-1029", "std-1000"]);
   });
 
   it("refuses input the data does not have, with a message the model can act on", () => {
@@ -54,6 +73,16 @@ describe("agent tools", () => {
     const q = runTool(ctx, "review_queue", { hotel: "all" }) as { total: number; by_reason: { reason: string; reviews: number }[] };
     expect(q.total).toBe(1);
     expect(q.by_reason[0]!.reviews).toBe(1);
+  });
+
+  it("counts the urgent and the waiting reviews itself, and lists the urgent ones first", () => {
+    const waiting = data.reviews.find((x) => x.id === "adv-01")!;
+    const calm = { ...waiting, id: "adv-02", urgency: "low" as const, date: "2027-01-01" };
+    const more = toolContext({ ...data, reviews: [...data.reviews, calm] });
+    const q = runTool(more, "review_queue", { hotel: "all" }) as { items: { review_id: string }[] };
+    expect(q).toMatchObject({ total: 2, high_urgency: 1 });
+    expect(q.items.map((i) => i.review_id)).toEqual(["adv-01", "adv-02"]);
+    expect(runTool(more, "list_alerts", { hotel: "all", from_week: 1, to_week: 12 })).toMatchObject({ total: 1, total_waiting_for_a_person: 1 });
   });
 
   it("publishes strict schemas: every field required, no other allowed", () => {
@@ -205,7 +234,20 @@ describe("describeFigures", () => {
 });
 
 describe("agent loop", () => {
-  const quotes = () => use("find_quotes", { theme: "connectivity", hotel: "ber", polarity: "negative", from_week: 1, to_week: 12, limit: 2 });
+  const quotes = () => use("find_quotes", { theme: "connectivity", hotel: "ber", polarity: "negative", from_week: 1, to_week: 12 });
+
+  it("sends an answer that claims what most guests say back once, although its evidence passes", async () => {
+    const client = new ScriptedClient([
+      () => [quotes()],
+      () => [use("answer", { status: "answered", answer: "Guests mostly complain about the Wi-Fi [std-0001]." })],
+      () => [use("answer", { status: "answered", answer: "One guest complains about the Wi-Fi [std-0001]." })],
+    ]);
+    const run = await askAgent(data, { id: "q", text: "Wi-Fi?" }, client);
+    expect(run).toMatchObject({ status: "answered", answer_corrections: 1 });
+    expect(run.steps.find((s) => s.is_error)?.result).toEqual([expect.stringContaining('"mostly" stands for a count without giving it')]);
+    // The finding computed by code comes with every tool result.
+    expect(JSON.stringify(client.seen[1]!.messages.at(-1)!.content)).toContain("2 negative of 2 mentions. 2 quotes returned");
+  });
 
   it("sends grounding errors back once, then accepts the corrected answer", async () => {
     const client = new ScriptedClient([

@@ -1,0 +1,35 @@
+{
+  "key": "ddc99405b6853802d557ba9a652f963011bc1487de4d0ce9b62761b204870a95",
+  "prompt_version": "a6",
+  "question_id": "q-top-complaint",
+  "recorded_at": "2026-12-22T13:43:22.062Z",
+  "response": {
+    "stop_reason": "tool_use",
+    "refusal_category": null,
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_01Dh11wBiVff325X471H8R6j",
+        "name": "answer",
+        "input": {
+          "status": "answered",
+          "answer": "Staff & service has the most negative mentions across the group: 54 of 134 mentions. Room comfort follows with 52 negative mentions, then Food & beverage with 48. By negative share, Safety & health is highest, at 63.6% (21 of 33)."
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 847,
+        "output": 151,
+        "cache_read": 4255,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0036295,
+    "latency_ms": 1565
+  }
+}

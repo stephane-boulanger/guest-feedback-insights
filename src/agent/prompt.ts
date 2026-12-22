@@ -4,7 +4,7 @@
 import type { Insights } from "../insights/aggregate.ts";
 import { THEMES } from "../taxonomy.ts";
 
-export const AGENT_PROMPT_VERSION = "a2";
+export const AGENT_PROMPT_VERSION = "a6";
 
 /** What the data holds, shared by the agent's instructions and the MCP server's. */
 export function dataSection(insights: Insights): string {
@@ -44,12 +44,27 @@ ${dataSection(insights)}
 4. If the question cannot be answered from these reviews (revenue, occupancy, prices, weather, other businesses, who a
    guest is), call answer with status cannot_answer and say in one or two sentences what the data does cover. Never try
    to recover masked personal data.
-5. Answer in the language of the question, in at most 120 words, with the answer first. Use few tool calls: at most 8.
-6. Finish by calling the answer tool once. If it returns errors, fix exactly those and call it again.`;
+5. Answer in the language of the question, with the answer first, in two to four short sentences and at most 60 words.
+   Give only the figures that carry the answer, and a share with the counts behind it; for a change over time, the weeks
+   that show it, not every week. Leave out other hotels and totals unless the question asks for them. When the question
+   asks what guests say, quote one or two of them. Name hotels and themes as the tools do. Use few tool calls: at most 8.
+6. Do not say more than the tools counted. They count themes and polarity, never the subjects inside a theme: do not
+   write what guests mostly or mainly say, what their comments focus on, nor that few, many or all of them say something;
+   give quotes as examples. Do not count rows yourself, in digits or in words. Do not say that something is absent unless
+   a tool counted zero, and do not offer results you have not looked up. Do not call a problem small or serious on your
+   own. Each result starts with its finding, computed by code: rely on it for what is highest or most frequent. When it
+   names a tie, name every member. Write "a guest", not "guests", when one review says it.
+   A question can be narrower than a theme (breakfast is a part of Food & beverage). Then say once that the figures
+   cover the whole theme, and tell what the quotes on that subject say, good and bad. If it asks which hotel is worst on
+   that subject, say that the figures do not rank hotels on it. When the question is about a theme or a hotel as a whole,
+   do not add that remark.
+   When the question asks what to fix or to do first, also read the alerts: an urgent safety or conduct case comes before
+   the most frequent complaint.
+7. Finish by calling the answer tool once. If it returns errors, fix exactly those and call it again.`;
 }
 
 export const ANSWER_TOOL_DESCRIPTION =
-  "Give the final answer to the manager. Checked by code before it is shown: every cited review must have been returned by a tool, every figure must appear in a tool result (a week number is recognised by its wording), every quoted passage must be found word for word, and no personal data may appear.";
+  "Give the final answer to the manager. Checked by code before it is shown: every cited review must have been returned by a tool, every figure must appear in a tool result (a week number is recognised by its wording), every quoted passage must be found word for word, no personal data may appear, and the answer may not say what guests mostly or mainly report, since no tool counts it.";
 
 /** The MCP server's instructions: the same data and rules, for whichever assistant connects. */
 export function mcpInstructions(insights: Insights): string {

@@ -49,7 +49,10 @@ export function readLeaves(results: unknown[]): Leaf[] {
   const walk = (v: unknown, step: number, path: Path, key?: string, review?: string) => {
     if (typeof v === "number" || typeof v === "string") {
       leaves.push({ step, path, key, review, value: v, figures: collectEvidence([], [{ [key ?? "value"]: v }]).figures });
-    } else if (Array.isArray(v)) v.forEach((x, i) => walk(x, step, [...path, i], undefined, review));
+    } else if (Array.isArray(v)) {
+      if (key === "quotes") walk(v.length, step, [...path, "length"], "length", review);
+      v.forEach((x, i) => walk(x, step, [...path, i], undefined, review));
+    }
     else if (v && typeof v === "object") {
       const own = (v as { review_id?: unknown }).review_id;
       for (const [k, x] of Object.entries(v)) walk(x, step, [...path, k], k, typeof own === "string" ? own : review);
@@ -119,6 +122,7 @@ export function recordAt(result: unknown, path: Path): { record: Record<string, 
   for (const k of path) {
     if (value && typeof value === "object" && !Array.isArray(value)) record = value as Record<string, unknown>;
     value = (value as Record<string | number, unknown>)[k];
+    if (k === "length") record = { ...record, length: value };
   }
   return { record, field: String(path.findLast((k) => typeof k === "string") ?? "") };
 }

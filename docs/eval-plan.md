@@ -172,6 +172,97 @@ their wording), to match what the check accepts (prompt a2; the a1 runs were dis
 comma ("41,7 %") is read as the answer's language writes it: the check had made Claude Sonnet 5.5 rewrite a German
 answer with a decimal point.
 
+Change, 2026-12-22, written before any recorded run with it: the instructions ask for shorter answers (prompt a3). The
+first answer a visitor reads held 16 figures in 113 words. Only rule 5 changes: at most 60 words instead of 120, only
+the figures that carry the answer, and one or two quotes when the question asks what guests say. The wording was tuned
+on seven other questions, in three versions; none of them was run on the twelve questions of this set.
+
+- Unchanged: the twelve questions, their checks, the thresholds, the two models and their effort.
+- Aim, not a threshold: fewer words and figures per answer. With a2, the medians over the twelve answers were 90 words
+  and 8 figures for Claude Haiku 5.5, 74 words and 7 figures for Claude Sonnet 5.5.
+- Each configuration is recorded once and that run is published, whatever it says, if the chosen configuration passes
+  every threshold. If none does, a2 stays. Any other recorded run is listed here with its result.
+
+Result of a3, 2026-12-22: the answers were shorter (medians of 52 words and 3.5 figures for Claude Haiku 5.5, 46.5 and 4
+for Claude Sonnet 5.5). Haiku passed 9 of 12, under the threshold; Sonnet passed 12 of 12 and would have been used. That
+run is not published, against the rule above, because reading the answers found a false sentence that no check tests:
+after three quotes out of nine, Sonnet wrote that the Wi-Fi complaints were "mostly about the door-opening app". Two of
+the nine are.
+
+Change, written before any recorded run with it (prompt a4): the quotes a tool returns are examples, so the answer must
+not say what most guests report unless a tool counted it; and a share comes with the counts behind it, because the
+counts are small. a3 had asked for one or the other. The wording was tried on nine questions outside this set.
+
+- Unchanged: the questions, their checks, the thresholds, the models and their effort.
+- a4 is the last wording: each configuration is recorded once. If one passes every threshold, the cheapest that does is
+  published, with every sentence found wrong by reading named in design.md. If none does, a2 stays.
+
+Result of a4, 2026-12-22: Claude Haiku 5.5 passed 11 of 12 and Claude Sonnet 5.5 12 of 12, both over every threshold
+(medians of 56 words and 6 figures for Haiku, 47 and 5 for Sonnet). Reading Haiku's twelve answers found two false
+sentences that no check tests. It says that guests "mostly described the door-unlock app failing, not Wi-Fi": five of
+the nine complaints are about the connection. It says that the breakfast comments in Berlin "are negative": two are
+positive. The cause is the same in both: asked for short answers, the agent also asks for fewer quotes (three of nine
+for the Wi-Fi question, eight with a2), the latest first, and generalises from them.
+
+Change, written before any recorded run with it (a5). This goes past "a4 is the last wording": the project's owner
+decided it after reading those two sentences. The cause is in the tools, so the tools change first.
+
+- `find_quotes` no longer lets the model choose how many quotes it reads. It returns up to 20, spread over the matches
+  when there are more, with the count of each polarity. In these reviews, that is every complaint about one theme at
+  one hotel.
+- Each tool result starts with its one-line finding, computed by code: for a comparison of hotels the highest negative
+  share, for the themes of a hotel the highest count and the highest share, for the weeks the peak. The console already
+  showed that line to the reader.
+- Code refuses an answer that says what guests "mostly" report or "focus on", in the four languages, or that holds a
+  leftover tag, and sends it back like an evidence error. This is a rule on words, not meaning.
+- The instructions say what the tools do not count (subjects inside a theme), and put urgent cases before the most
+  frequent complaint when the question asks what to fix first.
+- Unchanged: the questions, their checks, the thresholds, the models and their effort.
+- Work on it stops after four rounds or 5 USD, every call since a3 included. Each round ran on eleven to thirteen
+  questions outside this set. A reader who had not seen the change checked every sentence of rounds 1 and 3 against the
+  data: 5 of 102 did not hold in round 1, 3 of 132 in round 3, none of them a wrong figure or quote.
+- Then each configuration is recorded once. The run is published if the chosen configuration passes every threshold,
+  two separate readings of its twelve answers find no false sentence, and the first answer a visitor reads has at most
+  75 words and 10 figures. Otherwise a2 stays.
+
+Result of a5, 2026-12-22: both models passed 12 of 12, with no answer sent back (medians of 55 words and 6 figures for
+Claude Haiku 5.5, 47 and 5 for Claude Sonnet 5.5). Haiku would be used. The run does not meet the rule above, so a2 stays:
+
+- Two separate readings of Haiku's twelve answers agree on three false sentences. "No negative ones" for the staff in
+  Seville: there are two. Two waiting reviews about safety: there are three. An offer to show complaints about locks
+  under Maintenance in Berlin: that theme has none. One of the readings also doubts two sentences on the Lyon breakfast.
+- The first of the three comes from this change: asked for positive quotes only, `find_quotes` returned 0 negative.
+- The first answer a visitor reads has 65 words, but 11 figures.
+
+Change, written before any recorded run with it (a6). The project's owner extended the work by two rounds, under the same
+5 USD in all. These fixes come from reading the twelve answers above, so this set is no longer blind to them: its result
+says less about new questions than the earlier ones did.
+
+- `find_quotes` counts every mention of the theme, whatever the polarity asked. `review_queue` and `list_alerts` count
+  the urgent and the waiting reviews themselves, and the queue lists urgent reviews first.
+- The instructions forbid counting rows, in digits or in words, claiming an absence no tool counted, and offering a
+  result the agent has not looked up.
+- Unchanged: the questions, their checks, the thresholds, the two models and their effort.
+- Each configuration is recorded once per round. Published: the cheapest one that passes every threshold and in whose
+  twelve answers two separate readings find no false sentence. Its first answer has at most 75 words and 12 figures (the
+  owner raised the limit from 10 after seeing 11). If none qualifies after the second round, a2 stays.
+
+Result of a6, first round, 2026-12-22: both models passed 12 of 12 (medians of 55 words and 5.5 figures for Claude Haiku
+5.5, 45.5 and 5 for Claude Sonnet 5.5). The second round was not needed.
+
+- Haiku does not qualify: both readings found one false sentence (lock complaints under Maintenance in Berlin, again),
+  and its first answer has 77 words. On the seventeen other questions, a reader found 4 false sentences of 100 in its
+  answers, and none of 60 in Sonnet's.
+- Sonnet qualifies and is published: no false sentence in either reading, a first answer of 62 words and 11 figures,
+  $0.0091 per question. One reading found a sentence that says more than the data shows: "Better, from week 6", on the
+  Lyon breakfast, holds for Food & beverage as a whole.
+- The readers are AI models with all the data (Claude Opus 5.6 and Codex), not people. Code keeps what they found
+  (`src/agent/readings.ts`) for the exact text of the twelve answers: once one of them changes, the run counts as not
+  read, and it cannot be chosen.
+- After this recording, the rule on words such as "mostly" lost its two exceptions, a polarity and a week: "most guests
+  are negative about the app" got through. Such a word is now always refused: the answer gives the count a tool
+  returned, or quotes as examples. No recorded answer of a6 holds one of these words, so none changed.
+
 ## Changes
 
 - 2026-12-15, before any pipeline code, after an independent review of this plan: boundary rulings added; holdout

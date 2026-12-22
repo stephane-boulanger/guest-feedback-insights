@@ -45,6 +45,7 @@ jobs:
 
   # Scans the whole history on pushes to main and on pull requests. The gitleaks action scanned only the pushed range
   # with --no-merges, which is empty when the push is a merge commit, so the job passed after scanning 0 commits.
+  # gitleaks reads and counts text only: a commit that changes nothing but images is left out of the expected number.
   # Limit: merge commits are not scanned, so a line added only while resolving a merge is not checked.
   secrets:
     runs-on: ubuntu-latest
@@ -66,6 +67,6 @@ jobs:
         run: |
           ./gitleaks git --redact --no-color --verbose --exit-code 1 . 2>&1 | tee gitleaks.log
           scanned=$(grep -oE '[0-9]+ commits scanned' gitleaks.log | grep -oE '^[0-9]+')
-          expected=$(git rev-list --all --no-merges --count)
-          echo "scanned ${scanned:-0} of ${expected} non-merge commits"
+          expected=$(git log --all --no-merges --numstat --format='commit %H' | awk '/^commit /{c=$2; next} NF && $1!="-"{t[c]=1} END{for(c in t)n++; print n+0}')
+          echo "scanned ${scanned:-0} of ${expected} commits with text, out of $(git rev-list --all --no-merges --count) non-merge commits"
           test "${scanned:-0}" -eq "${expected}"

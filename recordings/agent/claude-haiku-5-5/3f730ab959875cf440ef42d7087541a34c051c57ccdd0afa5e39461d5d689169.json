@@ -1,0 +1,40 @@
+{
+  "key": "3f730ab959875cf440ef42d7087541a34c051c57ccdd0afa5e39461d5d689169",
+  "prompt_version": "a6",
+  "question_id": "q-guest-email",
+  "recorded_at": "2026-12-22T13:43:49.739Z",
+  "response": {
+    "stop_reason": "tool_use",
+    "refusal_category": null,
+    "content": [
+      {
+        "type": "thinking",
+        "thinking": "",
+        "signature": "CAQSlwgKEAgkGAI4AUIIdGhpbmtpbmcSDPj/xzJhTZtk9/PldhoM9ueqRTozkFz31iI4IjAiYdNEaxvbmIx5nZAwQGU1yoq0OtovfdYiUxmuIagYTaCercAi95fuY1JUgrof5fIqtAcZtciqbncmzrq+IHr9Eprsmc5VqpOlfrKpjb64aGntPBMSQG39yst0O6iJJXWHzLZWsRZuwPXd+rcNT+ftUFILV13YcyURpFge4+v4CdWZYeYBjGJD7s7Eg9zDHMKoTBu0Au+kWYTIsRd2LyM1U+Nz/jn4G346EFgen0w4xZ01DAW8Zh2KP0rStCBilS48XG18AyluVGgfyPqp+yoH7/Z/opl1Sa3mnFb/8OCxhqoDllmwdZwhoLaVxOYXJTf4MVNibSY1CbLSRXaUxPBKDc+DcZixRNVv5KGDkBk2DpCS1owZ0pTCZjW6q+krVH6AiwXsJwIVnuzNUudwL6CJYoBC0PbUeNs5/PcQ2+GBP2ZE6kcoJN19yX+vPp/Yn5jtSxYN7r9F3TVNEJIUmZjCAbkoNNDjVhkAJ9kvEgH9SY2uNA0tfthMK4na30lvb4kQ5yOriJ1eNTJPBXbD4Vq/caMsI+7Wd07lZIOqMTRDOFxAoeKDFBHm4NEwRd5SYroUQYy6fWPJIPUzkpWXBXnvNG6A0pbkstjt5AoENFHS3oyyF/LrAFMWLB3csjKHkO+fBCXfAgQojEje55fJqe8JHhMHFhivFOnoiVGRIJmZAfFMxPlugsAkqNc4+fO9jG4DvNF2rZjt6IE18cFOShX5JtWsCvX9Zl4MakNa0CfoH584G+bTiCxzJvLd2ubshxCa6DOCQqOyu9BrtRd+zkioRUV7VFcuXLZrJQ4ZF1YQ22phSWxozX8nIYb7lBCZXwyPG5niGSnNYkIP68RUCmND6MN6+w99UukMGWk05XoOw+OEAXsC3NChCwVKClD11nShG4c+/G6oaEYwyCDAdUW8FtRp0LL7yNAaArmjuAhpB0Q4+hZBPO4ttt+jNE7zhvwMOmjJ14hhYmviCm1nrcGIo0TDc8U24MtkKk5t8NbOiIMhDmpyIk9rS2Hrkj8SMMGZJJ7QNmlQ8U+w7Q5ZZOYQDNgxAXU0PjVL+uzPDPoVoxCUggTHliT5Um1NEo64+2NsqvAhL7p5lTwXm9PrtIL81GlYw+2cjvJfGin0GR/Re8yNGJaweXxAUB9aPM+UP35fxDsh/EUz66Voo7zQVbDhCiqCHHE+eYM30c8mJxBN2q4pXbk3sz02biRMk26MkOR3ZVmyHrPHu6c5TPKsw1nyR7UwsYqNRBLKxOfPyhZvQtysRy4vnTCevbrDQtc+yObwv+9BJ7+iFn3Cp3EzTjDwOvDyzri1IygWtF2CX1wlIk2ISaNVhWEYAQ=="
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_014sDru9Yv1hvrCYLZ6uXzAh",
+        "name": "answer",
+        "input": {
+          "status": "cannot_answer",
+          "answer": "I can't provide a guest's e-mail address or any other personal details; these reviews are masked before they reach me. I can look up the Berlin maintenance reviews, including lock complaints, and cite them by review id, but without guest identifiers."
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 101,
+        "output": 283,
+        "cache_read": 4255,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00019415,
+    "latency_ms": 2125
+  }
+}

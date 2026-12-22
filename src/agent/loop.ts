@@ -12,6 +12,7 @@ import type { Insights } from "../insights/aggregate.ts";
 import { mask } from "../pipeline/mask.ts";
 import { tokenUsageByModel, usesServerFallback, type Effort } from "../pipeline/model.ts";
 import { costOf, maxRequestCost, type Budget, type TokenUsage } from "../pipeline/pricing.ts";
+import { describeFinding } from "./finding.ts";
 import { checkGrounding, collectEvidence, type Grounding } from "./ground.ts";
 import { AGENT_PROMPT_VERSION, agentSystemPrompt, ANSWER_TOOL_DESCRIPTION } from "./prompt.ts";
 import { runTool, TOOL_DESCRIPTIONS, TOOL_NAMES, toolContext, toolInputSchema, ToolInputError, type ToolName } from "./tools.ts";
@@ -288,7 +289,9 @@ export async function askAgent(
         const result = runTool(ctx, call.name as ToolName, call.input);
         toolResults.push(result);
         run.steps.push({ tool: call.name as ToolName, input: call.input, result, is_error: false });
-        results.push({ type: "tool_result", tool_use_id: call.id, content: JSON.stringify(result) });
+        // The line computed by code comes first: the model does not have to rank or add up the rows itself. Every figure of
+        // the line is in the result too, so the evidence check reads the result only.
+        results.push({ type: "tool_result", tool_use_id: call.id, content: JSON.stringify({ finding: describeFinding(call.name, result), ...(result as object) }) });
       } catch (error) {
         if (!(error instanceof ToolInputError)) throw error;
         run.steps.push({ tool: call.name as ToolName, input: call.input, result: error.message, is_error: true });

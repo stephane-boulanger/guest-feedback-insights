@@ -37,6 +37,15 @@ describe("ready-made falsifications", () => {
     expect(verdict(byId.hotel!.text).ok).toBe(true);
   });
 
+  it("blames another hotel in the form the answer uses, and not when a quote names the hotel", () => {
+    const hotel = (text: string) => tampers(text, evidence, HOTELS).find((t) => t.id === "hotel");
+    expect(hotel("Berlin had 9 of 12. Guests in Berlin complained.")).toMatchObject({ from: "Berlin", to: "Lyon", text: "Lyon had 9 of 12. Guests in Lyon complained." });
+    expect(hotel("Berlin Mitte had 9 of 12, so start with Berlin.")).toMatchObject({ from: "Berlin Mitte", to: "Lyon Presqu'île", text: "Lyon Presqu'île had 9 of 12, so start with Lyon." });
+    expect(hotel("Das Berliner Hotel hatte 9 von 12.")).toBeUndefined();
+    const quoted = collectEvidence([], [{ review_id: "std-0302", quote: "Berlin was cold" }]);
+    expect(tampers('In Berlin: "Berlin was cold" [std-0302].', quoted, HOTELS).map((t) => t.id)).not.toContain("hotel");
+  });
+
   it("offers only what the answer has", () => {
     expect(tampers("I cannot answer that from the reviews.", evidence, HOTELS).map((t) => t.id)).toEqual(["personal_data"]);
   });

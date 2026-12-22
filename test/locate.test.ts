@@ -7,6 +7,8 @@ import { checkGrounding, collectEvidence } from "../src/agent/ground.ts";
 import { locateEvidence, readLeaves, recordAt } from "../src/agent/locate.ts";
 import { AgentReplayClient, askAgent, type AgentRun } from "../src/agent/loop.ts";
 import { AGENT_QUESTIONS } from "../src/agent/questions.ts";
+import { readingOf } from "../src/agent/readings.ts";
+import { agentReport, chooseReport } from "../src/agent/report.ts";
 import { tampers } from "../src/agent/tamper.ts";
 import { HOTELS as WORLD } from "../src/data/world.ts";
 import type { Insights } from "../src/insights/aggregate.ts";
@@ -40,6 +42,12 @@ describe("where the evidence was found", () => {
 
   it("lists every place of a figure, since the check does not know which one is meant", () => {
     expect(only("There were 9 complaints.").places.map((p) => p.path.at(-1))).toEqual(["negative", "week", "negative"]);
+  });
+
+  it("counts the quotes a tool returned, as its finding does", () => {
+    const m = only("I read 2 quotes.");
+    expect(m).toMatchObject({ origin: "tool", places: [{ step: 2, path: ["quotes", "length"] }] });
+    expect(recordAt(results[2], m.places[0]!.path)).toMatchObject({ record: { length: 2 }, field: "length" });
   });
 
   it("reads the day of an ISO date as the check does", () => {
@@ -93,12 +101,32 @@ describe("where the evidence was found", () => {
 
 // The recorded answers and their ready-made falsifications: a piece is marked as refused exactly when the check refuses it.
 // The runs are replayed here from the recordings, so these cases never depend on an earlier build of the console.
-const RUNS = await replayRuns();
+const { runs: RUNS, insights: INSIGHTS } = await replayRuns();
 const GROUP = WORLD.map((h) => h.name);
 describe("agreement with the check on the recorded runs", () => {
   it("replays every question for both recorded models", () => {
     expect(RUNS).toHaveLength(MODELS.length * AGENT_QUESTIONS.length);
     expect(RUNS.filter((r) => !r.answer)).toEqual([]);
+  });
+
+  it("knows what two readings found in each recorded run, and nothing about an answer they did not read", () => {
+    for (const model of MODELS) {
+      const runs = RUNS.filter((r) => r.model === model);
+      expect(readingOf(runs), model).not.toBeNull();
+      const other = runs.map((r, i) => (i === 0 ? { ...r, answer: { ...r.answer!, answer: `${r.answer!.answer} More.` } } : r));
+      expect(readingOf(other), model).toBeNull();
+    }
+  });
+
+  it("chooses the cheapest run that passes every threshold, and none when its answers were not read", () => {
+    const report = (model: string, edit = (a: string) => a) =>
+      agentReport(RUNS.filter((r) => r.model === model).map((r) => ({ ...r, answer: { ...r.answer!, answer: edit(r.answer!.answer) } })), INSIGHTS);
+    const [haiku, sonnet] = MODELS.map((m) => report(m));
+    expect(chooseReport([haiku!, sonnet!])).toBe(sonnet);
+    // One comma less: the same facts, but nobody read this text.
+    const unread = report(MODELS[1]!, (a) => a.replace("Better, from week 6", "Better from week 6"));
+    expect(unread.checks.filter((c) => !c.pass)).toMatchObject([{ value: "not read" }]);
+    expect(chooseReport([haiku!, unread])).toBeNull();
   });
 
   it.each(RUNS)("$model, $question_id", (run) => {
@@ -119,7 +147,7 @@ describe("agreement with the check on the recorded runs", () => {
   });
 });
 
-async function replayRuns(): Promise<AgentRun[]> {
+async function replayRuns(): Promise<{ runs: AgentRun[]; insights: Insights }> {
   const out = mkdtempSync(join(tmpdir(), "insights-"));
   try {
     // The script writes the insights first; it then stops with an error when no eval report was built, which is not needed here.
@@ -130,7 +158,7 @@ async function replayRuns(): Promise<AgentRun[]> {
       const client = new AgentReplayClient("recordings/agent", model, "low");
       for (const q of AGENT_QUESTIONS) runs.push(await askAgent(insights, { id: q.id, text: q.text }, client));
     }
-    return runs;
+    return { runs, insights };
   } finally {
     rmSync(out, { recursive: true, force: true });
   }
