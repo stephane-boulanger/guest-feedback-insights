@@ -2,8 +2,8 @@
 
 Built by AI agents in separate roles, with one person deciding.
 
-- **One agent builds, another verifies.** Claude Code (Claude Opus 5.5, then Opus 5.6) wrote the code. Codex reviewed the delivered
-  commit of each lot on a fresh clone, against a written brief, and answered pass or fail with file and line; the
+- **One agent builds, another verifies.** Claude Code (Claude Opus 5.5, then Opus 5.6) wrote the code. Codex reviewed each
+  delivery on a fresh clone, against a written brief, and answered pass or fail with file and line; the
   first review read the plan, before any pipeline code. Up to version 1.0, 12 of the 16 review reports sent something back:
   API errors missing from the review queue, keyboard focus lost after tracing a review, video figures shown without
   their population, a 0.3 px rounding error that sent the slide keys to the wrong slide. On the agent, the reviews
@@ -16,7 +16,7 @@ Built by AI agents in separate roles, with one person deciding.
 - **Current documentation, checked first.** Before the MCP server was written, a third agent (Pi) read the current SDK
   and client documentation and reported versions and commands with their sources.
 - **The person decides.** Scope, the fictional-data rule, the cost cap, "best value for money" as the model criterion,
-  the licence and each publication were mine. The working rule was a branch and a pull request per lot, merged
+  the licence and each publication were mine. The working rule was a branch and a pull request per change, merged
   without rewriting history.
 
 ## Where this comes from

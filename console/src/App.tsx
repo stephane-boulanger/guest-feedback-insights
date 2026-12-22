@@ -42,7 +42,8 @@ type Area = keyof typeof AREAS;
 type TabId = (typeof AREAS)[Area][number]["id"];
 const areaOf = (id: TabId): Area => (AREAS.demo.some((t) => t.id === id) ? "demo" : "console");
 
-const REPO_URL = "https://github.com/stephane-boulanger/guest-feedback-insights";
+const AUTHOR_URL = "https://github.com/stephane-boulanger";
+const REPO_URL = `${AUTHOR_URL}/guest-feedback-insights`;
 
 const PERIODS = [
   { id: "all", label: "All 12 weeks", weeks: 12 },
@@ -116,7 +117,9 @@ export function App() {
         </p>
         {load.state === "ready" && <Source data={load.data} />}
         <p className="foot-actions">
-          <a href={REPO_URL}>Source on GitHub</a>
+          <span>
+            A project by <a href={AUTHOR_URL}>Stéphane Boulanger</a> · <a href={REPO_URL}>Source on GitHub</a>
+          </span>
           <ThemeSelect />
         </p>
       </footer>
