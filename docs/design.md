@@ -195,15 +195,17 @@ times the price and under one cent a question, while the classifier stays on Hai
 reading these twelve answers, so the set says less about new questions than it did
 ([every run and its result](eval-plan.md#agent-ask-the-reviews-written-2026-12-15-before-any-recorded-agent-run)).
 
-One published sentence says more than the data shows: "Better, from week 6", on the Lyon breakfast. Food &
-beverage has no complaint from week 6 to week 11, but no review praises breakfast before week 10. The Edinburgh answer names 10 of the 11
-urgent reviews without saying that one is missing.
-The site opens on the Agent view: a recorded question, its answer, and what each tool returned. Choose a figure, a quote or a
-citation of the answer to see where it was found in the tool results ([`src/agent/locate.ts`](../src/agent/locate.ts)). On a
-wide screen, threads lead to the places that hold it, one for each row or card. On a narrow screen no thread is drawn: the first place opens
-under the paragraph, and the tool results that hold the piece are open further down. The places are for display only: the
-verdict comes from the check itself, and a test compares the two on every recorded answer and its falsifications. A figure is
-often in several places; the screen says so, because the check needs one and does not know which one the sentence means.
+One published sentence says more than the data shows: "Better, from week 6", on the Lyon breakfast. Food & beverage has
+no complaint from week 6 to week 11, but no review of those weeks praises breakfast before week 10. The Edinburgh answer
+names 10 of the 11 urgent reviews without saying that one is missing.
+
+The site opens on the Agent view: a recorded question, its answer, and what each tool returned. Choose a figure, a quote
+or a citation of the answer to see where it was found in the tool results
+([`src/agent/locate.ts`](../src/agent/locate.ts)). On a wide screen, threads lead to the places that hold it, one for
+each row or card. On a narrow screen no thread is drawn: the first place opens under the paragraph, and the tool results
+that hold the piece are open further down. The places are for display only: the verdict comes from the check itself, and
+a test compares the two on every recorded answer and its falsifications. A figure is often in several places; the screen
+says so, because the check needs one and does not know which one the sentence means.
 
 Under the answer, "Try to fool the check" runs the same evidence check, and the question's own eval check, on a ready-made
 change or on any text the visitor writes ([`console/src/board.tsx`](../console/src/board.tsx)). A piece found nowhere turns red,

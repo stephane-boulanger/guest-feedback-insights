@@ -13,6 +13,11 @@ describe("rules on the wording of an answer", () => {
     "Les critiques visent surtout un buffet presque vide.",
     "Die Gäste bemängeln vor allem das Frühstück.",
     "Los huéspedes se quejan sobre todo del ruido.",
+    "Most guests blamed the app in week 10.",
+    "Most complaints about the app were in week 10.",
+    "La plupart des plaintes portent sur le bruit en semaine 9.",
+    "Die meisten Beschwerden betreffen die App.",
+    "La mayoría de las quejas son sobre el ruido.",
   ])("refuses what no tool counts: %s", (answer) => {
     expect(wordingErrors(answer)).toEqual([expect.stringContaining("no tool counts that")]);
   });
@@ -23,6 +28,16 @@ describe("rules on the wording of an answer", () => {
     "The mentions are mostly negative.",
     "Negative mentions came mainly in weeks 9 and 10.",
     "Almost no guest mentions it.",
+    "Most complaints were in week 10.",
+    "Most of the complaints came in weeks 9 and 10.",
+    "Most mentions are negative.",
+    "The majority of the mentions were negative.",
+    "La plupart des plaintes datent de la semaine 10.",
+    "La plupart des mentions sont négatives.",
+    "Die meisten Beschwerden kamen in Woche 10.",
+    "Die meisten Erwähnungen sind negativ.",
+    "La mayoría de las quejas llegaron en la semana 10.",
+    "La mayoría de las menciones son negativas.",
   ])("leaves the rest alone: %s", (answer) => {
     expect(wordingErrors(answer)).toEqual([]);
   });
