@@ -39,14 +39,14 @@ function accepted(g: Grounding, question: string, results: unknown[]): string {
   const figures = describeFigures(g.figures, question, results);
   if (g.figures.length > 0 && !figures.includes(":")) {
     const all = [plural(g.figures.length, "figure"), g.quotes.length > 0 ? plural(g.quotes.length, "quote") : "", g.citations.length > 0 ? plural(g.citations.length, "cited review") : ""];
-    return `All found in the tool results: ${all.filter(Boolean).join(", ")}. No personal data detected.`;
+    return `All found in the tool results: ${all.filter(Boolean).join(", ")}. No personal data detected. The wording is not checked.`;
   }
   const parts = [
     g.figures.length > 0 ? figures : "",
     g.quotes.length > 0 ? `${plural(g.quotes.length, "quote")}, word for word in the guests' texts` : "",
     g.citations.length > 0 ? `${plural(g.citations.length, "cited review")}, ${g.citations.length === 1 ? "" : "each "}returned by a tool` : "",
   ].filter(Boolean);
-  return `${parts.length > 0 ? parts.join(". ") : "No figure, quote or review to check"}. No personal data detected.`;
+  return `${parts.length > 0 ? parts.join(". ") : "No figure, quote or review to check"}. No personal data detected. The wording is not checked.`;
 }
 
 export function Board({ q, data, picker, onReview }: { q: Question; data: Insights; picker: ReactNode; onReview: (id: string) => void }) {
@@ -93,6 +93,11 @@ export function Board({ q, data, picker, onReview }: { q: Question; data: Insigh
     () => (mark?.origin === "none" && changedAt >= 0 ? locate(original).find((m) => changedAt >= m.start && changedAt < m.end)?.places[0] : undefined),
     [mark, changedAt, locate, original],
   );
+  // The slips that hold the piece are open, or held it before the change; the others keep to their finding. The visitor
+  // can open or close any of them until the next pick.
+  const [toggled, setToggled] = useState<Readonly<Record<number, boolean>>>({});
+  const holding = new Set([...(mark?.places ?? []), ...(lost ? [lost] : [])].map((p) => p.step));
+  if (holding.size === 0) holding.add(0);
   const lit = useMemo(() => new Set((mark?.places ?? []).map(cellKey)), [mark]);
 
   const total = 2 + Math.max(1, calls.length + refusals.length);
@@ -105,6 +110,7 @@ export function Board({ q, data, picker, onReview }: { q: Question; data: Insigh
   const change = (next: string) => {
     if (playing) stop();
     setPicked(null);
+    setToggled({});
     setText(next);
   };
   // On a narrow screen the changed words can be out of sight: bring them above the verdict.
@@ -136,7 +142,10 @@ export function Board({ q, data, picker, onReview }: { q: Question; data: Insigh
     latest?.scrollIntoView({ behavior: behavior(), block: "nearest" });
   }, [shown, total]);
 
-  const slips: ReactNode[] = calls.map((s, i) => <Slip key={`call-${i}`} n={i + 1} index={i} step={s} lit={lit} onReview={onReview} />);
+  const slips: ReactNode[] = calls.map((s, i) => {
+    const open = toggled[i] ?? (answered ? holding.has(i) : i === shown! - 2);
+    return <Slip key={`call-${i}`} n={i + 1} index={i} step={s} lit={lit} open={open} onToggle={() => setToggled({ ...toggled, [i]: !open })} onReview={onReview} />;
+  });
   refusals.forEach((s, i) =>
     slips.push(
       <li key={`refused-${i}`} className="slip refused">
@@ -235,7 +244,10 @@ export function Board({ q, data, picker, onReview }: { q: Question; data: Insigh
               mark={mark}
               changed={preset && !marks.some((m) => m.text.includes(preset.to) || judged.slice(m.start, m.end) === preset.to) ? preset.to : null}
               refused={!grounding.ok}
-              onPick={(i) => setPicked(i)}
+              onPick={(i) => {
+                setPicked(i);
+                setToggled({});
+              }}
               after={mark && <InlineEvidence mark={mark} steps={calls} onReview={onReview} />}
             />
           </div>
@@ -428,12 +440,18 @@ function useThreads(svg: RefObject<SVGSVGElement | null>, marks: Mark[], mark: M
       const [x, y] = [line.right - o.left, line.bottom - o.top];
       const [out, edge] = [sheet.right - o.left, slips.left - o.left];
       const bend = (edge - out) * 0.6;
-      // Along the line under a table row, or above a card: the thread never strikes out what the tool returned.
+      // To the start of a table row, above a card, or under a value: the thread never strikes out what a tool returned.
       const target = (p: Place) => {
         const el = elementAt(board, p);
-        const card = el?.closest(".slip-reviews > li");
-        const box = (card ?? el)?.getBoundingClientRect();
-        return box && { x: (card ? box.left + 14 : box.left) - o.left, y: (card ? box.top - 3 : box.bottom) - o.top };
+        if (!el) return null;
+        const at = (x: number, y: number) => ({ x: x - o.left, y: y - o.top });
+        const slip = el.closest(".slip")!.getBoundingClientRect();
+        if (el.getClientRects().length === 0) return at(slip.left, slip.top + 20);
+        const [row, card] = [el.closest("tr")?.getBoundingClientRect(), el.closest(".slip-reviews > li")?.getBoundingClientRect()];
+        if (row) return at(slip.left + 8, row.top + row.height / 2);
+        if (card) return at(card.left + 14, card.top - 3);
+        const box = el.getBoundingClientRect();
+        return at(box.left, box.bottom);
       };
       if (mark.origin === "none") {
         const gap = out + (edge - out) * 0.42;
@@ -445,11 +463,10 @@ function useThreads(svg: RefObject<SVGSVGElement | null>, marks: Mark[], mark: M
         if (was) next.push({ kind: "stub", d: `M${was.x},${was.y} L${edge},${was.y} C${edge - 16},${was.y} ${edge - 22},${was.y + 8} ${edge - 19},${was.y + 28}` });
         return setThreads(next);
       }
+      // One thread per row or card, however many of its values hold the piece.
+      const ends = new Map(mark.places.map(target).filter((t) => t !== null).map((t) => [`${t.x},${t.y}`, t]));
       setThreads(
-        mark.places.flatMap((p) => {
-          const t = target(p);
-          return t ? [{ kind: "held" as const, d: `M${x},${y} L${out},${y} C${out + bend},${y} ${edge - bend},${t.y} ${edge},${t.y} L${t.x},${t.y}`, end: [t.x, t.y] as [number, number] }] : [];
-        }),
+        [...ends.values()].map((t) => ({ kind: "held" as const, d: `M${x},${y} L${out},${y} C${out + bend},${y} ${edge - bend},${t.y} ${edge},${t.y} L${t.x},${t.y}`, end: [t.x, t.y] as [number, number] })),
       );
     };
     draw();

@@ -1,7 +1,7 @@
 // What the agent's tools returned, drawn as slips of paper: every value of a slip can be pointed at by its place in the
 // tool result (data-cell), so that a figure or a quote of the answer leads to where the check found it.
 
-import { Fragment, type ReactNode } from "react";
+import { Fragment, useId, type ReactNode } from "react";
 import type { ToolStep } from "../../src/agent/loop.ts";
 import { describeFinding } from "../../src/agent/finding.ts";
 import { recordAt, type Mark, type Place } from "../../src/agent/locate.ts";
@@ -26,7 +26,19 @@ export function elementAt(board: ParentNode, p: Place): HTMLElement | null {
   return null;
 }
 
-export function Slip({ n, index, step, lit, onReview }: { n: number; index: number; step: ToolStep; lit: ReadonlySet<string>; onReview: (id: string) => void }) {
+interface SlipProps {
+  n: number;
+  index: number;
+  step: ToolStep;
+  lit: ReadonlySet<string>;
+  /** Closed, a slip keeps its title and its finding: the investigation reads in a few lines. */
+  open: boolean;
+  onToggle: () => void;
+  onReview: (id: string) => void;
+}
+
+export function Slip({ n, index, step, lit, open, onToggle, onReview }: SlipProps) {
+  const bodyId = useId();
   const result = step.result as Row;
   const cell = (...path: (string | number)[]) => {
     const key = [index, ...path].join("/");
@@ -38,10 +50,12 @@ export function Slip({ n, index, step, lit, onReview }: { n: number; index: numb
   return (
     <li className="slip" data-cell={index}>
       <h3>
-        <span className="slip-n" aria-hidden="true">
-          {n}
-        </span>
-        {title}
+        <button type="button" aria-expanded={open} aria-controls={bodyId} onClick={onToggle}>
+          <span className="slip-n" aria-hidden="true">
+            {n}
+          </span>
+          {title}
+        </button>
         {!step.is_error && (
           <small>
             {typeof result.label === "string" && <span>{result.label}</span>}
@@ -59,34 +73,36 @@ export function Slip({ n, index, step, lit, onReview }: { n: number; index: numb
           <span {...(total && cell(total))}>{finding}</span>
         </p>
       )}
-      {step.is_error ? (
-        <ul className="checks">
-          <Check state="warn">Refused by the tool: {String((result as { error?: string } | null)?.error ?? result)}</Check>
-        </ul>
-      ) : "review_id" in result ? (
-        <OneReview r={result} cell={cell} onReview={onReview} />
-      ) : (
-        Object.entries(result)
-          .filter((e): e is [string, Row[]] => Array.isArray(e[1]))
-          .map(([name, rows]) =>
-            rows.length === 0 ? null : name === "weeks" ? (
-              <Weeks key={name} label={`${title}, result ${n}`} name={name} rows={rows} cell={cell} />
-            ) : "review_id" in rows[0]! ? (
-              <Reviews key={name} name={name} rows={rows} index={index} lit={lit} cell={cell} onReview={onReview} />
-            ) : (
-              <Table key={name} label={`${title}, result ${n}`} name={name} rows={rows} cell={cell} />
-            ),
-          )
-      )}
-      <details className="raw">
-        <summary>
-          <code>{step.tool}</code>
-          <span className="sr-only"> call, as JSON</span>
-        </summary>
-        <pre className="tool-result" tabIndex={0} aria-label={`What ${step.tool} received and returned`}>
-          {JSON.stringify({ input: step.input, result: step.result }, null, 1)}
-        </pre>
-      </details>
+      <div id={bodyId} hidden={!open}>
+        {step.is_error ? (
+          <ul className="checks">
+            <Check state="warn">Refused by the tool: {String((result as { error?: string } | null)?.error ?? result)}</Check>
+          </ul>
+        ) : "review_id" in result ? (
+          <OneReview r={result} cell={cell} onReview={onReview} />
+        ) : (
+          Object.entries(result)
+            .filter((e): e is [string, Row[]] => Array.isArray(e[1]))
+            .map(([name, rows]) =>
+              rows.length === 0 ? null : name === "weeks" ? (
+                <Weeks key={name} label={`${title}, result ${n}`} name={name} rows={rows} cell={cell} />
+              ) : "review_id" in rows[0]! ? (
+                <Reviews key={name} name={name} rows={rows} index={index} lit={lit} cell={cell} onReview={onReview} />
+              ) : (
+                <Table key={name} label={`${title}, result ${n}`} name={name} rows={rows} cell={cell} />
+              ),
+            )
+        )}
+        <details className="raw">
+          <summary>
+            <code>{step.tool}</code>
+            {" call, as JSON"}
+          </summary>
+          <pre className="tool-result" tabIndex={0} aria-label={`What ${step.tool} received and returned`}>
+            {JSON.stringify({ input: step.input, result: step.result }, null, 1)}
+          </pre>
+        </details>
+      </div>
     </li>
   );
 }
@@ -217,7 +233,7 @@ function OneReview({ r, cell, onReview }: { r: Row; cell: Cell; onReview: (id: s
 export function whereFound(mark: Mark, steps: ToolStep[]): string {
   const n = mark.places.length;
   const tool = (p: Place) => TOOL_TITLES[steps[p.step]!.tool] ?? steps[p.step]!.tool;
-  const results = steps.length === 0 ? "no tool result" : steps.length === 1 ? "not in the tool result" : `none of the ${steps.length} tool results`;
+  const all = steps.length === 1 ? "the tool result" : "the tool results";
   if (mark.kind === "quote") {
     if (n === 0) return mark.cited ? `These words are not in ${mark.cited}.` : "These words are in no guest text that a tool returned.";
     return mark.cited ? `These words are in ${mark.cited}, word for word.` : `These words are in ${plural(n, "guest text")}, word for word.`;
@@ -228,12 +244,15 @@ export function whereFound(mark: Mark, steps: ToolStep[]): string {
   }
   if (mark.origin === "question") return `${mark.text} is in the question.`;
   if (mark.origin === "week") return `${mark.text} is a week number, recognised by its wording.`;
-  if (n === 0) return steps.length === 1 ? `${mark.text} is ${results}, nor in the question.` : `${mark.text} is in ${results}, nor in the question.`;
-  if (n > 1) return `${mark.text} is in ${n} places. The check needs one: it does not know which one the sentence means.`;
+  if (n === 0) {
+    const none = steps.length === 0 ? "in no tool result" : steps.length === 1 ? "neither in the tool result" : `in none of the ${steps.length} tool results`;
+    return `${mark.text} is found ${none}, nor in the question.`;
+  }
+  if (n > 1) return `${mark.text} is found in ${n} places. The check needs one: it does not know which one the sentence means.`;
   const p = mark.places[0]!;
   const { record, field } = recordAt(steps[p.step]!.result, p.path);
   const name = [record.hotel, record.label, record.reason, record.review_id, record.week === undefined ? undefined : `week ${String(record.week)}`].filter((x) => typeof x === "string" && x !== "");
-  return `${mark.text} is in one place: ${[tool(p), ...name.slice(0, 2), HEAD[field] ?? words(field)].join(", ")}.`;
+  return `${mark.text} is found once in ${all}: ${[tool(p), ...name.slice(0, 2), HEAD[field] ?? words(field)].join(", ")}.`;
 }
 
 /** On a narrow screen the slips are far below: the tool's own record opens under the paragraph instead. */
@@ -257,7 +276,9 @@ export function InlineEvidence({ mark, steps, onReview }: { mark: Mark; steps: T
         </>
       );
     } else {
-      const shown = Object.entries(record).filter(([k, v]) => (typeof v === "number" || k === field || k === "hotel" || k === "label" || k === "reason") && typeof v !== "object");
+      // The sentence above already names the row when the figure is in one place.
+      const names = mark.places.length > 1 ? ["hotel", "label", "reason"] : [];
+      const shown = Object.entries(record).filter(([k, v]) => (typeof v === "number" || k === field || names.includes(k)) && typeof v !== "object");
       body = (
         <dl>
           {shown.map(([k, v]) => (

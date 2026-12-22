@@ -480,19 +480,19 @@ test("a figure and a quote lead to the place where the check found them", async 
   const lit = b.steps.locator("[data-cell].lit");
   // At rest, one share is tied to one cell of one tool result.
   await expect(b.mark("75%")).toHaveAttribute("aria-pressed", "true");
-  await expect(b.where).toHaveText("75 is in one place: Compare hotels, Corvane Berlin Mitte, negative %.");
+  await expect(b.where).toHaveText("75 is found once in the tool results: Compare hotels, Corvane Berlin Mitte, negative %.");
   await expect(lit).toHaveText("75");
-  // The thread ends on that cell, not near it.
+  // The thread ends at the start of that cell's row, not near it.
   const ends = async () => {
-    const cell = (await lit.first().boundingBox())!;
-    const end = (await b.threads.locator("circle").first().boundingBox())!;
-    return Math.hypot(end.x + end.width / 2 - cell.x, end.y + end.height / 2 - (cell.y + cell.height));
+    const row = (await b.steps.locator("tr", { has: page.locator(".lit") }).boundingBox())!;
+    const end = (await b.threads.locator("circle").boundingBox())!;
+    return Math.hypot(end.x + end.width / 2 - row.x, end.y + end.height / 2 - (row.y + row.height / 2));
   };
   await expect.poll(ends).toBeLessThan(2);
 
   // A figure found in several places says so: the check does not know which one the sentence means.
   await b.mark(/^9$/).last().click();
-  await expect(b.where).toContainText(/^9 is in \d places\. The check needs one: it does not know which one the sentence means\./);
+  await expect(b.where).toContainText(/^9 is found in \d places\. The check needs one: it does not know which one the sentence means\./);
   expect(await b.threads.locator(".held").count()).toBeGreaterThan(1);
 
   // A quote, from the keyboard, leads to the guest's words and to the whole review.
@@ -504,6 +504,32 @@ test("a figure and a quote lead to the place where the check found them", async 
   await expect(page.getByRole("dialog")).toContainText("std-0302");
 });
 
+test("a tool result opens when it holds the chosen piece, and by hand", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await open(page, "#ask");
+  const b = board(page);
+  const slip = (name: string) => b.steps.getByRole("button", { name });
+  const states = async () => Promise.all(["Compare hotels", "Theme by week", "Find quotes"].map((n) => slip(n).getAttribute("aria-expanded")));
+  await expect(b.verdict).toContainText("The wording is not checked.");
+  expect(await states()).toEqual(["true", "false", "false"]);
+  // Closed, a result still says what it found.
+  await expect(b.steps.getByText("9 negative mentions in 12 weeks, most in week 10 (5)")).toBeVisible();
+  await expect(b.steps.getByRole("button", { name: "Open review std-0302" })).toBeHidden();
+  await slip("Theme by week").focus();
+  await page.keyboard.press("Enter");
+  expect(await states()).toEqual(["true", "true", "false"]);
+  // Closing the one that holds the figure leaves the thread on its title, not in the void.
+  await slip("Compare hotels").click();
+  await expect(b.threads.locator(".held")).toHaveCount(1);
+  const [end, title] = [(await b.threads.locator("circle").boundingBox())!, (await b.steps.locator("> li").first().boundingBox())!];
+  expect(end.y).toBeGreaterThan(title.y);
+  expect(end.y).toBeLessThan(title.y + title.height);
+  // Another pick starts afresh.
+  await b.mark("std-0302").click();
+  expect(await states()).toEqual(["false", "false", "true"]);
+  await expect(b.steps.getByRole("button", { name: "Open review std-0302" })).toBeVisible();
+});
+
 test("a falsified piece loses its thread, and only a refusal breaks it", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await open(page, "#ask");
@@ -511,7 +537,7 @@ test("a falsified piece loses its thread, and only a refusal breaks it", async (
   await page.getByRole("button", { name: "Change a figure" }).click();
   await expect(b.verdict).toContainText("Refused by code");
   await expect(page.locator(".answer .mark.none")).toHaveText("95%");
-  await expect(b.where).toHaveText("95 is in none of the 3 tool results, nor in the question.");
+  await expect(b.where).toHaveText("95 is found in none of the 3 tool results, nor in the question.");
   await expect(b.steps.locator(".lit")).toHaveCount(0);
   await expect(b.threads.locator(".held")).toHaveCount(0);
   await expect(b.threads.locator(".hang")).toHaveCount(1);
@@ -532,7 +558,7 @@ test("on a phone the evidence opens under the paragraph it belongs to", async ({
   await open(page, "#ask");
   const b = board(page);
   const inline = page.locator(".inline-evidence");
-  await expect(inline).toContainText("75 is in one place");
+  await expect(inline).toContainText("75 is found once in the tool results");
   await expect(inline.locator(".lit")).toHaveText(/negative %\s*75/);
   await expect(b.threads).toBeHidden();
   await b.mark("std-0339").click();
@@ -542,7 +568,7 @@ test("on a phone the evidence opens under the paragraph it belongs to", async ({
   await page.keyboard.press("Escape");
   // The change is brought into view, above the verdict that judges it.
   await page.getByRole("button", { name: "Change a figure" }).click();
-  await expect(inline).toContainText("95 is in none of the 3 tool results");
+  await expect(inline).toContainText("95 is found in none of the 3 tool results");
   await expect(inline).toBeInViewport({ ratio: 1 });
   const y = async (l: typeof inline) => (await l.boundingBox())!;
   const [evidence, verdict] = [await y(inline), await y(b.verdict)];
@@ -673,7 +699,8 @@ test("Back closes an open review after the arrow keys returned to the first view
   await page.getByRole("tab", { name: "Pipeline" }).click();
   await page.keyboard.press("ArrowLeft");
   await expect(selected).toHaveText("Agent");
-  await page.getByRole("button", { name: /^Open review/ }).first().click();
+  await board(page).mark("std-0302").click();
+  await page.getByRole("button", { name: "Open review std-0302" }).click();
   await expect(page.getByRole("dialog")).toBeVisible();
   await page.goBack();
   await expect(page.getByRole("dialog")).toBeHidden();

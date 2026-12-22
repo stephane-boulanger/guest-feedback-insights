@@ -50,7 +50,9 @@ export function Ask(props: AskProps) {
         <h1>
           <span>An AI agent answers.</span> <span>Code checks its evidence.</span>
         </h1>
-        <Papers />
+        <p className="lead">
+          Guest reviews from {props.data.hotels.length} invented hotels. Choose an underlined figure or quote to see where code found it.
+        </p>
       </div>
       {load.state === "loading" ? (
         <p className="status" role="status">
@@ -67,17 +69,6 @@ export function Ask(props: AskProps) {
         <AskView v={load.data} {...props} />
       )}
     </>
-  );
-}
-
-/** The loose sheets of the video and the share image. Decoration only. */
-function Papers() {
-  return (
-    <span className="papers" aria-hidden="true">
-      {Array.from({ length: 13 }, (_, i) => (
-        <i key={i} />
-      ))}
-    </span>
   );
 }
 

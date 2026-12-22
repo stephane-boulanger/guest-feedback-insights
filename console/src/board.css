@@ -4,6 +4,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 6px 28px;
 }
 
 .claim h1 {
@@ -17,37 +18,13 @@
   display: inline-block;
 }
 
-.papers {
-  position: relative;
-  flex: none;
-  width: 380px;
-  height: 44px;
+.lead {
+  flex: 0 1 400px;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--ink-2);
+  text-wrap: pretty;
 }
-
-.papers i {
-  position: absolute;
-  width: 26px;
-  height: 16px;
-  background: var(--pos);
-}
-
-.papers i:nth-child(3n + 1) {
-  background: var(--neg);
-}
-
-.papers i:nth-child(1) { left: 0%; top: 24px; transform: perspective(200px) rotateY(38deg) rotate(-12deg); opacity: 0.35; }
-.papers i:nth-child(2) { left: 9%; top: 2px; transform: perspective(200px) rotateY(-30deg) rotate(9deg); opacity: 0.4; }
-.papers i:nth-child(3) { left: 17%; top: 27px; transform: rotate(4deg) scale(0.8); opacity: 0.55; }
-.papers i:nth-child(4) { left: 26%; top: 8px; transform: perspective(200px) rotateX(44deg) rotate(-8deg); opacity: 0.6; }
-.papers i:nth-child(5) { left: 34%; top: 26px; transform: perspective(200px) rotateY(42deg) rotate(14deg); opacity: 0.7; }
-.papers i:nth-child(6) { left: 42%; top: 0; transform: rotate(-6deg) scale(0.9); opacity: 0.75; }
-.papers i:nth-child(7) { left: 51%; top: 22px; transform: perspective(200px) rotateY(-36deg) rotate(7deg); opacity: 0.85; }
-.papers i:nth-child(8) { left: 58%; top: 5px; transform: perspective(200px) rotateX(36deg) rotate(11deg); opacity: 0.85; }
-.papers i:nth-child(9) { left: 66%; top: 25px; transform: rotate(-10deg); }
-.papers i:nth-child(10) { left: 74%; top: 3px; transform: perspective(200px) rotateY(30deg) rotate(6deg); }
-.papers i:nth-child(11) { left: 81%; top: 23px; transform: perspective(200px) rotateX(30deg) rotate(-5deg); }
-.papers i:nth-child(12) { left: 87%; top: 2px; transform: rotate(12deg) scale(1.1); }
-.papers i:nth-child(13) { left: 93%; top: 25px; transform: perspective(200px) rotateY(-24deg) rotate(-7deg); }
 
 .board {
   position: relative;
@@ -156,28 +133,28 @@
   margin: 0;
   padding: 1px 2px;
   border: 0;
-  border-radius: 2px;
-  background: var(--held);
+  background: none;
   color: inherit;
   text-align: left;
+  text-decoration: underline 2px var(--thread);
+  text-underline-offset: 4px;
   cursor: pointer;
 }
 
 .answer .mark.citation {
   font: 13px var(--mono);
-  background: none;
   color: var(--accent);
-  text-decoration: underline;
-  text-underline-offset: 3px;
 }
 
 .answer .mark:hover {
-  box-shadow: 0 0 0 1px var(--accent);
+  background: var(--held);
 }
 
 .answer .mark[aria-pressed="true"] {
+  border-radius: 2px;
   background: var(--accent);
   color: var(--surface);
+  text-decoration: none;
 }
 
 .answer .mark.none {
@@ -238,7 +215,8 @@
   grid-template-columns: auto minmax(0, 1fr);
   gap: 2px 16px;
   align-items: baseline;
-  padding: 10px 20px 11px;
+  padding: 9px 20px 11px;
+  border-top: 2px solid var(--accent);
   border-radius: 0 0 var(--r) var(--r);
   background: var(--paper);
   font-size: 13.5px;
@@ -259,6 +237,7 @@
 }
 
 .refused .verdict {
+  border-color: var(--cut);
   background: var(--cut-wash);
 }
 
@@ -267,6 +246,7 @@
 }
 
 .caught .verdict {
+  border-color: var(--warn-ink);
   background: var(--warn-wash);
 }
 
@@ -290,21 +270,35 @@
 .check-panel .presets button {
   min-height: 40px;
   padding: 0 13px;
-  border: 1px solid var(--cut);
+  border: 1px solid var(--ink-2);
   border-radius: var(--r);
   background: var(--surface);
-  color: var(--cut);
+  color: var(--ink);
   font-size: 14px;
   font-weight: 600;
 }
 
+/* Where to start. */
+.accepted .presets button:first-child {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--surface);
+}
+
 .check-panel .presets button:hover {
-  background: var(--cut-wash);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
 }
 
 .check-panel .presets button[aria-pressed="true"] {
-  background: var(--cut);
+  border-color: var(--ink);
+  background: var(--ink);
   color: var(--surface);
+}
+
+.refused .presets button[aria-pressed="true"] {
+  border-color: var(--cut);
+  background: var(--cut);
 }
 
 .check-panel .presets .own {
@@ -357,7 +351,7 @@
   --deal-x: 18px;
   --deal-turn: 1.2deg;
   position: relative;
-  padding: 8px 14px 10px;
+  padding: 9px 14px 11px;
   border-radius: var(--r);
   background: var(--paper);
   animation: deal 380ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
@@ -391,15 +385,36 @@
   flex-wrap: wrap;
   align-items: baseline;
   gap: 0 7px;
-  margin: 0 0 3px;
-  padding-bottom: 4px;
-  border-bottom: 1px solid var(--paper-line);
-  font-size: 14px;
+  margin: 0;
+  font-size: 15px;
   font-weight: 650;
 }
 
-.slip.refused h3 {
-  border-color: var(--cut);
+.slip h3 button {
+  display: inline-flex;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.slip h3 button::after {
+  content: "";
+  align-self: center;
+  width: 6px;
+  height: 6px;
+  margin-left: 2px;
+  border: solid var(--ink-2);
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(-45deg);
+}
+
+.slip h3 button[aria-expanded="true"]::after {
+  transform: translateY(-2px) rotate(45deg);
 }
 
 .slip-n {
@@ -411,35 +426,38 @@
   flex-wrap: wrap;
   gap: 0 12px;
   margin-left: auto;
-  padding-right: 122px;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 400;
   color: var(--ink-2);
 }
 
 .finding {
-  margin: 0 0 2px;
-  font-weight: 600;
+  margin: 1px 0 0;
+  font-size: 14px;
 }
 
 .slip-scroll {
+  margin: 6px -6px 0;
+  padding-top: 4px;
+  border-top: 1px solid var(--paper-line);
   overflow-x: auto;
 }
 
 .slip table {
-  font-size: 13px;
+  font-size: 14px;
   font-variant-numeric: tabular-nums;
 }
 
 .slip th,
 .slip td {
-  padding: 1.5px 6px;
+  padding: 3px 6px;
   border: 0;
   white-space: nowrap;
 }
 
-.slip th:first-child {
-  padding-left: 0;
+/* The whole row reads as the evidence, and the value stands out in it. */
+.slip tbody tr:has(.lit) {
+  background: var(--held);
 }
 
 .slip thead th {
@@ -467,7 +485,7 @@
 
 .slip .weeks td {
   padding-inline: 2px;
-  font-size: 11.5px;
+  font-size: 12px;
   text-align: center;
 }
 
@@ -482,7 +500,7 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 6px;
-  margin-top: 6px !important;
+  margin-top: 8px !important;
 }
 
 .slip-reviews > li {
@@ -575,17 +593,11 @@
 
 .raw summary {
   width: fit-content;
+  margin-top: 6px;
   padding: 2px 0;
   color: var(--ink-2);
   font-size: 12px;
   cursor: pointer;
-}
-
-/* In the corner of the slip while it is closed: the tool's own name opens the call as JSON. */
-.slip:not(.refused) > .raw > summary {
-  position: absolute;
-  top: 8px;
-  right: 14px;
 }
 
 .refused-text {
@@ -606,7 +618,7 @@
 .threads path {
   fill: none;
   stroke: var(--accent);
-  stroke-width: 2.5;
+  stroke-width: 2;
   stroke-linecap: round;
   stroke-dasharray: 1;
   animation: thread 520ms cubic-bezier(0.4, 0, 0.2, 1) both;
@@ -663,8 +675,12 @@
   html {
     scroll-padding-bottom: 210px;
   }
-  .papers {
-    display: none;
+  .claim {
+    display: block;
+    margin-bottom: 14px;
+  }
+  .lead {
+    margin-top: 6px;
   }
   .board {
     display: block;
@@ -685,9 +701,9 @@
   .inline-evidence {
     display: block;
     margin: 8px 0 10px;
-    padding: 8px 12px 9px;
-    border-radius: var(--r);
-    background: var(--paper);
+    padding: 7px 12px 9px;
+    border-left: 3px solid var(--accent);
+    background: var(--page);
     font-size: 13px;
     line-height: 1.4;
   }
@@ -696,7 +712,7 @@
     color: var(--accent);
   }
   .inline-evidence dl {
-    gap: 4px 14px;
+    gap: 4px 10px;
     margin: 6px 0 0;
   }
   .inline-evidence dd {
@@ -720,6 +736,7 @@
     color: var(--surface);
   }
   .inline-evidence.broken {
+    border-color: var(--cut);
     background: var(--cut-wash);
   }
   .inline-evidence.broken > p,
@@ -767,22 +784,28 @@
   .question {
     font-size: 17px;
   }
-  .asked {
-    margin-top: 10px;
-  }
   .sheet {
     padding: 10px 14px 12px;
   }
+  .lead {
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  /* One flowing sentence: the panel takes no more of the screen than it needs. */
   .verdict {
-    grid-template-columns: minmax(0, 1fr);
+    display: block;
+  }
+  .verdict-title,
+  .verdict-text,
+  .verdict-text > p:first-child {
+    display: inline;
   }
   .verdict-title {
-    max-width: none;
+    margin-right: 6px;
   }
   .slip small {
     flex: 1 0 100%;
     margin: 0;
-    padding: 0;
   }
   .slip-reviews {
     grid-template-columns: minmax(0, 1fr);
