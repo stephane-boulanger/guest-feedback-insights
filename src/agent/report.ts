@@ -29,7 +29,7 @@ export interface AgentReport {
   totals: { cost_usd: number; tool_calls: number; model_calls: number; corrections: number };
 }
 
-/** What the console's Ask view reads: console/public/data/agent.json. */
+/** What the site's Agent view reads: console/public/data/agent.json. */
 export interface AgentView {
   chosen: { model: string; effort: string };
   checks: AgentCheck[];

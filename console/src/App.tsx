@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type ReactNode, type RefObject } from "react";
 import {
   alerts,
   analysed,
@@ -23,17 +23,24 @@ import { Ask } from "./ask.tsx";
 import { Evals } from "./evals.tsx";
 import { Pipeline, RichText } from "./pipeline.tsx";
 
-const TABS = [
-  { id: "overview", label: "Overview" },
-  { id: "pipeline", label: "Pipeline" },
-  { id: "ask", label: "Ask" },
-  { id: "themes", label: "Themes" },
-  { id: "alerts", label: "Alerts" },
-  { id: "queue", label: "Review queue" },
-  { id: "digest", label: "Weekly digest" },
-  { id: "evals", label: "Evals" },
-] as const;
-type TabId = (typeof TABS)[number]["id"];
+/** Two areas: the demonstration, and the console a hotel team would work in. Every view keeps its own address. */
+const AREAS = {
+  demo: [
+    { id: "ask", label: "Agent" },
+    { id: "pipeline", label: "Pipeline" },
+    { id: "evals", label: "Evals" },
+  ],
+  console: [
+    { id: "overview", label: "Overview" },
+    { id: "themes", label: "Themes" },
+    { id: "alerts", label: "Alerts" },
+    { id: "queue", label: "Review queue" },
+    { id: "digest", label: "Weekly digest" },
+  ],
+} as const;
+type Area = keyof typeof AREAS;
+type TabId = (typeof AREAS)[Area][number]["id"];
+const areaOf = (id: TabId): Area => (AREAS.demo.some((t) => t.id === id) ? "demo" : "console");
 
 const REPO_URL = "https://github.com/stephane-boulanger/guest-feedback-insights";
 
@@ -48,7 +55,7 @@ type Load = { state: "loading" } | { state: "error"; message: string } | { state
 
 const tabFromHash = (): TabId => {
   const id = window.location.hash.slice(1);
-  return TABS.some((t) => t.id === id) ? (id as TabId) : "overview";
+  return [...AREAS.demo, ...AREAS.console].some((t) => t.id === id) ? (id as TabId) : "ask";
 };
 
 const pct = (v: number | null) => (v === null ? "–" : `${Math.round(v * 100)}%`);
@@ -80,45 +87,56 @@ export function App() {
       >
         Skip to content
       </a>
-      <header className="top">
-        <div className="brand">
-          <span className="logo" aria-hidden="true" />
-          <div>
-            <p className="product">Guest Feedback Insights</p>
-            <p className="tagline">Multilingual guest reviews: masked, classified, checked</p>
-          </div>
-        </div>
-        <div className="top-actions">
-          <a className="source-link" href={REPO_URL}>
-            Source on GitHub
-          </a>
-          <ThemeSelect />
-        </div>
-      </header>
-      <main id="main" tabIndex={-1}>
-        {load.state === "loading" && (
-          <p className="status" role="status">
-            Loading the insights…
-          </p>
-        )}
-        {load.state === "error" && (
-          <div className="status error" role="alert">
-            <p>The insights could not be loaded ({load.message}). Check your connection, then try again.</p>
-            <button type="button" onClick={fetchData}>
-              Try again
-            </button>
-          </div>
-        )}
-        {load.state === "ready" && <Console data={load.data} />}
-      </main>
+      {load.state === "ready" ? (
+        <Console data={load.data} />
+      ) : (
+        <>
+          <Header />
+          <main id="main" tabIndex={-1}>
+            {load.state === "loading" ? (
+              <p className="status" role="status">
+                Loading the insights…
+              </p>
+            ) : (
+              <div className="status error" role="alert">
+                <p>The insights could not be loaded ({load.message}). Check your connection, then try again.</p>
+                <button type="button" onClick={fetchData}>
+                  Try again
+                </button>
+              </div>
+            )}
+          </main>
+        </>
+      )}
       <footer className="foot">
         <p>
           Every review, guest and hotel here is invented. Code hides the personal data it recognises before any model call,
           and computes the figures. Trends and complaint shares count classified reviews only; the alerts also include urgent
           reviews waiting for a person.
         </p>
+        {load.state === "ready" && <Source data={load.data} />}
+        <p className="foot-actions">
+          <a href={REPO_URL}>Source on GitHub</a>
+          <ThemeSelect />
+        </p>
       </footer>
     </>
+  );
+}
+
+function Header({ children }: { children?: ReactNode }) {
+  return (
+    <header className="top">
+      <p className="brand">
+        <span className="logo" aria-hidden="true">
+          <i />
+          <i />
+          <i />
+        </span>
+        Guest Feedback Insights
+      </p>
+      {children}
+    </header>
   );
 }
 
@@ -149,8 +167,9 @@ function ThemeSelect() {
 
 function Console({ data }: { data: Insights }) {
   const [tab, setTab] = useState<TabId>(tabFromHash);
-  // These views cover the whole data set: they state their scope where the others have their filters.
-  const wholeDataSet = tab === "ask" || tab === "digest" || tab === "evals";
+  const area = areaOf(tab);
+  // The digest covers the whole data set: it offers no filter that would not apply.
+  const filtered = area === "console" && tab !== "digest";
   const [hotel, setHotel] = useState("all");
   const [period, setPeriod] = useState<(typeof PERIODS)[number]["id"]>("all");
   const [openReview, setOpenReview] = useState<InsightReview | null>(null);
@@ -187,12 +206,8 @@ function Console({ data }: { data: Insights }) {
   const alertList = alerts(scoped);
   const queue = reviewQueue(scoped);
 
-  // Set by the welcome card, so the first run plays once on arrival; opening the tab itself never starts a replay.
-  const [askReplay, setAskReplay] = useState(false);
-  const clearAskReplay = useCallback(() => setAskReplay(false), []);
   // Each view shown is a history entry, however it was opened, so the browser's Back button returns to the one before.
   const select = (id: TabId) => {
-    setAskReplay(false);
     setTab(id);
     try {
       if (tabFromHash() !== id) history.pushState(null, "", `#${id}`);
@@ -211,117 +226,156 @@ function Console({ data }: { data: Insights }) {
     select("pipeline");
   };
 
-  // The welcome card unmounts with its view, so the focus moves to the tab it opened instead of falling back to the page.
+  // The control that opened the view unmounts with its own, so the focus moves to the tab instead of falling back to the page.
   const open = (id: TabId) => {
     select(id);
-    document.getElementById(`tab-${id}`)?.focus();
+    requestAnimationFrame(() => document.getElementById(`tab-${id}`)?.focus({ preventScroll: true }));
+    window.scrollTo({ top: 0, behavior: "instant" });
+  };
+  const follow = (id: TabId) => (e: MouseEvent) => {
+    // A plain click changes the view in place; with a modifier key the link opens like any other.
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    open(id);
   };
   // Kept here so the Ask view finds the chosen question again after a visit to another one.
   const [question, setQuestion] = useState<string | null>(null);
-  const watchAgent = () => {
-    setQuestion(null);
-    open("ask");
-    setAskReplay(true);
-  };
+  const last = formatDay(addDays(data.period.week_starts[lastWeek - 1]!, 6));
 
   return (
     <>
-      <div className="intro">
-        <div>
-          <h1>{data.group}</h1>
-          <p className="subtitle">
-            Invented hotel group · {data.hotels.length} hotels · {formatDay(data.period.week_starts[wholeDataSet ? 0 : filter.fromWeek - 1]!)} to{" "}
-            {formatDay(addDays(data.period.week_starts[lastWeek - 1]!, 6))}
+      <Header>
+        <Tabs area={area} tab={tab} onSelect={select} counts={{ alerts: alertList.length, queue: queue.length }} />
+        <nav className="top-actions" aria-label="Site">
+          {area === "demo" ? (
+            <a className="switch" href="#overview" onClick={follow("overview")}>
+              Hotel console
+            </a>
+          ) : (
+            <a className="switch" href="#ask" onClick={follow("ask")}>
+              Back to demo
+            </a>
+          )}
+          <a className="source-link" href={REPO_URL}>
+            GitHub
+          </a>
+        </nav>
+      </Header>
+      <main id="main" tabIndex={-1}>
+        {area === "console" && (
+          <div className="intro">
+            <h1>{data.group}</h1>
+            <p className="subtitle">
+              Invented<span className="wide-only"> hotel group · {data.hotels.length} hotels</span> · {formatDay(data.period.week_starts[filtered ? filter.fromWeek - 1 : 0]!)} to {last}
+            </p>
+            {filtered && (
+              <form className="filters" aria-label="Filters" onSubmit={(e) => e.preventDefault()}>
+                <label>
+                  <span>Period</span>
+                  <select value={period} onChange={(e) => setPeriod(e.target.value as typeof period)}>
+                    {PERIODS.map((p) => (
+                      <option key={p.id} value={p.id}>
+                        {p.label}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <label>
+                  <span>Hotel</span>
+                  <select value={hotel} onChange={(e) => setHotel(e.target.value)}>
+                    <option value="all">All hotels</option>
+                    {data.hotels.map((h) => (
+                      <option key={h.id} value={h.id}>
+                        {h.name}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              </form>
+            )}
+          </div>
+        )}
+        {data.source.kind !== "llm" && (
+          <p className="badge warn">
+            <span aria-hidden="true">◐ </span>Demo data from the keyword baseline: no model recordings in this build
           </p>
+        )}
+
+        <div className="panel" role="tabpanel" id={`panel-${tab}`} aria-labelledby={`tab-${tab}`} key={filtered ? `${tab}-${hotel}-${period}` : tab}>
+          {tab === "overview" && (
+            <Overview k={k} kBefore={kBefore} span={span} scoped={scoped} filter={filter} weekName={weekName} alertList={alertList} hotelName={hotelName} onOpen={setOpenReview} onAll={() => open("alerts")} />
+          )}
+          {tab === "pipeline" && (
+            <Pipeline data={data} traceId={traceId} focusTrace={traceFocus} onTraceFocused={clearTraceFocus} onTrace={setTraceId} labelOf={labelOf} hotelName={hotelName} />
+          )}
+          {tab === "ask" && <Ask data={data} question={question} onQuestion={setQuestion} onOpen={setOpenReview} />}
+          {tab === "ask" && <Next data={data} follow={follow} />}
+          {tab === "themes" && <Themes data={data} scoped={scoped} filter={filter} labelOf={labelOf} weekName={weekName} hotelName={hotelName} onOpen={setOpenReview} />}
+          {tab === "alerts" && <AlertList list={alertList} hotelName={hotelName} labelOf={labelOf} onOpen={setOpenReview} />}
+          {tab === "queue" && <Queue scoped={scoped} queue={queue} hotelName={hotelName} onOpen={setOpenReview} />}
+          {tab === "digest" && <Digest data={data} />}
+          {tab === "evals" && <Evals />}
         </div>
-        <SourceBadge data={data} />
-      </div>
-
-      {wholeDataSet ? (
-        <p className="filters scope">
-          Scope: all {data.hotels.length} hotels, {lastWeek} weeks
-        </p>
-      ) : (
-        <form className="filters" aria-label="Filters" onSubmit={(e) => e.preventDefault()}>
-          <label>
-            <span>Period</span>
-            <select value={period} onChange={(e) => setPeriod(e.target.value as typeof period)}>
-              {PERIODS.map((p) => (
-                <option key={p.id} value={p.id}>
-                  {p.label}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label>
-            <span>Hotel</span>
-            <select value={hotel} onChange={(e) => setHotel(e.target.value)}>
-              <option value="all">All hotels</option>
-              {data.hotels.map((h) => (
-                <option key={h.id} value={h.id}>
-                  {h.name}
-                </option>
-              ))}
-            </select>
-          </label>
-        </form>
-      )}
-
-      <Tabs tab={tab} onSelect={select} counts={{ alerts: alertList.length, queue: queue.length }} />
-
-      <div className="panel" role="tabpanel" id={`panel-${tab}`} aria-labelledby={`tab-${tab}`} key={`${tab}-${hotel}-${period}`}>
-        {tab === "overview" && <Welcome data={data} onReplay={watchAgent} onSelect={open} />}
-        {tab === "overview" && (
-          <Overview k={k} kBefore={kBefore} span={span} scoped={scoped} filter={filter} weekName={weekName} alertList={alertList} hotelName={hotelName} onOpen={setOpenReview} onAll={() => open("alerts")} />
-        )}
-        {tab === "pipeline" && (
-          <Pipeline data={data} scoped={scoped} traceId={traceId} focusTrace={traceFocus} onTraceFocused={clearTraceFocus} onTrace={setTraceId} labelOf={labelOf} hotelName={hotelName} alerts={alertList.length} />
-        )}
-        {tab === "ask" && <Ask data={data} question={question} onQuestion={setQuestion} autoPlay={askReplay} onAutoPlayed={clearAskReplay} onOpen={setOpenReview} />}
-        {tab === "themes" && <Themes data={data} scoped={scoped} filter={filter} labelOf={labelOf} weekName={weekName} hotelName={hotelName} onOpen={setOpenReview} />}
-        {tab === "alerts" && <AlertList list={alertList} hotelName={hotelName} labelOf={labelOf} onOpen={setOpenReview} />}
-        {tab === "queue" && <Queue scoped={scoped} queue={queue} hotelName={hotelName} onOpen={setOpenReview} />}
-        {tab === "digest" && <Digest data={data} />}
-        {tab === "evals" && <Evals />}
-      </div>
+      </main>
 
       <ReviewDialog review={openReview} hotelName={hotelName} labelOf={labelOf} onClose={() => setOpenReview(null)} onTrace={trace} />
     </>
   );
 }
 
-function SourceBadge({ data }: { data: Insights }) {
+function Source({ data }: { data: Insights }) {
   const s = data.source;
-  return s.kind === "llm" ? (
-    <p className="badge">
-      <span className="wide-only">Classified by </span>
-      <code>{s.model}</code>
-      <span className="wide-only">
-        {" "}
-        · effort {s.effort} · prompt {s.prompt_version}
-      </span>{" "}
-      · replayed offline
-    </p>
-  ) : (
-    <p className="badge warn">
-      <span aria-hidden="true">◐ </span>Demo data from the keyword baseline: no model recordings in this build
+  if (s.kind !== "llm") return null;
+  return (
+    <p>
+      Reviews classified by <code>{s.model}</code> (effort {s.effort}, prompt {s.prompt_version}), replayed from recordings.
     </p>
   );
 }
 
-function Tabs({ tab, onSelect, counts }: { tab: TabId; onSelect: (t: TabId) => void; counts: { alerts: number; queue: number } }) {
+/** The rest of the demonstration, for a visitor who has seen the board. */
+function Next({ data, follow }: { data: Insights; follow: (id: TabId) => (e: MouseEvent) => void }) {
+  const cards: { id: TabId; title: string; text: string }[] = [
+    { id: "pipeline", title: "Follow one review", text: "From a guest's text to a counted figure: masking, one model call, and the checks on its output." },
+    { id: "evals", title: "See how it is measured", text: "Three Claude models and a keyword baseline on the same reviews, against thresholds written first." },
+    {
+      id: "overview",
+      title: "Open the hotel console",
+      text: `What a hotel team would use: ${alerts(data.reviews).length} urgent alerts, ${reviewQueue(data.reviews).length} reviews waiting for a person, trends and a weekly e-mail.`,
+    },
+  ];
+  return (
+    <nav className="next" aria-label="Keep exploring">
+      {cards.map((c) => (
+        <a key={c.id} href={`#${c.id}`} onClick={follow(c.id)}>
+          <strong>{c.title}</strong>
+          <span>{c.text}</span>
+        </a>
+      ))}
+    </nav>
+  );
+}
+
+function Tabs({ area, tab, onSelect, counts }: { area: Area; tab: TabId; onSelect: (t: TabId) => void; counts: { alerts: number; queue: number } }) {
+  const tabs = AREAS[area];
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
+  // The row scrolls on a phone: the chosen tab stays in sight.
+  useEffect(() => {
+    const el = document.getElementById(`tab-${tab}`);
+    const row = el?.parentElement;
+    if (el && row) row.scrollLeft = el.offsetLeft - (row.clientWidth - el.offsetWidth) / 2;
+  }, [tab]);
   const onKey = (e: KeyboardEvent, i: number) => {
-    const last = TABS.length - 1;
+    const last = tabs.length - 1;
     const next = e.key === "ArrowRight" ? (i === last ? 0 : i + 1) : e.key === "ArrowLeft" ? (i === 0 ? last : i - 1) : e.key === "Home" ? 0 : e.key === "End" ? last : null;
     if (next === null) return;
     e.preventDefault();
-    onSelect(TABS[next]!.id);
+    onSelect(tabs[next]!.id);
     refs.current[next]?.focus();
   };
   return (
-    <div className="tabs" role="tablist" aria-label="Views">
-      {TABS.map((t, i) => {
+    <div className="tabs" role="tablist" aria-label={area === "demo" ? "Demo views" : "Console views"}>
+      {tabs.map((t, i) => {
         const count = t.id === "alerts" ? counts.alerts : t.id === "queue" ? counts.queue : null;
         return (
           <button
@@ -362,38 +416,6 @@ function deltaNote(now: number | null, before: number | null | undefined, span: 
   const pts = Math.round((now - before) * 100);
   const window = span === 1 ? "the week before" : `the ${span} weeks before`;
   return pts === 0 ? `Unchanged vs ${window}` : `${pts > 0 ? "▲ +" : "▼ −"}${Math.abs(pts)} pts vs ${window}`;
-}
-
-/** What a first-time visitor is looking at, and the three views worth opening. */
-function Welcome({ data, onReplay, onSelect }: { data: Insights; onReplay: () => void; onSelect: (t: TabId) => void }) {
-  // Reviews with no text or too long never reach the model, so the headline counts the ones it read.
-  const llm = data.source.kind === "llm";
-  const read = llm ? data.reviews.filter((r) => (r.trace?.attempts ?? 0) > 0) : data.reviews;
-  return (
-    <section className="welcome" aria-labelledby="welcome-title">
-      <div>
-        <h2 id="welcome-title">
-          <span>{read.length} hotel reviews.</span>{" "}
-          <span>{llm ? "Claude reads them, code checks every output." : "A keyword baseline reads them."}</span>
-        </h2>
-        <p>
-          Before any model sees a review, code hides the personal data it recognises. Every quote must be found in the review.
-          Doubtful results, and reviews in languages other than English, French, German and Spanish, wait for a person.
-        </p>
-      </div>
-      <div className="welcome-actions">
-        <button type="button" className="primary" onClick={onReplay}>
-          <span aria-hidden="true">▶ </span>Watch the agent investigate
-        </button>
-        <button type="button" className="secondary" onClick={() => onSelect("pipeline")}>
-          Trace one review
-        </button>
-        <button type="button" className="secondary" onClick={() => onSelect("evals")}>
-          See how it is measured
-        </button>
-      </div>
-    </section>
-  );
 }
 
 function Overview(props: {
@@ -512,6 +534,42 @@ function Themes(props: {
   );
 }
 
+/**
+ * A long list, a part at a time: how many are shown and how many are left is always said. The focus moves to the first
+ * new item, which would otherwise appear above the button without being announced.
+ */
+function useParts(total: number, size: number) {
+  const [shown, setShown] = useState(size);
+  const list = useRef<HTMLElement>(null);
+  const from = useRef<number | null>(null);
+  useEffect(() => {
+    if (from.current === null) return;
+    list.current?.querySelectorAll<HTMLElement>("[data-item]")[from.current]?.focus();
+    from.current = null;
+  }, [shown]);
+  const left = total - Math.min(shown, total);
+  const more = (what: string) => (
+    <p className="parts">
+      <span>
+        {total - left} of {total} {what} shown
+      </span>
+      {left > 0 && (
+        <button
+          type="button"
+          className="secondary"
+          onClick={() => {
+            from.current = shown;
+            setShown(shown + size);
+          }}
+        >
+          Show {Math.min(size, left)} more
+        </button>
+      )}
+    </p>
+  );
+  return { shown, list, more: total > size ? more : () => null };
+}
+
 function AlertItem({ r, hotelName, onOpen }: { r: InsightReview; hotelName: (id: string) => string; onOpen: (r: InsightReview) => void }) {
   const quote = r.themes.find((t) => t.polarity === "negative")?.quote ?? r.themes[0]?.quote;
   return (
@@ -527,7 +585,7 @@ function AlertItem({ r, hotelName, onOpen }: { r: InsightReview; hotelName: (id:
       </p>
       {r.summary && <p className="summary">{r.summary}</p>}
       {quote && <blockquote>“{quote}”</blockquote>}
-      <button type="button" className="link" onClick={() => onOpen(r)}>
+      <button type="button" className="link" data-item onClick={() => onOpen(r)}>
         Read the review <span className="sr-only">from {hotelName(r.hotel_id)}, {formatDay(r.date)}</span>
       </button>
     </li>
@@ -535,16 +593,18 @@ function AlertItem({ r, hotelName, onOpen }: { r: InsightReview; hotelName: (id:
 }
 
 function AlertList({ list, hotelName, labelOf, onOpen }: { list: InsightReview[]; hotelName: (id: string) => string; labelOf: (t: ThemeId) => string; onOpen: (r: InsightReview) => void }) {
+  const parts = useParts(list.length, 8);
   if (list.length === 0) return <p className="empty">No high-urgency review in this period.</p>;
   const byTheme = new Map<ThemeId, number>();
   for (const r of list) for (const t of r.themes) if (t.polarity === "negative") byTheme.set(t.theme, (byTheme.get(t.theme) ?? 0) + 1);
   return (
     <Card id="alerts-title" title={`${list.length} high-urgency review${list.length === 1 ? "" : "s"}`} subtitle={[...byTheme.entries()].sort((a, b) => b[1] - a[1]).map(([t, n]) => `${labelOf(t)} ${n}`).join(" · ")}>
-      <ul className="alert-list">
-        {list.map((r) => (
+      <ul className="alert-list" ref={parts.list as RefObject<HTMLUListElement>}>
+        {list.slice(0, parts.shown).map((r) => (
           <AlertItem key={r.id} r={r} hotelName={hotelName} onOpen={onOpen} />
         ))}
       </ul>
+      {parts.more("alerts")}
     </Card>
   );
 }
@@ -552,6 +612,7 @@ function AlertList({ list, hotelName, labelOf, onOpen }: { list: InsightReview[]
 function Queue({ scoped, queue, hotelName, onOpen }: { scoped: InsightReview[]; queue: InsightReview[]; hotelName: (id: string) => string; onOpen: (r: InsightReview) => void }) {
   const reasons = queueReasonCounts(scoped);
   const skipped = scoped.filter((r) => r.status === "skipped").length;
+  const parts = useParts(queue.length, 12);
   return (
     <Card id="queue-title" title={`${queue.length} review${queue.length === 1 ? "" : "s"} waiting for a person`} subtitle={`Queued reviews stay out of the trends and complaint shares; one marked high urgency still shows in the alerts.${skipped ? ` ${skipped} empty review${skipped === 1 ? " was" : "s were"} skipped without a model call.` : ""}`}>
       {reasons.length > 0 && (
@@ -577,14 +638,14 @@ function Queue({ scoped, queue, hotelName, onOpen }: { scoped: InsightReview[]; 
                 <th scope="col">Excerpt (masked)</th>
               </tr>
             </thead>
-            <tbody>
-              {queue.map((r) => (
+            <tbody ref={parts.list as RefObject<HTMLTableSectionElement>}>
+              {queue.slice(0, parts.shown).map((r) => (
                 <tr key={r.id}>
                   <td>{formatDay(r.date)}</td>
                   <td>{hotelName(r.hotel_id)}</td>
                   <td>{r.queue_reasons.map((q) => QUEUE_REASON_LABELS[q] ?? q).join(", ")}</td>
                   <td>
-                    <button type="button" className="link excerpt" onClick={() => onOpen(r)}>
+                    <button type="button" className="link excerpt" data-item onClick={() => onOpen(r)}>
                       {r.text.length > 110 ? `${r.text.slice(0, 110)}…` : r.text || "(empty)"}
                     </button>
                   </td>
@@ -594,6 +655,7 @@ function Queue({ scoped, queue, hotelName, onOpen }: { scoped: InsightReview[]; 
           </table>
         </div>
       )}
+      {parts.more("reviews")}
     </Card>
   );
 }
@@ -683,7 +745,7 @@ function ReviewDialog({
             {hotelName(review.hotel_id)} · {formatDay(review.date)}
           </h2>
           <p className="meta">
-            Rating {review.rating}/5 · language {review.language ?? "unknown"} · {awaitingReview(review) ? `in review (${review.queue_reasons.map((q) => QUEUE_REASON_LABELS[q] ?? q).join(", ")})` : review.status}
+            {review.id} · rating {review.rating}/5 · language {review.language ?? "unknown"} · {awaitingReview(review) ? `in review (${review.queue_reasons.map((q) => QUEUE_REASON_LABELS[q] ?? q).join(", ")})` : review.status}
           </p>
           <p className="review-text">{review.text ? <RichText text={review.text} themes={review.themes} labelOf={labelOf} /> : "(empty review)"}</p>
           {review.summary && review.language !== "en" && (

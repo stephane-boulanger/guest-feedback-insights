@@ -52,6 +52,7 @@ function Report({ v }: { v: EvalView }) {
     <>
       <Card
         id="evals-title"
+        main
         title="Evaluation report"
         subtitle={
           v.llm_available

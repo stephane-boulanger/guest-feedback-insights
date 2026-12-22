@@ -2,7 +2,7 @@
 // pipeline's local guards on the visitor's own text, in the browser, with the keyword baseline in place of the model.
 
 import { useDeferredValue, useEffect, useId, useMemo, useState, type ReactNode } from "react";
-import { formatDay, funnel, QUEUE_REASON_LABELS, type InsightReview, type Insights } from "../../src/insights/aggregate.ts";
+import { alerts as countAlerts, formatDay, funnel, QUEUE_REASON_LABELS, type InsightReview, type Insights } from "../../src/insights/aggregate.ts";
 import { evidenceSegments, MAX_REVIEW_CHARS, tokenSegments, traceLive, validationChecks, type CheckState, type Segment } from "../../src/insights/trace.ts";
 import type { PiiKind } from "../../src/pipeline/mask.ts";
 import type { Polarity, ThemeId } from "../../src/taxonomy.ts";
@@ -106,24 +106,20 @@ export function Check({ state, children }: { state: CheckState; children: ReactN
 
 export function Pipeline({
   data,
-  scoped,
   traceId,
   focusTrace,
   onTraceFocused,
   onTrace,
   labelOf,
   hotelName,
-  alerts,
 }: {
   data: Insights;
-  scoped: InsightReview[];
   traceId: string | null;
   focusTrace: boolean;
   onTraceFocused: () => void;
   onTrace: (id: string) => void;
   labelOf: (t: ThemeId) => string;
   hotelName: (id: string) => string;
-  alerts: number;
 }) {
   const featured = data.featured ?? [];
   const selectedId = traceId ?? featured[0]?.id ?? data.reviews[0]?.id ?? null;
@@ -143,7 +139,7 @@ export function Pipeline({
   }, [focusTrace, onTraceFocused]);
   return (
     <>
-      <Flow data={data} scoped={scoped} alerts={alerts} />
+      <Flow data={data} />
       <Card id="trace-title" title="Trace a review" subtitle="One review through every step, as the run handled it. Pick a behaviour to follow.">
         <div className="picker" role="group" aria-label="Reviews to trace">
           {featured.map((f) => (
@@ -170,7 +166,9 @@ export function Pipeline({
 
 const plural = (n: number, one: string, many = `${one}s`) => (n === 1 ? one : many);
 
-function Flow({ data, scoped, alerts }: { data: Insights; scoped: InsightReview[]; alerts: number }) {
+function Flow({ data }: { data: Insights }) {
+  const scoped = data.reviews;
+  const alerts = countAlerts(scoped).length;
   const f = funnel(scoped);
   const llm = data.source.kind === "llm";
   const languages = new Set(scoped.map((r) => r.language).filter(Boolean)).size;
@@ -204,8 +202,8 @@ function Flow({ data, scoped, alerts }: { data: Insights; scoped: InsightReview[
   return (
     <section className="flow-card" aria-labelledby="flow-title">
       <div className="flow-head">
-        <h2 id="flow-title">From guest review to figure</h2>
-        <p className="subtitle">Each step of the run for the hotels and weeks selected above. Nothing reaches a model before it is masked and checked.</p>
+        <h1 id="flow-title">From guest review to figure</h1>
+        <p className="subtitle">Each step of the run, for all {data.hotels.length} hotels and {data.period.week_starts.length} weeks. Nothing reaches a model before it is masked and checked.</p>
       </div>
       <ol className="flow">
         {stages.map((s, i) => (

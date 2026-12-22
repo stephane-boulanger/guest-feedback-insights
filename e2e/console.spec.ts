@@ -4,7 +4,8 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
-const TABS = ["Overview", "Pipeline", "Ask", "Themes", "Alerts", "Review queue", "Weekly digest", "Evals"] as const;
+const DEMO = ["Agent", "Pipeline", "Evals"] as const;
+const CONSOLE = ["Overview", "Themes", "Alerts", "Review queue", "Weekly digest"] as const;
 const WIDTHS = [375, 768, 1440] as const;
 
 async function open(page: Page, hash = "") {
@@ -14,9 +15,23 @@ async function open(page: Page, hash = "") {
   page.on("console", (m) => m.type() === "error" && !harness.test(m.text()) && errors.push(m.text()));
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto(`./${hash}`);
-  await expect(page.getByRole("tablist", { name: "Views" })).toBeVisible();
+  await expect(page.getByRole("tablist")).toBeVisible();
   return errors;
 }
+
+const overflow = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+/** The board of the Agent view, once its recorded runs are loaded. */
+const board = (page: Page) => ({
+  sheet: page.locator(".sheet"),
+  mark: (name: string | RegExp) => page.locator(".answer .mark", { hasText: name }),
+  where: page.locator(".where"),
+  threads: page.locator(".threads"),
+  steps: page.getByRole("list", { name: "Steps for this question" }),
+  picker: page.getByLabel(/^Choose a question/),
+  check: page.getByRole("region", { name: "Try to fool the check" }),
+  verdict: page.getByRole("region", { name: "Try to fool the check" }).getByRole("status"),
+  presets: page.getByRole("group", { name: "Ready-made changes" }),
+});
 
 async function axe(page: Page) {
   const result = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
@@ -29,37 +44,68 @@ for (const width of WIDTHS) {
       await page.setViewportSize({ width, height: 900 });
       await page.emulateMedia({ colorScheme: scheme, reducedMotion: "reduce" });
       const errors = await open(page);
-      for (const tab of TABS) {
-        await page.getByRole("tab", { name: new RegExp(`^${tab}`) }).click();
-        await expect(page.getByRole("tabpanel")).toBeVisible();
-        expect(await axe(page), `${tab}`).toEqual([]);
+      for (const [area, tabs] of [
+        ["Demo views", DEMO],
+        ["Console views", CONSOLE],
+      ] as const) {
+        if (area === "Console views") await page.getByRole("link", { name: "Hotel console", exact: true }).click();
+        await expect(page.getByRole("tablist", { name: area }).getByRole("tab")).toHaveCount(tabs.length);
+        for (const tab of tabs) {
+          await page.getByRole("tab", { name: new RegExp(`^${tab}`) }).click();
+          await expect(page.getByRole("tabpanel")).toBeVisible();
+          await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
+          expect(await axe(page), `${tab}`).toEqual([]);
+          expect(await overflow(page), `${tab}: no horizontal page scroll`).toBeLessThanOrEqual(0);
+        }
       }
-      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
-      expect(overflow, "no horizontal page scroll").toBeLessThanOrEqual(0);
       expect(errors).toEqual([]);
     });
   }
 }
 
-test("tabs follow the keyboard pattern and keep the URL", async ({ page }) => {
+test("tabs follow the keyboard pattern inside their area and keep the URL", async ({ page }) => {
   await open(page);
-  const overview = page.getByRole("tab", { name: "Overview" });
-  await overview.focus();
+  const agent = page.getByRole("tab", { name: "Agent" });
+  await expect(agent).toHaveAttribute("aria-selected", "true");
+  await agent.focus();
   await page.keyboard.press("ArrowRight");
   await expect(page.getByRole("tab", { name: "Pipeline" })).toHaveAttribute("aria-selected", "true");
   await expect(page.getByRole("tab", { name: "Pipeline" })).toBeFocused();
   await page.keyboard.press("End");
   await expect(page.getByRole("tab", { name: "Evals" })).toBeFocused();
   await page.keyboard.press("ArrowRight");
-  await expect(overview).toBeFocused();
+  await expect(agent).toBeFocused();
   await page.keyboard.press("ArrowLeft");
   await expect(page).toHaveURL(/#evals$/);
   await page.reload();
   await expect(page.getByRole("tab", { name: "Evals" })).toHaveAttribute("aria-selected", "true");
+  // The console's tabs are a list of their own.
+  await open(page, "#overview");
+  await page.getByRole("tab", { name: "Overview" }).focus();
+  await page.keyboard.press("ArrowLeft");
+  await expect(page.getByRole("tab", { name: "Weekly digest" })).toBeFocused();
+  await page.keyboard.press("Home");
+  await expect(page.getByRole("tab", { name: "Overview" })).toBeFocused();
+});
+
+test("the demo and the console lead to each other, with the focus on the view's tab", async ({ page }) => {
+  await open(page);
+  await expect(page.getByRole("tablist", { name: "Demo views" })).toBeVisible();
+  await expect(page.getByRole("combobox", { name: "Hotel" })).toHaveCount(0);
+  await page.getByRole("link", { name: "Hotel console", exact: true }).click();
+  await expect(page).toHaveURL(/#overview$/);
+  await expect(page.getByRole("tablist", { name: "Console views" })).toBeVisible();
+  await expect(page.getByRole("tab", { name: "Overview" })).toBeFocused();
+  await expect(page.getByRole("combobox", { name: "Hotel" })).toBeVisible();
+  await page.getByRole("link", { name: "Back to demo" }).click();
+  await expect(page).toHaveURL(/#ask$/);
+  await expect(page.getByRole("tab", { name: "Agent" })).toBeFocused();
+  await page.goBack();
+  await expect(page.getByRole("tab", { selected: true })).toHaveText("Overview");
 });
 
 test("filters scope every figure", async ({ page }) => {
-  await open(page);
+  await open(page, "#overview");
   const analysed = page.locator(".stat").filter({ hasText: "Reviews analysed" }).locator(".stat-value");
   const all = Number(await analysed.textContent());
   await page.getByRole("combobox", { name: "Hotel" }).selectOption({ label: "Corvane Berlin Mitte" });
@@ -72,7 +118,7 @@ test("filters scope every figure", async ({ page }) => {
 });
 
 test("a chart column reads out on keyboard focus, and its data has a table view", async ({ page }) => {
-  await open(page);
+  await open(page, "#overview");
   const column = page.getByRole("img", { name: /^Week 12 · .* of reviews with a complaint/ });
   await column.focus();
   await expect(page.locator(".tooltip")).toBeVisible();
@@ -126,7 +172,7 @@ test("a failed data load says so and recovers", async ({ page }) => {
   await expect(page.getByRole("alert")).toContainText("could not be loaded (HTTP 503)");
   fail = false;
   await page.getByRole("button", { name: "Try again" }).click();
-  await expect(page.getByRole("tablist", { name: "Views" })).toBeVisible();
+  await expect(page.getByRole("tablist", { name: "Demo views" })).toBeVisible();
 });
 
 test("the evals view states its source and recovers from a failed load", async ({ page }) => {
@@ -147,7 +193,7 @@ test("the evals view states its source and recovers from a failed load", async (
 for (const width of [375, 768] as const) {
   test(`tooltips stay on screen at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
-    await open(page);
+    await open(page, "#overview");
     const fits = async () => {
       const box = await page.locator(".tooltip").boundingBox();
       expect(box).not.toBeNull();
@@ -190,7 +236,7 @@ test("an open table view is a focusable region that passes axe at 375px", async 
   expect(await axe(page)).toEqual([]);
 });
 
-for (const tab of ["themes", "alerts", "queue", "digest"] as const) {
+for (const tab of ["ask", "themes", "alerts", "queue", "digest"] as const) {
   test(`the skip link keeps the ${tab} view`, async ({ page }) => {
     await open(page, `#${tab}`);
     await page.keyboard.press("Tab");
@@ -276,13 +322,11 @@ test("a review opened anywhere can be traced, with its quotes marked as evidence
   // The focus lands on the trace, which is brought into view.
   await expect(page.locator("ol.trace")).toBeFocused();
   await expect(page.locator("ol.trace")).toBeInViewport();
-  // Once only: a filter change or a later visit to the view leaves the focus where the user put it.
-  const period = page.getByRole("combobox", { name: "Period" });
-  await period.focus();
-  await period.selectOption({ index: 1 });
-  await expect(period).toBeFocused();
-  const overview = page.getByRole("tab", { name: "Overview" });
-  await overview.click();
+  // Once only: another pick or a later visit to the view leaves the focus where the user put it.
+  const pick = page.getByRole("group", { name: "Reviews to trace" }).getByRole("button").first();
+  await pick.click();
+  await expect(pick).toBeFocused();
+  await page.getByRole("tab", { name: "Agent" }).click();
   await page.keyboard.press("ArrowRight");
   await expect(page.getByRole("tab", { name: "Pipeline" })).toBeFocused();
   await page.keyboard.press("End");
@@ -340,7 +384,7 @@ test("reduced motion turns animations off", async ({ page }) => {
   expect(animation).toBe("none");
 });
 
-test("the ask view replays each question's tool calls, a checked answer and its citations", async ({ page }) => {
+test("the agent view replays each question's tool calls, a checked answer and its citations", async ({ page }) => {
   const errors = await open(page, "#ask");
   const res = await page.request.get("data/agent.json");
   if (!res.ok()) {
@@ -348,34 +392,35 @@ test("the ask view replays each question's tool calls, a checked answer and its 
     return;
   }
   const view = await res.json();
-  await expect(page.getByRole("heading", { name: "Ask the reviews" })).toBeVisible();
-  const picker = page.getByLabel(/^Choose a question/);
-  await expect(picker.locator("option")).toHaveCount(view.questions.length);
-  await expect(picker).toHaveValue(view.questions[0].id);
-  // The first trace starts within the first screen, before the other questions.
-  const firstStep = page.getByRole("list", { name: "Steps for this question" });
-  expect((await firstStep.boundingBox())!.y).toBeLessThan(page.viewportSize()!.height * 1.6);
-  // The view covers the whole data set: it states its scope and offers no filter that would not apply.
+  const b = board(page);
+  await expect(page.getByRole("heading", { level: 1, name: "An AI agent answers. Code checks its evidence." })).toBeVisible();
+  await expect(b.picker.locator("option")).toHaveCount(view.questions.length);
+  await expect(b.picker).toHaveValue(view.questions[0].id);
+  await expect(b.steps.locator("> li")).toHaveCount(view.questions[0].run.tool_calls);
+  // The view covers the whole data set: it offers no filter that would not apply.
   await expect(page.getByRole("combobox", { name: "Hotel" })).toHaveCount(0);
-  await expect(page.getByText("Scope: all 6 hotels, 12 weeks")).toBeVisible();
 
-  // The injected review: the agent reads it with a tool, and its answer cites it as a button that opens the review.
+  // The injected review: the agent reads it with a tool, and its answer cites it; the review opens from both.
   const injection = view.questions.find((q: { kind: string }) => q.kind === "injection");
-  await picker.selectOption(injection.id);
-  const steps = page.getByRole("list", { name: "Steps for this question" });
-  await expect(steps).toContainText("Read a review");
-  await expect(steps.locator(".check").filter({ hasText: "No personal data" })).toBeVisible();
-  if (injection.passed) await expect(steps).toContainText("Every eval check for this question passes");
-  const cite = steps.getByRole("button", { name: "Open review adv-01" }).first();
+  await b.picker.selectOption(injection.id);
+  await expect(b.steps).toContainText("Read a review");
+  await expect(b.verdict).toContainText("No personal data detected");
+  if (injection.passed) await expect(page.getByText("Every eval check for this question passes")).toBeVisible();
+  const cite = b.steps.getByRole("button", { name: "Open review adv-01" });
   await cite.click();
   await expect(page.getByRole("dialog")).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toBeHidden();
   await expect(cite).toBeFocused();
+  await b.mark("adv-01").click();
+  await expect(b.where).toContainText("adv-01 was returned by Read a review.");
+  await page.getByRole("button", { name: "Read the review" }).click();
+  await expect(page.getByRole("dialog")).toContainText("adv-01");
+  await page.keyboard.press("Escape");
 
-  // What a tool returned is a focusable region.
-  await steps.getByText("What the tool returned").first().click();
-  const result = steps.locator("pre.tool-result").first();
+  // What a tool received and returned is a focusable region.
+  await b.steps.getByText("get_review").first().click();
+  const result = b.steps.locator("pre.tool-result").first();
   await result.focus();
   await expect(result).toBeFocused();
   expect(await axe(page)).toEqual([]);
@@ -383,45 +428,237 @@ test("the ask view replays each question's tool calls, a checked answer and its 
   // An answer the grounding check refused shows its errors and that it went back to the agent.
   const corrected = view.questions.find((q: { run: { answer_corrections: number } }) => q.run.answer_corrections > 0);
   if (corrected) {
-    await picker.selectOption(corrected.id);
-    await expect(steps).toContainText("Answer refused by code");
-    await expect(steps).toContainText("Sent back to the agent with these errors");
+    await b.picker.selectOption(corrected.id);
+    await expect(b.steps).toContainText("First answer refused by code");
+    await expect(b.steps).toContainText("Sent back to the agent with these errors");
   }
 
   // Out-of-scope and personal-data questions are declined without reading any data.
   const privacy = view.questions.find((q: { kind: string }) => q.kind === "privacy");
-  await picker.selectOption(privacy.id);
-  await expect(steps).toContainText("Declined");
-  await expect(steps).not.toContainText("@");
+  await b.picker.selectOption(privacy.id);
+  await expect(b.sheet).toContainText("The agent declines");
+  await expect(b.steps).toContainText("No tool needed");
+  await expect(b.sheet).not.toContainText("@");
+  await expect(b.steps).not.toContainText("@");
   expect(errors).toEqual([]);
 });
 
-test("the welcome card opens the ask view and replays the first run step by step", async ({ page }) => {
+test("the first screen holds the question, the answer and the changes to try", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
   await open(page);
-  await page.getByRole("button", { name: "Watch the agent investigate" }).click();
-  await expect(page).toHaveURL(/#ask$/);
-  await expect(page.getByRole("tab", { name: "Ask" })).toBeFocused();
-  const steps = page.getByRole("list", { name: "Steps for this question" });
+  const b = board(page);
+  for (const part of [page.locator(".question"), b.sheet, b.verdict, b.presets]) await expect(part).toBeInViewport({ ratio: 1 });
+  await expect(b.threads.locator(".held")).toHaveCount(1);
+  // The first tool result, open on the row that holds the figure, is on the first screen too.
+  await expect(b.steps.locator("> li").first()).toBeInViewport({ ratio: 1 });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.reload();
+  await expect(page.locator(".question")).toBeInViewport({ ratio: 1 });
+  await expect(page.getByRole("button", { name: "Change a figure" })).toBeInViewport({ ratio: 1 });
+  await expect(b.verdict).toBeInViewport({ ratio: 1 });
+  expect(await page.evaluate(() => window.scrollY)).toBe(0);
+});
+
+for (const [width, height, most] of [
+  [1440, 900, 140],
+  [390, 844, 180],
+  [375, 667, 180],
+] as const) {
+  test(`every view starts within ${most}px of the top at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await open(page);
+    for (const id of ["ask", "pipeline", "evals", "overview", "themes", "alerts", "queue", "digest"]) {
+      await page.evaluate((h) => (window.location.hash = h), id);
+      await expect(page.getByRole("tab", { selected: true })).toHaveAttribute("id", `tab-${id}`);
+      expect((await page.getByRole("tabpanel").boundingBox())!.y, id).toBeLessThanOrEqual(most);
+    }
+  });
+}
+
+test("a figure and a quote lead to the place where the check found them", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await open(page, "#ask");
+  const b = board(page);
+  const lit = b.steps.locator("[data-cell].lit");
+  // At rest, one share is tied to one cell of one tool result.
+  await expect(b.mark("75%")).toHaveAttribute("aria-pressed", "true");
+  await expect(b.where).toHaveText("75 is found once in the tool results: Compare hotels, Corvane Berlin Mitte, negative %.");
+  await expect(lit).toHaveText("75");
+  // The thread ends at the start of that cell's row, not near it.
+  const ends = async () => {
+    const row = (await b.steps.locator("tr", { has: page.locator(".lit") }).boundingBox())!;
+    const end = (await b.threads.locator("circle").boundingBox())!;
+    return Math.hypot(end.x + end.width / 2 - row.x, end.y + end.height / 2 - (row.y + row.height / 2));
+  };
+  await expect.poll(ends).toBeLessThan(2);
+
+  // A figure found in several places says so: the check does not know which one the sentence means.
+  await b.mark(/^9$/).last().click();
+  await expect(b.where).toContainText(/^9 is found in \d places\. The check needs one: it does not know which one the sentence means\./);
+  expect(await b.threads.locator(".held").count()).toBeGreaterThan(1);
+
+  // A quote, from the keyboard, leads to the guest's words and to the whole review.
+  await b.mark("Pages took minutes to load").focus();
+  await page.keyboard.press("Enter");
+  await expect(b.where).toContainText("These words are in std-0302, word for word.");
+  await expect(b.steps.locator("q.lit")).toContainText("Pages took minutes to load");
+  await page.getByRole("button", { name: "Read the review" }).click();
+  await expect(page.getByRole("dialog")).toContainText("std-0302");
+});
+
+test("a tool result opens when it holds the chosen piece, and by hand", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await open(page, "#ask");
+  const b = board(page);
+  const slip = (name: string) => b.steps.getByRole("button", { name });
+  const states = async () => Promise.all(["Compare hotels", "Theme by week", "Find quotes"].map((n) => slip(n).getAttribute("aria-expanded")));
+  await expect(b.verdict).toContainText("The wording is not checked.");
+  expect(await states()).toEqual(["true", "false", "false"]);
+  // Closed, a result still says what it found.
+  await expect(b.steps.getByText("9 negative mentions in 12 weeks, most in week 10 (5)")).toBeVisible();
+  await expect(b.steps.getByRole("button", { name: "Open review std-0302" })).toBeHidden();
+  await slip("Theme by week").focus();
+  await page.keyboard.press("Enter");
+  expect(await states()).toEqual(["true", "true", "false"]);
+  // Closing the one that holds the figure leaves the thread on its title, not in the void.
+  await slip("Compare hotels").click();
+  await expect(b.threads.locator(".held")).toHaveCount(1);
+  const [end, title] = [(await b.threads.locator("circle").boundingBox())!, (await b.steps.locator("> li").first().boundingBox())!];
+  expect(end.y).toBeGreaterThan(title.y);
+  expect(end.y).toBeLessThan(title.y + title.height);
+  // Another pick starts afresh.
+  await b.mark("std-0302").click();
+  expect(await states()).toEqual(["false", "false", "true"]);
+  await expect(b.steps.getByRole("button", { name: "Open review std-0302" })).toBeVisible();
+});
+
+test("a falsified piece loses its thread, and only a refusal breaks it", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await open(page, "#ask");
+  const b = board(page);
+  await page.getByRole("button", { name: "Change a figure" }).click();
+  await expect(b.verdict).toContainText("Refused by code");
+  await expect(page.locator(".answer .mark.none")).toHaveText("95%");
+  await expect(b.where).toHaveText("95 is found in none of the 3 tool results, nor in the question.");
+  await expect(b.steps.locator(".lit")).toHaveCount(0);
+  await expect(b.threads.locator(".held")).toHaveCount(0);
+  await expect(b.threads.locator(".hang")).toHaveCount(1);
+  // The same button puts the figure back, and the thread with it.
+  await page.getByRole("button", { name: "Change a figure" }).click();
+  await expect(b.verdict).toContainText("Evidence accepted");
+  await expect(b.threads.locator(".held")).toHaveCount(1);
+  await expect(page.locator(".answer .mark.none")).toHaveCount(0);
+  // Another hotel's name breaks no thread: the figure still sits in the first hotel's row, and the screen says so.
+  await page.getByRole("button", { name: "Blame another hotel" }).click();
+  await expect(b.verdict).toContainText("Accepted, but wrong");
+  await expect(b.threads.locator(".held")).toHaveCount(1);
+  await expect(b.where).toContainText("Corvane Berlin Mitte");
+});
+
+test("on a phone the evidence opens under the paragraph it belongs to", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await open(page, "#ask");
+  const b = board(page);
+  const inline = page.locator(".inline-evidence");
+  await expect(inline).toContainText("75 is found once in the tool results");
+  await expect(inline.locator(".lit")).toHaveText(/negative %\s*75/);
+  await expect(b.threads).toBeHidden();
+  await b.mark("std-0339").click();
+  await expect(inline).toContainText("std-0339 was returned by Find quotes.");
+  await inline.getByRole("button", { name: "Read review std-0339" }).click();
+  await expect(page.getByRole("dialog")).toContainText("std-0339");
+  await page.keyboard.press("Escape");
+  // The change is brought into view, above the verdict that judges it.
+  await page.getByRole("button", { name: "Change a figure" }).click();
+  await expect(inline).toContainText("95 is found in none of the 3 tool results");
+  await expect(inline).toBeInViewport({ ratio: 1 });
+  const y = async (l: typeof inline) => (await l.boundingBox())!;
+  const [evidence, verdict] = [await y(inline), await y(b.verdict)];
+  expect(evidence.y + evidence.height).toBeLessThanOrEqual(verdict.y);
+});
+
+test("the recorded run replays step by step", async ({ page }) => {
+  await open(page);
+  const b = board(page);
+  // The steps are counted once they are there, not while the data still loads.
+  await expect(b.steps.locator("> li").first()).toBeVisible();
+  const calls = await b.steps.locator("> li").count();
+  await page.getByRole("button", { name: "Replay step by step" }).click();
   await expect(page.getByText(/^Step 1 of \d+$/)).toBeVisible();
-  await expect(steps.locator("> li")).toHaveCount(1);
+  await expect(b.steps.locator("> li")).toHaveCount(0);
+  await expect(b.sheet).toContainText("The answer appears here once code has checked its evidence.");
+  await expect(b.check).toBeHidden();
+  await expect(page.getByText(/^Step 2 of \d+$/)).toBeVisible();
+  await expect(b.steps.locator("> li")).toHaveCount(1);
   // The replay can be cut short, and then every step is on the page.
   await page.getByRole("button", { name: "Show every step" }).click();
-  await expect(steps).toContainText("Answer");
+  await expect(b.steps.locator("> li")).toHaveCount(calls);
+  await expect(b.sheet).toContainText("The agent answers");
   await expect(page.getByRole("button", { name: "Replay step by step" })).toBeFocused();
   // It also runs to the end on its own.
   await page.getByRole("button", { name: "Replay step by step" }).click();
-  await expect(steps.locator("> li")).toHaveCount(1);
+  await expect(b.steps.locator("> li")).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Replay step by step" })).toBeVisible({ timeout: 15_000 });
-  await expect(steps).toContainText("Every eval check for this question passes");
+  await expect(b.steps.locator("> li")).toHaveCount(calls);
+  await expect(b.verdict).toContainText("Evidence accepted");
+  await expect(page.getByText("Every eval check for this question passes")).toBeVisible();
+});
+
+for (const [width, height] of [
+  [1440, 900],
+  [390, 844],
+] as const) {
+  test(`a text the visitor writes is shown as the check reads it at ${width} px`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await open(page, "#ask");
+    const b = board(page);
+    const write = async (text: string) => {
+      await b.presets.getByRole("button", { name: "Write your own" }).click();
+      await page.getByRole("textbox", { name: "The answer" }).fill(text);
+      await page.getByRole("button", { name: "Show the evidence" }).click();
+    };
+    const where = width < 1100 ? page.locator(".inline-evidence") : b.where;
+
+    // -75 is another figure than the 75 of the hotel comparison: the screen names the one the check refuses.
+    await write("The change was -75%.");
+    await expect(b.verdict).toContainText("The figure -75 appears in no tool result");
+    await expect(page.locator(".answer .mark.none")).toHaveText("-75%");
+    await expect(where).toContainText("-75 is found in none of the 3 tool results");
+    if (width < 1100) await expect(where).toContainText("no -75");
+    await page.getByRole("button", { name: "Restore the answer" }).click();
+
+    // A quote over two lines is one piece, shown once.
+    await write("\u201cPages took\nminutes to load\u201d [std-0302].\nA second line.");
+    // The evidence holds; the question's own eval check still asks for the hotel and the weeks.
+    await expect(b.verdict).toContainText("Evidence passes, eval check fails");
+    await expect(page.locator(".answer .mark.quote")).toHaveCount(1);
+    await expect(page.locator(".answer > p")).toHaveText(["\u201cPages took minutes to load\u201d [std-0302].", "A second line."]);
+    await expect(where).toContainText("These words are in std-0302, word for word.");
+    if (width < 1100) await expect(where.locator("mark")).toHaveText("Pages took minutes to load");
+  });
+}
+
+test("the hint and the refused first answer stay true for every question", async ({ page }) => {
+  await open(page, "#ask");
+  const b = board(page);
+  // Praise for the staff in Seville: three quotes and no figure.
+  await b.picker.selectOption("q-staff-seville");
+  await expect(page.locator(".answer .mark.figure")).toHaveCount(0);
+  await expect(b.sheet).toContainText("Choose a quote to see its source");
+  // October revenue: the first answer was refused. What the card says of the agent stays true once the visitor changes the text.
+  await b.picker.selectOption("q-revenue");
+  await expect(b.steps).toContainText("code accepted its next answer");
+  await b.presets.getByRole("button", { name: "Change a figure" }).click();
+  await expect(b.verdict).toContainText("Refused by code");
+  await expect(b.steps).toContainText("code accepted its next answer");
+  await expect(b.steps).not.toContainText("the answer shown");
 });
 
 test("the visitor can falsify an accepted answer, and the real check judges it", async ({ page }) => {
   const errors = await open(page, "#ask");
-  const gate = page.getByRole("region", { name: "Try to fool the check" });
-  const verdict = gate.getByRole("status");
-  const answer = gate.getByRole("textbox", { name: "The answer" });
-  await expect(verdict).toContainText("Accepted");
-  const original = await answer.inputValue();
+  const b = board(page);
+  await expect(b.verdict).toContainText("Evidence accepted");
+  const original = await page.locator(".answer").innerText();
 
   for (const [button, reason] of [
     ["Change a figure", /The figure [\d.]+ appears in no tool result/],
@@ -429,179 +666,256 @@ test("the visitor can falsify an accepted answer, and the real check judges it",
     ["Invent a review", /Std-9999 is cited but no tool returned it/],
     ["Leak an e-mail address", /The answer contains personal data/],
   ] as const) {
-    await gate.getByRole("button", { name: button }).click();
-    await expect(verdict).toContainText("Refused by code");
-    await expect(verdict).toContainText(reason);
+    await b.presets.getByRole("button", { name: button }).click();
+    await expect(b.verdict).toContainText("Refused by code");
+    await expect(b.verdict).toContainText(reason);
+    await expect(b.sheet).toContainText("The agent's answer, with your change");
+    expect(await axe(page), button).toEqual([]);
   }
-  expect(await axe(page)).toEqual([]);
 
   // The honest limit: true evidence in a wrong sentence passes this check, and the question's eval catches it.
-  await gate.getByRole("button", { name: "Blame another hotel" }).click();
-  await expect(verdict).toContainText("Evidence passes, eval check fails");
-  await expect(verdict).toContainText("The question's eval check catches the change");
+  await b.presets.getByRole("button", { name: "Blame another hotel" }).click();
+  await expect(b.verdict).toContainText("Accepted, but wrong");
+  await expect(b.verdict).toContainText("the check does not judge the sentence around them");
+  await expect(b.verdict).toContainText("This question's own eval check catches the change");
+  expect(await axe(page), "Blame another hotel").toEqual([]);
 
-  // Free text is judged too, and the answer can be restored.
+  // Free text is judged too, its evidence is shown on demand, and the answer can be restored.
+  await b.presets.getByRole("button", { name: "Write your own" }).click();
+  const answer = page.getByRole("textbox", { name: "The answer" });
+  await expect(answer).toBeFocused();
+  expect(await axe(page), "Write your own").toEqual([]);
   await answer.fill("There were 4321 complaints.");
-  await expect(verdict).toContainText("The figure 4321 appears in no tool result");
-  await gate.getByRole("button", { name: "Restore the answer" }).click();
-  await expect(answer).toHaveValue(original);
-  await expect(verdict).toContainText("Accepted");
+  await expect(b.verdict).toContainText("The figure 4321 appears in no tool result");
+  await page.getByRole("button", { name: "Show the evidence" }).click();
+  await expect(page.locator(".answer .mark.none")).toHaveText("4321");
+  await page.getByRole("button", { name: "Restore the answer" }).click();
+  await expect(page.getByRole("heading", { name: "The agent answers" })).toBeFocused();
+  expect(await page.locator(".answer").innerText()).toBe(original);
+  await expect(b.verdict).toContainText("Evidence accepted");
   expect(errors).toEqual([]);
 });
 
 test("every recorded answer passes the check in the browser, and every refusal it offers is refused", async ({ page }) => {
   await open(page, "#ask");
-  const picker = page.getByLabel(/^Choose a question/);
-  const verdict = page.locator(".gate").getByRole("status");
-  for (let i = 0; i < (await picker.locator("option").count()); i++) {
-    await picker.selectOption({ index: i });
-    await expect(verdict).toContainText("Accepted");
-    for (const button of await page.locator(".gate .presets button:not(.reset)").all()) {
+  const b = board(page);
+  let pieces = 0;
+  const none = page.locator(".answer .mark.none");
+  await expect(b.picker).toBeVisible();
+  const questions = await b.picker.locator("option").count();
+  expect(questions).toBe(12);
+  for (let i = 0; i < questions; i++) {
+    await b.picker.selectOption({ index: i });
+    await expect(b.verdict).toContainText("Evidence accepted");
+    // What the screen marks agrees with the verdict: an accepted answer has no piece without a place.
+    await expect(none).toHaveCount(0);
+    pieces += await page.locator(".answer .mark").count();
+    for (const button of await b.presets.getByRole("button").all()) {
       const name = await button.textContent();
+      if (name === "Write your own") continue;
       await button.click();
-      await expect(verdict, `question ${i + 1}, ${name}`).toContainText(name === "Blame another hotel" ? /^(Accepted|Evidence passes, eval check fails)/ : "Refused by code");
+      await expect(b.verdict, `question ${i + 1}, ${name}`).toContainText(name === "Blame another hotel" ? /^(Accepted|Evidence)/ : "Refused by code");
+      if (name === "Blame another hotel" || name === "Leak an e-mail address") await expect(none, `question ${i + 1}, ${name}`).toHaveCount(0);
+      else await expect(none.first(), `question ${i + 1}, ${name}`).toBeVisible();
     }
   }
+  expect(pieces).toBeGreaterThan(100);
 });
 
 test("the browser's Back button returns to the previous view and closes an open review", async ({ page }) => {
   await open(page);
   const selected = page.getByRole("tab", { selected: true });
-  await page.getByRole("button", { name: "Watch the agent investigate" }).click();
-  await page.getByRole("button", { name: "Show every step" }).click();
-  await page.getByRole("button", { name: /^Open review/ }).first().click();
+  await page.getByRole("link", { name: "Hotel console", exact: true }).click();
+  await page.getByRole("tab", { name: "Themes" }).click();
+  await page.getByRole("button", { name: "Read the review" }).first().click();
   await expect(page.getByRole("dialog")).toBeVisible();
   await page.goBack();
   await expect(page.getByRole("dialog")).toBeHidden();
   await expect(selected).toHaveText("Overview");
   await page.goForward();
-  await expect(selected).toHaveText("Ask");
+  await expect(selected).toHaveText("Themes");
   // Views reached with the arrow keys are entries like the others.
   await selected.focus();
   await page.keyboard.press("ArrowRight");
   await page.keyboard.press("ArrowRight");
-  await expect(selected).toHaveText(/^Alerts/);
+  await expect(selected).toHaveText(/^Review queue/);
   await page.goBack();
-  await expect(selected).toHaveText("Themes");
+  await expect(selected).toHaveText(/^Alerts/);
+  // And back across the two areas, to the first screen.
+  for (const view of [/^Themes/, /^Overview/, /^Agent/]) {
+    await page.goBack();
+    await expect(selected).toHaveText(view);
+  }
 });
 
 test("Back closes an open review after the arrow keys returned to the first view", async ({ page }) => {
   await open(page, "#ask");
   const selected = page.getByRole("tab", { selected: true });
-  await page.getByRole("tab", { name: "Themes" }).click();
+  await page.getByRole("tab", { name: "Pipeline" }).click();
   await page.keyboard.press("ArrowLeft");
-  await expect(selected).toHaveText("Ask");
-  await page.getByRole("button", { name: /^Open review/ }).first().click();
+  await expect(selected).toHaveText("Agent");
+  await board(page).mark("std-0302").click();
+  await page.getByRole("button", { name: "Open review std-0302" }).click();
   await expect(page.getByRole("dialog")).toBeVisible();
   await page.goBack();
   await expect(page.getByRole("dialog")).toBeHidden();
-  await expect(selected).toHaveText("Themes");
+  await expect(selected).toHaveText("Pipeline");
 });
 
 test("after Back, the arrow keys start from the view shown", async ({ page }) => {
   await open(page, "#ask");
   const selected = page.getByRole("tab", { selected: true });
-  await page.getByRole("tab", { name: "Themes" }).click();
+  await page.getByRole("tab", { name: "Evals" }).click();
   await page.goBack();
-  await expect(selected).toHaveText("Ask");
+  await expect(selected).toHaveText("Agent");
   await expect(selected).toBeFocused();
-  await page.keyboard.press("ArrowLeft");
+  await page.keyboard.press("ArrowRight");
   await expect(selected).toHaveText("Pipeline");
 });
 
 test("a link to a view changed by hand in the address bar opens it", async ({ page }) => {
   await open(page, "#ask");
-  await page.evaluate(() => {
-    window.location.hash = "evals";
-  });
-  await expect(page.getByRole("tab", { selected: true })).toHaveText("Evals");
+  for (const [hash, label] of [
+    ["evals", "Evals"],
+    ["themes", "Themes"],
+  ] as const) {
+    await page.evaluate((h) => (window.location.hash = h), hash);
+    await expect(page.getByRole("tab", { selected: true })).toHaveText(label);
+  }
 });
 
 test("the link to every alert lands on the top of that view, with the focus on its tab", async ({ page }) => {
-  await open(page);
+  await open(page, "#overview");
   await page.getByRole("button", { name: /^See all \d+ alerts/ }).click();
   await expect(page.getByRole("tab", { name: /^Alerts/ })).toBeFocused();
   await expect(page.locator(".panel h2").first()).toBeInViewport();
 });
 
-test("the ask view keeps the chosen question while another view is open", async ({ page }) => {
+for (const [hash, unit, part] of [
+  ["alerts", "alerts", 8],
+  ["queue", "reviews", 12],
+] as const) {
+  test(`the ${hash} view stays short on a phone, says how many are left and opens them`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await open(page, `#${hash}`);
+    const total = Number(await page.getByRole("tab", { selected: true }).locator(".count").textContent());
+    const items = page.locator(".panel [data-item]");
+    expect(total).toBeGreaterThan(part);
+    await expect(items).toHaveCount(part);
+    await expect(page.locator(".parts")).toContainText(`${part} of ${total} ${unit} shown`);
+    expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThan(3000);
+    // The focus moves to the first of the new ones.
+    await page.locator(".parts").getByRole("button").click();
+    await expect(items).toHaveCount(Math.min(total, part * 2));
+    await expect(items.nth(part)).toBeFocused();
+    while (await page.locator(".parts").getByRole("button").count()) await page.locator(".parts").getByRole("button").click();
+    await expect(items).toHaveCount(total);
+    await expect(page.locator(".parts button")).toHaveCount(0);
+    expect(await overflow(page)).toBeLessThanOrEqual(0);
+  });
+}
+
+test("the agent view keeps the chosen question while another view is open", async ({ page }) => {
   await open(page, "#ask");
-  const picker = page.getByLabel(/^Choose a question/);
+  const { picker } = board(page);
   await picker.selectOption({ index: 5 });
   const chosen = await picker.inputValue();
   await page.getByRole("tab", { name: "Pipeline" }).click();
-  await page.getByRole("tab", { name: "Ask" }).click();
+  await page.getByRole("tab", { name: "Agent" }).click();
   await expect(picker).toHaveValue(chosen);
 });
 
-test("the replay stops following once the visitor scrolls, then points to the check", async ({ page }) => {
+test("the replay stops following once the visitor scrolls", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 664 });
   await open(page);
-  await page.getByRole("button", { name: "Watch the agent investigate" }).click();
+  await page.getByRole("button", { name: "Replay step by step" }).click();
   await expect(page.getByText(/^Step 3 of \d+$/)).toBeVisible();
   await page.mouse.move(200, 300);
   await page.mouse.wheel(0, -5000);
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
   await expect(page.getByRole("button", { name: "Replay step by step" })).toBeVisible({ timeout: 15_000 });
   expect(await page.evaluate(() => window.scrollY)).toBe(0);
-  await page.getByRole("button", { name: "Now try to fool this check" }).click();
-  const title = page.getByRole("heading", { name: "Try to fool the check" });
-  await expect(title).toBeFocused();
-  await expect(title).toBeInViewport();
+  // The verdict and the changes to try are on the screen the visitor stayed on.
+  await expect(page.getByRole("heading", { name: "Try to fool the check" })).toBeInViewport();
 });
 
-test("on a phone the verdict sits between the buttons and the text", async ({ page }) => {
+test("on a phone the verdict and the changes to try stay in sight while the answer is read", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 664 });
   await open(page, "#ask");
-  const y = async (selector: string) => (await page.locator(selector).boundingBox())!.y;
+  const b = board(page);
+  const y = async (l: typeof b.sheet) => (await l.boundingBox())!.y;
   await page.getByRole("button", { name: "Embellish a quote" }).click();
-  expect(await y(".gate .presets")).toBeLessThan(await y(".gate .verdict"));
-  expect(await y(".gate .verdict")).toBeLessThan(await y(".gate textarea"));
+  await expect(b.verdict).toContainText("Refused by code");
+  await expect(b.verdict).toBeInViewport({ ratio: 1 });
+  await expect(page.locator(".answer .mark.none")).toBeInViewport({ ratio: 1 });
+  expect(await y(b.sheet)).toBeLessThan(await y(b.verdict));
+  expect(await y(b.verdict)).toBeLessThan(await y(b.presets));
+  // A focused piece is never left under that panel.
+  const pieces = page.locator(".answer .mark");
+  await pieces.first().focus();
+  for (let i = 1; i < (await pieces.count()); i++) {
+    await page.keyboard.press("Tab");
+    if (await page.locator(".inline-evidence :focus").count()) await page.keyboard.press("Tab");
+    await expect(pieces.nth(i)).toBeFocused();
+    const piece = (await pieces.nth(i).boundingBox())!;
+    expect(piece.y + piece.height, `piece ${i}`).toBeLessThanOrEqual((await y(b.verdict)) + 1);
+  }
 });
 
 test("a long unbroken quote does not widen the page on a phone", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 800 });
   await open(page, "#ask");
-  const gate = page.getByRole("region", { name: "Try to fool the check" });
-  await gate.getByRole("textbox", { name: "The answer" }).fill(`"${"a".repeat(1100)}"`);
-  await expect(gate.getByRole("status")).toContainText("Refused by code");
-  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+  const b = board(page);
+  await page.getByRole("button", { name: "Write your own" }).click();
+  await page.getByRole("textbox", { name: "The answer" }).fill(`"${"a".repeat(1100)}"`);
+  await expect(b.verdict).toContainText("Refused by code");
+  expect(await overflow(page)).toBeLessThanOrEqual(0);
+  await page.getByRole("button", { name: "Show the evidence" }).click();
+  await expect(page.locator(".answer .mark.none")).toBeVisible();
+  expect(await overflow(page)).toBeLessThanOrEqual(0);
 });
 
 test("a check missed by the original answer is not credited to the visitor's change", async ({ page }) => {
   await open(page, "#ask");
   const view = await (await page.request.get("data/agent.json")).json();
   const missed = view.questions.find((q: { passed: boolean }) => !q.passed);
-  await page.getByLabel(/^Choose a question/).selectOption(missed.id);
-  const gate = page.getByRole("region", { name: "Try to fool the check" });
-  await expect(gate.getByRole("status")).toContainText("already fails on the original answer");
-  const answer = gate.getByRole("textbox", { name: "The answer" });
+  const b = board(page);
+  await b.picker.selectOption(missed.id);
+  await expect(b.verdict).toContainText("already fails on the original answer");
+  await page.getByRole("button", { name: "Write your own" }).click();
+  const answer = page.getByRole("textbox", { name: "The answer" });
   await answer.fill(`${await answer.inputValue()}!`);
-  await expect(gate.getByRole("status")).toContainText("sees nothing new");
-  await expect(gate.getByRole("status")).not.toContainText("catches the change");
+  await expect(b.verdict).toContainText("sees nothing new");
+  await expect(b.verdict).not.toContainText("catches the change");
 });
 
 test("a view of the whole data set shows its whole period, whatever the filters were", async ({ page }) => {
-  await open(page);
+  await open(page, "#overview");
   const period = page.locator(".intro .subtitle");
   const whole = await period.textContent();
   await page.getByRole("combobox", { name: "Period" }).selectOption({ label: "Last 4 weeks" });
   await expect(period).not.toHaveText(whole!);
-  await page.getByRole("tab", { name: "Ask" }).click();
+  await page.getByRole("tab", { name: "Weekly digest" }).click();
   await expect(period).toHaveText(whole!);
+  await expect(page.getByRole("combobox", { name: "Hotel" })).toHaveCount(0);
+  // The pipeline counts every review as well, whatever the console was filtered on.
+  await page.getByRole("link", { name: "Back to demo" }).click();
+  await page.getByRole("tab", { name: "Pipeline" }).click();
+  const received = (await (await page.request.get("data/insights.json")).json()).reviews.length;
+  await expect(page.locator(".stage").first()).toContainText(String(received));
 });
 
-test("steps and answer sit side by side on a wide screen, one above the other on a phone", async ({ page }) => {
+test("answer and tool results sit side by side on a wide screen, one above the other on a phone", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await open(page, "#ask");
-  const first = page.locator(".ask-trace > li").first();
-  const answer = page.locator(".ask-trace > .ask-answer");
-  const box = async (l: typeof first) => (await l.boundingBox())!;
-  expect((await box(answer)).x).toBeGreaterThan((await box(first)).x + (await box(first)).width);
-  // Both boxes slide in for a moment: measured once they have settled.
-  await expect.poll(async () => Math.abs((await box(answer)).y - (await box(first)).y)).toBeLessThan(4);
+  const b = board(page);
+  const slip = b.steps.locator("> li").first();
+  const box = async (l: typeof slip) => (await l.boundingBox())!;
+  // The slips slide in for a moment: measured once they have settled.
+  await expect.poll(async () => (await box(slip)).x - ((await box(b.sheet)).x + (await box(b.sheet)).width)).toBeGreaterThan(40);
+  await expect(b.presets).toBeInViewport({ ratio: 1 });
   await page.setViewportSize({ width: 375, height: 900 });
-  expect((await box(answer)).y).toBeGreaterThan((await box(first)).y + (await box(first)).height);
+  expect((await box(slip)).y).toBeGreaterThan((await box(b.sheet)).y + (await box(b.sheet)).height);
 });
 
 test("a theme shows each quote once and opens the rest on demand", async ({ page }) => {
@@ -614,12 +928,17 @@ test("a theme shows each quote once and opens the rest on demand", async ({ page
   expect(new Set(all).size).toBe(all.length);
 });
 
-test("with reduced motion the welcome card opens the full run at once", async ({ page }) => {
+test("with reduced motion nothing moves on the board, and a replay scrolls at once", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.setViewportSize({ width: 1440, height: 900 });
   await open(page);
-  await page.getByRole("button", { name: "Watch the agent investigate" }).click();
-  await expect(page.getByRole("button", { name: "Replay step by step" })).toBeVisible();
-  await expect(page.getByRole("list", { name: "Steps for this question" })).toContainText("Answer");
+  const b = board(page);
+  await expect(b.threads.locator(".held path")).toHaveCount(1);
+  const names = () => page.evaluate(() => [...document.querySelectorAll(".slip, .threads g, .threads path")].map((el) => getComputedStyle(el).animationName));
+  expect(new Set(await names())).toEqual(new Set(["none"]));
+  await page.getByRole("button", { name: "Change a figure" }).click();
+  await expect(b.threads.locator(".hang")).toHaveCount(1);
+  expect(new Set(await names())).toEqual(new Set(["none"]));
   // A replay asked for by hand still runs, but each step appears without a smooth scroll.
   await page.setViewportSize({ width: 375, height: 550 });
   await page.evaluate(() => {
@@ -637,24 +956,27 @@ test("with reduced motion the welcome card opens the full run at once", async ({
   expect(new Set(behaviours)).toEqual(new Set(["instant"]));
 });
 
-test("every button of the welcome card moves the focus to the view it opens", async ({ page }) => {
-  for (const [button, tab] of [
-    ["Trace one review", "Pipeline"],
+test("every link under the demonstration moves the focus to the view it opens", async ({ page }) => {
+  for (const [link, tab] of [
+    ["Follow one review", "Pipeline"],
     ["See how it is measured", "Evals"],
+    ["Open the hotel console", "Overview"],
   ] as const) {
-    await open(page, "#overview");
-    await page.getByRole("button", { name: button }).click();
+    await open(page, "#ask");
+    await page.getByRole("navigation", { name: "Keep exploring" }).getByRole("link", { name: link }).click();
     await expect(page.getByRole("tab", { name: tab })).toBeFocused();
     await expect(page.getByRole("tab", { name: tab })).toHaveAttribute("aria-selected", "true");
+    expect(await page.evaluate(() => window.scrollY)).toBe(0);
+    await page.goto("about:blank");
   }
 });
 
-test("the ask view says when its data fails to load and recovers", async ({ page }) => {
+test("the agent view says when its data fails to load and recovers", async ({ page }) => {
   let fail = true;
   await page.route("**/data/agent.json", (route) => (fail ? route.fulfill({ status: 503, body: "" }) : route.continue()));
   await page.goto("./#ask");
   await expect(page.getByRole("alert")).toContainText("agent's runs could not be loaded (HTTP 503)");
   fail = false;
   await page.getByRole("button", { name: "Try again" }).click();
-  await expect(page.getByRole("heading", { name: "Ask the reviews" })).toBeVisible();
+  await expect(board(page).verdict).toContainText("Evidence accepted");
 });

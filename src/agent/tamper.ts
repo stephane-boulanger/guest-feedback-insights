@@ -1,4 +1,4 @@
-// Ready-made falsifications of an accepted answer, for the Ask view's "try to fool the check". This file only edits the
+// Ready-made falsifications of an accepted answer, for the Agent view's "try to fool the check". This file only edits the
 // text: the verdict always comes from checkGrounding and the question's eval check, run on whatever text is shown.
 
 import { checkGrounding, type Evidence } from "./ground.ts";
