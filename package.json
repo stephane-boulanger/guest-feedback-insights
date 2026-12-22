@@ -1,6 +1,6 @@
 {
   "name": "guest-feedback-insights",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "private": true,
   "description": "Multilingual hotel guest-review insights: PII masking, structured LLM classification, evals and guardrails.",
   "license": "MIT",
