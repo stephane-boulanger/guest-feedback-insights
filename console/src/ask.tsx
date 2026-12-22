@@ -125,9 +125,8 @@ function AskView({ v, data, question, onQuestion, onOpen }: AskProps & { v: Agen
             for word in a guest&apos;s text, and in the first review cited after it before the next quote or blank line, when
             there is one; no personal data that the masking rules detect; no word from a short list, such as
             &ldquo;mostly&rdquo;, that stands for a count without giving it; at least one figure, quote or cited review,
-            unless the agent declines the question; and, once the answer writes the number of urgent reviews in digits just
-            before the word (&ldquo;11 urgent reviews&rdquo;) and names some, every one of them, when a tool returned the full
-            list. These are evidence checks, not proof that each sentence is right: on a new question, a person still has to
+            unless the agent declines the question; and, when a tool returned every urgent review and the answer gives
+            their number in a form such as &ldquo;11 urgent reviews&rdquo; and names some, all of them. These are evidence checks, not proof that each sentence is right: on a new question, a person still has to
             read the answer.
           </p>
         </details>

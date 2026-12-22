@@ -100,8 +100,9 @@ function readQuotes(text: string): { passages: Passage[]; stray: number } {
 
 /** What follows a quoted passage up to the next quote or blank line: where its citation sits. */
 const AFTER_QUOTE = /^[\s\S]*?(?=["“„«‘]|\n\s*\n|$)/;
-/** What stands between a count and the word "urgent", in the four languages: no comma, no other number. */
-const BEFORE_URGENT = /^[^.,;:!?()\n\d]{0,30}?(?:urgen|dringend)/iu;
+/** What follows a count of urgent reviews: "11 urgent reviews", "11 high-urgency reviews", "11 avis urgents",
+ * "11 dringende Bewertungen", "11 reseñas urgentes". Nothing else stands between the number and the word. */
+const COUNTS_URGENT = /^\s+(?:urgent|high[- ]urgency|dringende|(?:avis|commentaires?|reseñas?|opiniones|comentarios?)\s+urgent)/iu;
 /** Tool-result fields that hold a guest's own words. */
 const GUEST_TEXT_KEYS = new Set(["quote", "guest_text"]);
 
@@ -198,7 +199,7 @@ export function checkGrounding(answer: string, evidence: Evidence, weeks = 12, h
   // Review ids and the markers of a numbered list ("1. ", "2) ") are not figures.
   const withoutIds = answer.replace(REVIEW_ID, " ").replace(/^(\s*)\d{1,2}[.)](?=\s)/gm, "$1");
   const figures: number[] = [];
-  /** The figures written just before the word "urgent": "11 urgent reviews", "5 of them are high urgency". */
+  /** The figures written as a count of urgent reviews. */
   const urgentCounts = new Set<number>();
   const unfound = new Set<number>();
   for (const { value: f, index, length } of signedFigures(withoutIds)) {
@@ -207,7 +208,7 @@ export function checkGrounding(answer: string, evidence: Evidence, weeks = 12, h
     const named = WEEK_SINGULAR.test(before) || WEEK_LIST.test(before) || (f === weeks && WEEK_AFTER.test(withoutIds.slice(index + length)));
     const isWeek = Number.isInteger(f) && f >= 1 && f <= weeks && named;
     if (!isWeek && !evidence.figures.has(f)) unfound.add(f);
-    if (!isWeek && BEFORE_URGENT.test(withoutIds.slice(index + length))) urgentCounts.add(f);
+    if (!isWeek && COUNTS_URGENT.test(withoutIds.slice(index + length))) urgentCounts.add(f);
   }
   for (const f of unfound) errors.push(`the figure ${f} appears in no tool result: copy figures, do not compute them`);
 
