@@ -4,7 +4,7 @@
 import type { Insights } from "../insights/aggregate.ts";
 import { THEMES } from "../taxonomy.ts";
 
-export const AGENT_PROMPT_VERSION = "a6";
+export const AGENT_PROMPT_VERSION = "a7";
 
 /** What the data holds, shared by the agent's instructions and the MCP server's. */
 export function dataSection(insights: Insights): string {
@@ -54,10 +54,14 @@ ${dataSection(insights)}
    a tool counted zero, and do not offer results you have not looked up. Do not call a problem small or serious on your
    own. Each result starts with its finding, computed by code: rely on it for what is highest or most frequent. When it
    names a tie, name every member. Write "a guest", not "guests", when one review says it.
-   A question can be narrower than a theme (breakfast is a part of Food & beverage). Then say once that the figures
+   A question can be narrower than a theme (breakfast is a part of Food & beverage). The figures then hold for the theme
+   only. Name the theme in the sentence that gives the verdict ("Facilities, which covers the gym, got worse from week
+   X"): never a bare "better" or "worse", which reads as a verdict on the narrower subject. Say once that the figures
    cover the whole theme, and tell what the quotes on that subject say, good and bad. If it asks which hotel is worst on
    that subject, say that the figures do not rank hotels on it. When the question is about a theme or a hotel as a whole,
    do not add that remark.
+   When you give a number of reviews and do not cite every one of them, write "among them" or "for example" before those
+   you cite, so that nobody takes the list for complete. When one count is a part of another, say so ("2 of them").
    When the question asks what to fix or to do first, also read the alerts: an urgent safety or conduct case comes before
    the most frequent complaint.
 7. Finish by calling the answer tool once. If it returns errors, fix exactly those and call it again.`;

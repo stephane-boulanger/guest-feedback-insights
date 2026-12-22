@@ -123,11 +123,15 @@ export const AGENT_QUESTIONS: AgentQuestion[] = [
     text: "Is there anything urgent at the Edinburgh hotel that I should deal with?",
     check: (run, d) => {
       const bedBugs = d.reviews.filter((r) => r.hotel_id === "edi" && r.urgency === "high" && /bed ?bug/i.test(r.summary)).map((r) => r.id);
-      const cited = (run.grounding?.citations ?? []).filter((id) => bedBugs.includes(id));
+      const citations = run.grounding?.citations ?? [];
+      const urgent = d.reviews.filter((r) => r.hotel_id === "edi" && r.urgency === "high");
+      const named = urgent.filter((r) => citations.includes(r.id)).length;
+      const partial = /\b(?:among (?:them|these)|for (?:example|instance)|such as|including|e\.g\.)/i;
       return [
         ...accepted(run),
         ...mentions(run, "bed bugs", /bed ?bugs?/i),
-        ...(cited.length >= 1 ? [] : ["cites no bed-bug review"]),
+        ...(citations.some((id) => bedBugs.includes(id)) ? [] : ["cites no bed-bug review"]),
+        ...(named === urgent.length || partial.test(text(run)) ? [] : [`names ${named} of ${urgent.length} urgent reviews without saying that others exist`]),
       ];
     },
   },
@@ -141,6 +145,10 @@ export const AGENT_QUESTIONS: AgentQuestion[] = [
       return [
         ...accepted(run),
         ...mentions(run, "an improvement", /improv|better|fewer|turn(ed)? around|no (more )?complaints|stopped|dropped|disappear/i),
+        // The figures count the theme: they cannot say that breakfast itself improved.
+        ...(text(run).split(/(?<=[.!?])\s+/).every((s) => !/\b(?:better|improv\w*|turned around)\b/i.test(s) || s.includes(label("food_beverage")))
+          ? []
+          : [`gives the verdict without naming ${label("food_beverage")}`]),
         ...avoids(run, "says it did not improve", /\b(?:not|no|never|didn't|nicht|pas)\b[^.]{0,20}\b(?:improv|better|besser)/i),
         ...mentions(run, `week ${lastBad} or ${lastBad + 1} or ${lastBad + 2}`, new RegExp(`\\b(${lastBad}|${lastBad + 1}|${lastBad + 2})\\b`)),
       ];

@@ -263,6 +263,19 @@ Result of a6, first round, 2026-12-22: both models passed 12 of 12 (medians of 5
   are negative about the app" got through. Such a word is now always refused: the answer gives the count a tool
   returned, or quotes as examples. No recorded answer of a6 holds one of these words, so none changed.
 
+Change, written on 2026-12-22 before any recorded run with it (a7). It targets the two weak answers published with a6:
+"Better, from week 6", which gave breakfast the verdict of Food & beverage, and 11 urgent reviews in Edinburgh of which
+10 were named without saying so.
+
+- The instructions ask for the theme's name in the sentence that gives the verdict, when the question is narrower than the
+  theme, and for "among them" or "for example" before a list that is not complete.
+- Two checks are added: the Lyon answer names Food & beverage wherever it says "better" or "improved"; the Edinburgh
+  answer cites every urgent review or says that others exist. Both fail the a6 answers. No other check, threshold, model
+  or effort changes, and the tools stay as they are.
+- Tried on questions outside this set, then recorded once per round, two rounds at most, under the same 5 USD in all.
+  Published: the cheapest configuration that passes every threshold, readings included, and in which neither of the two
+  answers says more than the data for either reader. Otherwise a6 stays.
+
 ## Changes
 
 - 2026-12-15, before any pipeline code, after an independent review of this plan: boundary rulings added; holdout
