@@ -293,6 +293,16 @@ reviews wait for a person and are not counted" can still be read as 11 and 2 mor
 "from week 9 to week 11", gives the Wi-Fi the weeks of Wi-Fi & tech: the only complaint of week 11 is about the door app.
 Every threshold is met, but what this change was for is not done, so this run is not published and a6 stays.
 
+Change, written before any recorded run with it (a8). The project's owner extended the work by one round, the last one.
+
+- `list_alerts` returns the two parts of its total: the urgent reviews counted in the figures, and those waiting for a
+  person. The instructions ask for both parts.
+- The theme is named also in the sentence that gives the weeks, and a total or a share says which weeks it covers.
+- An answer that declines a question offers nothing more.
+- Tried on questions outside this set, then recorded once per model, all twelve questions. Published: the cheapest
+  configuration that passes every threshold, and in which neither reader finds a false, unproven or misleading sentence in
+  the first answer, Lyon or Edinburgh. Otherwise a6 stays.
+
 ## Changes
 
 - 2026-12-15, before any pipeline code, after an independent review of this plan: boundary rulings added; holdout

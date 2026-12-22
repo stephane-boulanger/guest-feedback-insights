@@ -67,9 +67,9 @@ export function describeFinding(tool: string, result: unknown): string | null {
       return `Rated ${r.rating}, ${r.status}${r.queue_reasons.length > 0 ? `: ${r.queue_reasons.join(", ").toLowerCase()}` : ""}`;
     }
     case "list_alerts": {
-      const r = result as { total: number; total_waiting_for_a_person: number };
+      const r = result as { total: number; total_counted: number; total_waiting_for_a_person: number };
       const waiting = r.total_waiting_for_a_person;
-      return `${count(r.total, "high-urgency review")} in all${waiting === 0 ? ", none waiting for a person" : `, and this total includes the ${waiting} waiting for a person`}`;
+      return `${count(r.total, "high-urgency review")}${waiting === 0 ? ", none waiting for a person" : `: ${r.total_counted} counted in the figures and ${waiting} waiting for a person`}`;
     }
     case "review_queue": {
       const r = result as { total: number; high_urgency: number; by_reason: { reason: string; reviews: number }[] };

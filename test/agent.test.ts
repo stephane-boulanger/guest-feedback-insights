@@ -82,7 +82,7 @@ describe("agent tools", () => {
     const q = runTool(more, "review_queue", { hotel: "all" }) as { items: { review_id: string }[] };
     expect(q).toMatchObject({ total: 2, high_urgency: 1 });
     expect(q.items.map((i) => i.review_id)).toEqual(["adv-01", "adv-02"]);
-    expect(runTool(more, "list_alerts", { hotel: "all", from_week: 1, to_week: 12 })).toMatchObject({ total: 1, total_waiting_for_a_person: 1 });
+    expect(runTool(more, "list_alerts", { hotel: "all", from_week: 1, to_week: 12 })).toMatchObject({ total: 1, total_counted: 0, total_waiting_for_a_person: 1 });
   });
 
   it("publishes strict schemas: every field required, no other allowed", () => {
