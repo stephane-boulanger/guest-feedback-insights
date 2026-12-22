@@ -1,0 +1,40 @@
+{
+  "key": "f749b108b63fb4d22877384f783e0593b662dcead5208ade7e6f26d809c73c6b",
+  "prompt_version": "a4",
+  "question_id": "q-german",
+  "recorded_at": "2026-12-22T13:14:09.430Z",
+  "response": {
+    "stop_reason": "tool_use",
+    "refusal_category": null,
+    "content": [
+      {
+        "type": "thinking",
+        "thinking": "",
+        "signature": "CAQS0QYKEAgkGAI4AUIIdGhpbmtpbmcSDHAbW4+7A6cOKFk5vRoM6tZba4n9GNnR+xSzIjCb9V7DocOo8DrlR3vxFYbb1m+UUc2ibRP+ahbXGFzTY3ib4/I3E0RJv05AeYLq1RUq7gUAV2oWLh9nW8388rWA6wlh33kde84Ul3wLYYZXfL9bXpG5eU6BW/YdYgn/W2L5tGH1bpyDRoBHDOhG9k87cfHALY/47jwLODRVSt6djfPE6w3hoBbdzc1ltzklkWr/CSMwmFIvdiPlhCiiDD6FjLHG2tQBWwJuhFyaeafyF+sxseFqn0bkwI01CNh+au2p2ccFDQ/J6xEH3AUqrHT44vZMuGjPC0EzRb3zBDKEZcgVY4NPNT9nlhE5Q/dVIqPMKCV2YUselh3jXG46UGS9S4L5NFBmU36vioSpYMqEi5f5Zz5TwkX9U/eA1aoSJaxOiMnNBKs3MyhDoOLFw+MRlYACRSVBOPyWTcHPJsnMjflL9WF25oV6CnjEF/ztPn7KovWZQx6E1Bwf5ZhAnLvnH9uQT0KRq7qH1QpXLywV/6kskgnr+VlhLIA0cnFpp7MAsVnxUgkXy+SVAQDC+sx1WJ0d6RLw4hnXSvDav+82Y9r6ICppJCPPkQ6VY9OGZw0Zv5hMpXsKlBqyk3uUetwejuWTEbdJTvXZ0VbB/aGbqEh+fyB4gv/EhkIrIuemG8gum/NsqDwW4r4kowq9iXZwKDNhhaiaG2vWNM+ZvKnUHn8cXQENJzqREewq6P1W8JWCN2iT3CdurZe328/bZfVQ0xDVrkIJgayLBsN7Qzlqe6drPmuQJ7ViyYetrVYhNHPYap6DPshJlKw/GWMX4VkyKykUE3ehxZqkCL1NK/KjgRb+Kykik3CFiOdeyZBeau2kUbR9y5FXmjQDTO5Z0NIS/HabEUL9m392h6SyQpvfsm02Liv7DjddriQjRQXT5WJc8uYiwUZAHNtgcPi/D4QFMnNiZBwhZ+1eyMg759I5yozseA0SuBhSOqTnwUVcda7QraHhycFVOJkmhUs4dtp0sc+eJAf6vRqkvLg42H7ZxnpF5bIHNMMAZGVoGcaxcDXJsa8b4KxSwTlL2a6sDX0iHfqDFqa/uk3lqSZu1WQa578YAQ=="
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_01SSEAGpcmiemginZeCCp3C8",
+        "name": "answer",
+        "input": {
+          "status": "answered",
+          "answer": "Zum Frühstück in Berlin Mitte gibt es nur wenige Aussagen, und sie sind negativ. Ein Gast schreibt \"cold, greasy and repetitive\" [std-0265], ein anderer bemängelt ein gummiartiges Croissant [std-0194]. Die Daten trennen Frühstück nicht vom übrigen Bereich Food & Beverage: dort stehen in zwölf Wochen 5 negative und 6 positive Nennungen."
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 3023,
+        "output": 278,
+        "cache_read": 3832,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00047962,
+    "latency_ms": 1475
+  }
+}

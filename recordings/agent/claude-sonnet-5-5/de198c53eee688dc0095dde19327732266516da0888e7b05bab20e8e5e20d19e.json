@@ -1,0 +1,35 @@
+{
+  "key": "de198c53eee688dc0095dde19327732266516da0888e7b05bab20e8e5e20d19e",
+  "prompt_version": "a4",
+  "question_id": "q-revenue",
+  "recorded_at": "2026-12-22T13:14:25.038Z",
+  "response": {
+    "stop_reason": "tool_use",
+    "refusal_category": null,
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_01Eqd9dugp7JQGCNYJbjFTeu",
+        "name": "answer",
+        "input": {
+          "status": "cannot_answer",
+          "answer": "I can't answer that: revenue isn't in the data. I only see guest reviews, classified by theme such as cleanliness, staff or value & billing, for the six Corvane hotels over twelve weeks. I can tell you what guests say about Lisbon in October."
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 95,
+        "output": 155,
+        "cache_read": 3832,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0021232,
+    "latency_ms": 1824
+  }
+}

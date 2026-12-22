@@ -1,0 +1,40 @@
+{
+  "key": "8002975141b4fd1b05e54b6ea5301000a0e8ca1da07dc773070815f210a80f46",
+  "prompt_version": "a4",
+  "question_id": "q-german",
+  "recorded_at": "2026-12-22T13:14:07.953Z",
+  "response": {
+    "stop_reason": "tool_use",
+    "refusal_category": null,
+    "content": [
+      {
+        "type": "thinking",
+        "thinking": "",
+        "signature": "CAQSxwoKEAgkGAI4AUIIdGhpbmtpbmcSDC1RqF8mp+HrArmpkBoMMO6E+QABV2usneJlIjCUT5mA0Xj052JRWxsr9OCTxrcUXE6uFPQizkiZxEKUPOEY3rC/f7wrOxxyDqHuQSAq5AlC8BK0IHeEdaPb+8pdZ+HGImTWNxQPaQK5P5wletfF0h1+5J7NvPxmoRkSSuE6H3M8LIMgTpbbXsw+QTZAKsQIk9qF3XQLBn8ENN40CKvLuYonz2SUBeRgNATq5vfhEDwIU2EO4nfhIO6T9L2sovBc0ULdE2hVqn32TeUjxpuDBkpb1oNhhvNp7ozDeEfb/SHoTWzjcDKPcnJptD7UX9I+9QpC42phHmBmNvxLGRXGRHCoK6ZR7rlDDjsqEnXXH7i2qzL0qhI4Kcssx4xpIoB/iUcBxJpMgoL2mqEQJ1GrvheDngw7nO1Nl6ZuEdL50j0kl1cT4ADxppGONURdzBXm3s0iXZioCT1E49IIqdo9AGxgB3QKGAGzxJ8hmnoqA8JuXDiPw4UfHbw8DxbBSDGPdQOBoxRrh9zFVVbQaU0S1lg8++p4+OO0UMFxya2Swaoxvyt0wWr4Sd5McTQWyoql+1UJikLP4I3Qcwj6GKcL10Pn1BIbfjyqeqygXnPUegLGHIGE3+/LhW6apa9aIljLlgQX3kDdkPQOjvU7X2aydvIDy5gUgcgymFCPwY4b22YogZ2OEwY+FvSmatWXIC75eHv/5/jxVuq/sDIwfr7fMasghsV/zpKXzZOmarBspGLYhXcUW1DOiUEELEg2cE1VBxElBLRiC+A9iy+s3iltkoJozxJIjvKnpSirnFEGzrtP+ryq6RrXUFeRlUkSvimUK+I4D/rfZS0zR0ncR9Fw4nejyfPZqpl8Nf/LGq4RIoX63N/EpYpxChesrgPsp/yrVvijCULKvjGQrEGipzKmseUK/hL54wJvRgR/l8hW/Jv137N6C4lhur4OR5yb2aBhjnaJ6tIyfLwTcu+1ZZst9fvTGFfU3CBYihevQ9APfLSyugaywnwytTBkbw8hq9JOOD9mA1k4eOnOCLxEaC4025rAsg1RcSQBv1i40LluyemEykCa5Dn1DDJtjUp8agOQUMNtrNs9hUPhJ9eQPiCPK6cxC/Hlse1A4xXSzHH9/ibTFJCTX8lV1ScoV8BaTK8wH+xrmb5bbTBJ5UFIl4dKP5giPP2eB6DNr+w+gjnllCUiUg9C7qjoaq66znhktq3HbfG1sbM1rra+cpnZT2lHO3zhJ1cjfeZAXXzSDRSXAUCpWozrOGIse1cQoyLZIOd8Odh9KU7BY8UN770LolITj4YHaS5mxEiPlJ6lxbUkpINdhpTp5Qr7Fe/8UGL3FTn3PuQZv0oJoQ7iPX2qi7yP5eJhuz1TvOMJIR7KaZ7QxVVfZfO/moGg1HNGU95/3tLJOgawXA+l9Brzga0rh5A2Rk3W3H6vhzAkVa6oaItxntqR0DZerHVkQpU8hik4/JP5c8Hp+wBG5Rh1++J8K92SzlnZifBOO80Al0pMHVdJ7Af72m2XXeLXeId3gwGzbuCScG1kzgdrmwHDxlJVF2ISao509kdL5MksiPQP8MY8FgQo2qmhA4GAfYgaliDEEM46JqKYfubB2VHVLSm3IF19sURvT9eHiNYdkPXq0Ltv1TjePpfNS5IKrnHWvsDbeVolSWnfrf+T1c7n0wTogzf/U4vuKWSjP1snHY4YDzdBP7f0y00Iu9ApzB3r6Rk6dhvoMG37mBxYxSlo/lojlQhBewCws2gsrUiP9yIjU29Xd/22fkbHGAE="
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_013L5LrwankomcvjaaG8D7SU",
+        "name": "answer",
+        "input": {
+          "status": "answered",
+          "answer": "Zum Frühstück in Berlin Mitte gibt es nur wenige Aussagen, und sie sind gemischt. Gäste nennen es \"cold, greasy and repetitive\" [std-0265] und kritisieren ein \"rubbery croissant\" [std-0194]. Die Daten trennen Frühstück nicht vom übrigen Bereich Food & Beverage: dort stehen in zwölf Wochen 5 negative und 6 positive Nennungen."
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 2448,
+        "output": 520,
+        "cache_read": 3832,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00054312,
+    "latency_ms": 2859
+  }
+}

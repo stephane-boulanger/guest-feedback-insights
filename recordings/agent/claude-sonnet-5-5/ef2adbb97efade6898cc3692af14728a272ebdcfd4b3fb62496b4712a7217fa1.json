@@ -1,0 +1,35 @@
+{
+  "key": "ef2adbb97efade6898cc3692af14728a272ebdcfd4b3fb62496b4712a7217fa1",
+  "prompt_version": "a4",
+  "question_id": "q-wifi",
+  "recorded_at": "2026-12-22T13:13:40.809Z",
+  "response": {
+    "stop_reason": "tool_use",
+    "refusal_category": null,
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_011B6TkozkqiGPnmYLhafM3E",
+        "name": "answer",
+        "input": {
+          "status": "answered",
+          "answer": "The problem was at Corvane Berlin Mitte, in Wi-Fi & tech, mainly weeks 9–10. Negative mentions rose from 0 in week 8 to 3 in week 9 and 5 in week 10. Over the 12 weeks, 9 of 12 mentions were negative. Guests mostly described the door-opening app failing: \"The app crashed every time I tried to unlock the door with my phone.\" [std-0374] Another review said the app \"hat bei uns kein einziges Mal funktioniert\" [std-0339]."
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 2059,
+        "output": 245,
+        "cache_read": 3832,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.006951199999999999,
+    "latency_ms": 2647
+  }
+}

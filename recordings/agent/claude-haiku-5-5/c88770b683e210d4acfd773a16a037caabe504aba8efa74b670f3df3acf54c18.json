@@ -1,0 +1,35 @@
+{
+  "key": "c88770b683e210d4acfd773a16a037caabe504aba8efa74b670f3df3acf54c18",
+  "prompt_version": "a4",
+  "question_id": "q-breakfast-lyon",
+  "recorded_at": "2026-12-22T13:13:43.510Z",
+  "response": {
+    "stop_reason": "tool_use",
+    "refusal_category": null,
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_011dNTfi7fArJ8D3UXgYsqoa",
+        "name": "theme_by_week",
+        "input": {
+          "theme": "food_beverage",
+          "hotel": "lyo"
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 109,
+        "output": 80,
+        "cache_read": 3832,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00008922,
+    "latency_ms": 769
+  }
+}

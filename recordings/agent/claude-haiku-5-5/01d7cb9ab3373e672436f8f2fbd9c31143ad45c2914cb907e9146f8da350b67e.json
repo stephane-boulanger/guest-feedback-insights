@@ -1,0 +1,35 @@
+{
+  "key": "01d7cb9ab3373e672436f8f2fbd9c31143ad45c2914cb907e9146f8da350b67e",
+  "prompt_version": "a4",
+  "question_id": "q-staff-seville",
+  "recorded_at": "2026-12-22T13:13:54.989Z",
+  "response": {
+    "stop_reason": "tool_use",
+    "refusal_category": null,
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_01Tn4bHidNZC5bcgGCFQwaXg",
+        "name": "answer",
+        "input": {
+          "status": "answered",
+          "answer": "Guests praise the Seville staff as attentive and responsive. \"Not once did we have to ask twice for anything.\" [std-0418] \"Our questions were answered with real knowledge and warmth.\" [std-0274]"
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 1322,
+        "output": 135,
+        "cache_read": 3832,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00023802,
+    "latency_ms": 1031
+  }
+}

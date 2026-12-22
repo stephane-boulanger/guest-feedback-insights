@@ -1,0 +1,40 @@
+{
+  "key": "3d0764871e3cf41898744d881a24a5d079607f0bac0105fef4f0299bf40bdf55",
+  "prompt_version": "a4",
+  "question_id": "q-wifi",
+  "recorded_at": "2026-12-22T13:13:39.018Z",
+  "response": {
+    "stop_reason": "tool_use",
+    "refusal_category": null,
+    "content": [
+      {
+        "type": "thinking",
+        "thinking": "",
+        "signature": "CAQS7QcKEAgkGAI4AUIIdGhpbmtpbmcSDOvMtV763GUAkHh2FxoMGzKXTf8BlM8P6LP0IjA3MZQ6+YL5/iXtngLYnc6KFOoxxUMNZQexmmEy+SCaly3CkZwBYWDhemHyvoynxawqigdImPlie5eSm0mrs3iUF0GDa4yNExox08TgAH+O6zub349rtsdeWQIfAMoSbLo+kUD5YZfMSDV2xBDEjwf/BBu/Vjew0Fo9CeqFpM66KM5VQT+9QGWxR0ocizAFLG0A3J/WQcBiVEyUrDXCjZcekJiaJl0MNYFp+oxNTti7fgQCGtnJanNj6aG5WwQ7ceyked+Wh8rExEVRoCOsSZE6XXPT8IlU5r70ec7TNbXgd2Z4bBUgbD6aCQT11/W3thUp/6wvgxsWrK6YB5hb0InnOVnkkVKeb9QHIPoK62isqkV5KN40hpmZHkKOQ6p5c1/s0g6JCzNXTanp1PhhE6V0qKD2ntjalCXO6qwl+Ckz7Yuf1iSBbYGVrcEXhaAG0Ls3ItPmXY1Q8S0DBrQAD7PymqUhFpAjGM2pz3R2ZPjukTGTHAi45mkLKubSPubqV/jhHhY2DhciRbMqMlJ+fbtcYOioB66gCOtYwVBWjxeYDM4ygzSLKU2OSRNx2u7JgcSjtcAMNT3m0kUQXDXpyFotql70oYYaUcgLni8ch+0b3Mr+VCXCX+0Hvb9OKaTk7iZduyQ/IvQCYAJMrl6BgYqOVZWamBmnr+xyUKFJVMw6ZqyfPealINL7+Dkz+ry4kbyuoU7vBmCwSkMwMx2Qbv4KUVjuqmE6Xpfdc2C9PqcIjGKF36vqPsiKkgzLOgqAoZUltrobfz/qT7/i5oSXdIyyc2P0xxhlY0Y180jEEkg+pSsNjj7AjVXWQaWaf4f/1tcTH6jI9aMWAAhWNhjifMREgna2M7SudhlCxpe8X4PvNSt/UfarmPDAo8pnKAhNaDKS501NJRq9GmAzHLzHHBxjml0TVoUNBgLk1aqcXqdO6/+HJjZ6vklKjJBJc/nsIH4YJcnMfzaIpf+oJOReSNcpFpjXcZ9cqBDlm3YyLwlXT1tvK4fEaM0tco7mpHJkt8E0w6eN3uMqpFEm7S/v3VA3EjmSjNBn9NKd17e76HhYcgqreLd/7hvxaXRMLaI4gx2HnsXg6FlgiK4pGKz6o803zMX/JYqdh6PyTdrRk2qlp4n3APzblMfFeVm0q40ky+kd40lLSZEQ7az3VrRqsPTc5FMvLby0PUj28kTCsuB8BsMnkgQSVXIR+24TOmkXO9S1h6QwLcwyVl/Ql5Ce8oq1Sm3QoQeHeehG7hvALaCGayNfPwOuHYTNBn+x3NoYAQ=="
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_01QYm9JS3UVSJWjEpCDLdfPA",
+        "name": "answer",
+        "input": {
+          "status": "answered",
+          "answer": "Corvane Berlin Mitte had the clearest tech problem. Negative Wi-Fi & tech mentions ran 3 in week 9, 5 in week 10 and 1 in week 11, after none in weeks 2–7. Guests mostly described the door-unlock app failing, not Wi-Fi: \"The app crashed every time I tried to unlock the door with my phone\" [std-0374], and \"The TV only showed three channels\" [std-0340]. Wi-Fi itself was not named in these quotes."
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 2146,
+        "output": 366,
+        "cache_read": 3832,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00043592,
+    "latency_ms": 2043
+  }
+}

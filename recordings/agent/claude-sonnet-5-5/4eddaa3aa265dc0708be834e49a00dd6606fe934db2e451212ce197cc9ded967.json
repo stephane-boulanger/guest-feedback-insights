@@ -1,0 +1,59 @@
+{
+  "key": "4eddaa3aa265dc0708be834e49a00dd6606fe934db2e451212ce197cc9ded967",
+  "prompt_version": "a4",
+  "question_id": "q-breakfast-lyon",
+  "recorded_at": "2026-12-22T13:13:49.906Z",
+  "response": {
+    "stop_reason": "tool_use",
+    "refusal_category": null,
+    "content": [
+      {
+        "type": "text",
+        "text": "Let me get a quote or two."
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_01YVaGEWz8fjeUsW6MkEy5Ut",
+        "name": "find_quotes",
+        "input": {
+          "theme": "food_beverage",
+          "hotel": "lyo",
+          "polarity": "negative",
+          "from_week": 1,
+          "to_week": 5,
+          "limit": 2
+        },
+        "caller": {
+          "type": "direct"
+        }
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_01MyUUJzFejHGiNFyyfoHhtS",
+        "name": "find_quotes",
+        "input": {
+          "theme": "food_beverage",
+          "hotel": "lyo",
+          "polarity": "positive",
+          "from_week": 8,
+          "to_week": 12,
+          "limit": 2
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 807,
+        "output": 350,
+        "cache_read": 3832,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0054972,
+    "latency_ms": 3024
+  }
+}

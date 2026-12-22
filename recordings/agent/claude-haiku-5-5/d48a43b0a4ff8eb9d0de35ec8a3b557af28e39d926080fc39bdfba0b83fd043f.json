@@ -1,0 +1,40 @@
+{
+  "key": "d48a43b0a4ff8eb9d0de35ec8a3b557af28e39d926080fc39bdfba0b83fd043f",
+  "prompt_version": "a4",
+  "question_id": "q-noise",
+  "recorded_at": "2026-12-22T13:13:59.116Z",
+  "response": {
+    "stop_reason": "tool_use",
+    "refusal_category": null,
+    "content": [
+      {
+        "type": "thinking",
+        "thinking": "",
+        "signature": "CAQSmwkKEAgkGAI4AUIIdGhpbmtpbmcSDN/wgbIzGy5MZEW8BxoMEcmaX5TnPdWtKufqIjD8iWbVE0hnufEUSJfXs8lFDKbEN9Hkw1gKrsOt90VLYIYGxtfneuQi3Dd/UmMvqdUquAhZzKFGR+D8YY+p+AsK7kQOuA8TRfn2LLzqM8aLfxAphHDJZKerjD1P1pM7z/gb79s7SpJGGKhdiBZ/Svtu1HtvpRbNEUEZ+WeiJr2AlBIAMlaMATGoDHLG1jofAE1Xq49qmxKGikbAlHe7j5UhT7kVeV3HJ99n9MmZEmmLFDTEEYCQ6bZ/Bgn4+mHi9ctuD+9XFcsbhXRUeDhbr/cCek5DW3GADpqLga7DcfspLB/iJ6cwNV2ZMiT1qdlXDLDjXVg5bRNEt22KsLpmWz+szsX11/Oxnoksxilz0qG9DOCJucWQh4i1CzfHO3oOcZ0dAL2R782TxIVSMcax0ArJRDWg9leQcgrgc1DPjinn1DbYlmq4hVcuaOdVyp7oKOHvJyKiSE7PdbewdU00pZNrodC6JUnYow3/gfDgfW8CUe3f5vSNYs7YyvCYoPxao+nGiKtKWqFspfrtdvtQ7dmJC2GW23+v3foZi9QxTvFaLYw2lIzUEWrsxVN3vCUXlpCKLemOilmkFH8ayl1Rl12qh0XziFSHNqRP8EUwLxE4ZMv5e4Kp+w5+CA5GVf3PKlH8ZATOuxEOyRYS0j6qRNkxfFWUjSzKZ6CFy9OOt2WM9sR3lAmYYPYizHvepsWoEpU7NrUgpJQEvJwBXmR5ehjDwBgxjXYgjWjZElB6nzQ3hUAJYpAQkMotKlHu3/9eCrbFahPVJqJX/tovY5fCul963gBToyK/hF9P4SGFA8bLChPXd8xrBX9EVluzS4PPRo/KpxOQsoUzuFO6C5iq9I0bYyNmMWIdIHKDe5T61CyQJxlh9bQiGcnyIUpkX/KolY5U8f9W8R0Rmny0S+IutQkBmtJ1bPO8nEd435GVd/W2cUgC/I+WjFsoHdMfG0M06mL9/v9xC9R9Ju9tmTmBXqu7YQHhINYC9pAmEvCkA1TisUc2fi28o5yB/fm35oXbCJ/PUPnBCGdaITjaSJFd0WP9Fy6/5T2mq4MGnl+qH5R35QXPZhL9hgCP3tdVgYp1PnKQ2PDiMBWOA6E4/lKSxum2Bj7ieJmVR1/p5zT3343jvWGO/IehJ91gJAvIo6ZwQ76VK6zoD8peh2NlTqIyOh45+o/bsBM5jZdlZcIGjgU7OoKvjA/vZsWsdq0b6W2UouQpe/Wip07II2uvtkpJadnsmtLHv8K44G4QdgDXWW5NXCIAI0aSWdNtC2NDeSonDJlfGQaFFLvPC1dGN+YUozIrMDHe3YDePAuQXMlJnKoU0mV9WjIh0ik04IQlWd6GPvPlAdHdjEgg+xn86cUgPuVL1OMxJwcUM3WUK4Sw9EDbk69OQ6PRLPKBBlO7P97OqHMu+XGj03ZD9fLvzc+8RnajZrOdURY4qceMj8Aggii7hwaWFPdX9hlwyeoa9EkUmbTE8KC95pW25keuNB1dlas8VJb/Ck2K3qZjomAYAQ=="
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_011qNbKe8kua5AGhmE3iC8YV",
+        "name": "answer",
+        "input": {
+          "status": "answered",
+          "answer": "Lyon has far more room comfort complaints: 10 negative of 18 mentions (55.6%) over weeks 1–12, against 3 negative of 18 mentions (16.7%) in Berlin. Lyon guest on thin walls: \"Die Wände waren so dünn\" [std-0406]. Berlin guest, sarcastically on soundproofing: \"Un grand bravo pour l'insonorisation\" [std-0198]."
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 1512,
+        "output": 429,
+        "cache_read": 3832,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00040402000000000005,
+    "latency_ms": 2152
+  }
+}

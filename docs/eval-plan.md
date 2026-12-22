@@ -197,6 +197,13 @@ counts are small. a3 had asked for one or the other. The wording was tried on ni
 - a4 is the last wording: each configuration is recorded once. If one passes every threshold, the cheapest that does is
   published, with every sentence found wrong by reading named in design.md. If none does, a2 stays.
 
+Result of a4, 2026-12-22: Claude Haiku 5.5 passed 11 of 12 and Claude Sonnet 5.5 12 of 12, both over every threshold
+(medians of 56 words and 6 figures for Haiku, 47 and 5 for Sonnet). Reading Haiku's twelve answers found two false
+sentences that no check tests. It says that guests "mostly described the door-unlock app failing, not Wi-Fi": five of
+the nine complaints are about the connection. It says that the breakfast comments in Berlin "are negative": two are
+positive. The cause is the same in both: asked for short answers, the agent also asks for fewer quotes (three of nine
+for the Wi-Fi question, eight with a2), the latest first, and generalises from them.
+
 ## Changes
 
 - 2026-12-15, before any pipeline code, after an independent review of this plan: boundary rulings added; holdout

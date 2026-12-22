@@ -1,0 +1,47 @@
+{
+  "key": "46f45c0500d0e2cb4c2e2d980c089480b6e903c14d6a5c070112ea68282f67cf",
+  "prompt_version": "a4",
+  "question_id": "q-edinburgh",
+  "recorded_at": "2026-12-22T13:13:40.148Z",
+  "response": {
+    "stop_reason": "tool_use",
+    "refusal_category": null,
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_019JytocqJd4SbJvUi6Z24wH",
+        "name": "list_alerts",
+        "input": {
+          "hotel": "edi",
+          "from_week": 1,
+          "to_week": 12
+        },
+        "caller": {
+          "type": "direct"
+        }
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_015J8YCH98sYnWvDw1tAKMea",
+        "name": "review_queue",
+        "input": {
+          "hotel": "edi"
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 102,
+        "output": 146,
+        "cache_read": 3832,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00012152000000000002,
+    "latency_ms": 1119
+  }
+}

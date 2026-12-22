@@ -1,0 +1,35 @@
+{
+  "key": "3bb9d51ced0d24f7c111f122dd23bea2071e93929b4afcc48ee445e5b9859fff",
+  "prompt_version": "a4",
+  "question_id": "q-breakfast-lyon",
+  "recorded_at": "2026-12-22T13:13:52.792Z",
+  "response": {
+    "stop_reason": "tool_use",
+    "refusal_category": null,
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_01JAzG7HjN5qVvt2sX1dYKBX",
+        "name": "answer",
+        "input": {
+          "status": "answered",
+          "answer": "Food & beverage at Lyon Presqu'île got better, from week 6. Negative mentions were 3 in each of weeks 3, 4 and 5, then 0 in weeks 6 to 11, with 1 in week 12 (3 positive). Earlier complaints were about the bar and room service, e.g. [std-0154]. Later praise: \"le café vraiment très bon\" [std-0405]. The data doesn't separate breakfast from other food and drink."
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 1857,
+        "output": 218,
+        "cache_read": 3832,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0062772,
+    "latency_ms": 2884
+  }
+}
