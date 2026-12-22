@@ -221,7 +221,7 @@ change or on any text the visitor writes ([`console/src/board.tsx`](../console/s
 and its thread hangs loose. One change, naming another hotel, passes the evidence check on purpose: the figures are still
 found, in the results of the hotel first named, which shows what that check does not prove.
 
-![The Agent view: the Wi-Fi question, an answer whose evidence code has accepted, and threads from its 75% to the two places that hold it: the hotel comparison and the total of the weeks](media/ask.png)
+![The Agent view: the Wi-Fi question, an answer whose evidence code has accepted, and a thread from its first quote to the guest's words in the third tool result](media/ask.png)
 
 ### Use it from Claude
 

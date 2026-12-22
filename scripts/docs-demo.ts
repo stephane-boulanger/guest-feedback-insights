@@ -49,8 +49,8 @@ async function record(colorScheme: "light" | "dark") {
   await page.getByRole("button", { name: "Replay step by step" }).waitFor();
   await page.waitForTimeout(700);
   await shoot(2.5);
-  // One quote, back to the guest's words; then one changed figure, and its thread breaks.
-  await page.locator(".answer .mark.quote").first().click();
+  // The answer opens on a quote, tied to the guest's words. Then one count, and one changed figure: its thread breaks.
+  await page.locator(".answer .mark.figure", { hasText: /^5$/ }).first().click();
   await page.mouse.move(0, 0);
   await page.waitForTimeout(700);
   await shoot(2.5);

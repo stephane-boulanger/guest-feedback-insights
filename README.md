@@ -16,7 +16,7 @@ reviews are invented.
 <a href="https://stephane-boulanger.github.io/guest-feedback-insights/">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/media/demo-dark.gif">
-    <img src="docs/media/demo-light.gif" alt="The agent investigates a Wi-Fi problem: it compares hotels, finds the weeks, reads the quotes and answers. Threads tie a figure, then a quote, to the tool results that hold it. A figure is then changed: its thread breaks, and the evidence check refuses the answer" width="100%">
+    <img src="docs/media/demo-light.gif" alt="The agent investigates a Wi-Fi problem: it compares hotels, finds the weeks, reads the quotes and answers. Threads tie a quote, then a figure, to the tool results that hold it. A figure is then changed: its thread breaks, and the evidence check refuses the answer" width="100%">
   </picture>
 </a>
 
