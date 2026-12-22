@@ -105,7 +105,7 @@ function AskView({ v, data, autoPlay, onAutoPlayed, onOpen }: AskProps & { v: Ag
           <summary>What exactly the code checks</summary>
           <p className="meta">
             Every cited review was returned by a tool; every figure appears in a tool result or the question
-            (week numbers only when named as such); every quoted passage is found word for word in a guest&apos;s text, and
+            (week numbers only when named as such); every passage of words in double or curly quotes is found word for word in a guest&apos;s text, and
             in the first review cited after it when there is one; no personal data that the masking rules detect. These are
             evidence checks, not proof that each sentence is right.
           </p>

@@ -1,7 +1,7 @@
 // "Try to fool the check": the visitor falsifies an accepted answer, and the code that accepted it judges the new text.
 // Nothing is scripted: the verdicts come from the agent's own evidence check and the question's own eval check.
 
-import { useDeferredValue, useId, useMemo, useState } from "react";
+import { useCallback, useDeferredValue, useId, useMemo, useState } from "react";
 import { checkGrounding, collectEvidence, MAX_ANSWER_CHARS } from "../../src/agent/ground.ts";
 import { AGENT_QUESTIONS } from "../../src/agent/questions.ts";
 import type { AgentView } from "../../src/agent/report.ts";
@@ -26,11 +26,17 @@ export function Gate({ q, data }: { q: Question; data: Insights }) {
   const presets = useMemo(() => tampers(original, evidence, data.hotels.map((h) => h.name), weeks), [original, evidence, data, weeks]);
   const [text, setText] = useState(original);
   const judged = useDeferredValue(text);
-  const { evidenceCheck, evalFailures } = useMemo(() => {
-    const grounding = checkGrounding(judged, evidence, weeks);
-    const run = { ...q.run, answer: { ...q.run.answer!, answer: judged }, grounding };
-    return { evidenceCheck: grounding, evalFailures: AGENT_QUESTIONS.find((x) => x.id === q.id)?.check(run, data) ?? null };
-  }, [judged, evidence, weeks, q, data]);
+  const judge = useCallback(
+    (answer: string) => {
+      const grounding = checkGrounding(answer, evidence, weeks);
+      const run = { ...q.run, answer: { ...q.run.answer!, answer }, grounding };
+      return { grounding, failures: AGENT_QUESTIONS.find((x) => x.id === q.id)?.check(run, data) ?? [] };
+    },
+    [evidence, weeks, q, data],
+  );
+  const already = useMemo(() => judge(original).failures, [judge, original]);
+  const { grounding: evidenceCheck, failures } = useMemo(() => judge(judged), [judge, judged]);
+  const caught = failures.filter((f) => !already.includes(f));
   const used = presets.find((p) => p.text === judged);
 
   return (
@@ -69,12 +75,10 @@ export function Gate({ q, data }: { q: Question; data: Insights }) {
                 </Check>
               ))
             )}
-            {evidenceCheck.ok && evalFailures !== null && judged !== original && (
-              <Check state={evalFailures.length > 0 ? "warn" : "info"}>
-                {evalFailures.length > 0
-                  ? `The question's eval check catches it: ${evalFailures.join("; ")}`
-                  : "The question's eval check does not object either: it tests selected facts, not every sentence"}
-              </Check>
+            {evidenceCheck.ok && caught.length > 0 && <Check state="warn">The question&apos;s eval check catches the change: {caught.join("; ")}</Check>}
+            {evidenceCheck.ok && already.length > 0 && <Check state="warn">The question&apos;s eval check already fails on the original answer: {already.join("; ")}</Check>}
+            {evidenceCheck.ok && judged !== original && caught.length === 0 && (
+              <Check state="info">The question&apos;s eval check sees nothing new: it tests selected facts, not every sentence</Check>
             )}
           </ul>
           {used?.id === "hotel" && evidenceCheck.ok && (

@@ -2,7 +2,7 @@ import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { checkGrounding, collectEvidence, describeFigures } from "../src/agent/ground.ts";
+import { checkGrounding, collectEvidence, describeFigures, quotedPassages } from "../src/agent/ground.ts";
 import {
   AgentRecordingClient,
   AgentReplayClient,
@@ -266,5 +266,26 @@ describe("agent loop", () => {
     const r = runTool(toolContext(data), "get_review", { review_id: "adv-01" }) as { guest_text: string; status: string };
     expect(r.status).toBe("waiting for a person");
     expect(r.guest_text).toBe(data.reviews[3]!.text);
+  });
+});
+
+describe("the reader of quoted passages", () => {
+  const contents = (text: string) => quotedPassages(text).map((p) => p.content);
+
+  it("reads double and curly single quotes, keeps apostrophes, skips numbers and blank lines", () => {
+    expect(contents('"one" “two” „drei“ « quatre » ‘it’s five’')).toEqual(["one", "two", "drei", "quatre", "it’s five"]);
+    expect(contents('"75%"')).toEqual([]);
+    expect(contents('"first\n\nsecond"')).toEqual([]);
+    expect(contents('"over\na line"')).toEqual(["over\na line"]);
+    expect(contents("it's a straight 'quote'")).toEqual([]);
+    expect(contents('"never closed')).toEqual([]);
+  });
+
+  it("stays fast on an unclosed quote full of spaces, which a visitor can paste in the Ask view", () => {
+    const text = `"${" ".repeat(300)}${"a".repeat(600)}${" ".repeat(499)}`;
+    const start = performance.now();
+    checkGrounding(text, collectEvidence([], []));
+    // Milliseconds in practice; the pattern this replaced took seconds.
+    expect(performance.now() - start).toBeLessThan(500);
   });
 });

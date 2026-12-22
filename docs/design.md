@@ -74,7 +74,7 @@ errors: on the recorded run, 524 reviews took 527 requests.
 The prompt is cached, the output is constrained by a schema, effort is `low`. The console and the e-mail are built by
 replaying the recordings; `npm run classify` writes every result, queued and skipped ones included, to SQLite. A budget reserves the worst-case cost before each call, so a run stops before it can cross its cap.
 
-### One call per review; an agent only for questions
+### One call per review and at most one retry; an agent only for questions
 
 Classifying a review is a bounded task with a known output: one request, a schema, a check in code, one retry when the
 output is invalid, and that already meets every written threshold. An agent loop would add cost, latency and variance, and give an injected review tools to
@@ -143,9 +143,10 @@ gives its answer through an `answer` tool. Before the answer is accepted, code c
 - every review id it writes was returned by a tool in this run, whatever its case or emphasis;
 - every figure, read with its sign, appears in a tool result or in the question, read the same way, except week
   numbers named as such ("week 9", "weeks 9 and 10"); the agent copies figures, it does not compute them;
-- every passage in double quotes (" ", “ ”, „ “, « ») or curly single quotes (‘ ’) is found word for word in a guest's
-  own text that a tool returned, and, when a review is cited after it before the next quote or blank line, in the
-  first one cited (the first id of a group such as `[std-0406, std-0198]`);
+- every passage in double quotes (" ", “ ”, „ “, « ») or curly single quotes (‘ ’) that holds at least one letter is
+  found word for word in a guest's own text that a tool returned, and, when a review is cited after it before the next
+  quote or blank line, in the first one cited (the first id of a group such as `[std-0406, std-0198]`); a number alone
+  in quotes is checked as a figure only;
 - no personal data that the masking rules detect appears.
 
 These are deterministic evidence checks, not claim verification: a figure can come from a tool and still sit in the

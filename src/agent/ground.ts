@@ -26,13 +26,52 @@ const WEEK_LIST = /\b(?:weeks|wochen|semaines|semanas)\s+(?:\d{1,2}\s*(?:,|&|and
 const WEEK_AFTER = /^\s*(?:weeks?|wochen?|semaines?|semanas?)\b/i;
 /** ISO dates in tool results: their day, month and year may be written out ("23 November 2026"). */
 const ISO_DATE = /\b(\d{4})-(\d{2})-(\d{2})\b/g;
+const OPENING = /["“„«]/g;
+const ANY_DOUBLE = /["“”„«»]/g;
+const LETTER = /\p{L}/u;
+const LETTER_NEXT = /^\p{L}/u;
+const BLANK_LINE = /\n\s*\n/;
+
+interface Passage {
+  index: number;
+  length: number;
+  content: string;
+}
+
 /**
- * A quoted passage, in double quotes (" ", “ ”, „ “, « ») or curly single quotes (‘ ’, an apostrophe inside a word does
- * not close them); it may run over a line break, not a blank line. Straight single quotes are not read: they are
- * apostrophes too often.
+ * The quoted passages of a text: in double quotes (" ", “ ”, „ “, « ») or curly single quotes (‘ ’, an apostrophe inside
+ * a word does not close them), with at least one letter; one may run over a line break, not a blank line. Straight
+ * single quotes are not read: they are apostrophes too often. Each opening mark is followed to the next mark only, so the
+ * time grows with the length of the text: a single pattern for all this took seconds on an unclosed quote.
  */
-const QUOTED = /["“„«]\s*((?:(?!\n\s*\n)[^"“”„«»])*?\p{L}(?:(?!\n\s*\n)[^"“”„«»])*?)\s*["”“»]/gu;
-const QUOTED_SINGLE = /‘\s*((?:(?!\n\s*\n)(?:[^‘’]|’(?=\p{L})))*?\p{L}(?:(?!\n\s*\n)(?:[^‘’]|’(?=\p{L})))*?)\s*’(?!\p{L})/gu;
+export function quotedPassages(text: string): Passage[] {
+  const found: Passage[] = [];
+  const keep = (open: number, close: number) => {
+    const content = text.slice(open + 1, close).trim();
+    if (!LETTER.test(content) || BLANK_LINE.test(content)) return false;
+    found.push({ index: open, length: close - open + 1, content });
+    return true;
+  };
+  const nextMatch = (pattern: RegExp, from: number) => {
+    pattern.lastIndex = from;
+    return pattern.exec(text)?.index ?? -1;
+  };
+  for (let open = nextMatch(OPENING, 0); open >= 0; ) {
+    const close = nextMatch(ANY_DOUBLE, open + 1);
+    if (close < 0) break;
+    // A mark that only opens („ or «) does not close; the search then resumes from the next opening mark.
+    const kept = !"„«".includes(text[close]!) && keep(open, close);
+    open = nextMatch(OPENING, kept ? close + 1 : open + 1);
+  }
+  for (let open = text.indexOf("‘"); open >= 0; ) {
+    let close = open + 1;
+    while (close < text.length && text[close] !== "‘" && !(text[close] === "’" && !LETTER_NEXT.test(text.slice(close + 1, close + 3)))) close++;
+    const kept = text[close] === "’" && keep(open, close);
+    open = text.indexOf("‘", kept ? close + 1 : open + 1);
+  }
+  return found.sort((x, y) => x.index - y.index);
+}
+
 /** What follows a quoted passage up to the next quote or blank line: where its citation sits. */
 const AFTER_QUOTE = /^[\s\S]*?(?=["“„«‘]|\n\s*\n|$)/;
 /** Tool-result fields that hold a guest's own words. */
@@ -131,12 +170,11 @@ export function checkGrounding(answer: string, evidence: Evidence, weeks = 12): 
   // A quoted passage must be a guest's words, found word for word; when a review is cited after it before the next
   // quote or blank line, whatever stands between them (a dash, a comment, "[sic]", a line break), in the first one cited.
   const quotes: string[] = [];
-  const passages = [...answer.matchAll(QUOTED), ...answer.matchAll(QUOTED_SINGLE)].sort((a, b) => a.index - b.index);
-  for (const m of passages) {
-    const q = norm(m[1]!);
+  for (const m of quotedPassages(answer)) {
+    const q = norm(m.content);
     quotes.push(q);
     const bare = q.replace(/[.,;:!?…]+$/, "");
-    const after = AFTER_QUOTE.exec(answer.slice(m.index + m[0].length))?.[0] ?? "";
+    const after = AFTER_QUOTE.exec(answer.slice(m.index + m.length))?.[0] ?? "";
     // The first review id cited after the passage, even in a group such as [std-0406, std-0198]: the passage must be
     // in that review. Every id in the group is still checked for provenance above.
     const first = [...after.matchAll(CITATION)].map((b) => idsIn(b[1]!)[0]).find((id) => id !== undefined);

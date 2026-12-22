@@ -1933,6 +1933,10 @@ mark.evidence.positive {
   align-items: start;
 }
 
+.gate-grid > * {
+  min-width: 0;
+}
+
 .gate .sandbox-input textarea {
   font-size: 14px;
 }
@@ -1942,6 +1946,7 @@ mark.evidence.positive {
   padding: 16px 18px;
   border-radius: 10px;
   background: var(--s0);
+  overflow-wrap: anywhere;
 }
 
 .verdict.refused {

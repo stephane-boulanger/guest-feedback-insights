@@ -438,7 +438,7 @@ test("the visitor can falsify an accepted answer, and the real check judges it",
   // The honest limit: true evidence in a wrong sentence passes this check, and the question's eval catches it.
   await gate.getByRole("button", { name: "Blame another hotel" }).click();
   await expect(verdict).toContainText("Accepted");
-  await expect(verdict).toContainText("The question's eval check catches it");
+  await expect(verdict).toContainText("The question's eval check catches the change");
 
   // Free text is judged too, and the answer can be restored.
   await answer.fill("There were 4321 complaints.");
@@ -462,6 +462,38 @@ test("every recorded answer passes the check in the browser, and every refusal i
       await expect(verdict, `question ${i + 1}, ${name}`).toContainText(name === "Blame another hotel" ? "Accepted" : "Refused by code");
     }
   }
+});
+
+test("a long unbroken quote does not widen the page on a phone", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 800 });
+  await open(page, "#ask");
+  const gate = page.getByRole("region", { name: "Try to fool the check" });
+  await gate.getByRole("textbox", { name: "The answer" }).fill(`"${"a".repeat(1100)}"`);
+  await expect(gate.getByRole("status")).toContainText("Refused by code");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+});
+
+test("a check missed by the original answer is not credited to the visitor's change", async ({ page }) => {
+  await open(page, "#ask");
+  const view = await (await page.request.get("data/agent.json")).json();
+  const missed = view.questions.find((q: { passed: boolean }) => !q.passed);
+  await page.getByLabel(/^Eval question/).selectOption(missed.id);
+  const gate = page.getByRole("region", { name: "Try to fool the check" });
+  await expect(gate.getByRole("status")).toContainText("already fails on the original answer");
+  const answer = gate.getByRole("textbox", { name: "The answer" });
+  await answer.fill(`${await answer.inputValue()}!`);
+  await expect(gate.getByRole("status")).toContainText("sees nothing new");
+  await expect(gate.getByRole("status")).not.toContainText("catches the change");
+});
+
+test("a view of the whole data set shows its whole period, whatever the filters were", async ({ page }) => {
+  await open(page);
+  const period = page.locator(".intro .subtitle");
+  const whole = await period.textContent();
+  await page.getByRole("combobox", { name: "Period" }).selectOption({ label: "Last 4 weeks" });
+  await expect(period).not.toHaveText(whole!);
+  await page.getByRole("tab", { name: "Ask" }).click();
+  await expect(period).toHaveText(whole!);
 });
 
 test("steps and answer sit side by side on a wide screen, one above the other on a phone", async ({ page }) => {

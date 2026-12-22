@@ -213,7 +213,7 @@ function Console({ data }: { data: Insights }) {
         <div>
           <h1>{data.group}</h1>
           <p className="subtitle">
-            {data.hotels.length} hotels · {formatDay(data.period.week_starts[filter.fromWeek - 1]!)} to{" "}
+            {data.hotels.length} hotels · {formatDay(data.period.week_starts[wholeDataSet ? 0 : filter.fromWeek - 1]!)} to{" "}
             {formatDay(addDays(data.period.week_starts[lastWeek - 1]!, 6))}
           </p>
         </div>
