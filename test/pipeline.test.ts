@@ -92,8 +92,22 @@ describe("masking", () => {
     expect(masked("Écrivez à hélène.dupré@exemple.fr")).toBe("Écrivez à [EMAIL]");
   });
 
+  it("keeps a booking number followed by a phone number apart from a card", () => {
+    expect(mask("Réservation 4199870009 06 12 34 56 78, merci de me rappeler.").text).toBe("Réservation [BOOKING_REF] [PHONE], merci de me rappeler.");
+    expect(mask("Booking 39399007 07700 900123, please call me back.").text).toBe("Booking [BOOKING_REF] [PHONE], please call me back.");
+    expect(mask("Reserva 39399003 0034 612 345 678, llámenme.").text).toBe("Reserva [BOOKING_REF] [PHONE], llámenme.");
+    expect(mask("Card 3782 822463 10005 12/28 and 3782 8224 6310 005 12/28").text).toBe("Card [CARD] 12/28 and [CARD] 12/28");
+    expect(mask("Tel 030 12345678-15 oder (030) 12345678").text).toBe("Tel [PHONE]-15 oder [PHONE]");
+    expect(mask("Bitte auf DE89 3704 0044 0532 0130 00 Jürgen Müller").text).toBe("Bitte auf [IBAN] [NAME]");
+  });
+
+  it("leaves the text around an e-mail written with no space", () => {
+    expect(mask("房间很脏请联系li.wei@example.com退款谢谢").text).toBe("房间很脏请联系[EMAIL]退款谢谢");
+    expect(mask("部屋が汚い。連絡先はtanaka@example.jpです。").text).toBe("部屋が汚い。連絡先は[EMAIL]です。");
+  });
+
   it("does not take a room and a date or opening hours for a phone number", () => {
-    for (const t of ["Room 030 2026-10-01 was cold.", "Room 030 1400-1600 was noisy.", "KW12 La chambre était équipée, avec de vrais poids"]) expect(mask(t).text).toBe(t);
+    for (const t of ["Room 030 2026-10-01 was cold.", "Room 030 1400-1600 was noisy.", "Open 0800-1200 1400-1800", "KW12 La chambre était équipée, avec de vrais poids"]) expect(mask(t).text).toBe(t);
   });
 
   it("keeps every exception made for a question out of the reviews", () => {
@@ -117,6 +131,7 @@ describe("masking", () => {
       "What did the booking review std-0185 say?",
       "¿Qué dice la reserva std-0185?",
       "Tell me about one hotel: Corvane Berlin Mitte.",
+      "Wi-Fi was worst in week 9 — Corvane Berlin Mitte's guests complained",
       "Wi-Fi in week 9, Seville Old Town",
       "Top 3 themes in weeks 9 to 12, 2026?",
     ]) expect(mask(q, about).text).toBe(q);

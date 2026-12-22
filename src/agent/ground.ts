@@ -30,6 +30,8 @@ const WEEK_AFTER = /^\s*(?:weeks?|wochen?|semaines?|semanas?)\b/i;
 const ISO_DATE = /\b(\d{4})-(\d{2})-(\d{2})\b/g;
 const OPENING = /["“„«]/g;
 const ANY_DOUBLE = /["“”„«»]/g;
+/** A pair the guest wrote inside the passage: „so“ or «so». */
+const NESTED = /„[^"“”„«»]*[“”]|«[^"“”„«»]*»/y;
 const LETTER = /\p{L}/u;
 const LETTER_NEXT = /^\p{L}/u;
 const BLANK_LINE = /\n\s*\n/;
@@ -45,8 +47,9 @@ interface Passage {
 /**
  * The quoted passages of a text: in double quotes (" ", “ ”, „ “, « ») or curly single quotes (‘ ’, an apostrophe inside
  * a word does not close them), with at least one letter; one may run over a line break, not a blank line. Straight
- * single quotes are not read: they are apostrophes too often. Each opening mark is followed to the next mark only, so the
- * time grows with the length of the text: a single pattern for all this took seconds on an unclosed quote.
+ * single quotes are not read: they are apostrophes too often. Each opening mark is followed to the next mark, past the
+ * pairs written inside the passage, so the time grows with the length of the text: a single pattern for all this took
+ * seconds on an unclosed quote.
  */
 export function quotedPassages(text: string): Passage[] {
   return readQuotes(text).passages;
@@ -75,11 +78,13 @@ function readQuotes(text: string): { passages: Passage[]; stray: number } {
       open = nextMatch(OPENING, open + 1);
       continue;
     }
-    const close = nextMatch(ANY_DOUBLE, open + 1);
+    let close = nextMatch(ANY_DOUBLE, open + 1);
     if (close < 0) break;
+    // Marks the guest wrote inside the passage belong to it: read past them, to the mark that closes it.
+    for (NESTED.lastIndex = close; close >= 0 && NESTED.test(text); NESTED.lastIndex = close) close = nextMatch(ANY_DOUBLE, NESTED.lastIndex);
     // A mark that only opens („ or «) does not close; the search then resumes from the next opening mark.
-    const read = !"„«".includes(text[close]!) && pair(open, close);
-    if (read) matched += 2;
+    const read = close >= 0 && !"„«".includes(text[close]!) && pair(open, close);
+    if (read) matched += text.slice(open, close + 1).match(ANY_DOUBLE)!.length;
     open = nextMatch(OPENING, read ? close + 1 : open + 1);
   }
   for (let open = text.indexOf("‘"); open >= 0; ) {

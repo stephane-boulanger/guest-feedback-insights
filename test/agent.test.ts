@@ -304,6 +304,18 @@ describe("the reader of quoted passages", () => {
     }
   });
 
+  it("reads past the marks a guest wrote inside the quoted passage", () => {
+    const guests = collectEvidence([], [
+      { review_id: "std-0039", quote: "la douche était encore « décorée » des cheveux des précédents occupants" },
+      { review_id: "hld-03", quote: "Auf meine Frage kam nur ein genervtes „Was denn noch?“." },
+    ]);
+    for (const [open, close] of [['"', '"'], ["“", "”"], ["« ", " »"], ["„", "“"]] as const) {
+      expect(checkGrounding(`${open}la douche était encore « décorée » des cheveux des précédents occupants${close} [std-0039]`, guests).errors).toEqual([]);
+      expect(checkGrounding(`${open}Auf meine Frage kam nur ein genervtes „Was denn noch?“.${close} [hld-03]`, guests).errors).toEqual([]);
+      expect(checkGrounding(`${open}the lobby was full of « décorée » sharks${close} [std-0039]`, guests).errors.join()).toContain("not found word for word in std-0039");
+    }
+  });
+
   it("reads an inch mark as one, and still finds the quote after it", () => {
     const tv = collectEvidence([], [{ review_id: "std-0001", quote: 'The TV measures 42".' }]);
     expect(checkGrounding('The TV measures 42". [std-0001]', tv).ok).toBe(true);

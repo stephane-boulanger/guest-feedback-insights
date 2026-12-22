@@ -237,7 +237,8 @@ absolute paths (Node 24 or later; `which node` gives its path):
   hold-out is the fairer measure, and it has only 60 reviews.
 - **The evidence checks read text with rules, not meaning.** A passage in straight single quotes is not read as a
   quote, and a quote with no review cited after it is looked for in every guest text the tools returned. A number in
-  words ("ninety-nine"), joined to letters ("87th", "99x") or in digits other than 0 to 9 is not read as a figure.
+  words ("ninety-nine"), joined to letters ("87th", "99x") or in digits other than 0 to 9 is not read as a figure. Quotes
+  written »…« or ”…” are refused, not read.
 - **Names need a cue.** A name with no cue ("Paul was great") is not masked. Staff first names are kept on purpose.
 - **Masking reads known formats only.** For example, a phone number with no leading 0, + or 00 (612 345 678), a card
   number split by dots, a number split by double spaces, or a booking code of letters only can be sent as typed.

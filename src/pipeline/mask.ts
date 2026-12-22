@@ -20,7 +20,8 @@ export interface MaskResult {
 
 const token = (kind: PiiKind) => `[${kind}]`;
 
-const EMAIL = /[\p{L}\p{N}._%+-]+@[\p{L}\p{N}-]+(?:\.[\p{L}\p{N}-]+)*\.\p{L}{2,}/gu;
+// Latin letters only, accents included: Chinese or Japanese is written with no space around an address.
+const EMAIL = /[\p{Script=Latin}0-9._%+-]+@[\p{Script=Latin}0-9-]+(?:\.[\p{Script=Latin}0-9-]+)*\.\p{Script=Latin}{2,}/gu;
 
 // Each number format is searched twice: grouped with ordinary spaces first, then with the no-break spaces (U+00A0, U+202F)
 // that a web page or a bank letter puts in. In that order, the wider search only adds to what the first one hides.
@@ -33,8 +34,9 @@ const card = (space: string) => new RegExp(String.raw`\b\d(?:[${space}-]?\d){12,
 // Phones: international (+ or 00), or national numbers starting with 0; 9 to 15 digits in total.
 const phone = (space: string) =>
   new RegExp(String.raw`(?:\+|\b00)\d{1,3}(?:[${space}.\-/]?\(?\d{1,4}\)?){2,6}|\b0\d(?:[${space}.\-/]?\d{2,4}){2,5}\b`, "g");
-// An area code of three digits or more, then the number whole or in two groups: 030 12345678, 020 7946 0958.
-const AREA_PHONE = new RegExp(String.raw`\b0\d{2,4}[${ANY_SPACE}.\-/](?:\d{6,8}|\d{3,4}[${ANY_SPACE}]\d{3,4})\b`, "g");
+// An area code of three digits or more, then the number whole or in two groups: 030 12345678, (020) 7946 0958. Two
+// ranges of hours (0800-1200 1400-1800) are not one.
+const AREA_PHONE = new RegExp(String.raw`(?:\(0\d{2,4}\)[${ANY_SPACE}]?|\b0\d{2,4}[${ANY_SPACE}.\-/])(?:\d{6,8}|\d{3,4}[${ANY_SPACE}]\d{3,4}(?!-\d{4}\b))\b`, "g");
 const IBANS = [iban(SPACE), iban(ANY_SPACE)];
 const CARDS = [card(SPACE), card(ANY_SPACE)];
 const PHONES = [phone(SPACE), phone(ANY_SPACE), AREA_PHONE];
@@ -107,7 +109,7 @@ const NAME_HERE = new RegExp(
 // A full name right before or after masked contact details: "Oliver Keller, [EMAIL]" or "[EMAIL] Oliver Keller",
 // never across the end of a sentence.
 const NEXT_TO_CONTACT_BEFORE = new RegExp(`${NOT_A_NAME}(${FULL_NAME})(?=\\s*[,(]?\\s*\\[(?:EMAIL|PHONE)\\])`, "gu");
-const NEXT_TO_CONTACT_AFTER = new RegExp(`(?<=\\[(?:EMAIL|PHONE|BOOKING_REF)\\][,)]?\\s*)${NOT_A_NAME}(${FULL_NAME})`, "gu");
+const NEXT_TO_CONTACT_AFTER = new RegExp(`(?<=\\[(?:EMAIL|PHONE|BOOKING_REF|IBAN)\\][,)]?\\s*)${NOT_A_NAME}(${FULL_NAME})`, "gu");
 
 function luhnValid(digits: string): boolean {
   let sum = 0;
@@ -140,7 +142,7 @@ const digitCount = (s: string) => (s.match(/\d/g) ?? []).length;
  * The card or IBAN inside a match that also took what stands next to it, an expiry date or a BIC: its start and end, the
  * longest first. It starts the match, or, for a card in groups of four, follows a short number (a room).
  */
-function numberIn(match: string, valid: (candidate: string) => boolean): [number, number] | null {
+function numberIn(match: string, valid: (candidate: string) => boolean, shape: RegExp): [number, number] | null {
   if (valid(match)) return [0, match.length];
   const groups = [...match.matchAll(/[A-Z0-9]+/g)].map((g) => ({ from: g.index, to: g.index + g[0].length }));
   for (let n = groups.length - 1; n > 0; n--) {
@@ -148,12 +150,16 @@ function numberIn(match: string, valid: (candidate: string) => boolean): [number
       const span = groups.slice(i, i + n);
       if (i > 0 && !span.every((g) => g.to - g.from === 4)) continue;
       const [from, to] = [span[0]!.from, span[n - 1]!.to];
-      // Part of a match must also start like a number of its kind; 2026-10-01 starts like none.
-      if (/^(?:[A-Z]{2}\d{2}|[3-6]|2[2-7])/.test(match.slice(from, to)) && valid(match.slice(from, to))) return [from, to];
+      const part = match.slice(from, to);
+      if (shape.test(part) && valid(part)) return [from, to];
     }
   }
   return null;
 }
+// Part of a match must also be written like a number of its kind: one booking number in ten, followed by the start of a
+// phone number, passes the check digit of a card.
+const IBAN_SHAPE = /^[A-Z]{2}\d{2}/;
+const CARD_SHAPE = /^(?=[3-6]|2[2-7])(?:\d{13,19}|\d{4}(?:\D\d{4}){2}\D\d{3,4}|\d{2}(?:\D\d{2}){7}|\d{4}\D\d{6}\D\d{4,5})$/;
 const cardValid = (candidate: string) => digitCount(candidate) >= 13 && luhnValid(candidate.replace(/\D/g, ""));
 
 /** What a question or an answer about the reviews names, and that is not personal data. */
@@ -177,15 +183,15 @@ export function mask(raw: string, about?: AboutReviews): MaskResult {
   const reviewIds = new Set(about?.reviewIds);
   /** Words that follow each other in one hotel's name; after a cue such as "my name is", from its first word only. */
   const isHotel = (found: string, fromFirst: boolean) => {
-    const words = found.split(/\s+/);
+    const words = found.replaceAll("’", "'").replace(/'s$/, "").split(/\s+/);
     return hotels.some((h) => h.some((_, at) => (at === 0 || !fromFirst) && words.every((w, i) => h[at + i] === w)));
   };
   let text = raw;
   text = text.replace(EMAIL, () => hit("EMAIL"));
-  for (const [kind, patterns, valid] of [["IBAN", IBANS, ibanValid], ["CARD", CARDS, cardValid]] as const) {
+  for (const [kind, patterns, valid, shape] of [["IBAN", IBANS, ibanValid, IBAN_SHAPE], ["CARD", CARDS, cardValid, CARD_SHAPE]] as const) {
     for (const pattern of patterns) {
       text = text.replace(pattern, (m) => {
-        const at = numberIn(m, valid);
+        const at = numberIn(m, valid, shape);
         return at ? m.slice(0, at[0]) + hit(kind) + m.slice(at[1]) : m;
       });
     }
