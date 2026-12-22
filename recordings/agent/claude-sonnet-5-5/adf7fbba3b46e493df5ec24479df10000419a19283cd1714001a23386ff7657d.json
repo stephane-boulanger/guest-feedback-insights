@@ -1,0 +1,35 @@
+{
+  "key": "adf7fbba3b46e493df5ec24479df10000419a19283cd1714001a23386ff7657d",
+  "prompt_version": "a8",
+  "question_id": "q-wifi",
+  "recorded_at": "2026-12-22T16:35:03.434Z",
+  "response": {
+    "stop_reason": "tool_use",
+    "refusal_category": null,
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_019WVBMzeviBrFW8RQ2VzcE9",
+        "name": "answer",
+        "input": {
+          "status": "answered",
+          "answer": "Corvane Berlin Mitte, in weeks 9 to 11. Wi-Fi & tech (which also covers app and TV) had 9 negative of 12 mentions over weeks 1 to 12. Negative mentions were 3 in week 9, 5 in week 10 and 1 in week 11. Examples: \"Die Verbindung brach ständig ab\" [std-0304]; \"Pages took minutes to load\" [std-0302]; a guest reports the door app crashed [std-0374]."
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 3058,
+        "output": 230,
+        "cache_read": 4533,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0088693,
+    "latency_ms": 2903
+  }
+}

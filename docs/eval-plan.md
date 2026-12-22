@@ -333,6 +333,16 @@ opens on that answer. The check stays as it is. Last change, written before its 
 - Only the first question is recorded again, once per model: Lyon has six such weeks, so nothing changes for it.
 - Published if the first answer passes its own check and all the rules above. Otherwise a6 stays.
 
+Result, 2026-12-22: both models pass 12 of 12 and every threshold (medians of 55 words and 6.5 figures for Claude Haiku
+5.5, 48.5 and 6 for Claude Sonnet 5.5). Haiku is the cheapest, at $0.0076 for the twelve, and is published: its first
+answer has 73 words and 10 figures, and neither reader found a false, unproven or misleading sentence in the twelve. In
+Sonnet's, they found none false and three unproven.
+
+- The twelve answers do not come from one pass: nine were recorded in the round before, Lyon and Edinburgh one round
+  later, the first question last. Each time, only the requests that a change touched were sent again.
+- Every fix comes from reading these answers. On twenty trial answers outside this set, just before the last change,
+  Haiku had one refused twice, for a quote it had translated: on a new question, an answer can still be refused.
+
 ## Changes
 
 - 2026-12-15, before any pipeline code, after an independent review of this plan: boundary rulings added; holdout
