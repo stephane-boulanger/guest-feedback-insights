@@ -313,6 +313,17 @@ answers. One found two passages misleading, the other none:
 
 By the rule above, a8 does not qualify.
 
+Change, written before the recording it judges. The project's owner extended the work by one more round. Both passages
+come from the code, and the instructions stay as they are (a8):
+
+- The result of `theme_by_week` now says which weeks hold the negative mentions; the model had to work it out.
+- An answer that gives the number of urgent reviews and names some of them must name them all, unless there are more than
+  the tool lists. "For example" is no longer enough.
+- Only the three questions whose answer reads one of these two tools are recorded again, once per model: the first one,
+  Lyon and Edinburgh. The requests of the other nine do not change, and neither do their answers.
+- Same rule as for a8: every threshold, and no false, unproven or misleading sentence for either reader in these three
+  answers. Otherwise a6 stays, and the work stops there.
+
 ## Changes
 
 - 2026-12-15, before any pipeline code, after an independent review of this plan: boundary rulings added; holdout

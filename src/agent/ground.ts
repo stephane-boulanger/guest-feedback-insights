@@ -228,16 +228,16 @@ export function checkGrounding(answer: string, evidence: Evidence, weeks = 12, h
   for (const m of passages) own = own.slice(0, m.index) + " ".repeat(m.length) + own.slice(m.index + m.length);
   errors.push(...wordingErrors(own));
 
-  // Urgent reviews are cases to deal with one by one: a list that leaves some out has to say so.
+  // Urgent reviews are cases to deal with one by one: an answer that gives their number names them all. Beyond what the
+  // tool lists, it has to say that the list is partial.
   const ids = new Set([...citations, ...uncited]);
   for (const { total, ids: listed } of evidence.alerts) {
     const named = listed.filter((id) => ids.has(id)).length;
-    if (named === 0 || named === total || !figures.includes(total) || saysPartial(own)) continue;
+    if (named === 0 || named === total || !figures.includes(total)) continue;
     const others = listed.filter((id) => !ids.has(id));
-    errors.push(
-      `the answer gives ${total} urgent reviews and names ${named} of them without saying that the list is partial: ` +
-        `cite the others too${others.length <= 3 ? ` (${others.join(", ")})` : ""}, or write "among them" or "for example" before those it names`,
-    );
+    if (listed.length === total) errors.push(`the answer gives ${total} urgent reviews and names ${named} of them: cite the others too (${others.join(", ")})`);
+    else if (!saysPartial(own)) errors.push(`the answer gives ${total} urgent reviews and names ${named} of them without saying that the list is partial: write "among them" or "for example" before them`);
+    else continue;
     break;
   }
 
