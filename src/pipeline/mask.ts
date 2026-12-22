@@ -3,7 +3,7 @@
 // The model client only accepts a MaskedText, and the only way to obtain one is mask(): sending raw text is a
 // type error, not a convention. Originals are never kept: the result carries counts per kind only.
 //
-// Scope and limits (documented in the README): e-mails, phone numbers, payment cards (Luhn), IBANs (mod 97),
+// Scope and limits (documented in docs/design.md): e-mails, phone numbers, payment cards (Luhn), IBANs (mod 97),
 // booking references (known prefixes or after a booking cue) and full names introduced by a cue (self-introduction,
 // "in the name of", honorific, sign-off, or next to contact details). A bare full name with no cue is not
 // detected. Measured recall on unseen formats is reported in docs/eval-plan.md (Changes), not assumed. Staff first names

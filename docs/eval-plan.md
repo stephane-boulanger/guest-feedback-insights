@@ -152,14 +152,14 @@ fail, and each is now a test (`test/agent.test.ts`, `test/agent-questions.test.t
 - Third round: the question and the tool results are read with their signs too, as the answer is; a quote is matched
   to the first review cited after it before the next quote or blank line, past a "[sic]" or a sentence end; curly
   single quotes are read; clauses also end at a sentence end; `q-cleanliness` checks the share of every hotel it
-  names, not only the leader's. Rules on text, not meaning: the README lists what they do not read.
+  names, not only the leader's. Rules on text, not meaning: [design.md](design.md#limits) lists what they do not read.
 - Fourth round: a quote followed by a group of ids is matched to the first id of the group only; a share written
   "8/17" is read like "8 of 17".
 
 The recorded runs were replayed under the new checks, with no new call: every final answer of both models still
 passes the evidence check, and the results are unchanged (Haiku 11 of 12, Sonnet 12 of 12). The thresholds are
 unchanged. A replayed run can only be checked, not run again, so a stricter check that refused a recorded answer would
-have counted it as refused. Two accepted answers stay looser than their checks; the README names them. For that
+have counted it as refused. Two accepted answers stay looser than their checks; [design.md](design.md#ask-the-reviews) names them. For that
 reason the first measure is reported as "Questions passing every eval check": the checks test selected facts of each
 answer, not every sentence.
 Change, after reading the first recorded answers: the two ranking questions now also require the answer to name the
