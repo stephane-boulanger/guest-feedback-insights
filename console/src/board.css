@@ -2,12 +2,13 @@
 .claim {
   position: relative;
   display: flex;
-  align-items: center;
+  align-items: baseline;
   justify-content: space-between;
   gap: 6px 28px;
 }
 
 .claim h1 {
+  flex: none;
   font-size: 34px;
   line-height: 1.15;
   font-weight: 700;
@@ -18,12 +19,11 @@
   display: inline-block;
 }
 
-.lead {
-  flex: 0 1 400px;
-  font-size: 15px;
+.claim .lead {
+  min-width: 0;
+  font-size: 16px;
   line-height: 1.45;
-  color: var(--ink-2);
-  text-wrap: pretty;
+  text-wrap: balance;
 }
 
 .board {
@@ -103,6 +103,12 @@
   outline: none;
 }
 
+.hint {
+  margin-left: auto;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
 .sheet-actions {
   display: flex;
   gap: 14px;
@@ -131,7 +137,7 @@
 .answer .mark {
   display: inline;
   margin: 0;
-  padding: 1px 2px;
+  padding: 1px 0;
   border: 0;
   background: none;
   color: inherit;
@@ -151,14 +157,16 @@
 }
 
 .answer .mark[aria-pressed="true"] {
-  border-radius: 2px;
+  border-radius: 1px;
   background: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
   color: var(--surface);
   text-decoration: none;
 }
 
 .answer .mark.none {
   background: var(--cut-wash);
+  box-shadow: 0 0 0 1px var(--cut-wash);
   color: var(--cut);
   font-weight: 650;
   text-decoration: underline wavy 1.5px;
@@ -232,6 +240,10 @@
   color: var(--accent);
 }
 
+.verdict .limit {
+  font-weight: 600;
+}
+
 .verdict .aside {
   color: var(--ink-2);
 }
@@ -255,8 +267,20 @@
   color: var(--warn-ink);
 }
 
-.check-panel h2 {
+.fool {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 12px;
   margin: 14px 0 8px;
+}
+
+.fool p {
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+.check-panel h2 {
   font-size: 17px;
   font-weight: 680;
   letter-spacing: -0.01em;
@@ -319,7 +343,7 @@
 
 .where {
   min-height: 20px;
-  margin-bottom: 6px;
+  margin: 2px 0 8px;
   color: var(--accent);
   font-weight: 600;
 }
@@ -634,8 +658,17 @@
   }
 }
 
-.threads :is(.cut, .hang, .stub) path {
+.threads .lead path {
+  stroke-width: 1.5;
+  stroke-dasharray: 1 4;
+  animation: none;
+}
+
+.threads .cut path {
   stroke: var(--cut);
+}
+
+.threads :is(.hang, .stub) path {
   stroke-width: 3;
   animation: none;
 }
@@ -679,7 +712,7 @@
     display: block;
     margin-bottom: 14px;
   }
-  .lead {
+  .claim .lead {
     margin-top: 6px;
   }
   .board {
@@ -750,8 +783,10 @@
     background: var(--page);
     box-shadow: 0 -10px 22px -14px rgba(10, 20, 40, 0.45);
   }
-  .check-panel h2 {
+  .fool {
     margin: 8px 14px 6px;
+  }
+  .check-panel h2 {
     font-size: 15px;
   }
   .verdict {
@@ -787,9 +822,18 @@
   .sheet {
     padding: 10px 14px 12px;
   }
-  .lead {
+  .claim .lead {
     font-size: 14px;
     line-height: 1.4;
+  }
+  .fool p {
+    display: none;
+  }
+  .sheet-head {
+    column-gap: 10px;
+  }
+  .hint {
+    font-size: 12px;
   }
   /* One flowing sentence: the panel takes no more of the screen than it needs. */
   .verdict {
@@ -797,7 +841,8 @@
   }
   .verdict-title,
   .verdict-text,
-  .verdict-text > p:first-child {
+  .verdict-text > p:first-child,
+  .verdict .limit {
     display: inline;
   }
   .verdict-title {

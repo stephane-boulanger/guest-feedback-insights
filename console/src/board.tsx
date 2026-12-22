@@ -39,14 +39,14 @@ function accepted(g: Grounding, question: string, results: unknown[]): string {
   const figures = describeFigures(g.figures, question, results);
   if (g.figures.length > 0 && !figures.includes(":")) {
     const all = [plural(g.figures.length, "figure"), g.quotes.length > 0 ? plural(g.quotes.length, "quote") : "", g.citations.length > 0 ? plural(g.citations.length, "cited review") : ""];
-    return `All found in the tool results: ${all.filter(Boolean).join(", ")}. No personal data detected. The wording is not checked.`;
+    return `All found in the tool results: ${all.filter(Boolean).join(", ")}. No personal data detected.`;
   }
   const parts = [
     g.figures.length > 0 ? figures : "",
     g.quotes.length > 0 ? `${plural(g.quotes.length, "quote")}, word for word in the guests' texts` : "",
     g.citations.length > 0 ? `${plural(g.citations.length, "cited review")}, ${g.citations.length === 1 ? "" : "each "}returned by a tool` : "",
   ].filter(Boolean);
-  return `${parts.length > 0 ? parts.join(". ") : "No figure, quote or review to check"}. No personal data detected. The wording is not checked.`;
+  return `${parts.length > 0 ? parts.join(". ") : "No figure, quote or review to check"}. No personal data detected.`;
 }
 
 export function Board({ q, data, picker, onReview }: { q: Question; data: Insights; picker: ReactNode; onReview: (id: string) => void }) {
@@ -98,12 +98,15 @@ export function Board({ q, data, picker, onReview }: { q: Question; data: Insigh
   const [toggled, setToggled] = useState<Readonly<Record<number, boolean>>>({});
   const holding = new Set([...(mark?.places ?? []), ...(lost ? [lost] : [])].map((p) => p.step));
   if (holding.size === 0) holding.add(0);
-  const lit = useMemo(() => new Set((mark?.places ?? []).map(cellKey)), [mark]);
 
   const total = 2 + Math.max(1, calls.length + refusals.length);
   const { shown, play, stop } = useReplay(total);
   const playing = shown !== null;
   const answered = shown === null || shown >= total;
+  // During a replay nothing is lit before the answer that names it.
+  const lit = useMemo(() => new Set(answered ? (mark?.places ?? []).map(cellKey) : []), [mark, answered]);
+  // The page below keeps its place while the steps come in.
+  const [height, setHeight] = useState(0);
 
   const board = useRef<HTMLDivElement>(null);
   const sheet = useRef<HTMLHeadingElement>(null);
@@ -182,7 +185,7 @@ export function Board({ q, data, picker, onReview }: { q: Question; data: Insigh
   const isReview = mark && mark.places.length > 0 && mark.kind !== "figure";
 
   return (
-    <div className={`board${playing ? " playing" : ""}`} ref={board}>
+    <div className={`board${playing ? " playing" : ""}`} ref={board} style={playing ? { minHeight: height } : undefined}>
       <Threads marks={marks} mark={editing || !answered ? null : mark} lost={lost} redraw={shown} />
 
       <section className="asked" aria-labelledby={`${id}-asked`}>
@@ -202,6 +205,7 @@ export function Board({ q, data, picker, onReview }: { q: Question; data: Insigh
           <h2 className="label" id={`${id}-answer`} ref={sheet} tabIndex={-1}>
             {changed ? "The agent's answer, with your change" : q.run.status === "cannot_answer" ? "The agent declines" : "The agent answers"}
           </h2>
+          {answered && !changed && !editing && marks.length > 0 && <p className="hint">Choose a figure to see its source</p>}
           {(changed || editing) && (
             <span className="sheet-actions">
               {editing && (
@@ -257,7 +261,7 @@ export function Board({ q, data, picker, onReview }: { q: Question; data: Insigh
       <section className={`check-panel ${state}`} aria-labelledby={`${id}-fool`} hidden={!answered}>
         <div className="verdict" role="status">
           <p className="verdict-title">
-            {state === "refused" ? "Refused by code" : state === "caught" ? (preset?.id === "hotel" ? "Accepted, but wrong" : "Evidence passes, eval check fails") : "Accepted by code"}
+            {state === "refused" ? "Refused by code" : state === "caught" ? (preset?.id === "hotel" ? "Accepted, but wrong" : "Evidence passes, eval check fails") : "Evidence accepted"}
           </p>
           <div className="verdict-text">
             {state === "refused" ? (
@@ -269,14 +273,18 @@ export function Board({ q, data, picker, onReview }: { q: Question; data: Insigh
               </>
             ) : (
               <>
-                <p>{accepted(grounding, q.question, calls.map((s) => (s.is_error ? null : s.result)))}</p>
+                <p>{accepted(grounding, q.question, calls.map((s) => (s.is_error ? null : s.result)))} </p>
+                <p className="limit">The wording is not checked.</p>
                 {changed && <p className="aside">The question&apos;s eval check sees nothing new either: it tests selected facts, not every sentence.</p>}
               </>
             )}
             {grounding.ok && already.length > 0 && <p className="aside">This question&apos;s eval check already fails on the original answer: {already.join("; ")}.</p>}
           </div>
         </div>
-        <h2 id={`${id}-fool`}>Try to fool the check</h2>
+        <div className="fool">
+          <h2 id={`${id}-fool`}>Try to fool the check</h2>
+          <p>Each button edits the answer; the same code judges it.</p>
+        </div>
         <div className="presets" role="group" aria-label="Ready-made changes">
           {presets.map((p) => (
             <button
@@ -302,7 +310,15 @@ export function Board({ q, data, picker, onReview }: { q: Question; data: Insigh
           <h2 className="label" id={`${id}-slips`}>
             {calls.length === 0 ? "What the agent looked up" : `What its ${plural(calls.length, "tool call")} returned`}
           </h2>
-          <button type="button" className="link" onClick={playing ? stop : play}>
+          <button
+            type="button"
+            className="link"
+            onClick={() => {
+              if (playing) return stop();
+              setHeight(board.current?.offsetHeight ?? 0);
+              play();
+            }}
+          >
             {playing ? "Show every step" : "Replay step by step"}
           </button>
           <p className="meta" role="status">
@@ -401,7 +417,8 @@ function Answer({ text, marks, mark, changed, refused, onPick, after }: { text: 
 
 interface Thread {
   d: string;
-  kind: "held" | "cut" | "hang" | "stub";
+  /** `lead` is the part under the text, dotted so that it does not underline the words it passes. */
+  kind: "lead" | "held" | "hang" | "stub";
   end?: [number, number];
 }
 
@@ -412,8 +429,8 @@ function Threads({ marks, mark, lost, redraw }: { marks: Mark[]; mark: Mark | nu
   return (
     <svg ref={svg} className="threads" aria-hidden="true">
       {threads.map((t) => (
-        <g key={t.d} className={t.kind}>
-          <path d={t.d} pathLength={1} />
+        <g key={t.d} className={mark?.origin === "none" ? `${t.kind} cut` : t.kind}>
+          <path d={t.d} pathLength={t.kind === "lead" ? undefined : 1} />
           {t.end && <circle cx={t.end[0]} cy={t.end[1]} r={4} />}
         </g>
       ))}
@@ -456,7 +473,7 @@ function useThreads(svg: RefObject<SVGSVGElement | null>, marks: Mark[], mark: M
       if (mark.origin === "none") {
         const gap = out + (edge - out) * 0.42;
         const next: Thread[] = [
-          { kind: "cut", d: `M${x},${y} L${out},${y}` },
+          { kind: "lead", d: `M${x},${y} L${out},${y}` },
           { kind: "hang", d: `M${out},${y} C${gap - 6},${y} ${gap},${y + 8} ${gap},${y + 26} S${gap - 9},${y + 56} ${gap - 2},${y + 74}` },
         ];
         const was = lost && target(lost);
@@ -465,9 +482,10 @@ function useThreads(svg: RefObject<SVGSVGElement | null>, marks: Mark[], mark: M
       }
       // One thread per row or card, however many of its values hold the piece.
       const ends = new Map(mark.places.map(target).filter((t) => t !== null).map((t) => [`${t.x},${t.y}`, t]));
-      setThreads(
-        [...ends.values()].map((t) => ({ kind: "held" as const, d: `M${x},${y} L${out},${y} C${out + bend},${y} ${edge - bend},${t.y} ${edge},${t.y} L${t.x},${t.y}`, end: [t.x, t.y] as [number, number] })),
-      );
+      setThreads([
+        ...(ends.size > 0 ? [{ kind: "lead" as const, d: `M${x},${y} L${out},${y}` }] : []),
+        ...[...ends.values()].map((t) => ({ kind: "held" as const, d: `M${out},${y} C${out + bend},${y} ${edge - bend},${t.y} ${edge},${t.y} L${t.x},${t.y}`, end: [t.x, t.y] as [number, number] })),
+      ]);
     };
     draw();
     const observer = new ResizeObserver(draw);

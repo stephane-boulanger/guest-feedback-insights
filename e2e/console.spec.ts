@@ -543,7 +543,7 @@ test("a falsified piece loses its thread, and only a refusal breaks it", async (
   await expect(b.threads.locator(".hang")).toHaveCount(1);
   // The same button puts the figure back, and the thread with it.
   await page.getByRole("button", { name: "Change a figure" }).click();
-  await expect(b.verdict).toContainText("Accepted by code");
+  await expect(b.verdict).toContainText("Evidence accepted");
   await expect(b.threads.locator(".held")).toHaveCount(1);
   await expect(page.locator(".answer .mark.none")).toHaveCount(0);
   // Another hotel's name breaks no thread: the figure still sits in the first hotel's row, and the screen says so.
@@ -596,13 +596,13 @@ test("the recorded run replays step by step", async ({ page }) => {
   await expect(b.steps.locator("> li")).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Replay step by step" })).toBeVisible({ timeout: 15_000 });
   await expect(b.steps.locator("> li")).toHaveCount(calls);
-  await expect(b.verdict).toContainText("Accepted by code");
+  await expect(b.verdict).toContainText("Evidence accepted");
 });
 
 test("the visitor can falsify an accepted answer, and the real check judges it", async ({ page }) => {
   const errors = await open(page, "#ask");
   const b = board(page);
-  await expect(b.verdict).toContainText("Accepted by code");
+  await expect(b.verdict).toContainText("Evidence accepted");
   const original = await page.locator(".answer").innerText();
 
   for (const [button, reason] of [
@@ -637,7 +637,7 @@ test("the visitor can falsify an accepted answer, and the real check judges it",
   await page.getByRole("button", { name: "Restore the answer" }).click();
   await expect(page.getByRole("heading", { name: "The agent answers" })).toBeFocused();
   expect(await page.locator(".answer").innerText()).toBe(original);
-  await expect(b.verdict).toContainText("Accepted by code");
+  await expect(b.verdict).toContainText("Evidence accepted");
   expect(errors).toEqual([]);
 });
 
@@ -651,7 +651,7 @@ test("every recorded answer passes the check in the browser, and every refusal i
   expect(questions).toBe(12);
   for (let i = 0; i < questions; i++) {
     await b.picker.selectOption({ index: i });
-    await expect(b.verdict).toContainText("Accepted by code");
+    await expect(b.verdict).toContainText("Evidence accepted");
     // What the screen marks agrees with the verdict: an accepted answer has no piece without a place.
     await expect(none).toHaveCount(0);
     pieces += await page.locator(".answer .mark").count();
@@ -659,7 +659,7 @@ test("every recorded answer passes the check in the browser, and every refusal i
       const name = await button.textContent();
       if (name === "Write your own") continue;
       await button.click();
-      await expect(b.verdict, `question ${i + 1}, ${name}`).toContainText(name === "Blame another hotel" ? /^Accepted/ : "Refused by code");
+      await expect(b.verdict, `question ${i + 1}, ${name}`).toContainText(name === "Blame another hotel" ? /^(Accepted|Evidence)/ : "Refused by code");
       if (name === "Blame another hotel" || name === "Leak an e-mail address") await expect(none, `question ${i + 1}, ${name}`).toHaveCount(0);
       else await expect(none.first(), `question ${i + 1}, ${name}`).toBeVisible();
     }
@@ -923,5 +923,5 @@ test("the agent view says when its data fails to load and recovers", async ({ pa
   await expect(page.getByRole("alert")).toContainText("agent's runs could not be loaded (HTTP 503)");
   fail = false;
   await page.getByRole("button", { name: "Try again" }).click();
-  await expect(board(page).verdict).toContainText("Accepted by code");
+  await expect(board(page).verdict).toContainText("Evidence accepted");
 });
