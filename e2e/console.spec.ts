@@ -512,7 +512,7 @@ test("a tool result opens when it holds the chosen piece, and by hand", async ({
   const b = board(page);
   const slip = (name: string) => b.steps.getByRole("button", { name });
   const states = async () => Promise.all(["Compare hotels", "Theme by week", "Find quotes"].map((n) => slip(n).getAttribute("aria-expanded")));
-  await expect(b.verdict).toContainText("The wording is not checked.");
+  await expect(b.verdict).toContainText("The meaning is not checked.");
   expect(await states()).toEqual(["true", "false", "false"]);
   // Closed, a result still says what it found.
   await expect(b.steps.getByText("9 negative mentions in 12 weeks, most in week 10 (5)")).toBeVisible();

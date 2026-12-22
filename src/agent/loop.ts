@@ -14,7 +14,6 @@ import { tokenUsageByModel, usesServerFallback, type Effort } from "../pipeline/
 import { costOf, maxRequestCost, type Budget, type TokenUsage } from "../pipeline/pricing.ts";
 import { describeFinding } from "./finding.ts";
 import { checkGrounding, collectEvidence, type Grounding } from "./ground.ts";
-import { wordingErrors } from "./wording.ts";
 import { AGENT_PROMPT_VERSION, agentSystemPrompt, ANSWER_TOOL_DESCRIPTION } from "./prompt.ts";
 import { runTool, TOOL_DESCRIPTIONS, TOOL_NAMES, toolContext, toolInputSchema, ToolInputError, type ToolName } from "./tools.ts";
 
@@ -260,16 +259,14 @@ export async function askAgent(
           ? checkGrounding(parsed.data.answer, collectEvidence([asked], toolResults), insights.period.week_starts.length, hotels)
           : { ok: false, errors: [parsed.error.message], citations: [], figures: [], quotes: [] };
         run.grounding = grounding;
-        const wording = parsed.success ? wordingErrors(parsed.data.answer) : [];
-        if (grounding.ok && wording.length === 0 && parsed.success) {
+        if (grounding.ok && parsed.success) {
           run.steps.push({ tool: "answer", input: call.input, result: null, is_error: false });
           run.answer = parsed.data;
           run.status = parsed.data.status;
           return run;
         }
-        const found = [...grounding.errors, ...wording];
-        const errors = `Rejected by the checks:\n${found.map((e) => `- ${e}`).join("\n")}\nFix these and call answer again.`;
-        run.steps.push({ tool: "answer", input: call.input, result: found, is_error: true });
+        const errors = `Rejected by the grounding check:\n${grounding.errors.map((e) => `- ${e}`).join("\n")}\nFix these and call answer again.`;
+        run.steps.push({ tool: "answer", input: call.input, result: grounding.errors, is_error: true });
         if (answerAttempts >= MAX_ANSWER_ATTEMPTS) {
           run.answer = parsed.success ? parsed.data : null;
           run.status = "rejected";

@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { checkGrounding, collectEvidence } from "../src/agent/ground.ts";
 import { wordingErrors } from "../src/agent/wording.ts";
 
 describe("rules on the wording of an answer", () => {
@@ -21,10 +22,15 @@ describe("rules on the wording of an answer", () => {
     "Guests praise Staff & service most.",
     "The mentions are mostly negative.",
     "Negative mentions came mainly in weeks 9 and 10.",
-    'One guest wrote "it was mostly fine, mainly quiet" [std-0001].',
     "Almost no guest mentions it.",
   ])("leaves the rest alone: %s", (answer) => {
     expect(wordingErrors(answer)).toEqual([]);
+  });
+
+  it("is part of the evidence check, and leaves a guest's own words alone", () => {
+    const evidence = collectEvidence([], [{ review_id: "std-0001", quote: "it was mostly fine, mainly quiet" }]);
+    expect(checkGrounding('One guest wrote "it was mostly fine" [std-0001].', evidence).errors).toEqual([]);
+    expect(checkGrounding('Guests were mostly happy: "mainly quiet" [std-0001].', evidence).errors).toEqual([expect.stringMatching(/^"mostly" says/)]);
   });
 
   it("refuses a leftover tag, once per answer", () => {

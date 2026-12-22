@@ -2,10 +2,12 @@
 // returned by a tool; every figure appears in the question or a tool result, or is a week number named as such or the
 // length of the period; every
 // quoted passage is found word for word in a guest text a tool returned, and in the first review cited after it, before
-// the next quote or blank line, when there is one; no personal data the masking rules detect is written out.
+// the next quote or blank line, when there is one; no personal data the masking rules detect is written out; the answer
+// does not say what guests "mostly" report, which no tool counts.
 // Deterministic evidence checks, not claim verification.
 
 import { mask } from "../pipeline/mask.ts";
+import { wordingErrors } from "./wording.ts";
 
 export const MAX_ANSWER_CHARS = 1200;
 
@@ -210,6 +212,10 @@ export function checkGrounding(answer: string, evidence: Evidence, weeks = 12, h
       errors.push(first === undefined ? `"${q}" is not found word for word in any guest text a tool returned` : `"${q}" is not found word for word in ${first}`);
     }
   }
+
+  let own = answer;
+  for (const m of passages) own = own.slice(0, m.index) + " ".repeat(m.length) + own.slice(m.index + m.length);
+  errors.push(...wordingErrors(own));
 
   const leaked = mask(answer, { hotels, reviewIds: evidence.reviewIds }).counts;
   const kinds = Object.entries(leaked).filter(([, n]) => (n ?? 0) > 0).map(([k]) => k);

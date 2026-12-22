@@ -1,7 +1,5 @@
-// Two rules on the wording of the agent's answer, checked by code next to the evidence check. The instructions ask for
-// both, and both models still broke them. Rules on words, not meaning: a false claim in other words gets through.
-
-import { quotedPassages } from "./ground.ts";
+// Two rules on the wording of an answer, a part of the evidence check. The instructions ask for both, and the models
+// still broke them. Rules on words, not meaning: a false claim in other words gets through.
 
 /**
  * "Guests mostly report…", "complaints focus on…": the tools count themes and polarity, never what guests say inside a theme, so no tool result can
@@ -12,10 +10,8 @@ const MOSTLY =
 /** A tag such as </answer>, left over from the model's own formatting. */
 const TAG = /<\/?[a-z][a-z_-]*>/i;
 
-/** The errors sent back to the agent; empty when the wording follows both rules. A guest's own words are not judged. */
-export function wordingErrors(answer: string): string[] {
-  let own = answer;
-  for (const q of quotedPassages(answer).reverse()) own = own.slice(0, q.index) + " ".repeat(q.length) + own.slice(q.index + q.length);
+/** Empty when the wording follows both rules. `own` is the answer without its quotes: a guest's words are not judged. */
+export function wordingErrors(own: string): string[] {
   const said = [...new Set([...own.matchAll(MOSTLY)].map((m) => m[0].toLowerCase()))];
   const tag = TAG.exec(own)?.[0];
   return [

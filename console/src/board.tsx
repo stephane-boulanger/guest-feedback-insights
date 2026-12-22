@@ -275,7 +275,7 @@ export function Board({ q, data, picker, onReview }: { q: Question; data: Insigh
             ) : (
               <>
                 <p>{accepted(grounding, q.question, calls.map((s) => (s.is_error ? null : s.result)))} </p>
-                <p className="limit">The wording is not checked.</p>
+                <p className="limit">The meaning is not checked.</p>
                 {changed && <p className="aside">The question&apos;s eval check sees nothing new either: it tests selected facts, not every sentence.</p>}
               </>
             )}
