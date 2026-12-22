@@ -81,17 +81,16 @@ export function Slip({ n, index, step, lit, open, onToggle, onReview }: SlipProp
         ) : "review_id" in result ? (
           <OneReview r={result} cell={cell} onReview={onReview} />
         ) : (
-          Object.entries(result)
-            .filter((e): e is [string, Row[]] => Array.isArray(e[1]))
-            .map(([name, rows]) =>
-              rows.length === 0 ? null : name === "weeks" ? (
-                <Weeks key={name} label={`${title}, result ${n}`} name={name} rows={rows} cell={cell} />
-              ) : "review_id" in rows[0]! ? (
-                <Reviews key={name} name={name} rows={rows} index={index} lit={lit} cell={cell} onReview={onReview} />
-              ) : (
-                <Table key={name} label={`${title}, result ${n}`} name={name} rows={rows} cell={cell} />
-              ),
-            )
+          Object.entries(result).map(([name, value]) => {
+            if (!value || typeof value !== "object") return null;
+            if (!Array.isArray(value)) return <Totals key={name} name={name} row={value as Row} cell={cell} />;
+            const rows = value as Row[];
+            if (rows.length === 0) return null;
+            const label = `${title}, result ${n}`;
+            if (name === "weeks") return <Weeks key={name} label={label} name={name} rows={rows} cell={cell} />;
+            if ("review_id" in rows[0]!) return <Reviews key={name} name={name} rows={rows} index={index} lit={lit} cell={cell} onReview={onReview} />;
+            return <Table key={name} label={label} name={name} rows={rows} cell={cell} />;
+          })
         )}
         <details className="raw">
           <summary>
@@ -104,6 +103,22 @@ export function Slip({ n, index, step, lit, open, onToggle, onReview }: SlipProp
         </details>
       </div>
     </li>
+  );
+}
+
+/** Counts over all the rows, on one line: "all weeks: 12 mentions, 9 negative, 3 positive, 75% negative". */
+function Totals({ name, row, cell }: { name: string; row: Row; cell: Cell }) {
+  return (
+    <p className="slip-total">
+      {name === "all_mentions" ? "any polarity" : words(name)}:{" "}
+      {Object.entries(row).map(([k, v], i) => (
+        <Fragment key={k}>
+          {i > 0 && ", "}
+          <span {...cell(name, k)}>{String(v ?? "–")}</span>
+          {k.endsWith("_share_pct") ? `% ${words(k.replace("_share_pct", ""))}` : ` ${words(k)}`}
+        </Fragment>
+      ))}
+    </p>
   );
 }
 

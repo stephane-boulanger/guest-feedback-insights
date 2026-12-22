@@ -460,6 +460,12 @@
   font-size: 14px;
 }
 
+.slip-total {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
 .slip-scroll {
   margin: 6px -6px 0;
   padding-top: 4px;

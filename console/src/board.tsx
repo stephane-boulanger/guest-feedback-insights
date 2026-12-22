@@ -26,10 +26,10 @@ const sentence = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 const plural = (n: number, one: string, many = `${one}s`) => `${n}\u00a0${n === 1 ? one : many}`;
 const seconds = (ms: number) => `${(ms / 1000).toFixed(1)} s`;
 
-/** The piece shown first: one found in a single place if there is one, a share before a quote, a figure or a review. */
+/** The piece shown first: the share found in the fewest places, or a quote, a figure or a review found in a single one. */
 function firstMark(marks: Mark[], text: string): Mark | null {
   const held = marks.filter((m) => m.places.length > 0);
-  const share = held.find((m) => m.kind === "figure" && m.places.length === 1 && text.slice(m.start, m.end).endsWith("%"));
+  const [share] = held.filter((m) => m.kind === "figure" && text.slice(m.start, m.end).endsWith("%")).sort((a, b) => a.places.length - b.places.length);
   const single = (kind: Mark["kind"]) => held.find((m) => m.kind === kind && m.places.length === 1);
   return share ?? single("quote") ?? single("figure") ?? single("citation") ?? held[0] ?? null;
 }
@@ -390,11 +390,18 @@ function Answer({ text, marks, mark, changed, refused, onPick, after }: { text: 
         const glue = m.kind === "quote" ? 0 : (/[([]+$/.exec(text.slice(at, m.start))?.[0].length ?? 0);
         const tail = m.kind === "quote" ? 0 : (/^[\])}.,;:!?]+/.exec(text.slice(m.end, end))?.[0].length ?? 0);
         plain(m.start - glue);
-        const button = (
-          <button key={`m${i}`} type="button" className={`mark ${m.kind}${m.origin === "none" ? " none" : ""}`} data-mark={m.start} aria-pressed={m === mark} onClick={() => onPick(i)}>
-            {text.slice(m.start, m.end)}
-          </button>
-        );
+        const piece = { className: `mark ${m.kind}${m.origin === "none" ? " none" : ""}`, "data-mark": m.start, "aria-pressed": m === mark, onClick: () => onPick(i) };
+        // Browsers lay a button out as one block: a quote is a span, so that it runs over the lines like the text around it.
+        const button =
+          m.kind === "quote" ? (
+            <span {...piece} key={`m${i}`} role="button" tabIndex={0} onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), onPick(i))}>
+              {text.slice(m.start, m.end)}
+            </span>
+          ) : (
+            <button {...piece} key={`m${i}`} type="button">
+              {text.slice(m.start, m.end)}
+            </button>
+          );
         out.push(
           glue + tail > 0 ? (
             <span key={`m${i}`} className="nowrap">
@@ -459,14 +466,14 @@ function useThreads(svg: RefObject<SVGSVGElement | null>, marks: Mark[], mark: M
       const [x, y] = [line.right - o.left, line.bottom - o.top];
       const [out, edge] = [sheet.right - o.left, slips.left - o.left];
       const bend = (edge - out) * 0.6;
-      // To the start of a table row, above a card, or under a value: the thread never strikes out what a tool returned.
+      // To the start of a table row or of a line of totals, above a card, or under a value: the thread never strikes out what a tool returned.
       const target = (p: Place) => {
         const el = elementAt(board, p);
         if (!el) return null;
         const at = (x: number, y: number) => ({ x: x - o.left, y: y - o.top });
         const slip = el.closest(".slip")!.getBoundingClientRect();
         if (el.getClientRects().length === 0) return at(slip.left, slip.top + 20);
-        const [row, card] = [el.closest("tr")?.getBoundingClientRect(), el.closest(".slip-reviews > li")?.getBoundingClientRect()];
+        const [row, card] = [el.closest("tr, .slip-total")?.getBoundingClientRect(), el.closest(".slip-reviews > li")?.getBoundingClientRect()];
         if (row) return at(slip.left + 8, row.top + row.height / 2);
         if (card) return at(card.left + 14, card.top - 3);
         const box = el.getBoundingClientRect();

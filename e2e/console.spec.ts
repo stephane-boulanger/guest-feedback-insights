@@ -448,7 +448,7 @@ test("the first screen holds the question, the answer and the changes to try", a
   await open(page);
   const b = board(page);
   for (const part of [page.locator(".question"), b.sheet, b.verdict, b.presets]) await expect(part).toBeInViewport({ ratio: 1 });
-  await expect(b.threads.locator(".held")).toHaveCount(1);
+  await expect(b.threads.locator(".held")).toHaveCount(2);
   // The first tool result, open on the row that holds the figure, is on the first screen too.
   await expect(b.steps.locator("> li").first()).toBeInViewport({ ratio: 1 });
   await page.setViewportSize({ width: 390, height: 844 });
@@ -480,24 +480,26 @@ test("a figure and a quote lead to the place where the check found them", async 
   await open(page, "#ask");
   const b = board(page);
   const lit = b.steps.locator("[data-cell].lit");
-  // At rest, one share is tied to one cell of one tool result.
+  // At rest, the share is tied to the two cells that hold it: the hotel's row and the total of its weeks.
   await expect(b.mark("75%")).toHaveAttribute("aria-pressed", "true");
-  await expect(b.where).toHaveText("75 is found once in the tool results: Compare hotels, Corvane Berlin Mitte, negative %.");
-  await expect(lit).toHaveText("75");
+  await expect(b.where).toHaveText("75 is found in 2 places. The check needs one: it does not know which one the sentence means.");
+  await expect(lit).toHaveText(["75", "75"]);
+  await expect(b.threads.locator(".held")).toHaveCount(2);
   // The thread ends at the start of that cell's row, not near it.
   const ends = async () => {
     const row = (await b.steps.locator("tr", { has: page.locator(".lit") }).boundingBox())!;
-    const end = (await b.threads.locator("circle").boundingBox())!;
+    const end = (await b.threads.locator("circle").first().boundingBox())!;
     return Math.hypot(end.x + end.width / 2 - row.x, end.y + end.height / 2 - (row.y + row.height / 2));
   };
   await expect.poll(ends).toBeLessThan(2);
 
   // A figure found in several places says so: the check does not know which one the sentence means.
   await b.mark(/^9$/).last().click();
-  await expect(b.where).toContainText(/^9 is found in \d places\. The check needs one: it does not know which one the sentence means\./);
+  await expect(b.where).toContainText(/^9 is found in \d+ places\. The check needs one: it does not know which one the sentence means\./);
   expect(await b.threads.locator(".held").count()).toBeGreaterThan(1);
 
-  // A quote, from the keyboard, leads to the guest's words and to the whole review.
+  // A quote is reached and chosen from the keyboard; it leads to the guest's words and to the whole review.
+  await expect(b.mark("Pages took minutes to load")).toHaveRole("button");
   await b.mark("Pages took minutes to load").focus();
   await page.keyboard.press("Enter");
   await expect(b.where).toContainText("These words are in std-0302, word for word.");
@@ -513,17 +515,17 @@ test("a tool result opens when it holds the chosen piece, and by hand", async ({
   const slip = (name: string) => b.steps.getByRole("button", { name });
   const states = async () => Promise.all(["Compare hotels", "Theme by week", "Find quotes"].map((n) => slip(n).getAttribute("aria-expanded")));
   await expect(b.verdict).toContainText("The meaning is not checked.");
-  expect(await states()).toEqual(["true", "false", "false"]);
+  expect(await states()).toEqual(["true", "true", "false"]);
   // Closed, a result still says what it found.
-  await expect(b.steps.getByText("9 negative mentions in 12 weeks, most in week 10 (5)")).toBeVisible();
+  await expect(b.steps.getByText("9 negative of 12 mentions. 9 quotes returned")).toBeVisible();
   await expect(b.steps.getByRole("button", { name: "Open review std-0302" })).toBeHidden();
   await slip("Theme by week").focus();
   await page.keyboard.press("Enter");
-  expect(await states()).toEqual(["true", "true", "false"]);
+  expect(await states()).toEqual(["true", "false", "false"]);
   // Closing the one that holds the figure leaves the thread on its title, not in the void.
   await slip("Compare hotels").click();
-  await expect(b.threads.locator(".held")).toHaveCount(1);
-  const [end, title] = [(await b.threads.locator("circle").boundingBox())!, (await b.steps.locator("> li").first().boundingBox())!];
+  await expect(b.threads.locator(".held")).toHaveCount(2);
+  const [end, title] = [(await b.threads.locator("circle").first().boundingBox())!, (await b.steps.locator("> li").first().boundingBox())!];
   expect(end.y).toBeGreaterThan(title.y);
   expect(end.y).toBeLessThan(title.y + title.height);
   // Another pick starts afresh.
@@ -546,13 +548,13 @@ test("a falsified piece loses its thread, and only a refusal breaks it", async (
   // The same button puts the figure back, and the thread with it.
   await page.getByRole("button", { name: "Change a figure" }).click();
   await expect(b.verdict).toContainText("Evidence accepted");
-  await expect(b.threads.locator(".held")).toHaveCount(1);
+  await expect(b.threads.locator(".held")).toHaveCount(2);
   await expect(page.locator(".answer .mark.none")).toHaveCount(0);
-  // Another hotel's name breaks no thread: the figure still sits in the first hotel's row, and the screen says so.
+  // Another hotel's name breaks no thread: the figure still sits in the first hotel's row, which is lit on the screen.
   await page.getByRole("button", { name: "Blame another hotel" }).click();
   await expect(b.verdict).toContainText("Accepted, but wrong");
-  await expect(b.threads.locator(".held")).toHaveCount(1);
-  await expect(b.where).toContainText("Corvane Berlin Mitte");
+  await expect(b.threads.locator(".held")).toHaveCount(2);
+  await expect(b.steps.locator("tr", { has: page.locator(".lit") })).toContainText("Corvane Berlin Mitte");
 });
 
 test("on a phone the evidence opens under the paragraph it belongs to", async ({ page }) => {
@@ -560,13 +562,13 @@ test("on a phone the evidence opens under the paragraph it belongs to", async ({
   await open(page, "#ask");
   const b = board(page);
   const inline = page.locator(".inline-evidence");
-  await expect(inline).toContainText("75 is found once in the tool results");
+  await expect(inline).toContainText("75 is found in 2 places");
   await expect(inline.locator(".lit")).toHaveText(/negative %\s*75/);
   await expect(b.threads).toBeHidden();
-  await b.mark("std-0339").click();
-  await expect(inline).toContainText("std-0339 was returned by Find quotes.");
-  await inline.getByRole("button", { name: "Read review std-0339" }).click();
-  await expect(page.getByRole("dialog")).toContainText("std-0339");
+  await b.mark("std-0302").click();
+  await expect(inline).toContainText("std-0302 was returned by Find quotes.");
+  await inline.getByRole("button", { name: "Read review std-0302" }).click();
+  await expect(page.getByRole("dialog")).toContainText("std-0302");
   await page.keyboard.press("Escape");
   // The change is brought into view, above the verdict that judges it.
   await page.getByRole("button", { name: "Change a figure" }).click();
@@ -641,14 +643,14 @@ for (const [width, height] of [
 test("the hint and the refused first answer stay true for every question", async ({ page }) => {
   await open(page, "#ask");
   const b = board(page);
-  // Praise for the staff in Seville: three quotes and no figure.
+  // Praise for the staff in Seville: two quotes and no figure.
   await b.picker.selectOption("q-staff-seville");
   await expect(page.locator(".answer .mark.figure")).toHaveCount(0);
   await expect(b.sheet).toContainText("Choose a quote to see its source");
   // October revenue: the first answer was refused. What the card says of the agent stays true once the visitor changes the text.
   await b.picker.selectOption("q-revenue");
   await expect(b.steps).toContainText("code accepted its next answer");
-  await b.presets.getByRole("button", { name: "Change a figure" }).click();
+  await b.presets.getByRole("button", { name: "Leak an e-mail address" }).click();
   await expect(b.verdict).toContainText("Refused by code");
   await expect(b.steps).toContainText("code accepted its next answer");
   await expect(b.steps).not.toContainText("the answer shown");
@@ -662,7 +664,7 @@ test("the visitor can falsify an accepted answer, and the real check judges it",
 
   for (const [button, reason] of [
     ["Change a figure", /The figure [\d.]+ appears in no tool result/],
-    ["Embellish a quote", /every single day" is not found word for word/],
+    ["Embellish a quote", /every single day\.?" is not found word for word/],
     ["Invent a review", /Std-9999 is cited but no tool returned it/],
     ["Leak an e-mail address", /The answer contains personal data/],
   ] as const) {
@@ -687,6 +689,9 @@ test("the visitor can falsify an accepted answer, and the real check judges it",
   expect(await axe(page), "Write your own").toEqual([]);
   await answer.fill("There were 4321 complaints.");
   await expect(b.verdict).toContainText("The figure 4321 appears in no tool result");
+  await answer.fill("Guests mostly complain about the app.");
+  await expect(b.verdict).toContainText("\"mostly\" says what most guests report, and no tool counts that");
+  await answer.fill("There were 4321 complaints.");
   await page.getByRole("button", { name: "Show the evidence" }).click();
   await expect(page.locator(".answer .mark.none")).toHaveText("4321");
   await page.getByRole("button", { name: "Restore the answer" }).click();
@@ -699,7 +704,7 @@ test("the visitor can falsify an accepted answer, and the real check judges it",
 test("every recorded answer passes the check in the browser, and every refusal it offers is refused", async ({ page }) => {
   await open(page, "#ask");
   const b = board(page);
-  let pieces = 0;
+  const view = await (await page.request.get("data/agent.json")).json();
   const none = page.locator(".answer .mark.none");
   await expect(b.picker).toBeVisible();
   const questions = await b.picker.locator("option").count();
@@ -709,7 +714,11 @@ test("every recorded answer passes the check in the browser, and every refusal i
     await expect(b.verdict).toContainText("Evidence accepted");
     // What the screen marks agrees with the verdict: an accepted answer has no piece without a place.
     await expect(none).toHaveCount(0);
-    pieces += await page.locator(".answer .mark").count();
+    // Every figure and quote the check read can be chosen on the screen; a figure inside a quote goes with the quote.
+    const { figures, quotes } = view.questions[i].run.grounding;
+    const quoted = quotes.join(" ").match(/\d+/g)?.length ?? 0;
+    await expect(page.locator(".answer .mark.figure"), `question ${i + 1}`).toHaveCount(figures.length - quoted);
+    await expect(page.locator(".answer .mark.quote"), `question ${i + 1}`).toHaveCount(quotes.length);
     for (const button of await b.presets.getByRole("button").all()) {
       const name = await button.textContent();
       if (name === "Write your own") continue;
@@ -719,7 +728,6 @@ test("every recorded answer passes the check in the browser, and every refusal i
       else await expect(none.first(), `question ${i + 1}, ${name}`).toBeVisible();
     }
   }
-  expect(pieces).toBeGreaterThan(100);
 });
 
 test("the browser's Back button returns to the previous view and closes an open review", async ({ page }) => {
@@ -876,9 +884,15 @@ test("a long unbroken quote does not widen the page on a phone", async ({ page }
 });
 
 test("a check missed by the original answer is not credited to the visitor's change", async ({ page }) => {
+  // Every recorded answer passes its checks: this one is served with its hotel's name changed, so that it misses one.
+  await page.route("**/data/agent.json", async (route) => {
+    const view = await (await route.fetch()).json();
+    const answer = view.questions[0].run.answer;
+    answer.answer = answer.answer.replace("Corvane Berlin Mitte", "Corvane Lyon Presqu'île");
+    await route.fulfill({ json: view });
+  });
   await open(page, "#ask");
-  const view = await (await page.request.get("data/agent.json")).json();
-  const missed = view.questions.find((q: { passed: boolean }) => !q.passed);
+  const missed = { id: "q-wifi" };
   const b = board(page);
   await b.picker.selectOption(missed.id);
   await expect(b.verdict).toContainText("already fails on the original answer");
@@ -933,7 +947,7 @@ test("with reduced motion nothing moves on the board, and a replay scrolls at on
   await page.setViewportSize({ width: 1440, height: 900 });
   await open(page);
   const b = board(page);
-  await expect(b.threads.locator(".held path")).toHaveCount(1);
+  await expect(b.threads.locator(".held path")).toHaveCount(2);
   const names = () => page.evaluate(() => [...document.querySelectorAll(".slip, .threads g, .threads path")].map((el) => getComputedStyle(el).animationName));
   expect(new Set(await names())).toEqual(new Set(["none"]));
   await page.getByRole("button", { name: "Change a figure" }).click();
