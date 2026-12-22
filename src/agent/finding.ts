@@ -56,9 +56,12 @@ export function describeFinding(tool: string, result: unknown): string | null {
       if (items.length === 0) return `${NONE}, over ${count(weeks.length, "week")}`;
       const total = weeks.reduce((s, w) => s + w.negative, 0);
       const peak = items.length === 1 ? `week ${items[0]!.week} (${top})` : `weeks ${list(items.map((w) => w.week))} (${top} each)`;
-      const negative = weeks.filter((w) => w.negative > 0).map((w) => w.week);
-      const when = negative.length === weeks.length ? "in every week" : `all in week${negative.length === 1 ? "" : "s"} ${list(runs(negative))}`;
-      return `${count(total, "negative mention")} in ${count(weeks.length, "week")}, ${when}, most in ${peak}`;
+      const hit = weeks.filter((w) => w.negative > 0);
+      const all = `${count(total, "negative mention")} in ${count(weeks.length, "week")}`;
+      if (hit.length <= 3) return `${all}: ${list(hit.map((w) => `${w.negative} in week ${w.week}`))}`;
+      const negative = hit.map((w) => w.week);
+      const when = negative.length === weeks.length ? "in every week" : `all in weeks ${list(runs(negative))}`;
+      return `${all}, ${when}, most in ${peak}`;
     }
     case "theme_summary": {
       const { themes } = result as { themes: ThemeRow[] };

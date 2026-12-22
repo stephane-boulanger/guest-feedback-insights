@@ -13,15 +13,17 @@ describe("the one-line finding of a tool call", () => {
 
   it("names every member of a tie", () => {
     expect(describeFinding("compare_hotels", { hotels: [hotel("Lyon", 1, 2), hotel("Berlin", 2, 4)] })).toBe("Highest share of negative mentions: Lyon and Berlin (50%)");
-    const weeks = [3, 5, 5].map((negative, i) => ({ week: i + 8, negative }));
-    expect(describeFinding("theme_by_week", { weeks })).toBe("13 negative mentions in 3 weeks, in every week, most in weeks 9 and 10 (5 each)");
+    const weeks = [3, 5, 5, 1].map((negative, i) => ({ week: i + 8, negative }));
+    expect(describeFinding("theme_by_week", { weeks })).toBe("14 negative mentions in 4 weeks, in every week, most in weeks 9 and 10 (5 each)");
   });
 
   it("says which weeks hold the negative mentions", () => {
     const line = (...negative: number[]) => describeFinding("theme_by_week", { weeks: negative.map((n, i) => ({ week: i + 1, negative: n })) });
     expect(line(2, 2, 3, 0, 0, 1)).toBe("8 negative mentions in 6 weeks, all in weeks 1 to 3 and 6, most in week 3 (3)");
-    expect(line(0, 2, 1, 0)).toBe("3 negative mentions in 4 weeks, all in weeks 2 and 3, most in week 2 (2)");
-    expect(line(0, 1, 0)).toBe("1 negative mention in 3 weeks, all in week 2, most in week 2 (1)");
+    expect(line(1, 1, 0, 2, 1)).toBe("5 negative mentions in 5 weeks, all in weeks 1, 2, 4 and 5, most in week 4 (2)");
+    // Three weeks or fewer: the count of each.
+    expect(line(0, 2, 1, 0)).toBe("3 negative mentions in 4 weeks: 2 in week 2 and 1 in week 3");
+    expect(line(0, 1, 0)).toBe("1 negative mention in 3 weeks: 1 in week 2");
   });
 
   it("says so when nothing is negative, instead of naming a leader", () => {

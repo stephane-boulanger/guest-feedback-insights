@@ -324,6 +324,15 @@ come from the code, and the instructions stay as they are (a8):
 - Same rule as for a8: every threshold, and no false, unproven or misleading sentence for either reader in these three
   answers. Otherwise a6 stays, and the work stops there.
 
+Result: Haiku meets every threshold, and neither reader found a false, unproven or misleading sentence in its twelve
+answers. Edinburgh names its 11 urgent reviews; Lyon gives its verdict to Food & beverage. It would qualify, with 11
+questions of 12: the first answer no longer gives the 3 complaints of week 9, which its own check asks for, and the site
+opens on that answer. The check stays as it is. Last change, written before its recording:
+
+- When the negative mentions fall in three weeks or fewer, the result of `theme_by_week` gives the number of each.
+- Only the first question is recorded again, once per model: Lyon has six such weeks, so nothing changes for it.
+- Published if the first answer passes its own check and all the rules above. Otherwise a6 stays.
+
 ## Changes
 
 - 2026-12-15, before any pipeline code, after an independent review of this plan: boundary rulings added; holdout
