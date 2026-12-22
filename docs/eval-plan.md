@@ -183,6 +183,20 @@ on seven other questions, in three versions; none of them was run on the twelve 
 - Each configuration is recorded once and that run is published, whatever it says, if the chosen configuration passes
   every threshold. If none does, a2 stays. Any other recorded run is listed here with its result.
 
+Result of a3, 2026-12-22: the answers were shorter (medians of 52 words and 3.5 figures for Claude Haiku 5.5, 46.5 and 4
+for Claude Sonnet 5.5). Haiku passed 9 of 12, under the threshold; Sonnet passed 12 of 12 and would have been used. That
+run is not published, against the rule above, because reading the answers found a false sentence that no check tests:
+after three quotes out of nine, Sonnet wrote that the Wi-Fi complaints were "mostly about the door-opening app". Two of
+the nine are.
+
+Change, written before any recorded run with it (prompt a4): the quotes a tool returns are examples, so the answer must
+not say what most guests report unless a tool counted it; and a share comes with the counts behind it, because the
+counts are small. a3 had asked for one or the other. The wording was tried on nine questions outside this set.
+
+- Unchanged: the questions, their checks, the thresholds, the models and their effort.
+- a4 is the last wording: each configuration is recorded once. If one passes every threshold, the cheapest that does is
+  published, with every sentence found wrong by reading named in design.md. If none does, a2 stays.
+
 ## Changes
 
 - 2026-12-15, before any pipeline code, after an independent review of this plan: boundary rulings added; holdout
