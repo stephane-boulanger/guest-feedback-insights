@@ -99,7 +99,7 @@ function AskView({ v, data, question, onQuestion, onOpen }: AskProps & { v: Agen
   return (
     <>
       <Board key={q.id} q={q} data={data} picker={picker} onReview={openById} />
-      <Card id="run-title" title="This run, and all of them" subtitle={`Recorded once with ${v.chosen.model}, then replayed here. The check runs in your browser.`}>
+      <Card id="run-title" title="This run, and all of them" subtitle={`Recorded with ${v.chosen.model}, then replayed here. The check runs in your browser.`}>
         <ul className="checks">
           {q.passed ? (
             <Check state="pass">Every eval check for this question passes</Check>
