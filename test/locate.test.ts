@@ -122,14 +122,13 @@ describe("agreement with the check on the recorded runs", () => {
     const report = (model: string, edit = (a: string) => a) =>
       agentReport(RUNS.filter((r) => r.model === model).map((r) => ({ ...r, answer: { ...r.answer!, answer: edit(r.answer!.answer) } })), INSIGHTS);
     const [haiku, sonnet] = MODELS.map((m) => report(m));
-    // Sonnet's first answer is one word too long: it is passed over, whatever its place.
-    expect(sonnet!.checks.filter((c) => !c.pass)).toMatchObject([{ value: "76, 12" }]);
     expect(chooseReport([haiku!, sonnet!])).toBe(haiku);
-    expect(chooseReport([sonnet!, haiku!])).toBe(haiku);
     // One comma less: the same facts, but nobody read this text.
     const unread = report(MODELS[0]!, (a) => a.replace(", ", " "));
     expect(unread.checks.filter((c) => !c.pass)).toMatchObject([{ value: "not read" }]);
-    expect(chooseReport([unread, sonnet!])).toBeNull();
+    expect(chooseReport([unread])).toBeNull();
+    // A run that misses a threshold is passed over, whatever its place.
+    expect(chooseReport([unread, sonnet!])).toBe(sonnet);
   });
 
   it.each(RUNS)("$model, $question_id", (run) => {

@@ -14,11 +14,11 @@ export interface Reading {
 }
 
 const READINGS: Reading[] = [
-  // claude-haiku-5-5, prompt a8: nothing false or unproven. One reader found two passages misleading (docs/eval-plan.md).
-  { answers_sha256: "3153b54fb31ca015e1b08e7259e515821bd25fe3b375a254ce4b101e2ec05c80", false_sentences: 0, unproven_sentences: 0 },
-  // claude-sonnet-5-5, prompt a8: "weeks 9 to 11" for the Wi-Fi, when week 11 is about the door app; "Early guests wrote" for
-  // one guest; "Maintenance (locks)" in Berlin, where no review speaks of a lock.
-  { answers_sha256: "7b0963574d85e4ea9e15d1134b32e9f11e0a6a095a7dc7a61abcf1a18dd3ad95", false_sentences: 0, unproven_sentences: 3 },
+  // claude-haiku-5-5, prompt a8, tools of the last round but one: nothing false or unproven.
+  { answers_sha256: "d8a91f1480cb56f70b945225017316c0736d6e97be8f290fe84755c3c4d2aa86", false_sentences: 0, unproven_sentences: 0 },
+  // claude-sonnet-5-5, same round: "weeks 9 to 11" for the Wi-Fi, when week 11 is about the door app; TV problems cited from a
+  // review of the app; "Early guests" and "Later ones" for one guest each; "Maintenance (locks)" in Berlin.
+  { answers_sha256: "6ca529f34bf2eeccb7def5394dd8135eb7133f8ecc4839883dc7f307a4be5ce5", false_sentences: 0, unproven_sentences: 5 },
 ];
 
 export const answersHash = (runs: AgentRun[]) =>

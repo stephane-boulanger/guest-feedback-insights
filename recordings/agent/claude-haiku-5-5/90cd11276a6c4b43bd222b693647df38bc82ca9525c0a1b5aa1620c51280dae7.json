@@ -1,0 +1,40 @@
+{
+  "key": "90cd11276a6c4b43bd222b693647df38bc82ca9525c0a1b5aa1620c51280dae7",
+  "prompt_version": "a8",
+  "question_id": "q-wifi",
+  "recorded_at": "2026-12-22T16:31:53.463Z",
+  "response": {
+    "stop_reason": "tool_use",
+    "refusal_category": null,
+    "content": [
+      {
+        "type": "thinking",
+        "thinking": "",
+        "signature": "CAQSigoKEAgkGAI4AUIIdGhpbmtpbmcSDA2dcgU6z6GUl7qv2RoMrbOTOP2uX2Cwf0vOIjA1tkqOTZhHgB8M9gnI4n2y1+6Tbk+O9PZSn3mK5OjVvcByJh3mcpd2kAvV+JOgbcIqpwlFCFqxoo9xPHnlforA65+eejpz3bzCVr92GNyB/8UMEW1MJ7FW+wyx3K2otEh8nUcvUFb4ibCtjvttmEFJ+w5ISd7DO9i/MAOoU9zCyKDULLCWB6kASVpi4Z7JpZAV0Gq1/+9bnU7HUClWtqtnA9jt8ogHgNCNeam+DxdIAnjeASRCai4aeEvPHa98GlErjuYbZEys75OZI/ztqDc1hakUUpfd4uX6axpDXQ7uotI2RNpmitPsp0HeSpBy/kdH7WvdeRYiIZqpxbEWgt5MDCp4Gma9fe/4pfVLmzhbdnqo3/BTwrcL9DZXIKfWsaVwZc1kHD3e725VAdpvZLo6F0OKXhRZlgQ8NWfQ6SL/3LX1XeyJNss1MshlbP+tG4OBcZhRakZdupClq8+mymE2rk7UdzGj37rfW4dIeNviTlS8ysbQq24cyyspi//dUynYqH0NvlK1hNHsK4QD72XPc5XvPgrF013VixYsgQVrnRmDynuQcegmiBu4a2bkmuNxe9RSaz2Z2f6gEbTEBku1KaN+Gi4fvNW6E6pJ9b7q8qIeUvbEc3Tj+XovOTpOrAT8MKDTi2f4LBMexfLoNHTli0e8oAOrDv6OhtXqGOn8iD45BPgioKlmiYc4sidumFskdfTO0yHjnuZpykD6dhQ0i0fR68wciq7PQqjmS+ZD48d/qVA+4YfO2xIEhuZjNhcECDvlATE/SoVh8ZWmcku2+8+P5Bj1ruFM2xmEFObNmja2ndfvh61zgO8mOlC8usFwdjYW3TXlSE3qDtTSsTK5XkAv8LgHtzVJo3AcSym3ZbT7AwoRmmZJPefZ+sw++I/znR7x3rWv0OMBNRWsjpLuLfA0xzhhdrlDxAKYlwmimGfVTTykalQcqBQIit9Y08Xe/k6W5xYeHI6H3aUqMiD1i617Qq7P547CnOuZ6eGlLNVMiXT1tUhPVc7W8384WUFkeKordJeuVujLsaEO9UDYSySsuWIYVdHdF/+Zv2VD3NoNWEg6xmBLYnhHej9rhDlohseKs7aHy7mM6OwjTnaj7d2dT24QRFh7aO2XEFz3MLqOn5wFgZo7dhBvKUtpTk2yQ397vaOFtwWDVBHZ27uOO649VX4ztdYlIvKmBDIBcS6x8c5FaI1rj1BnFFQbH++yWGlsU58WEBbx0ivlp7S51XNYclJb3/wZ9vPFGn1VrQBkgxjf6Wz9bo8Q7HGlF9RwiCUDky7AIUucd6uvLj4BAxTO7BJ9zxwbzs7kKyw99XWx4eS7unlR5qUMiRAcKfP1OBx3gSQZM2dkZZPKi4+exW3Zlm/w/68ijsPjFQxVySPQHC1E2KinfSHRgBrr9fV9VUBctf/hStNSEW5Mo1OC1qytKmw7jHaPeJ3RJqNNqrERYn5qmL6sKQ3xTcfzPv6Dpc5zSOW6mMCpgw7o9JBA1F7/btkPPn+lzyzOLM5Gr6ugsY516Al41s0MM5Kp5ph9JU8sRxefo/rlwVu+cI8io6wH8jvZI0SZY6RLPZ3yzSZDhYtCbKl3qCgaagr159+vojaaSNT2pgDYKmgGqIFdL4uD1ishO1JZuPu31xHBSaAR/O/R8QrkojwYAQ=="
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_01GxgHnPRWNtjFeC7i9BwzDF",
+        "name": "answer",
+        "input": {
+          "status": "answered",
+          "answer": "Corvane Berlin Mitte. Its Wi-Fi & tech negatives came in weeks 9 to 11: 9 negative mentions, with 5 in week 10 alone (weeks 1 to 12 total: 9 of 12 mentions negative). The figures cover the whole Wi-Fi & tech theme, including apps and TV. Guests wrote, for example: \"Pages took minutes to load\" [std-0302], \"Die Verbindung brach ständig ab\" [std-0304], and \"The app crashed every time I tried to unlock the door\" [std-0374]."
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 3139,
+        "output": 514,
+        "cache_read": 4533,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0006162300000000002,
+    "latency_ms": 2502
+  }
+}
