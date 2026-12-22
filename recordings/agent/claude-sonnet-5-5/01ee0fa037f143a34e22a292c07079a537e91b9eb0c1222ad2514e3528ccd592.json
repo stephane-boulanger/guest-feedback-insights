@@ -1,0 +1,35 @@
+{
+  "key": "01ee0fa037f143a34e22a292c07079a537e91b9eb0c1222ad2514e3528ccd592",
+  "prompt_version": "a3",
+  "question_id": "q-breakfast-lyon",
+  "recorded_at": "2026-12-22T13:11:19.569Z",
+  "response": {
+    "stop_reason": "tool_use",
+    "refusal_category": null,
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_01EdLjtHZTJyoEWQb3JV4jv7",
+        "name": "answer",
+        "input": {
+          "status": "answered",
+          "answer": "Food & beverage at Lyon Presqu'île got better, from week 6. Negative mentions were 3 in each of weeks 3, 4 and 5, then 0 in weeks 6 to 11. Week 12 had 1 negative mention and 3 positive ones."
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 807,
+        "output": 156,
+        "cache_read": 3807,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0035546999999999996,
+    "latency_ms": 2254
+  }
+}

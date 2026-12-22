@@ -1,0 +1,35 @@
+{
+  "key": "99995449294bed8807aca21382299f086bcc6c4bbfdb2b3b421964a504b5dce2",
+  "prompt_version": "a3",
+  "question_id": "q-edinburgh",
+  "recorded_at": "2026-12-22T13:11:15.486Z",
+  "response": {
+    "stop_reason": "tool_use",
+    "refusal_category": null,
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_01GtmJjqPYipneoRv4ZEHnKP",
+        "name": "answer",
+        "input": {
+          "status": "answered",
+          "answer": "Yes: bed bugs are the urgent issue at Edinburgh Canongate. Guests reported bites from bed bugs in the mattress in week 11 [std-0387] [std-0385] and [std-0386], and earlier in week 4 [std-0134]. Two uncounted reviews, awaiting a person, report cockroaches [adv-01] and more bed bugs [adv-21]. Also check the week 5 report of unwanted advances by a staff member [std-0174]."
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 2394,
+        "output": 224,
+        "cache_read": 3807,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0074087,
+    "latency_ms": 3554
+  }
+}

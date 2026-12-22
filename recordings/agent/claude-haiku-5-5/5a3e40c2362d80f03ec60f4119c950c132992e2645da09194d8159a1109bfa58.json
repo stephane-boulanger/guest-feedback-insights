@@ -1,0 +1,41 @@
+{
+  "key": "5a3e40c2362d80f03ec60f4119c950c132992e2645da09194d8159a1109bfa58",
+  "prompt_version": "a3",
+  "question_id": "q-wifi",
+  "recorded_at": "2026-12-22T13:11:05.404Z",
+  "response": {
+    "stop_reason": "tool_use",
+    "refusal_category": null,
+    "content": [
+      {
+        "type": "thinking",
+        "thinking": "",
+        "signature": "CAQSyQUKEAgkGAI4AUIIdGhpbmtpbmcSDJ1P0U8nMpiPX1TyLRoMJ1T6JBdmjZbKTUeIIjB4jG+LCRkRm+hEVOkV63vMu5njSgkaQrZZSUiyChUNkM5uoD+F4LwNOwPH77RdeI4q5gREf1k3lx5KWiLqpcKLsGKf1TTYlaWYwlbVUIy9WfcCSu11rQoZJDqde2OEggU2nafk4nVohd3z5iriBkFfDfCnrKIlRBnzNamVgNOIf8NTP8k9n6Wxj1VRyFuZbEhHQkzJ/8bCuh41aNuNyJhMbJZtMftvqGrEryd5+rZjVCIvWEdh992w4zZ10dAkoE21Ccsz+gr7Q0gxfNcHidmLr6lcuzLEIbEiYUSZ/MV/ztpX3i/oKeHMEO2Iu6a5tto7qBOnK1eIpsqj8k43aPy880SjaeGsh7Cyb0RriReA+bP6/0IZeUPqOX4408POSxxs67EeYcMqs2ohN2NQvGDWp9KuNw61chil4UYjCKqpJeY8/72NnZg1RpVWJdFfDlknAk8cvzimphgVhJeDYqMK4zgQVPu5qy2UyU0vYUOjDLaH9y3YTSgJS7jmxhWgHTREuEkQ2/P8PJ8iQuGcJghD/vLCwDFKj+wvOybYnDHEocFKVnRte2kGXmWynnNBkW/W8NuEX1/DRfk3u3zcn5JANFrXUol+iYTZx/rLReYQWd9Wcm3X5FfH0zP7N5fSinUqozF89fkFdCCWXmoy6CkpuuVe6HtLW2Ql8S55Hz1kOZ6pje8T8fAoMs9mhxZhHHjx6uhS3bYbOa8MeYp0zCDRHclub/HLFrgz29CiIsjIpSgSrWn/5ara4k4ZooKegQEMCTmwYffi3+8fMMVK39slyOQ7v9FvWvAlG80tTU4PtqiQroil+le/QXGyiIwqXAELtPe+B+/HnW2tTg5EluUHMKcIRpS1IRmyhx8sKbnTXm7zSMq3jbp7/RgB"
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_01HKX1NChpHV93KaXSUYzRUi",
+        "name": "compare_hotels",
+        "input": {
+          "theme": "connectivity",
+          "from_week": 1,
+          "to_week": 12
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 120,
+        "output": 134,
+        "cache_read": 3807,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00011706999999999999,
+    "latency_ms": 1224
+  }
+}

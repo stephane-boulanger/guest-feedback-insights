@@ -1,0 +1,44 @@
+{
+  "key": "77c4e975549172e49a53953907373e2b5628356d405d5d41b52d431b0b2a4790",
+  "prompt_version": "a3",
+  "question_id": "q-wifi",
+  "recorded_at": "2026-12-22T13:11:09.778Z",
+  "response": {
+    "stop_reason": "tool_use",
+    "refusal_category": null,
+    "content": [
+      {
+        "type": "thinking",
+        "thinking": "",
+        "signature": "CAQS4QgKEAgkGAI4AUIIdGhpbmtpbmcSDFFwZM1Vwflz++ipJBoMUFn75WE9ZuVbVN1WIjD+IjsFMTaxw3acHONjJwkObz+zbVmP+9yol4AeTazcXHcNTle2S2ojnkRQQ/vAuw0q/gfrmjcEYoo+kKrsPsreJs9NaDNVOVJUN/ouaGis76BGH3/38WhK0IzHXceN5XjjYduQRbitO8o3ZiO/vOD9i5pGoqKuKcP5fvaYemeGmiMX5F9WQUETFumYV0Nx4uK6vG6kLGybR3313+3lHPZaL6HwiJKv7S0QwBXsx9h+ijYvi9oFFgtEEsC8+YQeG7i6VKd7nVCjx2opSImYmEPHreQJVaSJrB24FAKz8iEapYHHdxVP+QdUIpaN4iS2FcrcP2h59ac3p3Vtrwis2molIp041Xte0pSHJzuHrAPjIg5njr+jM9OR0v7JqDSlFIFCaqPr3+1nlygEI9iUAoAZ35EBJpDvzodTdefMFTAkLHoFopJnM/FfmhOTnDsr9s0/olPbZ5Lzr9zB6QX26c+56je9eiweqE1nyqpP33iumI+aTei6hKL4o4FrYLkPcubUrHzTcLApD1n6wl4SSofAfLcI2XkAr7sGajE4sWtzhX5EMdR/0bbB/fXNHI/MItAoF/Qx+UfPzuEAHok5lBjrcx0gea2ipdTtqkQvl0IsffKrPjvXdhnt7NSDLt22ofzRy0fBrMbHcu1FXEs5/ex98joF0tBFlO3D3V/SkFgxDaRfZClg2cvqsdisq6CP9mM3Htl3Q0qeZOFbDlywFEqnde75cMTT+WIIyktmu6NZInGPBNdFRYcx/5Wwn0jeP+aXe3kfiwlI7jliZbxWnV/1NMExu6YwE3X7fWZB+cvA79nJ5J+EL2kB1z+YPk3SwGabnhldtic0LQnRiBIK40gXV+3HHI0o6zEzKU1zGkDRllyirWXDcy5/NPtfI3wwHzmPPjsbGmh0un2swtffJRkRxUJkl0vXn36a5woDWZZtGyfneptK1FWbCgoXE4sZXeA5JsdEzyZH8b0ktKsAptc7qr8Sur2Tfw02OdT9YwcRbP7OfNWnopT4V7x2s6hxRFgYZB1nIL01Qhe7oehB13tEsKmWBfW0JIe9JsFRKCr1A2614piSQNU+k6runsPi9vx628YJRmdOdKl6gNQn6HsCYSxrht4gX73mV+Y7+pb2tj6aRseszqgogWYJA8XCj+duKccfZFEZOVv/YMPUeYEHQmDjQAZbDkGIz2eRJ04kZFec4RPeCIKNGqevsGL6E4R1cHioElJS7MqbaKhp8ucc3KwaHKc9pjqh91JbpG1ghazf00S4arF78dwPeYDQEYCDK5NPprV+wb/dujjZ34baCSFy1QtKqVOv1QSU3Cyk2mLX+Yz6MufKyha9o7v6GzxhNKKOzUyoYfhQf/CF+uJd8pu8cYK+f3vVRRDTWHAd2bGBtSDDwu52pKeg7BdmEUyNWJu8lOmcP1L/6lPsBiCvXhgB"
+      },
+      {
+        "type": "text",
+        "text": "**Corvane Berlin Mitte** had the Wi-Fi problem, mainly in weeks 9 to 11. Negative Wi-Fi mentions went from 0 in week 7 to 3 in week 9, 5 in week 10 and 1 in week 11. Guests reported slow pages, dropping connections and no mobile signal in rooms, for example \"Pages took minutes to load\" [std-0302] and \"Die Verbindung brach ständig ab\" [std-0304]."
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_01UYGVe9ta6FWd2MTyMgb3H9",
+        "name": "answer",
+        "input": {
+          "status": "answered",
+          "answer": "Corvane Berlin Mitte had the Wi-Fi problem, mainly in weeks 9 to 11. Negative Wi-Fi mentions went from 0 in week 7 to 3 in week 9, 5 in week 10 and 1 in week 11. Guests reported slow pages, dropping connections and no mobile signal in rooms, for example \"Pages took minutes to load\" [std-0302] and \"Die Verbindung brach ständig ab\" [std-0304]."
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 2788,
+        "output": 566,
+        "cache_read": 3807,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00059987,
+    "latency_ms": 2651
+  }
+}

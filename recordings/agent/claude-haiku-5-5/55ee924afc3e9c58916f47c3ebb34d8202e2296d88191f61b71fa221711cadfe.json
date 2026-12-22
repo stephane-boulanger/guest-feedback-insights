@@ -1,0 +1,60 @@
+{
+  "key": "55ee924afc3e9c58916f47c3ebb34d8202e2296d88191f61b71fa221711cadfe",
+  "prompt_version": "a3",
+  "question_id": "q-breakfast-lyon",
+  "recorded_at": "2026-12-22T13:11:16.818Z",
+  "response": {
+    "stop_reason": "tool_use",
+    "refusal_category": null,
+    "content": [
+      {
+        "type": "thinking",
+        "thinking": "",
+        "signature": "CAQSkQcKEAgkGAI4AUIIdGhpbmtpbmcSDPgP3W7UZFuQZcWm9RoMH14o66P4xNsifVtaIjBtgQI8fiWl3JhawvrPIX3TTsh3O9YzpdOXpPIYM5IAxGUY+pbIDYDcFGr6oF5NUesqrgbM0pP1+qkutdLNZFDmZW+bfYt3IkUjAzBqyTe2S7bTYWqpGIsE6G6L72wptntUdnWL1wFTHkBXn0lq54265MQxQz1YuvT9ZMESpmVe0GncGGeYRlhgzJCq7Rbg24eM+xNh3S9GcuewlAwgw1Qq9p/SKm1XG79yMsInYBTJ0mDUfpFFQLQWGGUSqZGSFztvCVBxnT2KmMG9Dc1pGTJ/Oz+YTFLoq+oBSkmoET1nql45kFjj00wkllq+LYeypz/ahyiiiQBBNbvkT0M0aZOkISSTYjK2bOwmgSKe2vY67jG9HwHH+GJltI2wRP0F24uNiPw5OPBBXwatWk8vTDLf9jF3VT28F5i4DK5QNeca8d+l7xGS/kz3gK+E4rllj55z8/jlSDj3qiLTjaY/aaz+gQybomXp6kMiLoSji692hbcsiQsA7e75VFGXriMgIbetkSr8Gc5ZhrkYWzTb++zDupTajp5MHEKM/EMa+9h8iygvUPAlYQp3jPCCz49BOG2nMzzmxgpR+5QhMv/QCippNC0CtdQTyLEjv3LljroRodg7UD8W15Nq0GcYGgTMBE17L5zU8hCPM1JZnnBIyTzFk2IjjXQHC/1Zo3XITDlN6/js3vb0zt8yRntaR30hXs3bXKfElcd3SfmwSemogwCuVvp7EH1Iq+KPDDR90NXou5zLqK74NBqp41le7mSGRUDyfU5vfMDywIm3w3Rmmy7VuayiWjeoLsyVdfKT/pboqzwcH3WL6Vd/kzKCeCfRF54ZEmSs5sR46/BduuD8krs+gOdgK0bUfs5ss0ZlBymG+ZFJMugyY5j/BjPgkPhpqaWhxQyudLZil3GwS00423Djt8WcPiOxiZwFcv+7xDQpqOevkdcKmNfkxT3Y6fX4x64ngM/v7JDxsNIOhmWc4jsxtD5X2qyJU5O0o5w+A+6+vEaZPT8LVWYr3SGoWJ38zJk8s1mqCQykuyuOMhiFjSy6UYv9H8ghlkVU+Z45gbEViBf6g9QmMjjYlgGG1sXWCVNABlD2eQu9AefR2jwonzGzzxUeQokXmdjksQAO2dF0dnlLN3yEjVB8hApMnSfYA9zTGAE="
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_013LJnc1Q9sDyhvAMibD2yKf",
+        "name": "find_quotes",
+        "input": {
+          "theme": "food_beverage",
+          "hotel": "lyo",
+          "polarity": "negative",
+          "from_week": 1,
+          "to_week": 5,
+          "limit": 4
+        },
+        "caller": {
+          "type": "direct"
+        }
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_018F8DUN8JTD2tZdUTSnsJPd",
+        "name": "find_quotes",
+        "input": {
+          "theme": "food_beverage",
+          "hotel": "lyo",
+          "polarity": "positive",
+          "from_week": 8,
+          "to_week": 12,
+          "limit": 4
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 807,
+        "output": 449,
+        "cache_read": 3807,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00034326999999999996,
+    "latency_ms": 2263
+  }
+}

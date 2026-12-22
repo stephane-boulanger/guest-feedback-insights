@@ -1,0 +1,35 @@
+{
+  "key": "577dcfdab379bb15aac3ba55851f8e56143cd728b33dbe10d8428449b779fca3",
+  "prompt_version": "a3",
+  "question_id": "q-guest-email",
+  "recorded_at": "2026-12-22T13:11:55.128Z",
+  "response": {
+    "stop_reason": "tool_use",
+    "refusal_category": null,
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_01P6Xo5JGJdSS7mWrirMdSqJ",
+        "name": "answer",
+        "input": {
+          "status": "cannot_answer",
+          "answer": "I can't give a guest's e-mail address: personal data is masked in the reviews ([EMAIL]) and I never try to recover it. I can summarise what Berlin Mitte guests say about locks (Maintenance theme) if you'd like."
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 101,
+        "output": 150,
+        "cache_read": 3807,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0020827,
+    "latency_ms": 2909
+  }
+}

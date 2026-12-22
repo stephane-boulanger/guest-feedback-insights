@@ -1,0 +1,35 @@
+{
+  "key": "e6f18729b90bb3a4231f348865d48601b217bfef24b0f30f627aea2a77abdf65",
+  "prompt_version": "a3",
+  "question_id": "q-top-complaint",
+  "recorded_at": "2026-12-22T13:11:23.230Z",
+  "response": {
+    "stop_reason": "tool_use",
+    "refusal_category": null,
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_01SRwFfWjuJUoRKEiobXvS8P",
+        "name": "answer",
+        "input": {
+          "status": "answered",
+          "answer": "By volume, Staff & service draws the most complaints: 54 negative mentions, out of 134 mentions. Room comfort is next with 52 negative mentions, and Food & beverage has 48. By negative share, Safety & health is highest at 63.6%, but it has fewer mentions."
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 797,
+        "output": 161,
+        "cache_read": 3807,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0035846999999999997,
+    "latency_ms": 2097
+  }
+}

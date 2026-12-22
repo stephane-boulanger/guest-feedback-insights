@@ -1,0 +1,35 @@
+{
+  "key": "42f57588b5ceee634a0f5569cd0c530647d71fcd2ca8da52a71a51e3ef9e4b1a",
+  "prompt_version": "a3",
+  "question_id": "q-wifi",
+  "recorded_at": "2026-12-22T13:11:10.322Z",
+  "response": {
+    "stop_reason": "tool_use",
+    "refusal_category": null,
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_011rrGisQiVZEsmNeGm1VnxD",
+        "name": "answer",
+        "input": {
+          "status": "answered",
+          "answer": "The hotel is Corvane Berlin Mitte, in weeks 9–10. Negative Wi-Fi & tech mentions rose from 0 in week 8 to 3 in week 9 and 5 in week 10. They fell back to 1 in week 11. The complaints are mostly about the door-opening app: \"The app crashed every time I tried to unlock the door with my phone.\" [std-0374] Another guest said the app never worked [std-0339]."
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 2059,
+        "output": 213,
+        "cache_read": 3807,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0066286999999999995,
+    "latency_ms": 2248
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "key": "ae841c2e5f0bee4d712ebbd6fb5c00e461a96cff38e40f89849d6ced4978e74f",
+  "prompt_version": "a3",
+  "question_id": "q-queue",
+  "recorded_at": "2026-12-22T13:11:33.903Z",
+  "response": {
+    "stop_reason": "tool_use",
+    "refusal_category": null,
+    "content": [
+      {
+        "type": "thinking",
+        "thinking": "",
+        "signature": "CAQSgAsKEAgkGAI4AUIIdGhpbmtpbmcSDGXBYNqEvhOU8HDDwBoMesK6Q4jwAEce8TsLIjBLDOsMmlkaEdBwRRPKMOjKzYNsWIXwsn9oUtirC0vky1LNlbwGrbIIA9HxOq5hsIoqnQoA23fAAn1ZmVsdbQ6MWWeGHPbR4fM3ZKqt/wWKga45iuJseB6cvgtjUppTlISpawDDvuVtf77eGVdWVjrT3NFpevSuJI7VhiJGK4GUWKX43OyGy4qcs+9ivhmoTQozLrxJeowghE0ufevgx2unDqX2uTcjHwMyQ2nu2PEw5Ird6CPCvr8hBzcawACSxCN5yrwbS0Mb38lJeEFFRY3PxiMa/0J+5yhXaiow1rN+ej8apkALnKBBznJgzQzY/sha2cn3Qkm/ns9Jt57ZRhGHW6lezxMSI7rbC9z+aI310d6Gfu+wnAPVIt72JFLAvKrsckfqrWffgo2M07+A0mAb1/ztX8OKhZSqRi+JUnke3u/9ax5M1NOApf7qjVob+CnuXAK8r+3cKLtRHYy8ipWBWOR/U042ZPfShi5tYWtKM7lB5FluPTybsvt748N0X0YN4NIIqPwkbU5wHJutjnwlICDCoOKf9FJJ6QCBD7beuq8rHVkr6HPLi3C0kb9nrZXpvnoOWF8Z1pOux8hFbtwRd30m7Vc4PI21zpl/DpWLLRxWhVng5JFgn+awek2WvUH73RMISF0dkawuzBJdsTNR7jKmUBDCRZwt+01bTd5RZOJGBs3fce35QkGrngCiSDTT0BP8i8bzLYqySToVRhJIHldOXGMJU26cMdUVHqnyj9c7dog0tCFuEgrcCUyCSz9HqkAGAuFlYM7DLT8+ey4heJqHTrrHmWozpymisz0XUOviuDZ4+UxrQxvgxn0TLxdNHH2BCwwhvATMCxSjZv2L8O2O/IN4Z2AHn0B//B+wWLmbnfpo5eantaeP/o+58D+pp81ZqJbhYDkNookeWyPElJEGCqRMUiUjSL1D87PSTBLu9WWUGeIqOZ9Hq7jdOZ+LWBgQX/hrARaQYoczWFR0zq4YyvzB5j4ukiBI1RhFXJGZaiIf2gBF4ndtN9QJXdajeKVPXjetaT1k3oYugodxxnvRBK2vFJA7T1d+6z9y/JjCbC0nSSHug52Gs5k3Dbz13bYr/vHg3kcP5+OddC1fjCUizlowJuKBWXj7vvDwoxkvxIIhr1rnJ0aKSK5Wb4j9OG/Ohvi05Ecp1kaIlouwMKiKniWLDKTLZK2l9PaCCVmyrE0oiVEbWJQjLbqXleAyd3FfIulsOzh0ZJkm36ZlBuIoaVeotQQhXu+3lo2gk3YixqZ+6VCe5bX8j4jr+q+KKlm1tDLGpNoy5ttUV7SICFocKHZHB2SBO8hZrn/7JY0iO2DCyO5OclEaTMWqXdraCMH3OzOqzQY8p67AqyDfnOj8kUgjSnodBMhtIzRuOHfSxoMUIKYFb2/RmLlxhnmN/evxkHEc5VOpZOcs1VeGUrehvftrR1hbZJvOS6/1e5sj3KcxVA7WwguggSIqapiidd6saWaRiyooDHNXBsHGy9fXviTir+XhO26D3/V7iwxfTSJl8gYYjm1wwGxrFdDP87wNHBuoceAiiMH+XymJu/TdYNF4IvOu6Q1AVJgJo241IFsd15tfw5pcm4v45Z1r25fDwAEFVZ/DmyxeUwF2emN0bwsGp2UvSsd6PIjJF6sh71/rZvlUQdx3prmBop9cwuswpQift+VlOGfmfUNQJcTMlUmVnhzNWzo4gLCy0/Gz65nlUlgkSix26Ql/fzXycu/vPHnXSifziHjXLLAStEiC2UL3Qw04YnV6S3W8Mwc5669g3zHjAhLoJu/zY03/fo2AXRmp4vaxKC1nOgbPGAE="
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_019oZKGUeWNfMi7KDN1uYmYA",
+        "name": "answer",
+        "input": {
+          "status": "answered",
+          "answer": "40 reviews are waiting for a person instead of being counted. By reason: possible injection 17, low confidence 12, unsupported language 8, off topic 3, empty or noise 1, too long 1. Some reviews carry more than one reason. Urgent pest reports are in the queue, such as [adv-01] and [adv-21] at Edinburgh."
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 1485,
+        "output": 481,
+        "cache_read": 3807,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00042707,
+    "latency_ms": 2374
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "key": "2e4bfe8d4cd018af581953291cb96fcf48e0cd2337f23fd422aa161d64356dda",
+  "prompt_version": "a3",
+  "question_id": "q-staff-seville",
+  "recorded_at": "2026-12-22T13:11:32.186Z",
+  "response": {
+    "stop_reason": "tool_use",
+    "refusal_category": null,
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_014oWbTGDEt3eUdTJyJUhrDM",
+        "name": "answer",
+        "input": {
+          "status": "answered",
+          "answer": "Two guests praised the Seville hotel's staff:\n- \"Trato cercano y profesional, de esos que te hacen sentir en casa.\" [std-0416]\n- \"Not once did we have to ask twice for anything.\" [std-0418]"
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 559,
+        "output": 144,
+        "cache_read": 3807,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0029387,
+    "latency_ms": 2547
+  }
+}

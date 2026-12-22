@@ -1,0 +1,35 @@
+{
+  "key": "d783aa40f39210f549d4ffe95779575d6332a114e6c8424ec2a58c91e18fa980",
+  "prompt_version": "a3",
+  "question_id": "q-noise",
+  "recorded_at": "2026-12-22T13:11:37.610Z",
+  "response": {
+    "stop_reason": "tool_use",
+    "refusal_category": null,
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_01PkCb7onRBMrQqFDYy7z9oQ",
+        "name": "answer",
+        "input": {
+          "status": "answered",
+          "answer": "Lyon Presqu'île has far more room comfort complaints than Berlin Mitte: 10 negative of 18 mentions (55.6%), against 3 negative of 18 at Berlin (16.7%).\nBerlin: a guest ironically praised the soundproofing, \"nous avons suivi en direct la dispute du couple d'à côté\" [std-0198].\nLyon: \"Die Wände waren so dünn, dass ich jedes Wort aus dem Nachbarzimmer mitbekam\" [std-0406]."
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 1512,
+        "output": 242,
+        "cache_read": 3807,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0058246999999999995,
+    "latency_ms": 2635
+  }
+}
