@@ -121,9 +121,11 @@ function AskView({ v, data, question, onQuestion, onOpen }: AskProps & { v: Agen
           <summary>What exactly the code checks</summary>
           <p className="meta">
             Every cited review was returned by a tool; every number in digits appears in a tool result or the question
-            (except a week named as such, or the 12-week period); every passage of words in double or curly quotes is found word for word in a guest&apos;s text, and
-            in the first review cited after it before the next quote or blank line, when there is one; no personal data that the masking rules detect; no claim about
-            what guests &ldquo;mostly&rdquo; say, which no tool counts. These are evidence checks, not proof that each sentence is right: on a new question, a person still has to read the answer.
+            (except a week named as such, or the 12-week period); every passage of words in double or curly quotes is found word
+            for word in a guest&apos;s text, and in the first review cited after it before the next quote or blank line, when
+            there is one; no personal data that the masking rules detect; no word from a short list, such as
+            &ldquo;mostly&rdquo;, that stands for a count without giving it. These are evidence checks, not proof that each
+            sentence is right: on a new question, a person still has to read the answer.
           </p>
         </details>
         <p className="meta ask-own">

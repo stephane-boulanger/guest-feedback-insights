@@ -13,31 +13,25 @@ describe("rules on the wording of an answer", () => {
     "Les critiques visent surtout un buffet presque vide.",
     "Die Gäste bemängeln vor allem das Frühstück.",
     "Los huéspedes se quejan sobre todo del ruido.",
-    "Most guests blamed the app in week 10.",
-    "Most complaints about the app were in week 10.",
-    "La plupart des plaintes portent sur le bruit en semaine 9.",
-    "Die meisten Beschwerden betreffen die App.",
-    "La mayoría de las quejas son sobre el ruido.",
-  ])("refuses what no tool counts: %s", (answer) => {
-    expect(wordingErrors(answer)).toEqual([expect.stringContaining("no tool counts that")]);
+    "Most guests from week 10 blamed the app.",
+    "Most guests are negative about the app.",
+    "La majorité des critiques sont négatives sur le bruit.",
+    "Die meisten Bewertungen sind negativ wegen der App.",
+    "La mayoría de las reseñas son negativas por la aplicación.",
+    // Right or wrong, these give no count: the answer must write it.
+    "The mentions are mostly negative.",
+    "Most complaints were in week 10.",
+    "The majority of mentions are negative.",
+  ])("refuses a word that stands for a count without giving it: %s", (answer) => {
+    expect(wordingErrors(answer)).toEqual([expect.stringContaining("without giving it, so code cannot check it")]);
   });
 
   it.each([
     "Staff & service gets the most complaints: 54 negative mentions.",
     "Guests praise Staff & service most.",
-    "The mentions are mostly negative.",
-    "Negative mentions came mainly in weeks 9 and 10.",
     "Almost no guest mentions it.",
-    "Most complaints were in week 10.",
-    "Most of the complaints came in weeks 9 and 10.",
-    "Most mentions are negative.",
-    "The majority of the mentions were negative.",
-    "La plupart des plaintes datent de la semaine 10.",
-    "La plupart des mentions sont négatives.",
-    "Die meisten Beschwerden kamen in Woche 10.",
-    "Die meisten Erwähnungen sind negativ.",
-    "La mayoría de las quejas llegaron en la semana 10.",
-    "La mayoría de las menciones son negativas.",
+    "9 of 12 mentions are negative.",
+    "5 of the 9 complaints were in week 10.",
   ])("leaves the rest alone: %s", (answer) => {
     expect(wordingErrors(answer)).toEqual([]);
   });
@@ -52,7 +46,7 @@ describe("rules on the wording of an answer", () => {
   it("is part of the evidence check, and leaves a guest's own words alone", () => {
     const evidence = collectEvidence([], [{ review_id: "std-0001", quote: "it was mostly fine, mainly quiet" }]);
     expect(checkGrounding('One guest wrote "it was mostly fine" [std-0001].', evidence).errors).toEqual([]);
-    expect(checkGrounding('Guests were mostly happy: "mainly quiet" [std-0001].', evidence).errors).toEqual([expect.stringMatching(/^"mostly" says/)]);
+    expect(checkGrounding('Guests were mostly happy: "mainly quiet" [std-0001].', evidence).errors).toEqual([expect.stringMatching(/^"mostly" stands for a count/)]);
   });
 
   it("refuses a leftover tag, once per answer", () => {

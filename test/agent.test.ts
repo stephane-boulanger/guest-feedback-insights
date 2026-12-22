@@ -244,7 +244,7 @@ describe("agent loop", () => {
     ]);
     const run = await askAgent(data, { id: "q", text: "Wi-Fi?" }, client);
     expect(run).toMatchObject({ status: "answered", answer_corrections: 1 });
-    expect(run.steps.find((s) => s.is_error)?.result).toEqual([expect.stringContaining('"mostly" says what most guests report')]);
+    expect(run.steps.find((s) => s.is_error)?.result).toEqual([expect.stringContaining('"mostly" stands for a count without giving it')]);
     // The finding computed by code comes with every tool result.
     expect(JSON.stringify(client.seen[1]!.messages.at(-1)!.content)).toContain("2 negative of 2 mentions. 2 quotes returned");
   });

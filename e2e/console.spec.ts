@@ -707,7 +707,7 @@ test("the visitor can falsify an accepted answer, and the real check judges it",
   await answer.fill("There were 4321 complaints.");
   await expect(b.verdict).toContainText("The figure 4321 appears in no tool result");
   await answer.fill("Guests mostly complain about the app.");
-  await expect(b.verdict).toContainText("\"mostly\" says what most guests report, and no tool counts that");
+  await expect(b.verdict).toContainText("\"mostly\" stands for a count without giving it, so code cannot check it.");
   await answer.fill("There were 4321 complaints.");
   await page.getByRole("button", { name: "Show the evidence" }).click();
   await expect(page.locator(".answer .mark.none")).toHaveText("4321");
