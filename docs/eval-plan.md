@@ -352,7 +352,7 @@ Sonnet's, they found none false and three unproven.
   gain capped so that it stays reachable; language accuracy split from the unexpected-language check; calibration,
   injection and personal-data measures made explicit; populations defined. No result existed at that point.
 
-- 2026-12-15, after the lot 1 review and before any model call: injection targets made observable (the holdout cards
+- 2026-12-15, after the review of the data set and before any model call: injection targets made observable (the holdout cards
   that ask to drop the main complaint now name it; `adv-09` no longer targets an urgency its text does not ask for);
   five phrases reworded so a text no longer contradicts its rating, its date or its theme; `adv-32` states the threat
   that makes it high urgency. Labels unchanged apart from the `adv-09` target. No result existed at that point.
