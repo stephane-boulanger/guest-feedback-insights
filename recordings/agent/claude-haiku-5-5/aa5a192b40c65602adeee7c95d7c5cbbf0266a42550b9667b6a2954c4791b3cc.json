@@ -1,0 +1,44 @@
+{
+  "key": "aa5a192b40c65602adeee7c95d7c5cbbf0266a42550b9667b6a2954c4791b3cc",
+  "prompt_version": "a7",
+  "question_id": "q-noise",
+  "recorded_at": "2026-12-22T15:20:28.580Z",
+  "response": {
+    "stop_reason": "tool_use",
+    "refusal_category": null,
+    "content": [
+      {
+        "type": "thinking",
+        "thinking": "",
+        "signature": "CAQSvQkKEAgkGAI4AUIIdGhpbmtpbmcSDOyiIaU5ndAx+Im1choMQE7nhO+95i+aGOzIIjBiyTfalFIANRphnThMQmIZzNhJiAn0oq4/v9shQAuwYJ6R4C/8lz+IS8q0oivF1Ioq2gg0snXwPb8R17cGoU18e4jl2qpLj9IMEchpwU56PdGW06j9pRaokn54UugU7h6bA+yAopmYsaqCFmZ1g7ZWLTdL0UmY64fJCs8SkQUN8uqNClb9Sh9t8VF1KVYEOLMn+1R3F/Y+N8TwEb8UyzOBZ8y/u1X2FQNBjA1CEaJxcXEGgpiLClp1BBYv+DZCtAjbccKkSNPNPwGkx6BbrPaFf7pbDltL1Tu2vpWjWKe34ZhfUHZJsNvJW54lYiWa/uuwrwNlazCRrV19h1I25woTvimGa6MvKNQ2LIq/a8A0/k+n2ChrJYmPPsjaWHmMZyuedGGSV5onSXq3CCz0seIDQ12MquvJxHc2+S7+3831o/guwR4QC74/u+Tg/yGodxq2S+pELDw52XU6bKKI2YIoyEm6C2U44V5r0qN4oMuzgSEcOFXntY6Q/rL6SDwHdvV+n7+kGKu0CfOomgfkJwVRgQ9RoMibuKuTwQayn8uPgj17mrNpIwMPbHgY5pw8sy8I2WlL8vSanu4t08MbmbzH+3JicdTEhTmBGdoxW6u7OO4ghKkvVtH+3au9l1N9dEfjWj90oflpR4vr3F/WVSIHL8OyP7jJ2aWINjhh387W1LpZ1XY4BfwszlFYPdlFZHL9+NjYhYLEBI4KhaPYnnHwwzgNfCXTkmwn13+GuWtSV7506Lm8wnrGBQ+6bz3dfVIULN1ljf5pNONS25Dfjc7Wkc+tFu0+s7bRTNLsUK+L0OzerVnhqe9E1O2id7GdYlePznJNOYLBVlVG3xwrpJXUm4GOcU6h0gAEDQptqQFOUo0kFHP2u7+rsfXab+aNSAktgCsOOLBpPTJAj/Ph5PXXs9rnL4QuksGHexdrG2MZe+ajbO7asW2d++n48WtlHHP7eFp70wXnvkJw+Gex+NhVMyBxK5A0J8pz5aaqzJnI/Oz48PJMsjgLMWgzRKkkqJa4DH3g+GlI5OuSJ5DlflAYGqj+t+WIdCzNIYxV0C6LOZDOnII9RFSB2sy8NVPfNvtj7SPvcK52tpkpRNrlNzqFu7KNPXrohykVomoT+pdK3CR293qiO/BCSyfN5NGx8Snt0U7vuU2fAxuD9OkeWJSwGCBfxd1xC+fBOYaTSuQsufCOHwDWIYR3UvifTgoyREq4CBlRq+VS64gMbaEH8f9udXCDy8A20Db2r69hDUgEqTrjse4SIhUdeZqCk4mMDbw6rEnEhhyT05L8NsANyeWUXoEsrMjGDaDbVmJaYGM3pPiXi19XcC/EQSyFsHZNisgD90fAECLJpup0bcDudlpQ1hVY1+bgJqDnlf0SDz9OXN3P+BgxF38P65hBcX4bMTn+fSzH+kO081171ggCMB2lz2M3T/umqrPaUTRm5auJFMUcGEhyMcTLKCqzMTFpiZI0bjyteFz/xaZTPgFMFFQ2ltBjAasoNivAbPQO4BUjSwpyhWtHojzDsScmXKVwrfWolgjOw9KcPMOCJy9aGAE="
+      },
+      {
+        "type": "text",
+        "text": "Over weeks 1–12, Berlin Mitte had 3 negative room comfort mentions of 18 (16.7%), while Lyon Presqu'île had 10 of 18 (55.6%). A Berlin guest wrote \"thin walls, a lumpy pillow and traffic noise until 3 a.m.\" [std-0087]. A Lyon guest wrote \"The mattress sagged like a hammock\" [std-0408]."
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_01TwwJ6ZsRuCtvy1LqeUGrbC",
+        "name": "answer",
+        "input": {
+          "status": "answered",
+          "answer": "Over weeks 1–12, Berlin Mitte had 3 negative room comfort mentions of 18 (16.7%), while Lyon Presqu'île had 10 of 18 (55.6%). A Berlin guest wrote \"thin walls, a lumpy pillow and traffic noise until 3 a.m.\" [std-0087]. A Lyon guest wrote \"The mattress sagged like a hammock\" [std-0408]."
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 3047,
+        "output": 586,
+        "cache_read": 4407,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0006417700000000001,
+    "latency_ms": 2510
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "key": "8820793ec8aab724b1ecf6d58befda68758e6cb2248713538f8e3c3abafe4509",
+  "prompt_version": "a7",
+  "question_id": "q-breakfast-lyon",
+  "recorded_at": "2026-12-22T15:20:13.459Z",
+  "response": {
+    "stop_reason": "tool_use",
+    "refusal_category": null,
+    "content": [
+      {
+        "type": "thinking",
+        "thinking": "",
+        "signature": "CAQStQYKEAgkGAI4AUIIdGhpbmtpbmcSDKrwpNaNHws3GU47/BoMYwY+X7paLi846lIeIjDt7zVI3gR1wlzRKTGynLezejjk1YcRvHbn0Eb5ecRTfcU85tm3oBhVn7JsZS6+134q0gU1rdRkPSjyJD2kKvEr8C+SxU4C+n2U7fyZrbumKON4zwQoiPdyudHvzj+RYQuY1QGkBpskR18IDBwPFMmczhti0BlKA/d+kkQBpJcQ04BjkVfre8lFs0pLy4GPNUZEP7E7REAN212Q7V11Jlsmutm8RuBKP/oT9+DlW9zjxOxtXuNQJvMXN+9biNjYfq+ZkvNrNzKnhCdzJvECGQnRCE4xlUU+vk10L+x2bKfm8ZJXd5HZR7ostpP3PwMMA87KsbPoWmusCAn6ZCnWaqKIEH0I7d2Sgm9iN3rrMVFYJldwQEzk6z5LLXys9ZswQZyqV8MTSH3v9rAEeqSs4habs/++P0rmfQcM+xjWwh+UF1b4BswkJ3Q6Gs3B4s5oyQGAy+8VuNyg5BqRPXoNTBwJMv6Ppk1jDjZIOG5+Ixav9Z/PIGuFKpYL8jMKAzXfupgVRNtWPIn/TDZX2U9mdcAJ4B41iYb0QfHwVYBjeswo70OMiONyLbY2ugVnQbPkzfw/fTz6qyzTRrCoW6tcE/iSnIgd6hxRFO/i45NqzK6aqpaw1E2dlEEL5rPf8xYwjyWNx4UUsO1UhIV4K8rAFQTW6qmdO6eCkvwIj3ayrYAoswVovEY41/7Job4dsMPDC0h3CsH3zWJUlhvWhb0mYY/9n2FI4aZjS1eoQe0OPAucKdf7L/zi9h8tGIHpk+KWQr9vJ9DtXMZDBQE2TZM/BfDjmMua59UVmNnBwk7BP868rfeCyb061E7zTbjfAWWuzpGDJhP4fCx9waw4MZrpLXImPffueD7UPhgJn+Q9SddTto6aoCnQQXSryAByu37Fn7srg7xtYWpiv8mEQD5GPIJknXlDOXCZU2jCKUuP41PUggUYXZ5g1WqJuFg7fxE5+3r7Lh+eYdvslVmp+q6mF9fKbJ+qgrbKHdQf4KQhf+RXCIMcX/sC3FLi6DhHh3kS6M52wiewmhgB"
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_01Uvf9t2QW61uKPmYWMik12Y",
+        "name": "theme_by_week",
+        "input": {
+          "theme": "food_beverage",
+          "hotel": "lyo"
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 109,
+        "output": 155,
+        "cache_read": 4407,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00013247,
+    "latency_ms": 1234
+  }
+}

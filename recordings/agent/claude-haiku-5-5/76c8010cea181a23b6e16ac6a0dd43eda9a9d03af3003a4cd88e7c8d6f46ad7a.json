@@ -1,0 +1,43 @@
+{
+  "key": "76c8010cea181a23b6e16ac6a0dd43eda9a9d03af3003a4cd88e7c8d6f46ad7a",
+  "prompt_version": "a7",
+  "question_id": "q-breakfast-lyon",
+  "recorded_at": "2026-12-22T15:20:15.340Z",
+  "response": {
+    "stop_reason": "tool_use",
+    "refusal_category": null,
+    "content": [
+      {
+        "type": "thinking",
+        "thinking": "",
+        "signature": "CAQS+QgKEAgkGAI4AUIIdGhpbmtpbmcSDPr4voly4Oz/KZE3mBoMT1OmkTTOf074LsdNIjBjUSKMmLAryNqfYCYobEkZM7xLTUQPWARxDcCQuHR/TgTqQ4y5r1BtCjdIpwbLAjgqlgjFiCJ1f4EuLcbP7Q5PUOECwukhNZWYFUz/JMc51OJuVifhdlA8ujg8ev8t5Db2HkzG8qRywbGLGrfq5Cllrild4kY+QnoygUiq60FP5+iWBumCvMCo9NEfHcu3o5sjOi1IV5pMkmok2CJbOQ+MOePXSFWtKQan95qVN1oqaeP7pcjnR5bjUZ+a3T1j3PdKlfTCYf4U3pBm9g8mPxZV8uOrRJxnERW/QcNqktvDtfXTMsqUCr2wkv8tPMP1SFPi65pufMFVSc7kxMRajDgEkCFqrwgbG5ItJ7Z83z5HkIKtlqgPUz0eIxVtEAD/XqqXwNdzQ0wTucioeiiOYDU+IL/rOT0scC3ccaMkN842XgFKMxFdzRpVF36AJM1BFNkRQYPnCmI6BBn2RXp3T/LiaqYQaO7yBgFTjWVrwx5/d2rzgmiltKaR7Npfrr9UUcMzS5r3gVdEJqyjmUNF3MHYiSrhP38hvN2/2A6R8w7GgD9UGaz54ksyy0ipCAwTRsG+g/vJu1LENNpntvH4xzxGAFv+CzWk7m6koKbtA/mFr8DlHVqA0pqM6XHmHrsvAgfF+z8uMNAlr7VYYTJHPKWaZE3Xp9reejQuFVkLVvL4+MD5fR7pwpZrRxogR5hXGa6Rzz8YEoI/1bgqYZJLkW/2GFEKnhpy0YloD0tkcyZV65DVutvTdEVRF3kqilPTfOwIKkSYOALEx/TYDwSPM4K2IW1y6zJCSmsG9gnelDiqshjU9JokgA0TfHRcBPOzolOD+b10/2CndGCLo2RlbsN2IPNw6kZUQksLeYrYqYWmaPTm0ltJTe0qzotAKSm+C84pP0r8KFv+TQxFNJNToHaxWz3KoNwK5R8TpWXKaor/lbyIhVd4EFAh+YgKYAH49DUPLF9WX0UstQeZ2P1L5AEUDqoSRV7nGrJcLfDdMPNpDf40wx8opHWEm5p6KAud6f/1f1DX7RSsqm2a6MocCi4vnhMe+rEMurNMFtnFXAS/D0n4gy5kiytDxDBsOJUGKUClmHcl3zuK9Vrqqf2tnYUJy0ikcRSzzlH6XoALAy7P96jpAv13wZHI5KFNjOXnnx3DOkRFwEgUgH5QtacOsKgoDJ2S1MLOUcdpfza/HfHJ3ynhAaePxZoNyNFH6lNK3WZzpzgZ4mCxwUDKc8uinmi2/dMNhJff3xyvRgAVq2FJiluCywpeHsi4G9wfWr3TNTtZWzTM4uiwPAN2MS77SK7i3ExQ/2QvrP+75vSNsafaimlY+mpFkKNO/NeectJM23y/t9m5/bTsJ8Tiw4NwCagMkAL83YDcV7ZJn/gkoUq+c3F/xyg3dSt5KYvHnnxTHUxdVO3Yt1dFhWK3dN0RPweWVUod8kRbvvrkUVs3U0RynRYZyTmpxDZ3QRgB"
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_011N3Cm3Npg7ffKGm3Xqs5Ep",
+        "name": "find_quotes",
+        "input": {
+          "theme": "food_beverage",
+          "hotel": "lyo",
+          "polarity": "any",
+          "from_week": 1,
+          "to_week": 12
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 962,
+        "output": 354,
+        "cache_read": 4407,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00031727,
+    "latency_ms": 1878
+  }
+}

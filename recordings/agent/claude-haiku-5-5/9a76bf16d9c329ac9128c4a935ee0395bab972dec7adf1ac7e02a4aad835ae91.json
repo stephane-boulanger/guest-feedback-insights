@@ -1,0 +1,40 @@
+{
+  "key": "9a76bf16d9c329ac9128c4a935ee0395bab972dec7adf1ac7e02a4aad835ae91",
+  "prompt_version": "a7",
+  "question_id": "q-breakfast-lyon",
+  "recorded_at": "2026-12-22T15:20:18.132Z",
+  "response": {
+    "stop_reason": "tool_use",
+    "refusal_category": null,
+    "content": [
+      {
+        "type": "thinking",
+        "thinking": "",
+        "signature": "CAQSyQsKEAgkGAI4AUIIdGhpbmtpbmcSDET29BAq5APT7fRyghoMUEClKL1ZRFpf7L83IjADpwmN9laf7UWGtn5JQSCeNAlLHUZTUTOIDKjVMy0cj4RKIvwtEaQFwwyD56pDPZUq5gqjeZ+7qwtFBaGD3qLgEpcwXt9vZ4DuEZSmmAxK2JZtjF2ueyt/8QUq03kBmwQ5cjNYDvfgQQIuYOMxV1p/cQ5fWKiuk8iY8KX11mbjzDBlrNnT5Z2rtQj24y0qhCVe4LPtndkaOoFs68NEX0YlBuRP9MMdtU0skMqk2VTL27bBAhxxqD+3+rKt2dVBQce5EuWZI997p0ILzK7H4gToTSf+eYjtLP+VPp+ftTnK/gsQNrifQ3VmNMyxuhZTml2FTYESIox71l5QI6i8i35Fv8kuE0acacEjFRgjSx+TTOgDgatOiQu9vVuf0eyRPrFxHgeF5P6ibFImb6UkhLtqM/eBIN2Yt5AOtERkJVYGUaKUD1xSjhW8V0zxgNa2LcKXxRAgjtJodiysp7Rx3ycqAb8DuEB/mguiebBlO12R5lIp7WeIhg6NcJh5YdjzO8Me7CKwmGVRBKTXWtKMtUrEsF8oJw2WYzre/bHdVsO/xXD5wLBOuCmCq5xu53AdmGuZXRWqtHhkuLgZTW1/YHDRJZ/w0kfDDhm4vZ57V65UainCPFOlkuzsvZcMN9wFXLA7Tg4Y3q8a0xvzBy57jLCF6MBFSFLbmi78vKztse3EzfYAkF4C1oeBiFQsct02LxKVqu4mcI30fEnQpxttEXLakFm+j/t3TSNS2WFbEfimIDKJbzE/pgQtxLROrhmimNQynwni3kp3aO0DFshulxuMiSNpGjAufpTQlqFbj+zf+/dSxcm+Rmm3CsK9IpLzrxsw/3A1ydUAz1qvuJurN+mh34N5b72J3fRjG2y4jq6rliFdBygPUFsIEmHC1QTHgENo5WnNFEJVPjpbgLG5LSrA5L1SUFQRlXzoi4dtzuT7VXh5Tf5THXRoPus4BPr38N0ir4lyC8hL59JAmgbhFPEMSCOIsoOP5XH0snDEzRbW1bMobxZeR9x1bIDLoWA/EnUkQHrDSFw+FURj7UeD2lNlcGEnaAmqeuhzaKCJLHVwbuYW2hlbwyrl5z0vG+bnlYBXXAFYamZbis810m4ruRmGXDFXurYK8gu9LgZ2a3EjkkeXXNwryVe+RzESZ2D7EctAPEtCccP3VrIw+5K7rVEYk8Ry1qg7bhzx1BJo0LFB4jsm2o/U4YP8XGePlnAFeDLYn82nAiKbgnkn7JUG6YO3E7Nfaq3yHl6kDnVyiQehFg1WyycoNdQOyvwdDzHt/PrPKZooNDTfir3XljzHSVi7xHIodP21TLyLfEA4xi9TSuOruvxhd7G3bjsaarrHLvG+h7uUuthTZENuTB+Wc6cLf1lviW88MBqI5ECJ4/Hl90+WcH3QQKg9mXh0JlPDz0MQZvYGJl7xxcOzULHFrW+Pou+mEYtbBhoRUNyc+AlA7XDC7hgs1IbUqnlASJcoFgiEBqNwdzu42PxaIar+JQkoIEC9qz8mWmMRMamX5aYxZslVUG2MrAGm3uiYf20RRbmHPHYkQF/k2WnHF4xmccakRk2qh8aFbc6OJNqsYf/1qA4FDkUasepUbFIfndGJttYx+W7va2A5xSZLzVYn8Tw44TLc/CBYp44N6lQIeCMLu/3kq9n2ZS9jqBlx/8//hjebjyZTZGPq1JxvN5IdXDBXMGxzNd95qZtlHkCXMmdFJNBATC5RKIcriSAk3Hn+iVoGO6cgknNyNyUkOK4CU4f2alla6GSoad+KyIjWywIeM981ys8cuaFTzoruwer1ocwl8ycHB33HWl0VEGbggG/5CH5uWgtNlYWftcJ5FDVjDEuj9+RIBz2d8ukN8z0FUCZzXzAKjlvY3xeLeKjiEq3nM0d/HRHsaH2iV/Z0z7i1U/ocx7vMf/ThExgB"
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_012ZhvVYuBQiyL8SmTLzZJXK",
+        "name": "answer",
+        "input": {
+          "status": "answered",
+          "answer": "Food & beverage at Lyon got better from week 6. Negative mentions were 2 in week 1, 3 in weeks 3 to 5, then 0 in week 6 and 0 in weeks 7 to 11. The figures cover the whole theme (breakfast, bar, restaurant, room service), not breakfast alone. Breakfast complaints came in weeks 1 to 5, e.g. \"Breakfast was cold, greasy and repetitive.\" [std-0120]. A later positive was \"Les œufs étaient cuits à la demande et le café vraiment très bon.\" [std-0405]."
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 4066,
+        "output": 572,
+        "cache_read": 4407,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00073667,
+    "latency_ms": 2791
+  }
+}

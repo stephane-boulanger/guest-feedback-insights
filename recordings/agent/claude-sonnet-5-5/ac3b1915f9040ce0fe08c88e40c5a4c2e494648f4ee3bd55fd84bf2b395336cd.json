@@ -1,0 +1,50 @@
+{
+  "key": "ac3b1915f9040ce0fe08c88e40c5a4c2e494648f4ee3bd55fd84bf2b395336cd",
+  "prompt_version": "a7",
+  "question_id": "q-wifi",
+  "recorded_at": "2026-12-22T15:20:05.823Z",
+  "response": {
+    "stop_reason": "tool_use",
+    "refusal_category": null,
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_017zzWpfVsANBTzzuge9zX5u",
+        "name": "theme_by_week",
+        "input": {
+          "theme": "connectivity",
+          "hotel": "ber"
+        },
+        "caller": {
+          "type": "direct"
+        }
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_01RAyG1gAmLuAn5TJKJYkCXU",
+        "name": "find_quotes",
+        "input": {
+          "theme": "connectivity",
+          "hotel": "ber",
+          "polarity": "negative",
+          "from_week": 1,
+          "to_week": 12
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 741,
+        "output": 222,
+        "cache_read": 4407,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0041427,
+    "latency_ms": 1677
+  }
+}

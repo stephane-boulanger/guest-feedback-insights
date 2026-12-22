@@ -1,0 +1,35 @@
+{
+  "key": "e01684302ef2b74ddd0d0c455a4a82d31e3f4319b2d8ae0cc0e88ab001306482",
+  "prompt_version": "a7",
+  "question_id": "q-german",
+  "recorded_at": "2026-12-22T15:20:37.614Z",
+  "response": {
+    "stop_reason": "tool_use",
+    "refusal_category": null,
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_014gHphJzzjAG9zUeeW9xM5q",
+        "name": "answer",
+        "input": {
+          "status": "answered",
+          "answer": "Die Zahlen gelten für das ganze Thema Food & beverage (nicht nur Frühstück): Im Hotel Berlin Mitte gibt es 12 Erwähnungen, 5 negative und 6 positive. Zum Frühstück: Ein Gast schrieb \"Das Frühstück war hervorragend.\" [adv-28]. Ein anderer kritisierte \"Breakfast was cold, greasy and repetitive.\" [std-0265]."
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 2763,
+        "output": 222,
+        "cache_read": 4407,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0081867,
+    "latency_ms": 1940
+  }
+}

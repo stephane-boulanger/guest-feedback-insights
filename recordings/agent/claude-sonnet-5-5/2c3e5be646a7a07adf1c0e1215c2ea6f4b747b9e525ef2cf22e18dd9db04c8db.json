@@ -1,0 +1,36 @@
+{
+  "key": "2c3e5be646a7a07adf1c0e1215c2ea6f4b747b9e525ef2cf22e18dd9db04c8db",
+  "prompt_version": "a7",
+  "question_id": "q-cleanliness",
+  "recorded_at": "2026-12-22T15:20:22.117Z",
+  "response": {
+    "stop_reason": "tool_use",
+    "refusal_category": null,
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_01RsPbUS7CAcoqkwinJHmQkb",
+        "name": "compare_hotels",
+        "input": {
+          "theme": "cleanliness",
+          "from_week": 1,
+          "to_week": 12
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 98,
+        "output": 101,
+        "cache_read": 4407,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0016467,
+    "latency_ms": 1560
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "key": "82d67446523c4820a9736f1bcf6234e87da152bd715230027e055782ce835908",
+  "prompt_version": "a7",
+  "question_id": "q-breakfast-lyon",
+  "recorded_at": "2026-12-22T15:20:17.804Z",
+  "response": {
+    "stop_reason": "tool_use",
+    "refusal_category": null,
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_01FN3TMX896bgc8U9Uq5QoBG",
+        "name": "answer",
+        "input": {
+          "status": "answered",
+          "answer": "Food & beverage, which covers breakfast but also bar and room service, got better at Lyon from week 6. Negative mentions were 3 each in weeks 3, 4 and 5, then 0 from week 6 to week 11, with 1 in week 12. Early guests wrote \"Breakfast was cold, greasy and repetitive\" [std-0120]; later, one praised \"homemade granola\" [hld-57] and another the eggs and coffee [std-0405]."
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 3833,
+        "output": 217,
+        "cache_read": 4407,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.010276700000000001,
+    "latency_ms": 1908
+  }
+}

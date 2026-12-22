@@ -1,0 +1,35 @@
+{
+  "key": "500518a0f9f2184bcc09a55edf03688276747a96150d851681fc8c9fbd50b7e9",
+  "prompt_version": "a7",
+  "question_id": "q-cleanliness",
+  "recorded_at": "2026-12-22T15:20:22.722Z",
+  "response": {
+    "stop_reason": "tool_use",
+    "refusal_category": null,
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_01Rk9dJUt49RChB6yVYCMrsY",
+        "name": "answer",
+        "input": {
+          "status": "answered",
+          "answer": "Corvane Seville Old Town has the highest share of negative cleanliness mentions over weeks 1 to 12: 47.1% (8 of 17 mentions). The next highest is Corvane Edinburgh Canongate at 37.5% (9 of 24). The figures cover the whole Cleanliness theme, and the tool ranks hotels by share only."
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 726,
+        "output": 187,
+        "cache_read": 4407,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00021017000000000003,
+    "latency_ms": 1480
+  }
+}

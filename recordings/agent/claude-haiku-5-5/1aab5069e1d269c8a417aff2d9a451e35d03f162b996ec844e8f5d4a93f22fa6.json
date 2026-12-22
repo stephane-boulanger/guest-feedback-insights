@@ -1,0 +1,41 @@
+{
+  "key": "1aab5069e1d269c8a417aff2d9a451e35d03f162b996ec844e8f5d4a93f22fa6",
+  "prompt_version": "a7",
+  "question_id": "q-wifi",
+  "recorded_at": "2026-12-22T15:20:03.503Z",
+  "response": {
+    "stop_reason": "tool_use",
+    "refusal_category": null,
+    "content": [
+      {
+        "type": "thinking",
+        "thinking": "",
+        "signature": "CAQSrwYKEAgkGAI4AUIIdGhpbmtpbmcSDM9FfsErLOzP5vAB1BoMj7VhpyvCUZ2401BmIjDx0nkE1HSbfiftTot+5pLXsz6eDWPsorvudmBosPmTLeCEOIj2osYKNfHjtWNOuYQqzAVtOVrXQP8I7xlrzDrbWYAa+i/J9qNJ3MPqI+pY/efNu0tNVyErKP8wpk3cP4tMyGIRyghOlKm4njrbHcmZJRMlAj/7mLNFei404hOPHsiTZZsH9mKI9WJ8Ay5N39i/VyDQjYAh2SzX79Ha2NVWmonFJE2vMN+Qa+GHu9ud8EJr2wX7vGqVgypsi+MjlbY0S8uawaTM3gRjB6M6hpWNqrEmdJ8HNXq4XaKr7l08r///BqQm65IrSR9EpvaGh1DVl23/O612/SVXAglIHjFFfL0G/6x/yNaquo/LP/9Gt9ofXgx09/vXDbU+0gXevpxRCEwifJXoawDxJUhraR8gVq+Kqt7fNaEliepRB9nE7sLMBsrCFsrotDdRff/Hpk61UlQ2LtJwAnqjAfhs3EYiRpHQmp1Em5t1Q1AcQ0OUpW2pC3C4icBYbzDZtqpRP6RPt288T0iDAgyWB7KlU6lkykrN+dAoZUEk+ZcsRM/4HyCawUvUJIIMh8/t1WnkW6r7vesSb/SrSYQnkz+QYEDsK2/AuxXEhzfN2bNDtTzV0SKapVSSl/U7OVMJnB+aX6w7QqnKoBdvSnF3MvfP35381PTz0+zpgWT3lkaUYVatNoz4an/hyNM65xOle38FXjJmJmE/9EShAT6UHlCngNOx+7rb+nsfZAqSowU+6MG159IckzGU9cFJV3yvJyCQLBaE0wfW94tGMs/8ixD8lrfqlv27GvLmJWG5UIQ8PVPkuDEKcdMWAWOO2UgOzGpNY4D5ZCIhOMHG8ZjvuQWEhHDbf6QraRr9APIY+efq8gsLjN5zb2rWUmmG/1Jw9qqHgGwO+yU0JNCHxAea63BLlkwOPVKkgRf4F/05fHz8uFYEx9rOrLAOijDC/1HH7xhh+aSMlybFMCIN91dtWnw7Ur87tV6SnnEzZQJ9njL9mqXYQCIx5Ff1XMadX4GeWxf19BgB"
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_01QpUYfhwp88wjTvJwjC81cf",
+        "name": "compare_hotels",
+        "input": {
+          "theme": "connectivity",
+          "from_week": 1,
+          "to_week": 12
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 120,
+        "output": 171,
+        "cache_read": 4407,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00014157,
+    "latency_ms": 1271
+  }
+}

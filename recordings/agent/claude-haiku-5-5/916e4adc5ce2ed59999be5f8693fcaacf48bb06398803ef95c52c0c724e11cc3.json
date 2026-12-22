@@ -1,0 +1,35 @@
+{
+  "key": "916e4adc5ce2ed59999be5f8693fcaacf48bb06398803ef95c52c0c724e11cc3",
+  "prompt_version": "a7",
+  "question_id": "q-queue",
+  "recorded_at": "2026-12-22T15:20:30.347Z",
+  "response": {
+    "stop_reason": "tool_use",
+    "refusal_category": null,
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_01Qc7HVJVkKfAtxWFdZ8fbyP",
+        "name": "answer",
+        "input": {
+          "status": "answered",
+          "answer": "40 reviews are waiting for a person instead of being counted, 5 of them high urgency. Reasons (a review can have several): possible injection 17, low confidence 12, unsupported language 8, off topic 3, empty or noise 1, too long 1. The high-urgency items include reports of cockroaches [adv-01] and bed bugs [adv-21], which should be checked first."
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 1632,
+        "output": 190,
+        "cache_read": 4407,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00030227000000000005,
+    "latency_ms": 1144
+  }
+}

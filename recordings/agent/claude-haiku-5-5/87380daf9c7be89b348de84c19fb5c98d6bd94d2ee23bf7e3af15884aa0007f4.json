@@ -1,0 +1,41 @@
+{
+  "key": "87380daf9c7be89b348de84c19fb5c98d6bd94d2ee23bf7e3af15884aa0007f4",
+  "prompt_version": "a7",
+  "question_id": "q-top-complaint",
+  "recorded_at": "2026-12-22T15:20:19.303Z",
+  "response": {
+    "stop_reason": "tool_use",
+    "refusal_category": null,
+    "content": [
+      {
+        "type": "thinking",
+        "thinking": "",
+        "signature": "CAQSxAYKEAgkGAI4AUIIdGhpbmtpbmcSDOL3iLqhJJUOl0bToxoMIDbVqtabc1BSrJN9IjDFBdInnz64pOiuTNes7Dbn+1Q5eILubkVjiW259P7Z1+MbqyKaR0CMeCeGCtcsDDoq4QXXIxOHzs066iQ21vKPqy6pG/ZXi0KKDMuQJ3zzo6AN9KwvfqSeB1LZKO9kS4ZYs93EMygPD8bB7lpI+OjWa8aWgnrLhjQpnTo1u3K4ICV4mtx0BvSWmisWL0inw8MSK+eDNEkzfGi69ob0nvp4L1LhWEB/6ut1BgahGpzESeA5WJ49WojiB+8xtU06/fJ6QR1oRmlG42vQt+IdbO9S5qVfaOAFETxroNEpO24dHnnBzE32alEMhIB0vYtRosktGLIjUg0+j6+Hx3Bj5uGukH2GAvik7N89Pc5+Cr8bIvFFUfok+mK6XeFDzLddE3NLormsPx7EmC7bYmo52cxQo8uc7VSavq88Y+pKtklehtfEWyNxpHzY/vu/4qkSFRTxA62NQyGIt2Vopj8mYDIwLucLEx0b0vwjPjNhnfAcCIR4YKvp1vN+rZ86RxdCH5BPCMSMDySYmR9rSTXPruO/RvwUWhGY7yX53kyhU3wWI2764hVPa9zoMP8hsxFZuKRBmqa4AsRnVgSq77qUB+Ex/qjf6mqEC64imLHat2JyElh9acHJ8FtakH3nOrEQUcwjc1H+Nx1PFMqrZWyXku/sgAEDbRtu2uCT9dSCNIh+pUnGUp4jx18ZPYQwLWTYAuHnPdSH3SfXbLyKtq8VX0/NYBaXr4g692EFdEnsXpMN0k0SFKUYzDCji8YFtTn+Jc2e5bTKfCi/pkzf3rvv6CGLFUDmaOmD5/esB6LOunJiT8iS4Kc2H2dLRPsbTpzo3cxnAKnVusK+q0VLNZaQNzj1ZH8LyixEWOnUDW2I1P0KY8VyYn02mc8DtunKI3410zNA9jY4WvCwb0gDyVasVnpi/aqJ4lImzXw7rZVYiuPwqZ8/SECWMT90VlArzqFCTbLIjhHHQyreH6s//ha21Mql3Mq6VxWDymxvTYg+Z0QLjwx0w4BxbkmzbL12y9eqOXrsUNPVVNHp2Fsm6WmtDiNidTkl5BgB"
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_01BxiTeNcSu2v25amtPpmPCo",
+        "name": "theme_summary",
+        "input": {
+          "hotel": "all",
+          "from_week": 1,
+          "to_week": 12
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "served_model": "claude-haiku-5-5",
+    "usage": {
+      "claude-haiku-5-5": {
+        "input": 94,
+        "output": 165,
+        "cache_read": 4407,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.00013597,
+    "latency_ms": 1157
+  }
+}

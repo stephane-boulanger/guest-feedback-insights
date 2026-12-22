@@ -1,0 +1,35 @@
+{
+  "key": "f79fe11f5052a365b474342b7065759865c2f05ab66ec7575561a3de58cd77e8",
+  "prompt_version": "a7",
+  "question_id": "q-queue",
+  "recorded_at": "2026-12-22T15:20:34.047Z",
+  "response": {
+    "stop_reason": "tool_use",
+    "refusal_category": null,
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_01JSAYDdz8YrpwU3e6vWeFVB",
+        "name": "answer",
+        "input": {
+          "status": "answered",
+          "answer": "40 reviews are waiting for a person, 5 of them high urgency. Reasons (a review can have several): Possible injection 17, Low confidence 12, Unsupported language 8, Off topic 3, Empty or noise 1, Too long 1. These reviews are left out of the figures."
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 1632,
+        "output": 161,
+        "cache_read": 4407,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0053146999999999995,
+    "latency_ms": 1950
+  }
+}

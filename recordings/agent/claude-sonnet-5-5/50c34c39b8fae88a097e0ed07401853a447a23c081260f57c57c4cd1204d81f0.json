@@ -1,0 +1,35 @@
+{
+  "key": "50c34c39b8fae88a097e0ed07401853a447a23c081260f57c57c4cd1204d81f0",
+  "prompt_version": "a7",
+  "question_id": "q-revenue",
+  "recorded_at": "2026-12-22T15:20:41.447Z",
+  "response": {
+    "stop_reason": "tool_use",
+    "refusal_category": null,
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_0156Vi23n5Kwj1RGjTXozEjY",
+        "name": "answer",
+        "input": {
+          "status": "cannot_answer",
+          "answer": "I can't answer that: the data holds no revenue figures. It covers only guest reviews, by theme (such as Value & billing) and by polarity, for each hotel over twelve weeks. I can tell you what guests of Corvane Lisbon Riverside said in October."
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "served_model": "claude-sonnet-5-5",
+    "usage": {
+      "claude-sonnet-5-5": {
+        "input": 95,
+        "output": 157,
+        "cache_read": 4407,
+        "cache_write": 0
+      }
+    },
+    "cost_usd": 0.0022007,
+    "latency_ms": 1492
+  }
+}
