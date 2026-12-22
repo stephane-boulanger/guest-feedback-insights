@@ -51,7 +51,7 @@ export function Ask(props: AskProps) {
         <h1>
           <span>An AI agent answers.</span> <span>Code checks its evidence.</span>
         </h1>
-        <p className="lead">A demo on invented reviews of {props.data.hotels.length} invented hotels, in {languages} languages.</p>
+        <p className="lead">A demo on fictional reviews of {props.data.hotels.length} fictional hotels, in {languages} languages.</p>
       </div>
       {load.state === "loading" ? (
         <p className="status" role="status">

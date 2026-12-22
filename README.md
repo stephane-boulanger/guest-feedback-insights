@@ -7,7 +7,7 @@
 checks its evidence before the answer is shown.**
 
 It works in English, French, German and Spanish; reviews in other languages wait for a person. All hotels, guests and
-reviews are invented.
+reviews are fictional.
 
 [**Live demo**](https://stephane-boulanger.github.io/guest-feedback-insights/) ·
 [60-second video](https://stephane-boulanger.github.io/guest-feedback-insights/media/explainer.mp4) ·
@@ -48,7 +48,7 @@ what it misses.*
 | High-urgency reviews found, all sets | 21 of 39 | **39 of 39** | ≥ 95% |
 | Agent questions passing every check | n/a | **12 of 12** (also with Sonnet 5.5) | ≥ 10 |
 
-All data is invented, which makes it easier than real reviews. Full reports: [classification](docs/eval-report.md),
+All data is fictional, which makes it easier than real reviews. Full reports: [classification](docs/eval-report.md),
 [model comparison](docs/model-choice.md), [agent](docs/agent-report.md).
 
 ## How it works
@@ -102,7 +102,7 @@ claude mcp add --transport stdio guest-reviews -- node "$PWD/scripts/mcp-server.
 ## Background
 
 I helped design an automated insights newsletter at Accor Digital (2024–2025). This project rebuilds the idea from
-scratch, with invented data; nothing in it comes from Accor. Claude Code wrote the code, a second agent reviewed each
+scratch, with fictional data; nothing in it comes from Accor. Claude Code wrote the code, a second agent reviewed each
 delivery on a fresh clone, and I set the scope, the rules and the budget: [how it was built](docs/how-it-was-built.md).
 
-[MIT license](LICENSE). The data set is invented and may be reused under the same terms.
+[MIT license](LICENSE). The data set is fictional and may be reused under the same terms.

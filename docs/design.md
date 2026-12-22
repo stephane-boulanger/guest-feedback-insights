@@ -97,9 +97,9 @@ and a single review can also show one that waits for a person, marked as such.
   the calibration threshold; Sonnet 5.5 and Haiku 5.5 passed all 22, at $2.40 and $0.16 of model calls per 1,000
   reviews sent. Haiku was kept ([model comparison](model-choice.md)); the price is a lower sentiment accuracy,
   0.961 against Sonnet's 0.979.
-- **Invented data only, although the idea comes from a client project.** My rule, so that nothing from a client can
+- **Fictional data only, although the idea comes from a client project.** My rule, so that nothing from a client can
   leak. The price: synthetic reviews are easier than real ones. A second agent therefore wrote a blind hold-out from
-  label cards, and [Limits](#limits) says what invented data cannot show.
+  label cards, and [Limits](#limits) says what fictional data cannot show.
 
 ## Evals
 

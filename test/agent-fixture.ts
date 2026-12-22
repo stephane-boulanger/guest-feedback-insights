@@ -1,4 +1,4 @@
-// A small, invented data set for the agent's and the MCP server's tests.
+// A small, fictional data set for the agent's and the MCP server's tests.
 
 import type { InsightReview, Insights } from "../src/insights/aggregate.ts";
 

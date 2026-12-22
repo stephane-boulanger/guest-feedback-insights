@@ -1,7 +1,7 @@
 # Data
 
 Everything here is **synthetic**: the hotel group (Corvane Hotels), its six hotels, the guests, their names,
-e-mails, phone numbers, cards and booking references are invented. Phone numbers use fiction or unassigned ranges,
+e-mails, phone numbers, cards and booking references are fictional. Phone numbers use fiction or unassigned ranges,
 cards are public test numbers, e-mail domains are reserved `example.*` domains.
 
 | File | Content |

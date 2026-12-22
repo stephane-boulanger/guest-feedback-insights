@@ -1,4 +1,4 @@
-// The fictional hotel group. Every name, person, number and address below is invented.
+// The hotel group. Every name, person, number and address below is fictional.
 
 export const GROUP_NAME = "Corvane Hotels";
 

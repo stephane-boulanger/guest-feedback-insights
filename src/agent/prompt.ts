@@ -74,7 +74,7 @@ export const ANSWER_TOOL_DESCRIPTION =
 
 /** The MCP server's instructions: the same data and rules, for whichever assistant connects. */
 export function mcpInstructions(insights: Insights): string {
-  return `Read-only access to the classified guest reviews of ${insights.group} (invented demo data), for questions from
+  return `Read-only access to the classified guest reviews of ${insights.group} (fictional demo data), for questions from
 hotel managers. Every tool returns figures and verbatim quotes from reviews the pipeline already classified and masked.
 
 ${dataSection(insights)}

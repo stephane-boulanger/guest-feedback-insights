@@ -29,7 +29,7 @@ export const SocialCard = () => (
           </span>
         ))}
       </div>
-      <div style={{ font: `400 22px ${FONT}`, color: C.ink2, marginTop: 30 }}>Built on hotel reviews. All data is invented.</div>
+      <div style={{ font: `400 22px ${FONT}`, color: C.ink2, marginTop: 30 }}>Built on hotel reviews. All data is fictional.</div>
     </AbsoluteFill>
   </AbsoluteFill>
 );

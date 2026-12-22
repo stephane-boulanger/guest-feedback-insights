@@ -15,7 +15,7 @@ Built by AI agents in separate roles, with one person deciding.
   [Evals](design.md#evals) and [Guardrails](design.md#guardrails).
 - **Current documentation, checked first.** Before the MCP server was written, a third agent (Pi) read the current SDK
   and client documentation and reported versions and commands with their sources.
-- **The person decides.** Scope, the invented-data rule, the cost cap, "best value for money" as the model criterion,
+- **The person decides.** Scope, the fictional-data rule, the cost cap, "best value for money" as the model criterion,
   the licence and each publication were mine. The working rule was a branch and a pull request per lot, merged
   without rewriting history.
 
@@ -23,6 +23,6 @@ Built by AI agents in separate roles, with one person deciding.
 
 As a Voice of Customer consultant at Accor Digital, I helped design an automated insights newsletter combining KPIs and
 a classification of verbatims, built with Make, Supabase, Looker and OpenAI. This repository rebuilds that idea from
-scratch, as an independent project on invented hotel reviews, and takes it further: recognised personal data masked
+scratch, as an independent project on fictional hotel reviews, and takes it further: recognised personal data masked
 before any model call, structured output checked against the review, evals against a baseline, a review queue, a console
 and a weekly e-mail. Nothing here comes from Accor: no code, data, template, taxonomy or figure.

@@ -82,7 +82,7 @@ const Intro = () => {
             </span>
           ))}
         </div>
-        <div style={{ font: `400 24px ${FONT}`, color: C.ink2, marginTop: 36, ...rise(f, 50) }}>All hotels, guests and reviews are invented.</div>
+        <div style={{ font: `400 24px ${FONT}`, color: C.ink2, marginTop: 36, ...rise(f, 50) }}>All hotels, guests and reviews are fictional.</div>
       </AbsoluteFill>
     </Scene>
   );
@@ -130,7 +130,7 @@ const Masking = () => {
         })}
       </Panel>
       <Footer at={150}>
-        A test checks all {DATA.pii.total} invented personal-data values in the set: {DATA.pii.masked} are masked. E-mails, phones, cards,
+        A test checks all {DATA.pii.total} fictional personal-data values in the set: {DATA.pii.masked} are masked. E-mails, phones, cards,
         IBANs, booking codes, and names after a cue. Documented limit: a bare name with no cue stays.
       </Footer>
     </Scene>
@@ -483,7 +483,7 @@ const Outro = () => {
       <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", textAlign: "center", opacity: card }}>
         <div style={{ font: `700 88px ${FONT}`, letterSpacing: -1 }}>guest-feedback-insights</div>
         <div style={{ font: `400 32px ${FONT}`, color: C.ink2, marginTop: 26 }}>TypeScript · Claude API · MCP · SQLite · React · Playwright · Remotion</div>
-        <div style={{ font: `400 24px ${FONT}`, color: C.ink2, marginTop: 40 }}>All hotels, guests and reviews are invented.</div>
+        <div style={{ font: `400 24px ${FONT}`, color: C.ink2, marginTop: 40 }}>All hotels, guests and reviews are fictional.</div>
       </AbsoluteFill>
     </Scene>
   );
