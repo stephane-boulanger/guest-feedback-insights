@@ -310,7 +310,8 @@ export function InlineEvidence({ mark, steps, onReview }: { mark: Mark; steps: T
   );
 }
 
-function Marked({ text, part }: { text: string; part: string }) {
+function Marked({ text: raw, part: piece }: { text: string; part: string }) {
+  const [text, part] = [raw, piece].map((s) => s.replace(/\s+/g, " ")) as [string, string];
   const at = text.indexOf(part);
   if (at < 0) return <Fragment>{text}</Fragment>;
   return (

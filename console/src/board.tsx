@@ -164,7 +164,7 @@ export function Board({ q, data, picker, onReview }: { q: Question; data: Insigh
               {sentence(e)}
             </Check>
           ))}
-          <Check state="info">Sent back to the agent with these errors; the answer shown is the corrected one</Check>
+          <Check state="info">Sent back to the agent with these errors; code accepted its next answer</Check>
         </ul>
         <details className="raw">
           <summary>The refused answer</summary>
@@ -182,6 +182,7 @@ export function Board({ q, data, picker, onReview }: { q: Question; data: Insigh
     );
   }
   const where = mark ? whereFound(mark, calls) : "";
+  const pickable = marks.some((m) => m.kind === "figure") ? "a figure" : marks.some((m) => m.kind === "quote") ? "a quote" : "a review";
   const isReview = mark && mark.places.length > 0 && mark.kind !== "figure";
 
   return (
@@ -205,7 +206,7 @@ export function Board({ q, data, picker, onReview }: { q: Question; data: Insigh
           <h2 className="label" id={`${id}-answer`} ref={sheet} tabIndex={-1}>
             {changed ? "The agent's answer, with your change" : q.run.status === "cannot_answer" ? "The agent declines" : "The agent answers"}
           </h2>
-          {answered && !changed && !editing && marks.length > 0 && <p className="hint">Choose a figure to see its source</p>}
+          {answered && !changed && !editing && marks.length > 0 && <p className="hint">Choose {pickable} to see its source</p>}
           {(changed || editing) && (
             <span className="sheet-actions">
               {editing && (
@@ -357,10 +358,11 @@ function useReplay(total: number) {
  */
 function Answer({ text, marks, mark, changed, refused, onPick, after }: { text: string; marks: Mark[]; mark: Mark | null; changed: string | null; refused: boolean; onPick: (i: number) => void; after: ReactNode }) {
   const paragraphs: ReactNode[] = [];
+  // A quote may run over a line break: the paragraph then goes on, so that the piece is shown once and whole.
+  const breaks = [...text.matchAll(/\n+/g)].filter((b) => !marks.some((m) => b.index > m.start && b.index < m.end));
   let from = 0;
-  for (const part of text.split(/(\n+)/)) {
-    const end = from + part.length;
-    if (part.trim() !== "") {
+  for (const [end, next] of [...breaks.map((b) => [b.index, b.index + b[0].length] as const), [text.length, text.length] as const]) {
+    if (text.slice(from, end).trim() !== "") {
       const out: ReactNode[] = [];
       let at = from;
       const plain = (to: number) => {
@@ -410,7 +412,7 @@ function Answer({ text, marks, mark, changed, refused, onPick, after }: { text: 
       paragraphs.push(<p key={from}>{out}</p>);
       if (mark && mark.start >= from && mark.start < end) paragraphs.push(<Fragment key="after">{after}</Fragment>);
     }
-    from = end;
+    from = next;
   }
   return <>{paragraphs}</>;
 }

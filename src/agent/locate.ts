@@ -14,7 +14,7 @@ export interface Place {
 
 export interface Mark {
   kind: "figure" | "quote" | "citation";
-  /** Position in the answer, the marks of a quote and a percent sign included. */
+  /** Position in the answer, the marks of a quote, a minus sign and a percent sign included. */
   start: number;
   end: number;
   /** The figure, the quoted words or the review id. */
@@ -101,9 +101,11 @@ export function locateEvidence(answer: string, question: string, leaves: Leaf[],
       }
       refused = errorsOf(other).errors.some(refusal(f));
     }
+    // The check reads "-75" as another figure than 75: the sign is part of the piece.
+    const start = f < 0 ? m.index - 1 : m.index;
     const end = m.index + m[0].length;
     const unit = /^\s?%/.exec(answer.slice(end))?.[0].length ?? 0;
-    marks.push({ kind: "figure", start: m.index, end: end + unit, text: m[0], origin: places.length > 0 ? "tool" : asked.has(f) ? "question" : refused ? "none" : "week", places });
+    marks.push({ kind: "figure", start, end: end + unit, text: answer.slice(start, end), origin: places.length > 0 ? "tool" : asked.has(f) ? "question" : refused ? "none" : "week", places });
   });
   return inOrder(marks);
 }

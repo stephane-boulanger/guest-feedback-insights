@@ -1,9 +1,17 @@
-import { existsSync, readFileSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { checkGrounding, collectEvidence } from "../src/agent/ground.ts";
 import { locateEvidence, readLeaves, recordAt } from "../src/agent/locate.ts";
+import { AgentReplayClient, askAgent, type AgentRun } from "../src/agent/loop.ts";
 import { AGENT_QUESTIONS } from "../src/agent/questions.ts";
 import { tampers } from "../src/agent/tamper.ts";
+import { HOTELS as WORLD } from "../src/data/world.ts";
+import type { Insights } from "../src/insights/aggregate.ts";
+
+const MODELS = ["claude-haiku-5-5", "claude-sonnet-5-5"];
 
 const HOTELS = ["Corvane Berlin Mitte", "Corvane Lyon Presqu'île"];
 const QUESTION = "What went wrong in the 3 rooms?";
@@ -48,6 +56,24 @@ describe("where the evidence was found", () => {
     expect(locate("In week 5 there were 5 complaints.").map((m) => m.origin)).toEqual(["week", "none"]);
   });
 
+  it("keeps the sign of a figure, as the check does", () => {
+    for (const minus of ["-", "\u2212"]) {
+      const answer = `The change was ${minus}75%.`;
+      const m = only(answer);
+      expect(answer.slice(m.start, m.end)).toBe(`${minus}75%`);
+      expect(m).toMatchObject({ text: `${minus}75`, origin: "none", places: [] });
+    }
+    // In a range the dash is no sign.
+    expect(locate("It took 9-75 days.").map((m) => m.text)).toEqual(["9", "75"]);
+  });
+
+  it("finds a quote that runs over a line break", () => {
+    const answer = '"Pages took\nminutes to load" [std-0302]';
+    const [quote] = locate(answer);
+    expect(answer.slice(quote!.start, quote!.end)).toBe('"Pages took\nminutes to load"');
+    expect(quote).toMatchObject({ kind: "quote", cited: "std-0302", origin: "tool" });
+  });
+
   it("finds a quote in the review cited after it only", () => {
     const [quote, id] = locate('"Pages took minutes to load" [std-0302]');
     expect(quote).toMatchObject({ kind: "quote", cited: "std-0302", origin: "tool", places: [{ step: 2, path: ["quotes", 0, "quote"] }] });
@@ -66,17 +92,23 @@ describe("where the evidence was found", () => {
 });
 
 // The recorded answers and their ready-made falsifications: a piece is marked as refused exactly when the check refuses it.
-const RECORDED = readdirRuns();
-describe.runIf(RECORDED.length > 0)("agreement with the check on the recorded runs", () => {
-  it.each(RECORDED)("$question_id", (run) => {
-    const question = AGENT_QUESTIONS.find((q) => q.id === run.question_id)!.text;
+// The runs are replayed here from the recordings, so these cases never depend on an earlier build of the console.
+const RUNS = await replayRuns();
+const GROUP = WORLD.map((h) => h.name);
+describe("agreement with the check on the recorded runs", () => {
+  it("replays every question for both recorded models", () => {
+    expect(RUNS).toHaveLength(MODELS.length * AGENT_QUESTIONS.length);
+    expect(RUNS.filter((r) => !r.answer)).toEqual([]);
+  });
+
+  it.each(RUNS)("$model, $question_id", (run) => {
     const toolResults = run.steps.filter((s) => s.tool !== "answer" && !s.is_error).map((s) => s.result);
-    const ev = collectEvidence([question], toolResults);
+    const ev = collectEvidence([run.question], toolResults);
     const read = readLeaves(toolResults);
     const original = run.answer!.answer;
-    for (const text of [original, ...tampers(original, ev, HOTELS).map((t) => t.text)]) {
-      const { errors, figures } = checkGrounding(text, ev, 12, HOTELS);
-      const marks = locateEvidence(text, question, read, ev, 12, HOTELS);
+    for (const text of [original, ...tampers(original, ev, GROUP).map((t) => t.text)]) {
+      const { errors, figures } = checkGrounding(text, ev, 12, GROUP);
+      const marks = locateEvidence(text, run.question, read, ev, 12, GROUP);
       const refused = marks.filter((m) => m.origin === "none");
       const expected = errors.filter((e) => /appears in no tool result|is cited but|is not found word for word/.test(e));
       expect(refused.length > 0, text).toBe(expected.length > 0);
@@ -87,13 +119,19 @@ describe.runIf(RECORDED.length > 0)("agreement with the check on the recorded ru
   });
 });
 
-interface Run {
-  question_id: string;
-  steps: { tool: string; is_error: boolean; result: unknown }[];
-  answer: { answer: string } | null;
-}
-function readdirRuns(): Run[] {
-  const path = "console/public/data/agent.json";
-  if (!existsSync(path)) return [];
-  return (JSON.parse(readFileSync(path, "utf8")) as { questions: { run: Run }[] }).questions.map((q) => q.run).filter((r) => r.answer);
+async function replayRuns(): Promise<AgentRun[]> {
+  const out = mkdtempSync(join(tmpdir(), "insights-"));
+  try {
+    // The script writes the insights first; it then stops with an error when no eval report was built, which is not needed here.
+    spawnSync(process.execPath, ["scripts/build-insights.ts", "--out", out]);
+    const insights = JSON.parse(readFileSync(join(out, "data/insights.json"), "utf8")) as Insights;
+    const runs: AgentRun[] = [];
+    for (const model of MODELS) {
+      const client = new AgentReplayClient("recordings/agent", model, "low");
+      for (const q of AGENT_QUESTIONS) runs.push(await askAgent(insights, { id: q.id, text: q.text }, client));
+    }
+    return runs;
+  } finally {
+    rmSync(out, { recursive: true, force: true });
+  }
 }

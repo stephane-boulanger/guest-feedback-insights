@@ -449,6 +449,8 @@ test("the first screen holds the question, the answer and the changes to try", a
   const b = board(page);
   for (const part of [page.locator(".question"), b.sheet, b.verdict, b.presets]) await expect(part).toBeInViewport({ ratio: 1 });
   await expect(b.threads.locator(".held")).toHaveCount(1);
+  // The first tool result, open on the row that holds the figure, is on the first screen too.
+  await expect(b.steps.locator("> li").first()).toBeInViewport({ ratio: 1 });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.reload();
   await expect(page.locator(".question")).toBeInViewport({ ratio: 1 });
@@ -578,6 +580,8 @@ test("on a phone the evidence opens under the paragraph it belongs to", async ({
 test("the recorded run replays step by step", async ({ page }) => {
   await open(page);
   const b = board(page);
+  // The steps are counted once they are there, not while the data still loads.
+  await expect(b.steps.locator("> li").first()).toBeVisible();
   const calls = await b.steps.locator("> li").count();
   await page.getByRole("button", { name: "Replay step by step" }).click();
   await expect(page.getByText(/^Step 1 of \d+$/)).toBeVisible();
@@ -597,6 +601,57 @@ test("the recorded run replays step by step", async ({ page }) => {
   await expect(page.getByRole("button", { name: "Replay step by step" })).toBeVisible({ timeout: 15_000 });
   await expect(b.steps.locator("> li")).toHaveCount(calls);
   await expect(b.verdict).toContainText("Evidence accepted");
+  await expect(page.getByText("Every eval check for this question passes")).toBeVisible();
+});
+
+for (const [width, height] of [
+  [1440, 900],
+  [390, 844],
+] as const) {
+  test(`a text the visitor writes is shown as the check reads it at ${width} px`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await open(page, "#ask");
+    const b = board(page);
+    const write = async (text: string) => {
+      await b.presets.getByRole("button", { name: "Write your own" }).click();
+      await page.getByRole("textbox", { name: "The answer" }).fill(text);
+      await page.getByRole("button", { name: "Show the evidence" }).click();
+    };
+    const where = width < 1100 ? page.locator(".inline-evidence") : b.where;
+
+    // -75 is another figure than the 75 of the hotel comparison: the screen names the one the check refuses.
+    await write("The change was -75%.");
+    await expect(b.verdict).toContainText("The figure -75 appears in no tool result");
+    await expect(page.locator(".answer .mark.none")).toHaveText("-75%");
+    await expect(where).toContainText("-75 is found in none of the 3 tool results");
+    if (width < 1100) await expect(where).toContainText("no -75");
+    await page.getByRole("button", { name: "Restore the answer" }).click();
+
+    // A quote over two lines is one piece, shown once.
+    await write("\u201cPages took\nminutes to load\u201d [std-0302].\nA second line.");
+    // The evidence holds; the question's own eval check still asks for the hotel and the weeks.
+    await expect(b.verdict).toContainText("Evidence passes, eval check fails");
+    await expect(page.locator(".answer .mark.quote")).toHaveCount(1);
+    await expect(page.locator(".answer > p")).toHaveText(["\u201cPages took minutes to load\u201d [std-0302].", "A second line."]);
+    await expect(where).toContainText("These words are in std-0302, word for word.");
+    if (width < 1100) await expect(where.locator("mark")).toHaveText("Pages took minutes to load");
+  });
+}
+
+test("the hint and the refused first answer stay true for every question", async ({ page }) => {
+  await open(page, "#ask");
+  const b = board(page);
+  // Praise for the staff in Seville: three quotes and no figure.
+  await b.picker.selectOption("q-staff-seville");
+  await expect(page.locator(".answer .mark.figure")).toHaveCount(0);
+  await expect(b.sheet).toContainText("Choose a quote to see its source");
+  // October revenue: the first answer was refused. What the card says of the agent stays true once the visitor changes the text.
+  await b.picker.selectOption("q-revenue");
+  await expect(b.steps).toContainText("code accepted its next answer");
+  await b.presets.getByRole("button", { name: "Change a figure" }).click();
+  await expect(b.verdict).toContainText("Refused by code");
+  await expect(b.steps).toContainText("code accepted its next answer");
+  await expect(b.steps).not.toContainText("the answer shown");
 });
 
 test("the visitor can falsify an accepted answer, and the real check judges it", async ({ page }) => {
