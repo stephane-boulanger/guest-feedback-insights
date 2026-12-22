@@ -230,12 +230,13 @@ answer with a decimal point.
   (`npm run classify -- --mode fill`, $0.0015): all three were corrected, `std-0001` by dropping the second
   `room_comfort` entry. On the standard set, sentiment accuracy moves from 0.958 to 0.961 and the review-queue rate
   from 2.8 % to 2.5 %; every threshold still passes. Sonnet 5.5 and Opus 5.5 needed no retry.
-- 2026-12-22, after a last outside check of every public claim, on the same recordings: no recorded request, answer or
-  score changes.
+- 2026-12-22, after two last outside checks of the code and of every public claim, on the same recordings: no recorded
+  request, answer or score changes.
   - Evidence check. A number in quotes no longer hides the quote after it ("9" and "…"), a double quotation mark with no
-    partner in its paragraph is refused, and a length of time ("3 weeks") is a figure like any other, except the whole
-    period ("12 weeks").
+    partner in its paragraph is refused (an inch mark is not one), a decimal with no zero before the point (.99) is read,
+    and a length of time ("3 weeks") is a figure like any other, except the whole period ("12 weeks").
   - Masking. A card followed by its expiry date, an IBAN followed by a BIC, numbers grouped with no-break spaces, an
-    area code of three digits or more (030 12345678) and accented letters in an e-mail are now masked. These cases were chosen to
-    test the rules, so they say nothing about the share caught in ordinary text. A question typed for the agent is
-    masked too, and keeps dates, review ids and the hotels' names.
+    area code of three digits or more (030 12345678), two phone numbers side by side and accented letters in an e-mail
+    are now masked. These cases were chosen to test the rules, so they say nothing about the share caught in ordinary
+    text. A question typed for the agent is masked too; there, the hotels' names, the ids of existing reviews and dates
+    in figures stay readable.

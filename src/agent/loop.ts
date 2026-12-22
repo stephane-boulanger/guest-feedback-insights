@@ -187,7 +187,7 @@ export async function askAgent(
   const tools = agentTools();
   // A question typed by a person can carry personal data: it is masked like a review, before anything is sent or kept.
   const hotels = insights.hotels.map((h) => h.name);
-  const asked = mask(question.text, hotels).text;
+  const asked = mask(question.text, { hotels, reviewIds: insights.reviews.map((r) => r.id) }).text;
   const messages: Anthropic.Beta.BetaMessageParam[] = [{ role: "user", content: asked }];
   const withFallback = usesServerFallback(client.model);
   const run: AgentRun = {

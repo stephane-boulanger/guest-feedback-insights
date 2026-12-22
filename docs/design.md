@@ -22,7 +22,7 @@ cover the same ground ([source](presentation.html)).
   masking v1 caught 12 of 16 values on the hold-out and v2 caught 19 of 25 on a second blind set; each miss became a
   rule, and no recorded request contains any of the 143 labelled values.
   A name with no cue gets through, and so do some number formats (see Limits). A question typed for the agent is masked
-  by the same rules, which leave the hotels' own names in place.
+  by the same rules, which then leave the hotels' own names, the ids of existing reviews and dates in figures.
 - **Validates every output in code**: schema and enums, at most four distinct themes, each quote found word for word
   in the review. An invalid output goes back to the model once, with the validator's errors; the 3 rejected on the
   recorded run were all corrected. A second failure goes to a person, and so does a valid output that still holds an
@@ -149,7 +149,7 @@ gives its answer through an `answer` tool. Before the answer is accepted, code c
 - every passage in double quotes (" ", “ ”, „ “, « ») or curly single quotes (‘ ’) that holds at least one letter is
   found word for word in a guest's own text that a tool returned, and, when a review is cited after it before the next
   quote or blank line, in the first one cited (the first id of a group such as `[std-0406, std-0198]`); a number alone
-  in quotes is checked as a figure only, and a double quotation mark with no partner in its paragraph is refused;
+  in quotes is checked as a figure only, and a double quotation mark with no partner in its paragraph is refused, unless it marks inches (42");
 - no personal data that the masking rules detect appears.
 
 These are deterministic evidence checks, not claim verification: a right figure can stand next to a
@@ -237,11 +237,10 @@ absolute paths (Node 24 or later; `which node` gives its path):
   hold-out is the fairer measure, and it has only 60 reviews.
 - **The evidence checks read text with rules, not meaning.** A passage in straight single quotes is not read as a
   quote, and a quote with no review cited after it is looked for in every guest text the tools returned. A number in
-  words ("ninety-nine") or joined to letters ("87th", "99x") is not read as a figure.
+  words ("ninety-nine"), joined to letters ("87th", "99x") or in digits other than 0 to 9 is not read as a figure.
 - **Names need a cue.** A name with no cue ("Paul was great") is not masked. Staff first names are kept on purpose.
-- **Masking reads known formats only.** A phone number with no leading 0, + or 00 (612 345 678), a card or IBAN number
-  split by dots, any number split by double spaces, and a booking code of letters only, or of digits only when there are
-  fewer than six, can be sent as typed.
+- **Masking reads known formats only.** For example, a phone number with no leading 0, + or 00 (612 345 678), a card
+  number split by dots, a number split by double spaces, or a booking code of letters only can be sent as typed.
 - **The keyword tripwire is weak.** On a second blind set kept outside the repository, it caught 0 of 10 new
   injection phrasings. The model's own flag is the defence that worked here, measured on 16 injections only.
 - **English summaries are not scored**: they are checked for length and for contact, payment and booking data,

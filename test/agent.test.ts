@@ -299,9 +299,21 @@ describe("the reader of quoted passages", () => {
     const none = collectEvidence(["9"], []);
     expect(contents('A guest rated us "9" and "the lobby was full of sharks".')).toEqual(["the lobby was full of sharks"]);
     expect(checkGrounding('A guest rated us "9" and "the lobby was full of sharks".', none).errors.join()).toContain("full of sharks");
-    for (const text of ['One said "the lobby was full of sharks.', "One said “the lobby was full of sharks.", 'So "bad\n\nroom" and "full of sharks"']) {
+    for (const text of ['One said "the lobby was full of sharks.', "One said “the lobby was full of sharks.", 'So "bad\n\nroom" and "full of sharks"', '"\n\nroom"', '"room\n\n"', '""the lobby was full of sharks""']) {
       expect(checkGrounding(text, none).errors.join(), text).toContain("a quotation mark has no partner");
     }
+  });
+
+  it("reads an inch mark as one, and still finds the quote after it", () => {
+    const tv = collectEvidence([], [{ review_id: "std-0001", quote: 'The TV measures 42".' }]);
+    expect(checkGrounding('The TV measures 42". [std-0001]', tv).ok).toBe(true);
+    expect(checkGrounding('The TV measures 42" and "the lobby was full of sharks".', tv).errors.join()).toContain("full of sharks");
+    expect(checkGrounding('The TV measures 42"the lobby was full of sharks".', tv).errors.join()).toContain("full of sharks");
+  });
+
+  it("reads a decimal with no zero before the point", () => {
+    expect(checkGrounding("The bill was .99 euros.", collectEvidence([], [])).errors.join()).toContain("the figure 0.99 appears in no tool result");
+    expect(checkGrounding("The bill was .99 euros.", collectEvidence([], [{ price: 0.99 }])).ok).toBe(true);
   });
 
   it("reads a length of time as a figure, unless it is the whole period", () => {

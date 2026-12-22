@@ -63,7 +63,7 @@ function capped(): Budget {
 
 function printRun(run: AgentRun) {
   for (const s of run.steps) console.log(`  → ${s.tool} ${JSON.stringify(s.input)}${s.is_error ? `  ✗ ${JSON.stringify(s.result)}` : ""}`);
-  if (run.status === "rejected") console.log("\nNo accepted answer. Code refused this text twice:");
+  if (run.status === "rejected") console.log("\nNo accepted answer: code refused both attempts. The last one:");
   console.log(`\n${run.answer?.answer ?? "(no answer)"}\n`);
   console.log(`${run.status} · ${run.tool_calls} tool calls · ${run.model_calls} model calls · $${run.cost_usd.toFixed(4)} · ${(run.latency_ms / 1000).toFixed(1)} s`);
 }

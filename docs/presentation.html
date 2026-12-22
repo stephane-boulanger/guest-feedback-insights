@@ -101,12 +101,12 @@
     <span role="listitem">Pre-check on the raw text <b>· no text, over 8,000 chars</b></span>→
     <span role="listitem">Injection tripwire</span>→
     <span role="listitem" class="model">Claude Haiku 5.5 <b>· schema-constrained</b></span>→
-    <span role="listitem">Validate <b>· quotes found, no contact or payment data</b></span>→
+    <span role="listitem">Validate <b>· quotes found, contact and payment data flagged</b></span>→
     <span role="listitem">SQLite <b>· every result</b></span>
     <span role="listitem">Console · weekly e-mail <b>· replayed from the recordings</b></span>
   </div>
   <div class="flow" role="list" aria-label="Review queue">
-    <span role="listitem" class="queue">Review queue <b>· possible injection, unexpected language, off-topic, low confidence, refusal, invalid twice, too long</b></span>
+    <span role="listitem" class="queue">Review queue <b>· possible injection, unexpected language, off-topic, low confidence, refusal, invalid twice, contact or payment data in the output, too long</b></span>
   </div>
   <ul>
     <li>Responses are recorded once, then replayed: tests, evals, console and CI run with no API key and no model call.</li>
@@ -157,7 +157,7 @@
       <h3>How it answers</h3>
       <ul>
         <li>Seven read-only tools over the classified, masked reviews; at most 8 calls</li>
-        <li>Before an answer is shown, code checks its evidence: cited reviews came from a tool, numbers in digits are in a tool result or the question (except weeks named as such), quotes are found word for word in a guest's text, and in the first review cited after them before the next quote or blank line; no personal data that the rules detect. Evidence checks, not proof that each sentence is right</li>
+        <li>Before an answer is shown, code checks its evidence: cited reviews came from a tool, numbers in digits are in a tool result or the question (except weeks named as such), quotes are found word for word in a guest's text, and no personal data that the rules detect appears. Evidence checks, not proof that each sentence is right</li>
         <li>A refused answer goes back once, with its errors</li>
         <li>The same tools as an MCP server, for Claude Code or Claude Desktop</li>
       </ul>

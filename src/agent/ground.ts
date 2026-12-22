@@ -14,10 +14,10 @@ const REVIEW_ID = /(?<![A-Za-z0-9])(?:std|adv|hld)-\d{2,4}(?![0-9])/gi;
 /** A bracketed citation, one or more ids: [std-0042] or [std-0042, std-0107]. */
 const CITATION = /\[([^\]]*)\]/g;
 /**
- * A figure: 12, 3.5, 1,025, 40 %, and a decimal comma as German, French or Spanish write it (41,7). Digits inside a
+ * A figure: 12, 3.5, .5, 1,025, 40 %, and a decimal comma as German, French or Spanish write it (41,7). Digits inside a
  * review id or a masked token are not figures.
  */
-const FIGURE = /(?<![\w.,])\d{1,3}(?:,\d{3})+(?:\.\d+)?(?!\w)|(?<![\w.,])\d+,\d{1,2}(?![\w,])|(?<![\w.])\d+(?:\.\d+)?(?!\w)/g;
+const FIGURE = /(?<![\w.,])\.\d+(?!\w)|(?<![\w.,])\d{1,3}(?:,\d{3})+(?:\.\d+)?(?!\w)|(?<![\w.,])\d+,\d{1,2}(?![\w,])|(?<![\w.])\d+(?:\.\d+)?(?!\w)/g;
 /**
  * Words that make a number a week of the period: "week 9", "Woche 9", "weeks 9 and 10", "semaines 3 à 5", or its whole
  * length: "12 weeks". Another length ("3 weeks") is a figure like any other.
@@ -33,6 +33,8 @@ const ANY_DOUBLE = /["“”„«»]/g;
 const LETTER = /\p{L}/u;
 const LETTER_NEXT = /^\p{L}/u;
 const BLANK_LINE = /\n\s*\n/;
+/** A straight mark right after a digit, with no word glued to it, is an inch mark (a 42" TV), not an opening quote. */
+const INCH = /^\d"(?![\p{L}\p{N}])/u;
 
 interface Passage {
   index: number;
@@ -53,11 +55,13 @@ export function quotedPassages(text: string): Passage[] {
 /** The passages, and how many double quotation marks have no partner: a passage could hide behind one of them. */
 function readQuotes(text: string): { passages: Passage[]; stray: number } {
   const found: Passage[] = [];
-  let paired = 0;
-  // A pair with no letter in it ("9") is read and passed over: its closing mark must not open the next passage.
+  let matched = 0;
+  // A pair around a number ("9") is read and passed over: its closing mark must not open the next passage. Two marks
+  // with nothing between them (""doubled"") are not a pair.
   const pair = (open: number, close: number) => {
-    const content = text.slice(open + 1, close).trim();
-    if (BLANK_LINE.test(content)) return false;
+    const inside = text.slice(open + 1, close);
+    if (BLANK_LINE.test(inside) || !/[\p{L}\p{N}]/u.test(inside)) return false;
+    const content = inside.trim();
     if (LETTER.test(content)) found.push({ index: open, length: close - open + 1, content });
     return true;
   };
@@ -66,11 +70,16 @@ function readQuotes(text: string): { passages: Passage[]; stray: number } {
     return pattern.exec(text)?.index ?? -1;
   };
   for (let open = nextMatch(OPENING, 0); open >= 0; ) {
+    if (INCH.test(text.slice(Math.max(0, open - 1), open + 2))) {
+      matched++;
+      open = nextMatch(OPENING, open + 1);
+      continue;
+    }
     const close = nextMatch(ANY_DOUBLE, open + 1);
     if (close < 0) break;
     // A mark that only opens („ or «) does not close; the search then resumes from the next opening mark.
     const read = !"„«".includes(text[close]!) && pair(open, close);
-    if (read) paired += 2;
+    if (read) matched += 2;
     open = nextMatch(OPENING, read ? close + 1 : open + 1);
   }
   for (let open = text.indexOf("‘"); open >= 0; ) {
@@ -79,7 +88,7 @@ function readQuotes(text: string): { passages: Passage[]; stray: number } {
     const read = text[close] === "’" && pair(open, close);
     open = text.indexOf("‘", read ? close + 1 : open + 1);
   }
-  return { passages: found.sort((x, y) => x.index - y.index), stray: (text.match(ANY_DOUBLE) ?? []).length - paired };
+  return { passages: found.sort((x, y) => x.index - y.index), stray: (text.match(ANY_DOUBLE) ?? []).length - matched };
 }
 
 /** What follows a quoted passage up to the next quote or blank line: where its citation sits. */
@@ -197,7 +206,7 @@ export function checkGrounding(answer: string, evidence: Evidence, weeks = 12, h
     }
   }
 
-  const leaked = mask(answer, hotels).counts;
+  const leaked = mask(answer, { hotels, reviewIds: evidence.reviewIds }).counts;
   const kinds = Object.entries(leaked).filter(([, n]) => (n ?? 0) > 0).map(([k]) => k);
   if (kinds.length > 0) errors.push(`the answer contains personal data (${kinds.join(", ")})`);
 
