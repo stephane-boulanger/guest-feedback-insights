@@ -3,11 +3,14 @@
 [![CI](https://github.com/stephane-boulanger/guest-feedback-insights/actions/workflows/ci.yml/badge.svg)](https://github.com/stephane-boulanger/guest-feedback-insights/actions/workflows/ci.yml)
 [![MIT license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-**Claude sorts hotel reviews by theme and urgency. An AI agent then answers a manager's questions from them, and code
-checks its evidence before the answer is shown.**
+**“What went wrong with the Wi-Fi?” The answer is somewhere in hundreds of hotel reviews. An AI agent finds it, and code
+checks its evidence before the manager sees it.**
 
-It works in English, French, German and Spanish; reviews in other languages wait for a person. All hotels, guests and
-reviews are fictional.
+First, Claude sorts the reviews by theme and urgency. Then the agent answers questions from them. It works in English,
+French, German and Spanish; reviews in other languages wait for a person. All hotels, guests and reviews are fictional.
+
+This project starts from the idea behind an automated insights newsletter I helped design at Accor Digital (2024–2025), and
+takes it further. It is built from scratch: no code, data, template or figure comes from Accor.
 
 [**Live demo**](https://stephane-boulanger.github.io/guest-feedback-insights/) ·
 [60-second video](https://stephane-boulanger.github.io/guest-feedback-insights/media/explainer.mp4) ·
@@ -101,8 +104,7 @@ claude mcp add --transport stdio guest-reviews -- node "$PWD/scripts/mcp-server.
 
 ## Background
 
-I helped design an automated insights newsletter at Accor Digital (2024–2025). This project rebuilds the idea from
-scratch, with fictional data; nothing in it comes from Accor. Claude Code wrote the code, a second agent reviewed each
-delivery on a fresh clone, and I set the scope, the rules and the budget: [how it was built](docs/how-it-was-built.md).
+Claude Code wrote the code, a second agent reviewed each delivery on a fresh clone, and I set the scope, the rules and the
+budget: [how it was built](docs/how-it-was-built.md).
 
 [MIT license](LICENSE). The data set is fictional and may be reused under the same terms.
