@@ -21,8 +21,9 @@ Built by AI agents in separate roles, with one person deciding.
 
 ## Where this comes from
 
-As a deployment project manager for customer experience at Accor Digital, I helped design an automated insights newsletter combining KPIs and
-a classification of verbatims, built with Make, Supabase, Looker and OpenAI. This repository rebuilds that idea from
-scratch, as an independent project on fictional hotel reviews, and takes it further: recognised personal data masked
-before any model call, structured output checked against the review, evals against a baseline, a review queue, a console
-and a weekly e-mail. Nothing here comes from Accor: no code, data, template, taxonomy or figure.
+As a deployment project manager for customer experience at Accor Digital, I helped design an automated insights
+newsletter combining KPIs and a classification of verbatims, built with Make, Supabase, Looker and OpenAI. This
+repository rebuilds that idea from scratch, as an independent project on fictional hotel reviews, and takes it further:
+recognised personal data masked before any model call, structured output checked against the review, evals against a
+baseline, a review queue, a console and a weekly e-mail. Nothing here comes from Accor: no code, data, template,
+taxonomy or figure.
