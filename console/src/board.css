@@ -876,3 +876,11 @@
     outline: 1px solid;
   }
 }
+
+/* iOS zooms the page when a field under 16px gets the focus. */
+@media (pointer: coarse) {
+  select,
+  .sandbox-input textarea {
+    font-size: 16px;
+  }
+}
